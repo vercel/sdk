@@ -62,11 +62,11 @@ export type GetDeploymentsRequest = {
    */
   rollbackCandidate?: boolean | undefined;
   /**
-   * Filter deployments based on the branch name
+   * Filter deployments by branch name. This filter matches `gitSource.ref`, `meta.githubCommitRef`, `meta.gitlabCommitRef`, `meta.bitbucketCommitRef`, `meta.cursorOriginCommitRef`, or `meta.gitCommitRef`.
    */
   branch?: string | undefined;
   /**
-   * Filter deployments based on the SHA
+   * Filter deployments by commit SHA. This filter matches `gitSource.sha`, `meta.githubCommitSha`, `meta.gitlabCommitSha`, `meta.bitbucketCommitSha`, `meta.cursorOriginCommitSha`, or `meta.gitCommitSha`.
    */
   sha?: string | undefined;
   /**

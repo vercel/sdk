@@ -5,7 +5,7 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThirtyThree } from "@vercel/sdk/models/usereventpayload27provider.js";
+import { ThirtyThree } from "@vercel/sdk/models/thirty.js";
 
 let value: ThirtyThree = {
   apiKey: {

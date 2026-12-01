@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { Trigger } from "@vercel/sdk/models/usereventpayload195oldenvvartype.js";
+import { Trigger } from "@vercel/sdk/models/payloadlasteditedbyprincipal.js";
 
 let value: Trigger = "domain_verified";
 ```

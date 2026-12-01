@@ -5,7 +5,7 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { TwoHundredAndEightyEight } from "@vercel/sdk/models/usereventpayloaddsyncmode.js";
+import { TwoHundredAndEightyEight } from "@vercel/sdk/models/usereventpayload269mode.js";
 
 let value: TwoHundredAndEightyEight = {
   perimeter: {
@@ -13,13 +13,11 @@ let value: TwoHundredAndEightyEight = {
     name: "<value>",
     version: 2982.59,
   },
-  sourceVersion: 2305.86,
 };
 ```
 
 ## Fields
 
-| Field                                                    | Type                                                     | Required                                                 | Description                                              |
-| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
-| `perimeter`                                              | [models.PayloadPerimeter](../models/payloadperimeter.md) | :heavy_check_mark:                                       | N/A                                                      |
-| `sourceVersion`                                          | *number*                                                 | :heavy_check_mark:                                       | N/A                                                      |
+| Field                                      | Type                                       | Required                                   | Description                                |
+| ------------------------------------------ | ------------------------------------------ | ------------------------------------------ | ------------------------------------------ |
+| `perimeter`                                | [models.Perimeter](../models/perimeter.md) | :heavy_check_mark:                         | N/A                                        |

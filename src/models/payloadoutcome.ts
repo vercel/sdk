@@ -117,35 +117,35 @@ export type Entities = {
   type: UserEventEntitiesType;
 };
 
-export type UserEventPayload558Names = {
+export type UserEventPayload562Names = {
   en: string;
 };
 
-export type UserEventPayload558City = {
-  names: UserEventPayload558Names;
+export type UserEventPayload562City = {
+  names: UserEventPayload562Names;
 };
 
-export type UserEventPayload558GeolocationNames = {
+export type UserEventPayload562GeolocationNames = {
   en: string;
 };
 
-export type UserEventPayload558Country = {
-  names: UserEventPayload558GeolocationNames;
+export type UserEventPayload562Country = {
+  names: UserEventPayload562GeolocationNames;
 };
 
-export type UserEventPayload558GeolocationMostSpecificSubdivisionNames = {
+export type UserEventPayload562GeolocationMostSpecificSubdivisionNames = {
   en: string;
 };
 
-export type UserEventPayload558MostSpecificSubdivision = {
-  names: UserEventPayload558GeolocationMostSpecificSubdivisionNames;
+export type UserEventPayload562MostSpecificSubdivision = {
+  names: UserEventPayload562GeolocationMostSpecificSubdivisionNames;
 };
 
-export type UserEventPayload558Geolocation = {
-  city?: UserEventPayload558City | undefined;
-  country: UserEventPayload558Country;
+export type UserEventPayload562Geolocation = {
+  city?: UserEventPayload562City | undefined;
+  country: UserEventPayload562Country;
   mostSpecificSubdivision?:
-    | UserEventPayload558MostSpecificSubdivision
+    | UserEventPayload562MostSpecificSubdivision
     | undefined;
   regionName?: string | undefined;
 };
@@ -153,48 +153,48 @@ export type UserEventPayload558Geolocation = {
 /**
  * The payload of the event, if requested.
  */
-export type FiveHundredAndFiftyEight = {
+export type FiveHundredAndSixtyTwo = {
   /**
    * The token's public ID.
    */
   actorTokenId: string;
   deletedCount: number;
-  geolocation?: UserEventPayload558Geolocation | null | undefined;
+  geolocation?: UserEventPayload562Geolocation | null | undefined;
   ip?: string | null | undefined;
   reqId?: string | undefined;
   reqUrl?: string | undefined;
   userAgent?: string | undefined;
 };
 
-export type UserEventPayload557Names = {
+export type UserEventPayload561Names = {
   en: string;
 };
 
-export type UserEventPayload557City = {
-  names: UserEventPayload557Names;
+export type UserEventPayload561City = {
+  names: UserEventPayload561Names;
 };
 
-export type UserEventPayload557GeolocationNames = {
+export type UserEventPayload561GeolocationNames = {
   en: string;
 };
 
-export type UserEventPayload557Country = {
-  names: UserEventPayload557GeolocationNames;
+export type UserEventPayload561Country = {
+  names: UserEventPayload561GeolocationNames;
 };
 
-export type UserEventPayload557GeolocationMostSpecificSubdivisionNames = {
+export type UserEventPayload561GeolocationMostSpecificSubdivisionNames = {
   en: string;
 };
 
-export type UserEventPayload557MostSpecificSubdivision = {
-  names: UserEventPayload557GeolocationMostSpecificSubdivisionNames;
+export type UserEventPayload561MostSpecificSubdivision = {
+  names: UserEventPayload561GeolocationMostSpecificSubdivisionNames;
 };
 
-export type UserEventPayload557Geolocation = {
-  city?: UserEventPayload557City | undefined;
-  country: UserEventPayload557Country;
+export type UserEventPayload561Geolocation = {
+  city?: UserEventPayload561City | undefined;
+  country: UserEventPayload561Country;
   mostSpecificSubdivision?:
-    | UserEventPayload557MostSpecificSubdivision
+    | UserEventPayload561MostSpecificSubdivision
     | undefined;
   regionName?: string | undefined;
 };
@@ -227,50 +227,50 @@ export const PayloadOrigin = {
 } as const;
 export type PayloadOrigin = ClosedEnum<typeof PayloadOrigin>;
 
-export const UserEventPayload557Reason = {
+export const UserEventPayload561Reason = {
   Logout: "logout",
 } as const;
-export type UserEventPayload557Reason = ClosedEnum<
-  typeof UserEventPayload557Reason
+export type UserEventPayload561Reason = ClosedEnum<
+  typeof UserEventPayload561Reason
 >;
 
-export const UserEventPayload557Scope = {
+export const UserEventPayload561Scope = {
   Project: "project",
   Team: "team",
   User: "user",
 } as const;
-export type UserEventPayload557Scope = ClosedEnum<
-  typeof UserEventPayload557Scope
+export type UserEventPayload561Scope = ClosedEnum<
+  typeof UserEventPayload561Scope
 >;
 
-export const UserEventPayload557Source = {
+export const UserEventPayload561Source = {
   V0: "v0",
 } as const;
-export type UserEventPayload557Source = ClosedEnum<
-  typeof UserEventPayload557Source
+export type UserEventPayload561Source = ClosedEnum<
+  typeof UserEventPayload561Source
 >;
 
 /**
  * The payload of the event, if requested.
  */
-export type FiveHundredAndFiftySeven = {
+export type FiveHundredAndSixtyOne = {
   /**
    * The token's public ID.
    */
   actorTokenId: string;
   createdByParentTeamId?: string | undefined;
   expired?: boolean | undefined;
-  geolocation?: UserEventPayload557Geolocation | null | undefined;
+  geolocation?: UserEventPayload561Geolocation | null | undefined;
   ip?: string | null | undefined;
   leaked?: boolean | undefined;
   logoutSource?: LogoutSource | undefined;
   origin?: PayloadOrigin | undefined;
-  reason?: UserEventPayload557Reason | undefined;
+  reason?: UserEventPayload561Reason | undefined;
   reqId?: string | undefined;
   reqUrl?: string | undefined;
   revoked?: boolean | undefined;
-  scope?: UserEventPayload557Scope | undefined;
-  source?: UserEventPayload557Source | undefined;
+  scope?: UserEventPayload561Scope | undefined;
+  source?: UserEventPayload561Source | undefined;
   teamId?: string | undefined;
   tokenId: string;
   tokenName: string;
@@ -278,35 +278,35 @@ export type FiveHundredAndFiftySeven = {
   userAgent?: string | undefined;
 };
 
-export type UserEventPayload556Names = {
+export type UserEventPayload560Names = {
   en: string;
 };
 
-export type UserEventPayload556City = {
-  names: UserEventPayload556Names;
+export type UserEventPayload560City = {
+  names: UserEventPayload560Names;
 };
 
-export type UserEventPayload556GeolocationNames = {
+export type UserEventPayload560GeolocationNames = {
   en: string;
 };
 
-export type UserEventPayload556Country = {
-  names: UserEventPayload556GeolocationNames;
+export type UserEventPayload560Country = {
+  names: UserEventPayload560GeolocationNames;
 };
 
-export type UserEventPayload556GeolocationMostSpecificSubdivisionNames = {
+export type UserEventPayload560GeolocationMostSpecificSubdivisionNames = {
   en: string;
 };
 
-export type UserEventPayload556MostSpecificSubdivision = {
-  names: UserEventPayload556GeolocationMostSpecificSubdivisionNames;
+export type UserEventPayload560MostSpecificSubdivision = {
+  names: UserEventPayload560GeolocationMostSpecificSubdivisionNames;
 };
 
-export type UserEventPayload556Geolocation = {
-  city?: UserEventPayload556City | undefined;
-  country: UserEventPayload556Country;
+export type UserEventPayload560Geolocation = {
+  city?: UserEventPayload560City | undefined;
+  country: UserEventPayload560Country;
   mostSpecificSubdivision?:
-    | UserEventPayload556MostSpecificSubdivision
+    | UserEventPayload560MostSpecificSubdivision
     | undefined;
   regionName?: string | undefined;
 };
@@ -354,7 +354,7 @@ export type ProjectScope = ClosedEnum<typeof ProjectScope>;
 /**
  * Scope of the token: - `'user'`: full-account token (not tied to any team). - `'team'`: scoped to a single team. - `'project'`: scoped to a single project within a team.
  */
-export const UserEventPayload556Scope = {
+export const UserEventPayload560Scope = {
   Project: "project",
   Team: "team",
   User: "user",
@@ -362,15 +362,15 @@ export const UserEventPayload556Scope = {
 /**
  * Scope of the token: - `'user'`: full-account token (not tied to any team). - `'team'`: scoped to a single team. - `'project'`: scoped to a single project within a team.
  */
-export type UserEventPayload556Scope = ClosedEnum<
-  typeof UserEventPayload556Scope
+export type UserEventPayload560Scope = ClosedEnum<
+  typeof UserEventPayload560Scope
 >;
 
-export const UserEventPayload556Source = {
+export const UserEventPayload560Source = {
   V0: "v0",
 } as const;
-export type UserEventPayload556Source = ClosedEnum<
-  typeof UserEventPayload556Source
+export type UserEventPayload560Source = ClosedEnum<
+  typeof UserEventPayload560Source
 >;
 
 /**
@@ -387,13 +387,13 @@ export type PayloadTokenPrefix = ClosedEnum<typeof PayloadTokenPrefix>;
 /**
  * The payload of the event, if requested.
  */
-export type FiveHundredAndFiftySix = {
+export type FiveHundredAndSixty = {
   createdByParentTeamId?: string | undefined;
   /**
    * Unix epoch milliseconds. Absent when the token never expires.
    */
   expiresAt?: number | undefined;
-  geolocation?: UserEventPayload556Geolocation | null | undefined;
+  geolocation?: UserEventPayload560Geolocation | null | undefined;
   /**
    * Whether the token was issued with RFC 9396 authorization details.
    */
@@ -424,8 +424,8 @@ export type FiveHundredAndFiftySix = {
   /**
    * Scope of the token: - `'user'`: full-account token (not tied to any team). - `'team'`: scoped to a single team. - `'project'`: scoped to a single project within a team.
    */
-  scope: UserEventPayload556Scope;
-  source?: UserEventPayload556Source | undefined;
+  scope: UserEventPayload560Scope;
+  source?: UserEventPayload560Source | undefined;
   /**
    * Present when `scope` is `'team'` or `'project'`.
    */
@@ -469,7 +469,7 @@ export type PayloadClaims = {
 /**
  * Resource boundary, or `null` when the policy has none.
  */
-export type UserEventPayload555Resources = {
+export type UserEventPayload559Resources = {
   projectIds: Array<string>;
 };
 
@@ -499,7 +499,7 @@ export type PayloadAfter = {
   /**
    * Resource boundary, or `null` when the policy has none.
    */
-  resources: UserEventPayload555Resources | null;
+  resources: UserEventPayload559Resources | null;
   teamId: string;
   /**
    * Last-update time (epoch ms).
@@ -523,7 +523,7 @@ export type UserEventPayloadClaims = {
 /**
  * Resource boundary, or `null` when the policy has none.
  */
-export type UserEventPayload555BeforeResources = {
+export type UserEventPayload559BeforeResources = {
   projectIds: Array<string>;
 };
 
@@ -553,7 +553,7 @@ export type PayloadBefore = {
   /**
    * Resource boundary, or `null` when the policy has none.
    */
-  resources: UserEventPayload555BeforeResources | null;
+  resources: UserEventPayload559BeforeResources | null;
   teamId: string;
   /**
    * Last-update time (epoch ms).
@@ -564,7 +564,7 @@ export type PayloadBefore = {
 /**
  * The payload of the event, if requested.
  */
-export type FiveHundredAndFiftyFive = {
+export type FiveHundredAndFiftyNine = {
   /**
    * A full point-in-time snapshot of an OIDC exchange policy, captured on every lifecycle event so the audit trail records exactly what the policy looked like. Mirrors the management endpoints' public response shape.
    */
@@ -592,7 +592,7 @@ export type Claims = {
 /**
  * Resource boundary, or `null` when the policy has none.
  */
-export type UserEventPayload554Resources = {
+export type UserEventPayload558Resources = {
   projectIds: Array<string>;
 };
 
@@ -622,7 +622,7 @@ export type Policy = {
   /**
    * Resource boundary, or `null` when the policy has none.
    */
-  resources: UserEventPayload554Resources | null;
+  resources: UserEventPayload558Resources | null;
   teamId: string;
   /**
    * Last-update time (epoch ms).
@@ -633,7 +633,7 @@ export type Policy = {
 /**
  * The payload of the event, if requested.
  */
-export type FiveHundredAndFiftyFour = {
+export type FiveHundredAndFiftyEight = {
   /**
    * A full point-in-time snapshot of an OIDC exchange policy, captured on every lifecycle event so the audit trail records exactly what the policy looked like. Mirrors the management endpoints' public response shape.
    */
@@ -644,7 +644,7 @@ export type FiveHundredAndFiftyFour = {
 /**
  * The payload of the event, if requested.
  */
-export type FiveHundredAndFiftyThree = {
+export type FiveHundredAndFiftySeven = {
   domain: string;
   projectId: string;
 };
@@ -698,28 +698,28 @@ export const AuthMethod = {
 } as const;
 export type AuthMethod = ClosedEnum<typeof AuthMethod>;
 
-export type UserEventPayload552Names = {
+export type UserEventPayload556Names = {
   en: string;
 };
 
 export type UserEventPayloadCity = {
-  names: UserEventPayload552Names;
+  names: UserEventPayload556Names;
 };
 
-export type UserEventPayload552GeolocationNames = {
+export type UserEventPayload556GeolocationNames = {
   en: string;
 };
 
 export type UserEventPayloadCountry = {
-  names: UserEventPayload552GeolocationNames;
+  names: UserEventPayload556GeolocationNames;
 };
 
-export type UserEventPayload552GeolocationMostSpecificSubdivisionNames = {
+export type UserEventPayload556GeolocationMostSpecificSubdivisionNames = {
   en: string;
 };
 
 export type UserEventPayloadMostSpecificSubdivision = {
-  names: UserEventPayload552GeolocationMostSpecificSubdivisionNames;
+  names: UserEventPayload556GeolocationMostSpecificSubdivisionNames;
 };
 
 /**
@@ -766,7 +766,7 @@ export type TokenPrefix = ClosedEnum<typeof TokenPrefix>;
 /**
  * The payload of the event, if requested.
  */
-export type FiveHundredAndFiftyTwo = {
+export type FiveHundredAndFiftySix = {
   /**
    * optional since entries prior to 2025-10-13 do not contain app information
    */
@@ -844,37 +844,37 @@ export type FiveHundredAndFiftyTwo = {
   userAgent?: string | undefined;
 };
 
-export type UserEventPayload551Next = {
+export type UserEventPayload555Next = {
   enabled: boolean;
   issuerUrls: Array<string>;
 };
 
-export type UserEventPayload551Previous = {
+export type UserEventPayload555Previous = {
   enabled: boolean;
   issuerUrls: Array<string>;
 };
 
-export const UserEventPayload551Scope = {
+export const UserEventPayload555Scope = {
   Organization: "organization",
   Team: "team",
 } as const;
-export type UserEventPayload551Scope = ClosedEnum<
-  typeof UserEventPayload551Scope
+export type UserEventPayload555Scope = ClosedEnum<
+  typeof UserEventPayload555Scope
 >;
 
 /**
  * The payload of the event, if requested.
  */
-export type FiveHundredAndFiftyOne = {
-  next: UserEventPayload551Next;
-  previous: UserEventPayload551Previous;
-  scope: UserEventPayload551Scope;
+export type FiveHundredAndFiftyFive = {
+  next: UserEventPayload555Next;
+  previous: UserEventPayload555Previous;
+  scope: UserEventPayload555Scope;
 };
 
 /**
  * The payload of the event, if requested.
  */
-export type FiveHundredAndFifty = {
+export type FiveHundredAndFiftyFour = {
   deploymentId: string;
   projectId: string;
   projectName?: string | undefined;
@@ -899,13 +899,13 @@ export type UserEventNextPayload1 = {
   access: UserEventNextPayloadAccess;
 };
 
-export type UserEventPayload549Next =
+export type UserEventPayload553Next =
   | (UserEventNextPayload1 & { access: "default" })
   | (UserEventNextPayload1 & { access: "none" })
   | (UserEventNextPayload1 & { access: "unlimited" })
   | UserEventNextPayload2;
 
-export type UserEventPreviousPayload5492 = {
+export type UserEventPreviousPayload5532 = {
   access: "limited";
   limit: string;
 };
@@ -919,30 +919,30 @@ export type UserEventPreviousPayloadAccess = ClosedEnum<
   typeof UserEventPreviousPayloadAccess
 >;
 
-export type UserEventPreviousPayload5491 = {
+export type UserEventPreviousPayload5531 = {
   access: UserEventPreviousPayloadAccess;
 };
 
-export type UserEventPayload549Previous =
-  | (UserEventPreviousPayload5491 & { access: "default" })
-  | (UserEventPreviousPayload5491 & { access: "none" })
-  | (UserEventPreviousPayload5491 & { access: "unlimited" })
-  | UserEventPreviousPayload5492;
+export type UserEventPayload553Previous =
+  | (UserEventPreviousPayload5531 & { access: "default" })
+  | (UserEventPreviousPayload5531 & { access: "none" })
+  | (UserEventPreviousPayload5531 & { access: "unlimited" })
+  | UserEventPreviousPayload5532;
 
 /**
  * The payload of the event, if requested.
  */
-export type FiveHundredAndFortyNine = {
+export type FiveHundredAndFiftyThree = {
   next:
     | (UserEventNextPayload1 & { access: "default" })
     | (UserEventNextPayload1 & { access: "none" })
     | (UserEventNextPayload1 & { access: "unlimited" })
     | UserEventNextPayload2;
   previous:
-    | (UserEventPreviousPayload5491 & { access: "default" })
-    | (UserEventPreviousPayload5491 & { access: "none" })
-    | (UserEventPreviousPayload5491 & { access: "unlimited" })
-    | UserEventPreviousPayload5492;
+    | (UserEventPreviousPayload5531 & { access: "default" })
+    | (UserEventPreviousPayload5531 & { access: "none" })
+    | (UserEventPreviousPayload5531 & { access: "unlimited" })
+    | UserEventPreviousPayload5532;
 };
 
 export type UserEventNext2 = {
@@ -961,7 +961,7 @@ export type UserEventNext1 = {
   access: NextAccess;
 };
 
-export type UserEventPayload548Next =
+export type UserEventPayload552Next =
   | (UserEventNext1 & { access: "default" })
   | (UserEventNext1 & { access: "none" })
   | (UserEventNext1 & { access: "unlimited" })
@@ -983,7 +983,7 @@ export type UserEventPreviousPayload1 = {
   access: PreviousAccess;
 };
 
-export type UserEventPayload548Previous =
+export type UserEventPayload552Previous =
   | (UserEventPreviousPayload1 & { access: "default" })
   | (UserEventPreviousPayload1 & { access: "none" })
   | (UserEventPreviousPayload1 & { access: "unlimited" })
@@ -992,7 +992,7 @@ export type UserEventPayload548Previous =
 /**
  * The payload of the event, if requested.
  */
-export type FiveHundredAndFortyEight = {
+export type FiveHundredAndFiftyTwo = {
   next:
     | (UserEventNext1 & { access: "default" })
     | (UserEventNext1 & { access: "none" })
@@ -1010,7 +1010,7 @@ export type FiveHundredAndFortyEight = {
 /**
  * The payload of the event, if requested.
  */
-export type FiveHundredAndFortySeven = {
+export type FiveHundredAndFiftyOne = {
   chatId: string;
   chatTitle?: string | undefined;
   messageId: string;
@@ -1030,7 +1030,7 @@ export type Events = {
 /**
  * The payload of the event, if requested.
  */
-export type FiveHundredAndFortySix = {
+export type FiveHundredAndFifty = {
   chatId: string;
   events: Array<Events>;
   inputTokens: number;
@@ -1044,7 +1044,7 @@ export type FiveHundredAndFortySix = {
 /**
  * The payload of the event, if requested.
  */
-export type FiveHundredAndFortyFive = {
+export type FiveHundredAndFortyNine = {
   chatId: string;
   chatTitle?: string | undefined;
 };
@@ -1052,7 +1052,7 @@ export type FiveHundredAndFortyFive = {
 /**
  * The payload of the event, if requested.
  */
-export type FiveHundredAndFortyFour = {
+export type FiveHundredAndFortyEight = {
   id: string;
   url: string;
 };
@@ -1066,7 +1066,7 @@ export type Tier = ClosedEnum<typeof Tier>;
 /**
  * The payload of the event, if requested.
  */
-export type FiveHundredAndFortyThree = {
+export type FiveHundredAndFortySeven = {
   tier: Tier;
 };
 
@@ -1076,7 +1076,7 @@ export const Cadence = {
 } as const;
 export type Cadence = ClosedEnum<typeof Cadence>;
 
-export type UserEventPayload542Team = {
+export type UserEventPayload546Team = {
   id: string;
   name?: string | undefined;
 };
@@ -1084,13 +1084,13 @@ export type UserEventPayload542Team = {
 /**
  * The payload of the event, if requested.
  */
-export type FiveHundredAndFortyTwo = {
+export type FiveHundredAndFortySix = {
   cadence: Cadence;
   projectIds: Array<string>;
-  team: UserEventPayload542Team;
+  team: UserEventPayload546Team;
 };
 
-export type UserEventPayload541Configuration = {
+export type UserEventPayload545Configuration = {
   id: string;
   name?: string | undefined;
 };
@@ -1100,7 +1100,7 @@ export type UserEventPayloadPeering = {
   name?: string | undefined;
 };
 
-export type UserEventPayload541Team = {
+export type UserEventPayload545Team = {
   id: string;
   name: string;
 };
@@ -1108,14 +1108,14 @@ export type UserEventPayload541Team = {
 /**
  * The payload of the event, if requested.
  */
-export type FiveHundredAndFortyOne = {
-  configuration: UserEventPayload541Configuration;
+export type FiveHundredAndFortyFive = {
+  configuration: UserEventPayload545Configuration;
   newName?: string | undefined;
   peering: UserEventPayloadPeering;
-  team: UserEventPayload541Team;
+  team: UserEventPayload545Team;
 };
 
-export type UserEventPayload540Configuration = {
+export type UserEventPayload544Configuration = {
   id: string;
   name?: string | undefined;
 };
@@ -1125,7 +1125,7 @@ export type PayloadPeering = {
   name?: string | undefined;
 };
 
-export type UserEventPayload540Team = {
+export type UserEventPayload544Team = {
   id: string;
   name: string;
 };
@@ -1133,13 +1133,13 @@ export type UserEventPayload540Team = {
 /**
  * The payload of the event, if requested.
  */
-export type FiveHundredAndForty = {
-  configuration: UserEventPayload540Configuration;
+export type FiveHundredAndFortyFour = {
+  configuration: UserEventPayload544Configuration;
   peering: PayloadPeering;
-  team: UserEventPayload540Team;
+  team: UserEventPayload544Team;
 };
 
-export type UserEventPayload539Configuration = {
+export type UserEventPayload543Configuration = {
   id: string;
   name?: string | undefined;
 };
@@ -1151,7 +1151,7 @@ export type Peering = {
   vpcId: string;
 };
 
-export type UserEventPayload539Team = {
+export type UserEventPayload543Team = {
   id: string;
   name: string;
 };
@@ -1159,16 +1159,16 @@ export type UserEventPayload539Team = {
 /**
  * The payload of the event, if requested.
  */
-export type FiveHundredAndThirtyNine = {
-  configuration: UserEventPayload539Configuration;
+export type FiveHundredAndFortyThree = {
+  configuration: UserEventPayload543Configuration;
   peering: Peering;
-  team: UserEventPayload539Team;
+  team: UserEventPayload543Team;
 };
 
 /**
  * The payload of the event, if requested.
  */
-export type FiveHundredAndThirtyEight = {
+export type FiveHundredAndFortyTwo = {
   protectedProjectCount: number;
   protectionEnabled: boolean;
   vulnerabilities: Array<string>;
@@ -1177,7 +1177,7 @@ export type FiveHundredAndThirtyEight = {
 /**
  * The payload of the event, if requested.
  */
-export type FiveHundredAndThirtySeven = {
+export type FiveHundredAndFortyOne = {
   commitSha: string;
   invocationId: string;
   organizationId: string;
@@ -1188,7 +1188,7 @@ export type FiveHundredAndThirtySeven = {
 /**
  * The payload of the event, if requested.
  */
-export type FiveHundredAndThirtySix = {
+export type FiveHundredAndForty = {
   ciEnabled: boolean;
   organizationId: string;
   repository: string;
@@ -1197,7 +1197,7 @@ export type FiveHundredAndThirtySix = {
 /**
  * The payload of the event, if requested.
  */
-export type FiveHundredAndThirtyFive = {
+export type FiveHundredAndThirtyNine = {
   enabled: boolean;
   organizationId?: string | undefined;
   repository?: string | undefined;
@@ -1207,7 +1207,7 @@ export type FiveHundredAndThirtyFive = {
 /**
  * The payload of the event, if requested.
  */
-export type FiveHundredAndThirtyFour = {
+export type FiveHundredAndThirtyEight = {
   alertType: string;
   groupId: string;
   projectId: string;
@@ -1247,7 +1247,7 @@ export type PayloadDestinations = {
 /**
  * The payload of the event, if requested.
  */
-export type FiveHundredAndThirtyThree = {
+export type FiveHundredAndThirtySeven = {
   alertType: string;
   groupId: string;
   projectId: string;
@@ -1285,7 +1285,7 @@ export type Destinations = {
 /**
  * The payload of the event, if requested.
  */
-export type FiveHundredAndThirtyTwo = {
+export type FiveHundredAndThirtySix = {
   alertType: string;
   groupId: string;
   projectId: string;
@@ -1302,7 +1302,7 @@ export type Detections = {
 /**
  * The payload of the event, if requested.
  */
-export type FiveHundredAndThirtyOne = {
+export type FiveHundredAndThirtyFive = {
   alertType: string;
   groupId: string;
   projectId: string;
@@ -1314,14 +1314,14 @@ export type FiveHundredAndThirtyOne = {
 /**
  * The payload of the event, if requested.
  */
-export type FiveHundredAndThirty = {
+export type FiveHundredAndThirtyFour = {
   customAlertTitle: string;
 };
 
 /**
  * The payload of the event, if requested.
  */
-export type FiveHundredAndTwentyNine = {
+export type FiveHundredAndThirtyThree = {
   nextProjectCount: number | null;
   previousProjectCount: number | null;
 };
@@ -1329,14 +1329,14 @@ export type FiveHundredAndTwentyNine = {
 /**
  * The payload of the event, if requested.
  */
-export type FiveHundredAndTwentyEight = {
+export type FiveHundredAndThirtyTwo = {
   ruleName: string;
 };
 
 /**
  * The payload of the event, if requested.
  */
-export type FiveHundredAndTwentySeven = {
+export type FiveHundredAndThirtyOne = {
   projectId: string;
   projectName: string;
   removedTeamIds: Array<string>;
@@ -1346,7 +1346,7 @@ export type FiveHundredAndTwentySeven = {
 /**
  * The payload of the event, if requested.
  */
-export type FiveHundredAndTwentySix = {
+export type FiveHundredAndThirty = {
   projectId: string;
   projectName: string;
   public: boolean;
@@ -1356,7 +1356,7 @@ export type FiveHundredAndTwentySix = {
 /**
  * The payload of the event, if requested.
  */
-export type FiveHundredAndTwentyFive = {
+export type FiveHundredAndTwentyNine = {
   projectId: string;
   projectName: string;
   repositoryName: string;
@@ -1366,7 +1366,7 @@ export type FiveHundredAndTwentyFive = {
 /**
  * The payload of the event, if requested.
  */
-export type FiveHundredAndTwentyFour = {
+export type FiveHundredAndTwentyEight = {
   projectId: string;
   projectName: string;
   repositoryName: string;
@@ -1377,7 +1377,7 @@ export type FiveHundredAndTwentyFour = {
 /**
  * The payload of the event, if requested.
  */
-export type FiveHundredAndTwentyThree = {
+export type FiveHundredAndTwentySeven = {
   projectId: string;
   projectName: string;
   reference: string;
@@ -1387,7 +1387,7 @@ export type FiveHundredAndTwentyThree = {
 /**
  * The payload of the event, if requested.
  */
-export type FiveHundredAndTwentyTwo = {
+export type FiveHundredAndTwentySix = {
   digest: string;
   projectId: string;
   projectName: string;
@@ -1398,43 +1398,43 @@ export type FiveHundredAndTwentyTwo = {
 /**
  * The payload of the event, if requested.
  */
-export type FiveHundredAndTwentyOne = {
+export type FiveHundredAndTwentyFive = {
   projectId: string;
   projectName: string;
   repositoryName: string;
 };
 
-export const UserEventPayload520ActorType = {
+export const UserEventPayload524ActorType = {
   Admin: "admin",
 } as const;
-export type UserEventPayload520ActorType = ClosedEnum<
-  typeof UserEventPayload520ActorType
+export type UserEventPayload524ActorType = ClosedEnum<
+  typeof UserEventPayload524ActorType
 >;
 
 /**
  * The payload of the event, if requested.
  */
-export type FiveHundredAndTwenty = {
+export type FiveHundredAndTwentyFour = {
   username: string;
   /**
    * Okta user id.
    */
   actorId: string;
   actorName?: string | undefined;
-  actorType: UserEventPayload520ActorType;
+  actorType: UserEventPayload524ActorType;
 };
 
-export const UserEventPayload519ActorType = {
+export const UserEventPayload523ActorType = {
   Admin: "admin",
 } as const;
-export type UserEventPayload519ActorType = ClosedEnum<
-  typeof UserEventPayload519ActorType
+export type UserEventPayload523ActorType = ClosedEnum<
+  typeof UserEventPayload523ActorType
 >;
 
 /**
  * The payload of the event, if requested.
  */
-export type FiveHundredAndNineteen = {
+export type FiveHundredAndTwentyThree = {
   email: string;
   prevEmail: string;
   /**
@@ -1442,13 +1442,13 @@ export type FiveHundredAndNineteen = {
    */
   actorId: string;
   actorName?: string | undefined;
-  actorType: UserEventPayload519ActorType;
+  actorType: UserEventPayload523ActorType;
 };
 
 /**
  * The payload of the event, if requested.
  */
-export type FiveHundredAndEighteen = {
+export type FiveHundredAndTwentyTwo = {
   email: string;
   prevEmail: string;
 };
@@ -1540,8 +1540,8 @@ export function entitiesFromJSON(
 }
 
 /** @internal */
-export const UserEventPayload558Names$inboundSchema: z.ZodType<
-  UserEventPayload558Names,
+export const UserEventPayload562Names$inboundSchema: z.ZodType<
+  UserEventPayload562Names,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -1550,40 +1550,40 @@ export const UserEventPayload558Names$inboundSchema: z.ZodType<
   })
 );
 
-export function userEventPayload558NamesFromJSON(
+export function userEventPayload562NamesFromJSON(
   jsonString: string,
-): SafeParseResult<UserEventPayload558Names, SDKValidationError> {
+): SafeParseResult<UserEventPayload562Names, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => UserEventPayload558Names$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload558Names' from JSON`,
+    (x) => UserEventPayload562Names$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayload562Names' from JSON`,
   );
 }
 
 /** @internal */
-export const UserEventPayload558City$inboundSchema: z.ZodType<
-  UserEventPayload558City,
+export const UserEventPayload562City$inboundSchema: z.ZodType<
+  UserEventPayload562City,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    names: z.lazy(() => UserEventPayload558Names$inboundSchema),
+    names: z.lazy(() => UserEventPayload562Names$inboundSchema),
   })
 );
 
-export function userEventPayload558CityFromJSON(
+export function userEventPayload562CityFromJSON(
   jsonString: string,
-): SafeParseResult<UserEventPayload558City, SDKValidationError> {
+): SafeParseResult<UserEventPayload562City, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => UserEventPayload558City$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload558City' from JSON`,
+    (x) => UserEventPayload562City$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayload562City' from JSON`,
   );
 }
 
 /** @internal */
-export const UserEventPayload558GeolocationNames$inboundSchema: z.ZodType<
-  UserEventPayload558GeolocationNames,
+export const UserEventPayload562GeolocationNames$inboundSchema: z.ZodType<
+  UserEventPayload562GeolocationNames,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -1592,42 +1592,42 @@ export const UserEventPayload558GeolocationNames$inboundSchema: z.ZodType<
   })
 );
 
-export function userEventPayload558GeolocationNamesFromJSON(
+export function userEventPayload562GeolocationNamesFromJSON(
   jsonString: string,
-): SafeParseResult<UserEventPayload558GeolocationNames, SDKValidationError> {
+): SafeParseResult<UserEventPayload562GeolocationNames, SDKValidationError> {
   return safeParse(
     jsonString,
     (x) =>
-      UserEventPayload558GeolocationNames$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload558GeolocationNames' from JSON`,
+      UserEventPayload562GeolocationNames$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayload562GeolocationNames' from JSON`,
   );
 }
 
 /** @internal */
-export const UserEventPayload558Country$inboundSchema: z.ZodType<
-  UserEventPayload558Country,
+export const UserEventPayload562Country$inboundSchema: z.ZodType<
+  UserEventPayload562Country,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    names: z.lazy(() => UserEventPayload558GeolocationNames$inboundSchema),
+    names: z.lazy(() => UserEventPayload562GeolocationNames$inboundSchema),
   })
 );
 
-export function userEventPayload558CountryFromJSON(
+export function userEventPayload562CountryFromJSON(
   jsonString: string,
-): SafeParseResult<UserEventPayload558Country, SDKValidationError> {
+): SafeParseResult<UserEventPayload562Country, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => UserEventPayload558Country$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload558Country' from JSON`,
+    (x) => UserEventPayload562Country$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayload562Country' from JSON`,
   );
 }
 
 /** @internal */
-export const UserEventPayload558GeolocationMostSpecificSubdivisionNames$inboundSchema:
+export const UserEventPayload562GeolocationMostSpecificSubdivisionNames$inboundSchema:
   z.ZodType<
-    UserEventPayload558GeolocationMostSpecificSubdivisionNames,
+    UserEventPayload562GeolocationMostSpecificSubdivisionNames,
     z.ZodTypeDef,
     unknown
   > = /* @__PURE__ */ lazySchema$(() =>
@@ -1636,59 +1636,59 @@ export const UserEventPayload558GeolocationMostSpecificSubdivisionNames$inboundS
     })
   );
 
-export function userEventPayload558GeolocationMostSpecificSubdivisionNamesFromJSON(
+export function userEventPayload562GeolocationMostSpecificSubdivisionNamesFromJSON(
   jsonString: string,
 ): SafeParseResult<
-  UserEventPayload558GeolocationMostSpecificSubdivisionNames,
+  UserEventPayload562GeolocationMostSpecificSubdivisionNames,
   SDKValidationError
 > {
   return safeParse(
     jsonString,
     (x) =>
-      UserEventPayload558GeolocationMostSpecificSubdivisionNames$inboundSchema
+      UserEventPayload562GeolocationMostSpecificSubdivisionNames$inboundSchema
         .parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload558GeolocationMostSpecificSubdivisionNames' from JSON`,
+    `Failed to parse 'UserEventPayload562GeolocationMostSpecificSubdivisionNames' from JSON`,
   );
 }
 
 /** @internal */
-export const UserEventPayload558MostSpecificSubdivision$inboundSchema:
-  z.ZodType<UserEventPayload558MostSpecificSubdivision, z.ZodTypeDef, unknown> =
+export const UserEventPayload562MostSpecificSubdivision$inboundSchema:
+  z.ZodType<UserEventPayload562MostSpecificSubdivision, z.ZodTypeDef, unknown> =
     /* @__PURE__ */ lazySchema$(() =>
       z.object({
         names: z.lazy(() =>
-          UserEventPayload558GeolocationMostSpecificSubdivisionNames$inboundSchema
+          UserEventPayload562GeolocationMostSpecificSubdivisionNames$inboundSchema
         ),
       })
     );
 
-export function userEventPayload558MostSpecificSubdivisionFromJSON(
+export function userEventPayload562MostSpecificSubdivisionFromJSON(
   jsonString: string,
 ): SafeParseResult<
-  UserEventPayload558MostSpecificSubdivision,
+  UserEventPayload562MostSpecificSubdivision,
   SDKValidationError
 > {
   return safeParse(
     jsonString,
     (x) =>
-      UserEventPayload558MostSpecificSubdivision$inboundSchema.parse(
+      UserEventPayload562MostSpecificSubdivision$inboundSchema.parse(
         JSON.parse(x),
       ),
-    `Failed to parse 'UserEventPayload558MostSpecificSubdivision' from JSON`,
+    `Failed to parse 'UserEventPayload562MostSpecificSubdivision' from JSON`,
   );
 }
 
 /** @internal */
-export const UserEventPayload558Geolocation$inboundSchema: z.ZodType<
-  UserEventPayload558Geolocation,
+export const UserEventPayload562Geolocation$inboundSchema: z.ZodType<
+  UserEventPayload562Geolocation,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    city: types.optional(z.lazy(() => UserEventPayload558City$inboundSchema)),
-    country: z.lazy(() => UserEventPayload558Country$inboundSchema),
+    city: types.optional(z.lazy(() => UserEventPayload562City$inboundSchema)),
+    country: z.lazy(() => UserEventPayload562Country$inboundSchema),
     most_specific_subdivision: types.optional(
-      z.lazy(() => UserEventPayload558MostSpecificSubdivision$inboundSchema),
+      z.lazy(() => UserEventPayload562MostSpecificSubdivision$inboundSchema),
     ),
     regionName: types.optional(types.string()),
   }).transform((v) => {
@@ -1698,19 +1698,19 @@ export const UserEventPayload558Geolocation$inboundSchema: z.ZodType<
   })
 );
 
-export function userEventPayload558GeolocationFromJSON(
+export function userEventPayload562GeolocationFromJSON(
   jsonString: string,
-): SafeParseResult<UserEventPayload558Geolocation, SDKValidationError> {
+): SafeParseResult<UserEventPayload562Geolocation, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => UserEventPayload558Geolocation$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload558Geolocation' from JSON`,
+    (x) => UserEventPayload562Geolocation$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayload562Geolocation' from JSON`,
   );
 }
 
 /** @internal */
-export const FiveHundredAndFiftyEight$inboundSchema: z.ZodType<
-  FiveHundredAndFiftyEight,
+export const FiveHundredAndSixtyTwo$inboundSchema: z.ZodType<
+  FiveHundredAndSixtyTwo,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -1718,7 +1718,7 @@ export const FiveHundredAndFiftyEight$inboundSchema: z.ZodType<
     actorTokenId: types.string(),
     deletedCount: types.number(),
     geolocation: z.nullable(
-      z.lazy(() => UserEventPayload558Geolocation$inboundSchema),
+      z.lazy(() => UserEventPayload562Geolocation$inboundSchema),
     ).optional(),
     ip: z.nullable(types.string()).optional(),
     reqId: types.optional(types.string()),
@@ -1727,19 +1727,19 @@ export const FiveHundredAndFiftyEight$inboundSchema: z.ZodType<
   })
 );
 
-export function fiveHundredAndFiftyEightFromJSON(
+export function fiveHundredAndSixtyTwoFromJSON(
   jsonString: string,
-): SafeParseResult<FiveHundredAndFiftyEight, SDKValidationError> {
+): SafeParseResult<FiveHundredAndSixtyTwo, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => FiveHundredAndFiftyEight$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'FiveHundredAndFiftyEight' from JSON`,
+    (x) => FiveHundredAndSixtyTwo$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'FiveHundredAndSixtyTwo' from JSON`,
   );
 }
 
 /** @internal */
-export const UserEventPayload557Names$inboundSchema: z.ZodType<
-  UserEventPayload557Names,
+export const UserEventPayload561Names$inboundSchema: z.ZodType<
+  UserEventPayload561Names,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -1748,40 +1748,40 @@ export const UserEventPayload557Names$inboundSchema: z.ZodType<
   })
 );
 
-export function userEventPayload557NamesFromJSON(
+export function userEventPayload561NamesFromJSON(
   jsonString: string,
-): SafeParseResult<UserEventPayload557Names, SDKValidationError> {
+): SafeParseResult<UserEventPayload561Names, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => UserEventPayload557Names$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload557Names' from JSON`,
+    (x) => UserEventPayload561Names$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayload561Names' from JSON`,
   );
 }
 
 /** @internal */
-export const UserEventPayload557City$inboundSchema: z.ZodType<
-  UserEventPayload557City,
+export const UserEventPayload561City$inboundSchema: z.ZodType<
+  UserEventPayload561City,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    names: z.lazy(() => UserEventPayload557Names$inboundSchema),
+    names: z.lazy(() => UserEventPayload561Names$inboundSchema),
   })
 );
 
-export function userEventPayload557CityFromJSON(
+export function userEventPayload561CityFromJSON(
   jsonString: string,
-): SafeParseResult<UserEventPayload557City, SDKValidationError> {
+): SafeParseResult<UserEventPayload561City, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => UserEventPayload557City$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload557City' from JSON`,
+    (x) => UserEventPayload561City$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayload561City' from JSON`,
   );
 }
 
 /** @internal */
-export const UserEventPayload557GeolocationNames$inboundSchema: z.ZodType<
-  UserEventPayload557GeolocationNames,
+export const UserEventPayload561GeolocationNames$inboundSchema: z.ZodType<
+  UserEventPayload561GeolocationNames,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -1790,42 +1790,42 @@ export const UserEventPayload557GeolocationNames$inboundSchema: z.ZodType<
   })
 );
 
-export function userEventPayload557GeolocationNamesFromJSON(
+export function userEventPayload561GeolocationNamesFromJSON(
   jsonString: string,
-): SafeParseResult<UserEventPayload557GeolocationNames, SDKValidationError> {
+): SafeParseResult<UserEventPayload561GeolocationNames, SDKValidationError> {
   return safeParse(
     jsonString,
     (x) =>
-      UserEventPayload557GeolocationNames$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload557GeolocationNames' from JSON`,
+      UserEventPayload561GeolocationNames$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayload561GeolocationNames' from JSON`,
   );
 }
 
 /** @internal */
-export const UserEventPayload557Country$inboundSchema: z.ZodType<
-  UserEventPayload557Country,
+export const UserEventPayload561Country$inboundSchema: z.ZodType<
+  UserEventPayload561Country,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    names: z.lazy(() => UserEventPayload557GeolocationNames$inboundSchema),
+    names: z.lazy(() => UserEventPayload561GeolocationNames$inboundSchema),
   })
 );
 
-export function userEventPayload557CountryFromJSON(
+export function userEventPayload561CountryFromJSON(
   jsonString: string,
-): SafeParseResult<UserEventPayload557Country, SDKValidationError> {
+): SafeParseResult<UserEventPayload561Country, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => UserEventPayload557Country$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload557Country' from JSON`,
+    (x) => UserEventPayload561Country$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayload561Country' from JSON`,
   );
 }
 
 /** @internal */
-export const UserEventPayload557GeolocationMostSpecificSubdivisionNames$inboundSchema:
+export const UserEventPayload561GeolocationMostSpecificSubdivisionNames$inboundSchema:
   z.ZodType<
-    UserEventPayload557GeolocationMostSpecificSubdivisionNames,
+    UserEventPayload561GeolocationMostSpecificSubdivisionNames,
     z.ZodTypeDef,
     unknown
   > = /* @__PURE__ */ lazySchema$(() =>
@@ -1834,59 +1834,59 @@ export const UserEventPayload557GeolocationMostSpecificSubdivisionNames$inboundS
     })
   );
 
-export function userEventPayload557GeolocationMostSpecificSubdivisionNamesFromJSON(
+export function userEventPayload561GeolocationMostSpecificSubdivisionNamesFromJSON(
   jsonString: string,
 ): SafeParseResult<
-  UserEventPayload557GeolocationMostSpecificSubdivisionNames,
+  UserEventPayload561GeolocationMostSpecificSubdivisionNames,
   SDKValidationError
 > {
   return safeParse(
     jsonString,
     (x) =>
-      UserEventPayload557GeolocationMostSpecificSubdivisionNames$inboundSchema
+      UserEventPayload561GeolocationMostSpecificSubdivisionNames$inboundSchema
         .parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload557GeolocationMostSpecificSubdivisionNames' from JSON`,
+    `Failed to parse 'UserEventPayload561GeolocationMostSpecificSubdivisionNames' from JSON`,
   );
 }
 
 /** @internal */
-export const UserEventPayload557MostSpecificSubdivision$inboundSchema:
-  z.ZodType<UserEventPayload557MostSpecificSubdivision, z.ZodTypeDef, unknown> =
+export const UserEventPayload561MostSpecificSubdivision$inboundSchema:
+  z.ZodType<UserEventPayload561MostSpecificSubdivision, z.ZodTypeDef, unknown> =
     /* @__PURE__ */ lazySchema$(() =>
       z.object({
         names: z.lazy(() =>
-          UserEventPayload557GeolocationMostSpecificSubdivisionNames$inboundSchema
+          UserEventPayload561GeolocationMostSpecificSubdivisionNames$inboundSchema
         ),
       })
     );
 
-export function userEventPayload557MostSpecificSubdivisionFromJSON(
+export function userEventPayload561MostSpecificSubdivisionFromJSON(
   jsonString: string,
 ): SafeParseResult<
-  UserEventPayload557MostSpecificSubdivision,
+  UserEventPayload561MostSpecificSubdivision,
   SDKValidationError
 > {
   return safeParse(
     jsonString,
     (x) =>
-      UserEventPayload557MostSpecificSubdivision$inboundSchema.parse(
+      UserEventPayload561MostSpecificSubdivision$inboundSchema.parse(
         JSON.parse(x),
       ),
-    `Failed to parse 'UserEventPayload557MostSpecificSubdivision' from JSON`,
+    `Failed to parse 'UserEventPayload561MostSpecificSubdivision' from JSON`,
   );
 }
 
 /** @internal */
-export const UserEventPayload557Geolocation$inboundSchema: z.ZodType<
-  UserEventPayload557Geolocation,
+export const UserEventPayload561Geolocation$inboundSchema: z.ZodType<
+  UserEventPayload561Geolocation,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    city: types.optional(z.lazy(() => UserEventPayload557City$inboundSchema)),
-    country: z.lazy(() => UserEventPayload557Country$inboundSchema),
+    city: types.optional(z.lazy(() => UserEventPayload561City$inboundSchema)),
+    country: z.lazy(() => UserEventPayload561Country$inboundSchema),
     most_specific_subdivision: types.optional(
-      z.lazy(() => UserEventPayload557MostSpecificSubdivision$inboundSchema),
+      z.lazy(() => UserEventPayload561MostSpecificSubdivision$inboundSchema),
     ),
     regionName: types.optional(types.string()),
   }).transform((v) => {
@@ -1896,13 +1896,13 @@ export const UserEventPayload557Geolocation$inboundSchema: z.ZodType<
   })
 );
 
-export function userEventPayload557GeolocationFromJSON(
+export function userEventPayload561GeolocationFromJSON(
   jsonString: string,
-): SafeParseResult<UserEventPayload557Geolocation, SDKValidationError> {
+): SafeParseResult<UserEventPayload561Geolocation, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => UserEventPayload557Geolocation$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload557Geolocation' from JSON`,
+    (x) => UserEventPayload561Geolocation$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayload561Geolocation' from JSON`,
   );
 }
 
@@ -1916,23 +1916,23 @@ export const PayloadOrigin$inboundSchema: z.ZodNativeEnum<
 > = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PayloadOrigin));
 
 /** @internal */
-export const UserEventPayload557Reason$inboundSchema: z.ZodNativeEnum<
-  typeof UserEventPayload557Reason
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventPayload557Reason));
+export const UserEventPayload561Reason$inboundSchema: z.ZodNativeEnum<
+  typeof UserEventPayload561Reason
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventPayload561Reason));
 
 /** @internal */
-export const UserEventPayload557Scope$inboundSchema: z.ZodNativeEnum<
-  typeof UserEventPayload557Scope
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventPayload557Scope));
+export const UserEventPayload561Scope$inboundSchema: z.ZodNativeEnum<
+  typeof UserEventPayload561Scope
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventPayload561Scope));
 
 /** @internal */
-export const UserEventPayload557Source$inboundSchema: z.ZodNativeEnum<
-  typeof UserEventPayload557Source
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventPayload557Source));
+export const UserEventPayload561Source$inboundSchema: z.ZodNativeEnum<
+  typeof UserEventPayload561Source
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventPayload561Source));
 
 /** @internal */
-export const FiveHundredAndFiftySeven$inboundSchema: z.ZodType<
-  FiveHundredAndFiftySeven,
+export const FiveHundredAndSixtyOne$inboundSchema: z.ZodType<
+  FiveHundredAndSixtyOne,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -1941,18 +1941,18 @@ export const FiveHundredAndFiftySeven$inboundSchema: z.ZodType<
     createdByParentTeamId: types.optional(types.string()),
     expired: types.optional(types.boolean()),
     geolocation: z.nullable(
-      z.lazy(() => UserEventPayload557Geolocation$inboundSchema),
+      z.lazy(() => UserEventPayload561Geolocation$inboundSchema),
     ).optional(),
     ip: z.nullable(types.string()).optional(),
     leaked: types.optional(types.boolean()),
     logoutSource: types.optional(LogoutSource$inboundSchema),
     origin: types.optional(PayloadOrigin$inboundSchema),
-    reason: types.optional(UserEventPayload557Reason$inboundSchema),
+    reason: types.optional(UserEventPayload561Reason$inboundSchema),
     reqId: types.optional(types.string()),
     reqUrl: types.optional(types.string()),
     revoked: types.optional(types.boolean()),
-    scope: types.optional(UserEventPayload557Scope$inboundSchema),
-    source: types.optional(UserEventPayload557Source$inboundSchema),
+    scope: types.optional(UserEventPayload561Scope$inboundSchema),
+    source: types.optional(UserEventPayload561Source$inboundSchema),
     teamId: types.optional(types.string()),
     tokenId: types.string(),
     tokenName: types.string(),
@@ -1961,19 +1961,19 @@ export const FiveHundredAndFiftySeven$inboundSchema: z.ZodType<
   })
 );
 
-export function fiveHundredAndFiftySevenFromJSON(
+export function fiveHundredAndSixtyOneFromJSON(
   jsonString: string,
-): SafeParseResult<FiveHundredAndFiftySeven, SDKValidationError> {
+): SafeParseResult<FiveHundredAndSixtyOne, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => FiveHundredAndFiftySeven$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'FiveHundredAndFiftySeven' from JSON`,
+    (x) => FiveHundredAndSixtyOne$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'FiveHundredAndSixtyOne' from JSON`,
   );
 }
 
 /** @internal */
-export const UserEventPayload556Names$inboundSchema: z.ZodType<
-  UserEventPayload556Names,
+export const UserEventPayload560Names$inboundSchema: z.ZodType<
+  UserEventPayload560Names,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -1982,40 +1982,40 @@ export const UserEventPayload556Names$inboundSchema: z.ZodType<
   })
 );
 
-export function userEventPayload556NamesFromJSON(
+export function userEventPayload560NamesFromJSON(
   jsonString: string,
-): SafeParseResult<UserEventPayload556Names, SDKValidationError> {
+): SafeParseResult<UserEventPayload560Names, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => UserEventPayload556Names$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload556Names' from JSON`,
+    (x) => UserEventPayload560Names$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayload560Names' from JSON`,
   );
 }
 
 /** @internal */
-export const UserEventPayload556City$inboundSchema: z.ZodType<
-  UserEventPayload556City,
+export const UserEventPayload560City$inboundSchema: z.ZodType<
+  UserEventPayload560City,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    names: z.lazy(() => UserEventPayload556Names$inboundSchema),
+    names: z.lazy(() => UserEventPayload560Names$inboundSchema),
   })
 );
 
-export function userEventPayload556CityFromJSON(
+export function userEventPayload560CityFromJSON(
   jsonString: string,
-): SafeParseResult<UserEventPayload556City, SDKValidationError> {
+): SafeParseResult<UserEventPayload560City, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => UserEventPayload556City$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload556City' from JSON`,
+    (x) => UserEventPayload560City$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayload560City' from JSON`,
   );
 }
 
 /** @internal */
-export const UserEventPayload556GeolocationNames$inboundSchema: z.ZodType<
-  UserEventPayload556GeolocationNames,
+export const UserEventPayload560GeolocationNames$inboundSchema: z.ZodType<
+  UserEventPayload560GeolocationNames,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -2024,42 +2024,42 @@ export const UserEventPayload556GeolocationNames$inboundSchema: z.ZodType<
   })
 );
 
-export function userEventPayload556GeolocationNamesFromJSON(
+export function userEventPayload560GeolocationNamesFromJSON(
   jsonString: string,
-): SafeParseResult<UserEventPayload556GeolocationNames, SDKValidationError> {
+): SafeParseResult<UserEventPayload560GeolocationNames, SDKValidationError> {
   return safeParse(
     jsonString,
     (x) =>
-      UserEventPayload556GeolocationNames$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload556GeolocationNames' from JSON`,
+      UserEventPayload560GeolocationNames$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayload560GeolocationNames' from JSON`,
   );
 }
 
 /** @internal */
-export const UserEventPayload556Country$inboundSchema: z.ZodType<
-  UserEventPayload556Country,
+export const UserEventPayload560Country$inboundSchema: z.ZodType<
+  UserEventPayload560Country,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    names: z.lazy(() => UserEventPayload556GeolocationNames$inboundSchema),
+    names: z.lazy(() => UserEventPayload560GeolocationNames$inboundSchema),
   })
 );
 
-export function userEventPayload556CountryFromJSON(
+export function userEventPayload560CountryFromJSON(
   jsonString: string,
-): SafeParseResult<UserEventPayload556Country, SDKValidationError> {
+): SafeParseResult<UserEventPayload560Country, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => UserEventPayload556Country$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload556Country' from JSON`,
+    (x) => UserEventPayload560Country$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayload560Country' from JSON`,
   );
 }
 
 /** @internal */
-export const UserEventPayload556GeolocationMostSpecificSubdivisionNames$inboundSchema:
+export const UserEventPayload560GeolocationMostSpecificSubdivisionNames$inboundSchema:
   z.ZodType<
-    UserEventPayload556GeolocationMostSpecificSubdivisionNames,
+    UserEventPayload560GeolocationMostSpecificSubdivisionNames,
     z.ZodTypeDef,
     unknown
   > = /* @__PURE__ */ lazySchema$(() =>
@@ -2068,59 +2068,59 @@ export const UserEventPayload556GeolocationMostSpecificSubdivisionNames$inboundS
     })
   );
 
-export function userEventPayload556GeolocationMostSpecificSubdivisionNamesFromJSON(
+export function userEventPayload560GeolocationMostSpecificSubdivisionNamesFromJSON(
   jsonString: string,
 ): SafeParseResult<
-  UserEventPayload556GeolocationMostSpecificSubdivisionNames,
+  UserEventPayload560GeolocationMostSpecificSubdivisionNames,
   SDKValidationError
 > {
   return safeParse(
     jsonString,
     (x) =>
-      UserEventPayload556GeolocationMostSpecificSubdivisionNames$inboundSchema
+      UserEventPayload560GeolocationMostSpecificSubdivisionNames$inboundSchema
         .parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload556GeolocationMostSpecificSubdivisionNames' from JSON`,
+    `Failed to parse 'UserEventPayload560GeolocationMostSpecificSubdivisionNames' from JSON`,
   );
 }
 
 /** @internal */
-export const UserEventPayload556MostSpecificSubdivision$inboundSchema:
-  z.ZodType<UserEventPayload556MostSpecificSubdivision, z.ZodTypeDef, unknown> =
+export const UserEventPayload560MostSpecificSubdivision$inboundSchema:
+  z.ZodType<UserEventPayload560MostSpecificSubdivision, z.ZodTypeDef, unknown> =
     /* @__PURE__ */ lazySchema$(() =>
       z.object({
         names: z.lazy(() =>
-          UserEventPayload556GeolocationMostSpecificSubdivisionNames$inboundSchema
+          UserEventPayload560GeolocationMostSpecificSubdivisionNames$inboundSchema
         ),
       })
     );
 
-export function userEventPayload556MostSpecificSubdivisionFromJSON(
+export function userEventPayload560MostSpecificSubdivisionFromJSON(
   jsonString: string,
 ): SafeParseResult<
-  UserEventPayload556MostSpecificSubdivision,
+  UserEventPayload560MostSpecificSubdivision,
   SDKValidationError
 > {
   return safeParse(
     jsonString,
     (x) =>
-      UserEventPayload556MostSpecificSubdivision$inboundSchema.parse(
+      UserEventPayload560MostSpecificSubdivision$inboundSchema.parse(
         JSON.parse(x),
       ),
-    `Failed to parse 'UserEventPayload556MostSpecificSubdivision' from JSON`,
+    `Failed to parse 'UserEventPayload560MostSpecificSubdivision' from JSON`,
   );
 }
 
 /** @internal */
-export const UserEventPayload556Geolocation$inboundSchema: z.ZodType<
-  UserEventPayload556Geolocation,
+export const UserEventPayload560Geolocation$inboundSchema: z.ZodType<
+  UserEventPayload560Geolocation,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    city: types.optional(z.lazy(() => UserEventPayload556City$inboundSchema)),
-    country: z.lazy(() => UserEventPayload556Country$inboundSchema),
+    city: types.optional(z.lazy(() => UserEventPayload560City$inboundSchema)),
+    country: z.lazy(() => UserEventPayload560Country$inboundSchema),
     most_specific_subdivision: types.optional(
-      z.lazy(() => UserEventPayload556MostSpecificSubdivision$inboundSchema),
+      z.lazy(() => UserEventPayload560MostSpecificSubdivision$inboundSchema),
     ),
     regionName: types.optional(types.string()),
   }).transform((v) => {
@@ -2130,13 +2130,13 @@ export const UserEventPayload556Geolocation$inboundSchema: z.ZodType<
   })
 );
 
-export function userEventPayload556GeolocationFromJSON(
+export function userEventPayload560GeolocationFromJSON(
   jsonString: string,
-): SafeParseResult<UserEventPayload556Geolocation, SDKValidationError> {
+): SafeParseResult<UserEventPayload560Geolocation, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => UserEventPayload556Geolocation$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload556Geolocation' from JSON`,
+    (x) => UserEventPayload560Geolocation$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayload560Geolocation' from JSON`,
   );
 }
 
@@ -2149,14 +2149,14 @@ export const ProjectScope$inboundSchema: z.ZodNativeEnum<typeof ProjectScope> =
   /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ProjectScope));
 
 /** @internal */
-export const UserEventPayload556Scope$inboundSchema: z.ZodNativeEnum<
-  typeof UserEventPayload556Scope
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventPayload556Scope));
+export const UserEventPayload560Scope$inboundSchema: z.ZodNativeEnum<
+  typeof UserEventPayload560Scope
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventPayload560Scope));
 
 /** @internal */
-export const UserEventPayload556Source$inboundSchema: z.ZodNativeEnum<
-  typeof UserEventPayload556Source
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventPayload556Source));
+export const UserEventPayload560Source$inboundSchema: z.ZodNativeEnum<
+  typeof UserEventPayload560Source
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventPayload560Source));
 
 /** @internal */
 export const PayloadTokenPrefix$inboundSchema: z.ZodNativeEnum<
@@ -2164,8 +2164,8 @@ export const PayloadTokenPrefix$inboundSchema: z.ZodNativeEnum<
 > = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PayloadTokenPrefix));
 
 /** @internal */
-export const FiveHundredAndFiftySix$inboundSchema: z.ZodType<
-  FiveHundredAndFiftySix,
+export const FiveHundredAndSixty$inboundSchema: z.ZodType<
+  FiveHundredAndSixty,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -2173,7 +2173,7 @@ export const FiveHundredAndFiftySix$inboundSchema: z.ZodType<
     createdByParentTeamId: types.optional(types.string()),
     expiresAt: types.optional(types.number()),
     geolocation: z.nullable(
-      z.lazy(() => UserEventPayload556Geolocation$inboundSchema),
+      z.lazy(() => UserEventPayload560Geolocation$inboundSchema),
     ).optional(),
     hasAuthorizationDetails: types.optional(types.boolean()),
     ip: z.nullable(types.string()).optional(),
@@ -2184,8 +2184,8 @@ export const FiveHundredAndFiftySix$inboundSchema: z.ZodType<
     projectScope: types.optional(ProjectScope$inboundSchema),
     reqId: types.optional(types.string()),
     reqUrl: types.optional(types.string()),
-    scope: UserEventPayload556Scope$inboundSchema,
-    source: types.optional(UserEventPayload556Source$inboundSchema),
+    scope: UserEventPayload560Scope$inboundSchema,
+    source: types.optional(UserEventPayload560Source$inboundSchema),
     teamId: types.optional(types.string()),
     teamSlug: types.optional(types.string()),
     tokenId: types.string(),
@@ -2196,13 +2196,13 @@ export const FiveHundredAndFiftySix$inboundSchema: z.ZodType<
   })
 );
 
-export function fiveHundredAndFiftySixFromJSON(
+export function fiveHundredAndSixtyFromJSON(
   jsonString: string,
-): SafeParseResult<FiveHundredAndFiftySix, SDKValidationError> {
+): SafeParseResult<FiveHundredAndSixty, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => FiveHundredAndFiftySix$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'FiveHundredAndFiftySix' from JSON`,
+    (x) => FiveHundredAndSixty$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'FiveHundredAndSixty' from JSON`,
   );
 }
 
@@ -2251,8 +2251,8 @@ export function payloadClaimsFromJSON(
 }
 
 /** @internal */
-export const UserEventPayload555Resources$inboundSchema: z.ZodType<
-  UserEventPayload555Resources,
+export const UserEventPayload559Resources$inboundSchema: z.ZodType<
+  UserEventPayload559Resources,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -2261,13 +2261,13 @@ export const UserEventPayload555Resources$inboundSchema: z.ZodType<
   })
 );
 
-export function userEventPayload555ResourcesFromJSON(
+export function userEventPayload559ResourcesFromJSON(
   jsonString: string,
-): SafeParseResult<UserEventPayload555Resources, SDKValidationError> {
+): SafeParseResult<UserEventPayload559Resources, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => UserEventPayload555Resources$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload555Resources' from JSON`,
+    (x) => UserEventPayload559Resources$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayload559Resources' from JSON`,
   );
 }
 
@@ -2286,7 +2286,7 @@ export const PayloadAfter$inboundSchema: z.ZodType<
     permissions: z.array(types.string()),
     policyId: types.string(),
     resources: types.nullable(
-      z.lazy(() => UserEventPayload555Resources$inboundSchema),
+      z.lazy(() => UserEventPayload559Resources$inboundSchema),
     ),
     teamId: types.string(),
     updatedAt: types.number(),
@@ -2348,8 +2348,8 @@ export function userEventPayloadClaimsFromJSON(
 }
 
 /** @internal */
-export const UserEventPayload555BeforeResources$inboundSchema: z.ZodType<
-  UserEventPayload555BeforeResources,
+export const UserEventPayload559BeforeResources$inboundSchema: z.ZodType<
+  UserEventPayload559BeforeResources,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -2358,14 +2358,14 @@ export const UserEventPayload555BeforeResources$inboundSchema: z.ZodType<
   })
 );
 
-export function userEventPayload555BeforeResourcesFromJSON(
+export function userEventPayload559BeforeResourcesFromJSON(
   jsonString: string,
-): SafeParseResult<UserEventPayload555BeforeResources, SDKValidationError> {
+): SafeParseResult<UserEventPayload559BeforeResources, SDKValidationError> {
   return safeParse(
     jsonString,
     (x) =>
-      UserEventPayload555BeforeResources$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload555BeforeResources' from JSON`,
+      UserEventPayload559BeforeResources$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayload559BeforeResources' from JSON`,
   );
 }
 
@@ -2384,7 +2384,7 @@ export const PayloadBefore$inboundSchema: z.ZodType<
     permissions: z.array(types.string()),
     policyId: types.string(),
     resources: types.nullable(
-      z.lazy(() => UserEventPayload555BeforeResources$inboundSchema),
+      z.lazy(() => UserEventPayload559BeforeResources$inboundSchema),
     ),
     teamId: types.string(),
     updatedAt: types.number(),
@@ -2402,8 +2402,8 @@ export function payloadBeforeFromJSON(
 }
 
 /** @internal */
-export const FiveHundredAndFiftyFive$inboundSchema: z.ZodType<
-  FiveHundredAndFiftyFive,
+export const FiveHundredAndFiftyNine$inboundSchema: z.ZodType<
+  FiveHundredAndFiftyNine,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -2414,13 +2414,13 @@ export const FiveHundredAndFiftyFive$inboundSchema: z.ZodType<
   })
 );
 
-export function fiveHundredAndFiftyFiveFromJSON(
+export function fiveHundredAndFiftyNineFromJSON(
   jsonString: string,
-): SafeParseResult<FiveHundredAndFiftyFive, SDKValidationError> {
+): SafeParseResult<FiveHundredAndFiftyNine, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => FiveHundredAndFiftyFive$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'FiveHundredAndFiftyFive' from JSON`,
+    (x) => FiveHundredAndFiftyNine$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'FiveHundredAndFiftyNine' from JSON`,
   );
 }
 
@@ -2463,8 +2463,8 @@ export function claimsFromJSON(
 }
 
 /** @internal */
-export const UserEventPayload554Resources$inboundSchema: z.ZodType<
-  UserEventPayload554Resources,
+export const UserEventPayload558Resources$inboundSchema: z.ZodType<
+  UserEventPayload558Resources,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -2473,13 +2473,13 @@ export const UserEventPayload554Resources$inboundSchema: z.ZodType<
   })
 );
 
-export function userEventPayload554ResourcesFromJSON(
+export function userEventPayload558ResourcesFromJSON(
   jsonString: string,
-): SafeParseResult<UserEventPayload554Resources, SDKValidationError> {
+): SafeParseResult<UserEventPayload558Resources, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => UserEventPayload554Resources$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload554Resources' from JSON`,
+    (x) => UserEventPayload558Resources$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayload558Resources' from JSON`,
   );
 }
 
@@ -2495,7 +2495,7 @@ export const Policy$inboundSchema: z.ZodType<Policy, z.ZodTypeDef, unknown> =
       permissions: z.array(types.string()),
       policyId: types.string(),
       resources: types.nullable(
-        z.lazy(() => UserEventPayload554Resources$inboundSchema),
+        z.lazy(() => UserEventPayload558Resources$inboundSchema),
       ),
       teamId: types.string(),
       updatedAt: types.number(),
@@ -2513,8 +2513,8 @@ export function policyFromJSON(
 }
 
 /** @internal */
-export const FiveHundredAndFiftyFour$inboundSchema: z.ZodType<
-  FiveHundredAndFiftyFour,
+export const FiveHundredAndFiftyEight$inboundSchema: z.ZodType<
+  FiveHundredAndFiftyEight,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -2524,19 +2524,19 @@ export const FiveHundredAndFiftyFour$inboundSchema: z.ZodType<
   })
 );
 
-export function fiveHundredAndFiftyFourFromJSON(
+export function fiveHundredAndFiftyEightFromJSON(
   jsonString: string,
-): SafeParseResult<FiveHundredAndFiftyFour, SDKValidationError> {
+): SafeParseResult<FiveHundredAndFiftyEight, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => FiveHundredAndFiftyFour$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'FiveHundredAndFiftyFour' from JSON`,
+    (x) => FiveHundredAndFiftyEight$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'FiveHundredAndFiftyEight' from JSON`,
   );
 }
 
 /** @internal */
-export const FiveHundredAndFiftyThree$inboundSchema: z.ZodType<
-  FiveHundredAndFiftyThree,
+export const FiveHundredAndFiftySeven$inboundSchema: z.ZodType<
+  FiveHundredAndFiftySeven,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -2546,13 +2546,13 @@ export const FiveHundredAndFiftyThree$inboundSchema: z.ZodType<
   })
 );
 
-export function fiveHundredAndFiftyThreeFromJSON(
+export function fiveHundredAndFiftySevenFromJSON(
   jsonString: string,
-): SafeParseResult<FiveHundredAndFiftyThree, SDKValidationError> {
+): SafeParseResult<FiveHundredAndFiftySeven, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => FiveHundredAndFiftyThree$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'FiveHundredAndFiftyThree' from JSON`,
+    (x) => FiveHundredAndFiftySeven$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'FiveHundredAndFiftySeven' from JSON`,
   );
 }
 
@@ -2613,8 +2613,8 @@ export const AuthMethod$inboundSchema: z.ZodNativeEnum<typeof AuthMethod> =
   /* @__PURE__ */ lazySchema$(() => z.nativeEnum(AuthMethod));
 
 /** @internal */
-export const UserEventPayload552Names$inboundSchema: z.ZodType<
-  UserEventPayload552Names,
+export const UserEventPayload556Names$inboundSchema: z.ZodType<
+  UserEventPayload556Names,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -2623,13 +2623,13 @@ export const UserEventPayload552Names$inboundSchema: z.ZodType<
   })
 );
 
-export function userEventPayload552NamesFromJSON(
+export function userEventPayload556NamesFromJSON(
   jsonString: string,
-): SafeParseResult<UserEventPayload552Names, SDKValidationError> {
+): SafeParseResult<UserEventPayload556Names, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => UserEventPayload552Names$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload552Names' from JSON`,
+    (x) => UserEventPayload556Names$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayload556Names' from JSON`,
   );
 }
 
@@ -2640,7 +2640,7 @@ export const UserEventPayloadCity$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    names: z.lazy(() => UserEventPayload552Names$inboundSchema),
+    names: z.lazy(() => UserEventPayload556Names$inboundSchema),
   })
 );
 
@@ -2655,8 +2655,8 @@ export function userEventPayloadCityFromJSON(
 }
 
 /** @internal */
-export const UserEventPayload552GeolocationNames$inboundSchema: z.ZodType<
-  UserEventPayload552GeolocationNames,
+export const UserEventPayload556GeolocationNames$inboundSchema: z.ZodType<
+  UserEventPayload556GeolocationNames,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -2665,14 +2665,14 @@ export const UserEventPayload552GeolocationNames$inboundSchema: z.ZodType<
   })
 );
 
-export function userEventPayload552GeolocationNamesFromJSON(
+export function userEventPayload556GeolocationNamesFromJSON(
   jsonString: string,
-): SafeParseResult<UserEventPayload552GeolocationNames, SDKValidationError> {
+): SafeParseResult<UserEventPayload556GeolocationNames, SDKValidationError> {
   return safeParse(
     jsonString,
     (x) =>
-      UserEventPayload552GeolocationNames$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload552GeolocationNames' from JSON`,
+      UserEventPayload556GeolocationNames$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayload556GeolocationNames' from JSON`,
   );
 }
 
@@ -2683,7 +2683,7 @@ export const UserEventPayloadCountry$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    names: z.lazy(() => UserEventPayload552GeolocationNames$inboundSchema),
+    names: z.lazy(() => UserEventPayload556GeolocationNames$inboundSchema),
   })
 );
 
@@ -2698,9 +2698,9 @@ export function userEventPayloadCountryFromJSON(
 }
 
 /** @internal */
-export const UserEventPayload552GeolocationMostSpecificSubdivisionNames$inboundSchema:
+export const UserEventPayload556GeolocationMostSpecificSubdivisionNames$inboundSchema:
   z.ZodType<
-    UserEventPayload552GeolocationMostSpecificSubdivisionNames,
+    UserEventPayload556GeolocationMostSpecificSubdivisionNames,
     z.ZodTypeDef,
     unknown
   > = /* @__PURE__ */ lazySchema$(() =>
@@ -2709,18 +2709,18 @@ export const UserEventPayload552GeolocationMostSpecificSubdivisionNames$inboundS
     })
   );
 
-export function userEventPayload552GeolocationMostSpecificSubdivisionNamesFromJSON(
+export function userEventPayload556GeolocationMostSpecificSubdivisionNamesFromJSON(
   jsonString: string,
 ): SafeParseResult<
-  UserEventPayload552GeolocationMostSpecificSubdivisionNames,
+  UserEventPayload556GeolocationMostSpecificSubdivisionNames,
   SDKValidationError
 > {
   return safeParse(
     jsonString,
     (x) =>
-      UserEventPayload552GeolocationMostSpecificSubdivisionNames$inboundSchema
+      UserEventPayload556GeolocationMostSpecificSubdivisionNames$inboundSchema
         .parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload552GeolocationMostSpecificSubdivisionNames' from JSON`,
+    `Failed to parse 'UserEventPayload556GeolocationMostSpecificSubdivisionNames' from JSON`,
   );
 }
 
@@ -2732,7 +2732,7 @@ export const UserEventPayloadMostSpecificSubdivision$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     names: z.lazy(() =>
-      UserEventPayload552GeolocationMostSpecificSubdivisionNames$inboundSchema
+      UserEventPayload556GeolocationMostSpecificSubdivisionNames$inboundSchema
     ),
   })
 );
@@ -2797,8 +2797,8 @@ export const TokenPrefix$inboundSchema: z.ZodNativeEnum<typeof TokenPrefix> =
   /* @__PURE__ */ lazySchema$(() => z.nativeEnum(TokenPrefix));
 
 /** @internal */
-export const FiveHundredAndFiftyTwo$inboundSchema: z.ZodType<
-  FiveHundredAndFiftyTwo,
+export const FiveHundredAndFiftySix$inboundSchema: z.ZodType<
+  FiveHundredAndFiftySix,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -2829,19 +2829,19 @@ export const FiveHundredAndFiftyTwo$inboundSchema: z.ZodType<
   })
 );
 
-export function fiveHundredAndFiftyTwoFromJSON(
+export function fiveHundredAndFiftySixFromJSON(
   jsonString: string,
-): SafeParseResult<FiveHundredAndFiftyTwo, SDKValidationError> {
+): SafeParseResult<FiveHundredAndFiftySix, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => FiveHundredAndFiftyTwo$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'FiveHundredAndFiftyTwo' from JSON`,
+    (x) => FiveHundredAndFiftySix$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'FiveHundredAndFiftySix' from JSON`,
   );
 }
 
 /** @internal */
-export const UserEventPayload551Next$inboundSchema: z.ZodType<
-  UserEventPayload551Next,
+export const UserEventPayload555Next$inboundSchema: z.ZodType<
+  UserEventPayload555Next,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -2851,19 +2851,19 @@ export const UserEventPayload551Next$inboundSchema: z.ZodType<
   })
 );
 
-export function userEventPayload551NextFromJSON(
+export function userEventPayload555NextFromJSON(
   jsonString: string,
-): SafeParseResult<UserEventPayload551Next, SDKValidationError> {
+): SafeParseResult<UserEventPayload555Next, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => UserEventPayload551Next$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload551Next' from JSON`,
+    (x) => UserEventPayload555Next$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayload555Next' from JSON`,
   );
 }
 
 /** @internal */
-export const UserEventPayload551Previous$inboundSchema: z.ZodType<
-  UserEventPayload551Previous,
+export const UserEventPayload555Previous$inboundSchema: z.ZodType<
+  UserEventPayload555Previous,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -2873,47 +2873,47 @@ export const UserEventPayload551Previous$inboundSchema: z.ZodType<
   })
 );
 
-export function userEventPayload551PreviousFromJSON(
+export function userEventPayload555PreviousFromJSON(
   jsonString: string,
-): SafeParseResult<UserEventPayload551Previous, SDKValidationError> {
+): SafeParseResult<UserEventPayload555Previous, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => UserEventPayload551Previous$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload551Previous' from JSON`,
+    (x) => UserEventPayload555Previous$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayload555Previous' from JSON`,
   );
 }
 
 /** @internal */
-export const UserEventPayload551Scope$inboundSchema: z.ZodNativeEnum<
-  typeof UserEventPayload551Scope
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventPayload551Scope));
+export const UserEventPayload555Scope$inboundSchema: z.ZodNativeEnum<
+  typeof UserEventPayload555Scope
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventPayload555Scope));
 
 /** @internal */
-export const FiveHundredAndFiftyOne$inboundSchema: z.ZodType<
-  FiveHundredAndFiftyOne,
+export const FiveHundredAndFiftyFive$inboundSchema: z.ZodType<
+  FiveHundredAndFiftyFive,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    next: z.lazy(() => UserEventPayload551Next$inboundSchema),
-    previous: z.lazy(() => UserEventPayload551Previous$inboundSchema),
-    scope: UserEventPayload551Scope$inboundSchema,
+    next: z.lazy(() => UserEventPayload555Next$inboundSchema),
+    previous: z.lazy(() => UserEventPayload555Previous$inboundSchema),
+    scope: UserEventPayload555Scope$inboundSchema,
   })
 );
 
-export function fiveHundredAndFiftyOneFromJSON(
+export function fiveHundredAndFiftyFiveFromJSON(
   jsonString: string,
-): SafeParseResult<FiveHundredAndFiftyOne, SDKValidationError> {
+): SafeParseResult<FiveHundredAndFiftyFive, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => FiveHundredAndFiftyOne$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'FiveHundredAndFiftyOne' from JSON`,
+    (x) => FiveHundredAndFiftyFive$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'FiveHundredAndFiftyFive' from JSON`,
   );
 }
 
 /** @internal */
-export const FiveHundredAndFifty$inboundSchema: z.ZodType<
-  FiveHundredAndFifty,
+export const FiveHundredAndFiftyFour$inboundSchema: z.ZodType<
+  FiveHundredAndFiftyFour,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -2925,13 +2925,13 @@ export const FiveHundredAndFifty$inboundSchema: z.ZodType<
   })
 );
 
-export function fiveHundredAndFiftyFromJSON(
+export function fiveHundredAndFiftyFourFromJSON(
   jsonString: string,
-): SafeParseResult<FiveHundredAndFifty, SDKValidationError> {
+): SafeParseResult<FiveHundredAndFiftyFour, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => FiveHundredAndFifty$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'FiveHundredAndFifty' from JSON`,
+    (x) => FiveHundredAndFiftyFour$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'FiveHundredAndFiftyFour' from JSON`,
   );
 }
 
@@ -2984,8 +2984,8 @@ export function userEventNextPayload1FromJSON(
 }
 
 /** @internal */
-export const UserEventPayload549Next$inboundSchema: z.ZodType<
-  UserEventPayload549Next,
+export const UserEventPayload553Next$inboundSchema: z.ZodType<
+  UserEventPayload553Next,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -3003,19 +3003,19 @@ export const UserEventPayload549Next$inboundSchema: z.ZodType<
   ])
 );
 
-export function userEventPayload549NextFromJSON(
+export function userEventPayload553NextFromJSON(
   jsonString: string,
-): SafeParseResult<UserEventPayload549Next, SDKValidationError> {
+): SafeParseResult<UserEventPayload553Next, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => UserEventPayload549Next$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload549Next' from JSON`,
+    (x) => UserEventPayload553Next$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayload553Next' from JSON`,
   );
 }
 
 /** @internal */
-export const UserEventPreviousPayload5492$inboundSchema: z.ZodType<
-  UserEventPreviousPayload5492,
+export const UserEventPreviousPayload5532$inboundSchema: z.ZodType<
+  UserEventPreviousPayload5532,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -3025,13 +3025,13 @@ export const UserEventPreviousPayload5492$inboundSchema: z.ZodType<
   })
 );
 
-export function userEventPreviousPayload5492FromJSON(
+export function userEventPreviousPayload5532FromJSON(
   jsonString: string,
-): SafeParseResult<UserEventPreviousPayload5492, SDKValidationError> {
+): SafeParseResult<UserEventPreviousPayload5532, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => UserEventPreviousPayload5492$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPreviousPayload5492' from JSON`,
+    (x) => UserEventPreviousPayload5532$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPreviousPayload5532' from JSON`,
   );
 }
 
@@ -3043,8 +3043,8 @@ export const UserEventPreviousPayloadAccess$inboundSchema: z.ZodNativeEnum<
 );
 
 /** @internal */
-export const UserEventPreviousPayload5491$inboundSchema: z.ZodType<
-  UserEventPreviousPayload5491,
+export const UserEventPreviousPayload5531$inboundSchema: z.ZodType<
+  UserEventPreviousPayload5531,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -3053,49 +3053,49 @@ export const UserEventPreviousPayload5491$inboundSchema: z.ZodType<
   })
 );
 
-export function userEventPreviousPayload5491FromJSON(
+export function userEventPreviousPayload5531FromJSON(
   jsonString: string,
-): SafeParseResult<UserEventPreviousPayload5491, SDKValidationError> {
+): SafeParseResult<UserEventPreviousPayload5531, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => UserEventPreviousPayload5491$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPreviousPayload5491' from JSON`,
+    (x) => UserEventPreviousPayload5531$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPreviousPayload5531' from JSON`,
   );
 }
 
 /** @internal */
-export const UserEventPayload549Previous$inboundSchema: z.ZodType<
-  UserEventPayload549Previous,
+export const UserEventPayload553Previous$inboundSchema: z.ZodType<
+  UserEventPayload553Previous,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.union([
-    z.lazy(() => UserEventPreviousPayload5491$inboundSchema).and(
+    z.lazy(() => UserEventPreviousPayload5531$inboundSchema).and(
       z.object({ access: z.literal("default") }),
     ),
-    z.lazy(() => UserEventPreviousPayload5491$inboundSchema).and(
+    z.lazy(() => UserEventPreviousPayload5531$inboundSchema).and(
       z.object({ access: z.literal("none") }),
     ),
-    z.lazy(() => UserEventPreviousPayload5491$inboundSchema).and(
+    z.lazy(() => UserEventPreviousPayload5531$inboundSchema).and(
       z.object({ access: z.literal("unlimited") }),
     ),
-    z.lazy(() => UserEventPreviousPayload5492$inboundSchema),
+    z.lazy(() => UserEventPreviousPayload5532$inboundSchema),
   ])
 );
 
-export function userEventPayload549PreviousFromJSON(
+export function userEventPayload553PreviousFromJSON(
   jsonString: string,
-): SafeParseResult<UserEventPayload549Previous, SDKValidationError> {
+): SafeParseResult<UserEventPayload553Previous, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => UserEventPayload549Previous$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload549Previous' from JSON`,
+    (x) => UserEventPayload553Previous$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayload553Previous' from JSON`,
   );
 }
 
 /** @internal */
-export const FiveHundredAndFortyNine$inboundSchema: z.ZodType<
-  FiveHundredAndFortyNine,
+export const FiveHundredAndFiftyThree$inboundSchema: z.ZodType<
+  FiveHundredAndFiftyThree,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -3113,27 +3113,27 @@ export const FiveHundredAndFortyNine$inboundSchema: z.ZodType<
       z.lazy(() => UserEventNextPayload2$inboundSchema),
     ]),
     previous: z.union([
-      z.lazy(() => UserEventPreviousPayload5491$inboundSchema).and(
+      z.lazy(() => UserEventPreviousPayload5531$inboundSchema).and(
         z.object({ access: z.literal("default") }),
       ),
-      z.lazy(() => UserEventPreviousPayload5491$inboundSchema).and(
+      z.lazy(() => UserEventPreviousPayload5531$inboundSchema).and(
         z.object({ access: z.literal("none") }),
       ),
-      z.lazy(() => UserEventPreviousPayload5491$inboundSchema).and(
+      z.lazy(() => UserEventPreviousPayload5531$inboundSchema).and(
         z.object({ access: z.literal("unlimited") }),
       ),
-      z.lazy(() => UserEventPreviousPayload5492$inboundSchema),
+      z.lazy(() => UserEventPreviousPayload5532$inboundSchema),
     ]),
   })
 );
 
-export function fiveHundredAndFortyNineFromJSON(
+export function fiveHundredAndFiftyThreeFromJSON(
   jsonString: string,
-): SafeParseResult<FiveHundredAndFortyNine, SDKValidationError> {
+): SafeParseResult<FiveHundredAndFiftyThree, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => FiveHundredAndFortyNine$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'FiveHundredAndFortyNine' from JSON`,
+    (x) => FiveHundredAndFiftyThree$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'FiveHundredAndFiftyThree' from JSON`,
   );
 }
 
@@ -3185,8 +3185,8 @@ export function userEventNext1FromJSON(
 }
 
 /** @internal */
-export const UserEventPayload548Next$inboundSchema: z.ZodType<
-  UserEventPayload548Next,
+export const UserEventPayload552Next$inboundSchema: z.ZodType<
+  UserEventPayload552Next,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -3204,13 +3204,13 @@ export const UserEventPayload548Next$inboundSchema: z.ZodType<
   ])
 );
 
-export function userEventPayload548NextFromJSON(
+export function userEventPayload552NextFromJSON(
   jsonString: string,
-): SafeParseResult<UserEventPayload548Next, SDKValidationError> {
+): SafeParseResult<UserEventPayload552Next, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => UserEventPayload548Next$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload548Next' from JSON`,
+    (x) => UserEventPayload552Next$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayload552Next' from JSON`,
   );
 }
 
@@ -3263,8 +3263,8 @@ export function userEventPreviousPayload1FromJSON(
 }
 
 /** @internal */
-export const UserEventPayload548Previous$inboundSchema: z.ZodType<
-  UserEventPayload548Previous,
+export const UserEventPayload552Previous$inboundSchema: z.ZodType<
+  UserEventPayload552Previous,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -3282,19 +3282,19 @@ export const UserEventPayload548Previous$inboundSchema: z.ZodType<
   ])
 );
 
-export function userEventPayload548PreviousFromJSON(
+export function userEventPayload552PreviousFromJSON(
   jsonString: string,
-): SafeParseResult<UserEventPayload548Previous, SDKValidationError> {
+): SafeParseResult<UserEventPayload552Previous, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => UserEventPayload548Previous$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload548Previous' from JSON`,
+    (x) => UserEventPayload552Previous$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayload552Previous' from JSON`,
   );
 }
 
 /** @internal */
-export const FiveHundredAndFortyEight$inboundSchema: z.ZodType<
-  FiveHundredAndFortyEight,
+export const FiveHundredAndFiftyTwo$inboundSchema: z.ZodType<
+  FiveHundredAndFiftyTwo,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -3328,19 +3328,19 @@ export const FiveHundredAndFortyEight$inboundSchema: z.ZodType<
   })
 );
 
-export function fiveHundredAndFortyEightFromJSON(
+export function fiveHundredAndFiftyTwoFromJSON(
   jsonString: string,
-): SafeParseResult<FiveHundredAndFortyEight, SDKValidationError> {
+): SafeParseResult<FiveHundredAndFiftyTwo, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => FiveHundredAndFortyEight$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'FiveHundredAndFortyEight' from JSON`,
+    (x) => FiveHundredAndFiftyTwo$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'FiveHundredAndFiftyTwo' from JSON`,
   );
 }
 
 /** @internal */
-export const FiveHundredAndFortySeven$inboundSchema: z.ZodType<
-  FiveHundredAndFortySeven,
+export const FiveHundredAndFiftyOne$inboundSchema: z.ZodType<
+  FiveHundredAndFiftyOne,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -3351,13 +3351,13 @@ export const FiveHundredAndFortySeven$inboundSchema: z.ZodType<
   })
 );
 
-export function fiveHundredAndFortySevenFromJSON(
+export function fiveHundredAndFiftyOneFromJSON(
   jsonString: string,
-): SafeParseResult<FiveHundredAndFortySeven, SDKValidationError> {
+): SafeParseResult<FiveHundredAndFiftyOne, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => FiveHundredAndFortySeven$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'FiveHundredAndFortySeven' from JSON`,
+    (x) => FiveHundredAndFiftyOne$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'FiveHundredAndFiftyOne' from JSON`,
   );
 }
 
@@ -3387,8 +3387,8 @@ export function eventsFromJSON(
 }
 
 /** @internal */
-export const FiveHundredAndFortySix$inboundSchema: z.ZodType<
-  FiveHundredAndFortySix,
+export const FiveHundredAndFifty$inboundSchema: z.ZodType<
+  FiveHundredAndFifty,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -3404,6 +3404,124 @@ export const FiveHundredAndFortySix$inboundSchema: z.ZodType<
   })
 );
 
+export function fiveHundredAndFiftyFromJSON(
+  jsonString: string,
+): SafeParseResult<FiveHundredAndFifty, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => FiveHundredAndFifty$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'FiveHundredAndFifty' from JSON`,
+  );
+}
+
+/** @internal */
+export const FiveHundredAndFortyNine$inboundSchema: z.ZodType<
+  FiveHundredAndFortyNine,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    chatId: types.string(),
+    chatTitle: types.optional(types.string()),
+  })
+);
+
+export function fiveHundredAndFortyNineFromJSON(
+  jsonString: string,
+): SafeParseResult<FiveHundredAndFortyNine, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => FiveHundredAndFortyNine$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'FiveHundredAndFortyNine' from JSON`,
+  );
+}
+
+/** @internal */
+export const FiveHundredAndFortyEight$inboundSchema: z.ZodType<
+  FiveHundredAndFortyEight,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: types.string(),
+    url: types.string(),
+  })
+);
+
+export function fiveHundredAndFortyEightFromJSON(
+  jsonString: string,
+): SafeParseResult<FiveHundredAndFortyEight, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => FiveHundredAndFortyEight$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'FiveHundredAndFortyEight' from JSON`,
+  );
+}
+
+/** @internal */
+export const Tier$inboundSchema: z.ZodNativeEnum<typeof Tier> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Tier));
+
+/** @internal */
+export const FiveHundredAndFortySeven$inboundSchema: z.ZodType<
+  FiveHundredAndFortySeven,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    tier: Tier$inboundSchema,
+  })
+);
+
+export function fiveHundredAndFortySevenFromJSON(
+  jsonString: string,
+): SafeParseResult<FiveHundredAndFortySeven, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => FiveHundredAndFortySeven$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'FiveHundredAndFortySeven' from JSON`,
+  );
+}
+
+/** @internal */
+export const Cadence$inboundSchema: z.ZodNativeEnum<typeof Cadence> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Cadence));
+
+/** @internal */
+export const UserEventPayload546Team$inboundSchema: z.ZodType<
+  UserEventPayload546Team,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: types.string(),
+    name: types.optional(types.string()),
+  })
+);
+
+export function userEventPayload546TeamFromJSON(
+  jsonString: string,
+): SafeParseResult<UserEventPayload546Team, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UserEventPayload546Team$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayload546Team' from JSON`,
+  );
+}
+
+/** @internal */
+export const FiveHundredAndFortySix$inboundSchema: z.ZodType<
+  FiveHundredAndFortySix,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    cadence: Cadence$inboundSchema,
+    projectIds: z.array(types.string()),
+    team: z.lazy(() => UserEventPayload546Team$inboundSchema),
+  })
+);
+
 export function fiveHundredAndFortySixFromJSON(
   jsonString: string,
 ): SafeParseResult<FiveHundredAndFortySix, SDKValidationError> {
@@ -3415,81 +3533,8 @@ export function fiveHundredAndFortySixFromJSON(
 }
 
 /** @internal */
-export const FiveHundredAndFortyFive$inboundSchema: z.ZodType<
-  FiveHundredAndFortyFive,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    chatId: types.string(),
-    chatTitle: types.optional(types.string()),
-  })
-);
-
-export function fiveHundredAndFortyFiveFromJSON(
-  jsonString: string,
-): SafeParseResult<FiveHundredAndFortyFive, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => FiveHundredAndFortyFive$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'FiveHundredAndFortyFive' from JSON`,
-  );
-}
-
-/** @internal */
-export const FiveHundredAndFortyFour$inboundSchema: z.ZodType<
-  FiveHundredAndFortyFour,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    id: types.string(),
-    url: types.string(),
-  })
-);
-
-export function fiveHundredAndFortyFourFromJSON(
-  jsonString: string,
-): SafeParseResult<FiveHundredAndFortyFour, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => FiveHundredAndFortyFour$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'FiveHundredAndFortyFour' from JSON`,
-  );
-}
-
-/** @internal */
-export const Tier$inboundSchema: z.ZodNativeEnum<typeof Tier> =
-  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Tier));
-
-/** @internal */
-export const FiveHundredAndFortyThree$inboundSchema: z.ZodType<
-  FiveHundredAndFortyThree,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    tier: Tier$inboundSchema,
-  })
-);
-
-export function fiveHundredAndFortyThreeFromJSON(
-  jsonString: string,
-): SafeParseResult<FiveHundredAndFortyThree, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => FiveHundredAndFortyThree$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'FiveHundredAndFortyThree' from JSON`,
-  );
-}
-
-/** @internal */
-export const Cadence$inboundSchema: z.ZodNativeEnum<typeof Cadence> =
-  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Cadence));
-
-/** @internal */
-export const UserEventPayload542Team$inboundSchema: z.ZodType<
-  UserEventPayload542Team,
+export const UserEventPayload545Configuration$inboundSchema: z.ZodType<
+  UserEventPayload545Configuration,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -3499,58 +3544,13 @@ export const UserEventPayload542Team$inboundSchema: z.ZodType<
   })
 );
 
-export function userEventPayload542TeamFromJSON(
+export function userEventPayload545ConfigurationFromJSON(
   jsonString: string,
-): SafeParseResult<UserEventPayload542Team, SDKValidationError> {
+): SafeParseResult<UserEventPayload545Configuration, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => UserEventPayload542Team$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload542Team' from JSON`,
-  );
-}
-
-/** @internal */
-export const FiveHundredAndFortyTwo$inboundSchema: z.ZodType<
-  FiveHundredAndFortyTwo,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    cadence: Cadence$inboundSchema,
-    projectIds: z.array(types.string()),
-    team: z.lazy(() => UserEventPayload542Team$inboundSchema),
-  })
-);
-
-export function fiveHundredAndFortyTwoFromJSON(
-  jsonString: string,
-): SafeParseResult<FiveHundredAndFortyTwo, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => FiveHundredAndFortyTwo$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'FiveHundredAndFortyTwo' from JSON`,
-  );
-}
-
-/** @internal */
-export const UserEventPayload541Configuration$inboundSchema: z.ZodType<
-  UserEventPayload541Configuration,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    id: types.string(),
-    name: types.optional(types.string()),
-  })
-);
-
-export function userEventPayload541ConfigurationFromJSON(
-  jsonString: string,
-): SafeParseResult<UserEventPayload541Configuration, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => UserEventPayload541Configuration$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload541Configuration' from JSON`,
+    (x) => UserEventPayload545Configuration$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayload545Configuration' from JSON`,
   );
 }
 
@@ -3577,8 +3577,8 @@ export function userEventPayloadPeeringFromJSON(
 }
 
 /** @internal */
-export const UserEventPayload541Team$inboundSchema: z.ZodType<
-  UserEventPayload541Team,
+export const UserEventPayload545Team$inboundSchema: z.ZodType<
+  UserEventPayload545Team,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -3588,43 +3588,43 @@ export const UserEventPayload541Team$inboundSchema: z.ZodType<
   })
 );
 
-export function userEventPayload541TeamFromJSON(
+export function userEventPayload545TeamFromJSON(
   jsonString: string,
-): SafeParseResult<UserEventPayload541Team, SDKValidationError> {
+): SafeParseResult<UserEventPayload545Team, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => UserEventPayload541Team$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload541Team' from JSON`,
+    (x) => UserEventPayload545Team$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayload545Team' from JSON`,
   );
 }
 
 /** @internal */
-export const FiveHundredAndFortyOne$inboundSchema: z.ZodType<
-  FiveHundredAndFortyOne,
+export const FiveHundredAndFortyFive$inboundSchema: z.ZodType<
+  FiveHundredAndFortyFive,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    configuration: z.lazy(() => UserEventPayload541Configuration$inboundSchema),
+    configuration: z.lazy(() => UserEventPayload545Configuration$inboundSchema),
     newName: types.optional(types.string()),
     peering: z.lazy(() => UserEventPayloadPeering$inboundSchema),
-    team: z.lazy(() => UserEventPayload541Team$inboundSchema),
+    team: z.lazy(() => UserEventPayload545Team$inboundSchema),
   })
 );
 
-export function fiveHundredAndFortyOneFromJSON(
+export function fiveHundredAndFortyFiveFromJSON(
   jsonString: string,
-): SafeParseResult<FiveHundredAndFortyOne, SDKValidationError> {
+): SafeParseResult<FiveHundredAndFortyFive, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => FiveHundredAndFortyOne$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'FiveHundredAndFortyOne' from JSON`,
+    (x) => FiveHundredAndFortyFive$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'FiveHundredAndFortyFive' from JSON`,
   );
 }
 
 /** @internal */
-export const UserEventPayload540Configuration$inboundSchema: z.ZodType<
-  UserEventPayload540Configuration,
+export const UserEventPayload544Configuration$inboundSchema: z.ZodType<
+  UserEventPayload544Configuration,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -3634,13 +3634,13 @@ export const UserEventPayload540Configuration$inboundSchema: z.ZodType<
   })
 );
 
-export function userEventPayload540ConfigurationFromJSON(
+export function userEventPayload544ConfigurationFromJSON(
   jsonString: string,
-): SafeParseResult<UserEventPayload540Configuration, SDKValidationError> {
+): SafeParseResult<UserEventPayload544Configuration, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => UserEventPayload540Configuration$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload540Configuration' from JSON`,
+    (x) => UserEventPayload544Configuration$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayload544Configuration' from JSON`,
   );
 }
 
@@ -3667,8 +3667,8 @@ export function payloadPeeringFromJSON(
 }
 
 /** @internal */
-export const UserEventPayload540Team$inboundSchema: z.ZodType<
-  UserEventPayload540Team,
+export const UserEventPayload544Team$inboundSchema: z.ZodType<
+  UserEventPayload544Team,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -3678,42 +3678,42 @@ export const UserEventPayload540Team$inboundSchema: z.ZodType<
   })
 );
 
-export function userEventPayload540TeamFromJSON(
+export function userEventPayload544TeamFromJSON(
   jsonString: string,
-): SafeParseResult<UserEventPayload540Team, SDKValidationError> {
+): SafeParseResult<UserEventPayload544Team, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => UserEventPayload540Team$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload540Team' from JSON`,
+    (x) => UserEventPayload544Team$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayload544Team' from JSON`,
   );
 }
 
 /** @internal */
-export const FiveHundredAndForty$inboundSchema: z.ZodType<
-  FiveHundredAndForty,
+export const FiveHundredAndFortyFour$inboundSchema: z.ZodType<
+  FiveHundredAndFortyFour,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    configuration: z.lazy(() => UserEventPayload540Configuration$inboundSchema),
+    configuration: z.lazy(() => UserEventPayload544Configuration$inboundSchema),
     peering: z.lazy(() => PayloadPeering$inboundSchema),
-    team: z.lazy(() => UserEventPayload540Team$inboundSchema),
+    team: z.lazy(() => UserEventPayload544Team$inboundSchema),
   })
 );
 
-export function fiveHundredAndFortyFromJSON(
+export function fiveHundredAndFortyFourFromJSON(
   jsonString: string,
-): SafeParseResult<FiveHundredAndForty, SDKValidationError> {
+): SafeParseResult<FiveHundredAndFortyFour, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => FiveHundredAndForty$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'FiveHundredAndForty' from JSON`,
+    (x) => FiveHundredAndFortyFour$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'FiveHundredAndFortyFour' from JSON`,
   );
 }
 
 /** @internal */
-export const UserEventPayload539Configuration$inboundSchema: z.ZodType<
-  UserEventPayload539Configuration,
+export const UserEventPayload543Configuration$inboundSchema: z.ZodType<
+  UserEventPayload543Configuration,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -3723,13 +3723,13 @@ export const UserEventPayload539Configuration$inboundSchema: z.ZodType<
   })
 );
 
-export function userEventPayload539ConfigurationFromJSON(
+export function userEventPayload543ConfigurationFromJSON(
   jsonString: string,
-): SafeParseResult<UserEventPayload539Configuration, SDKValidationError> {
+): SafeParseResult<UserEventPayload543Configuration, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => UserEventPayload539Configuration$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload539Configuration' from JSON`,
+    (x) => UserEventPayload543Configuration$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayload543Configuration' from JSON`,
   );
 }
 
@@ -3755,8 +3755,8 @@ export function peeringFromJSON(
 }
 
 /** @internal */
-export const UserEventPayload539Team$inboundSchema: z.ZodType<
-  UserEventPayload539Team,
+export const UserEventPayload543Team$inboundSchema: z.ZodType<
+  UserEventPayload543Team,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -3766,13 +3766,107 @@ export const UserEventPayload539Team$inboundSchema: z.ZodType<
   })
 );
 
-export function userEventPayload539TeamFromJSON(
+export function userEventPayload543TeamFromJSON(
   jsonString: string,
-): SafeParseResult<UserEventPayload539Team, SDKValidationError> {
+): SafeParseResult<UserEventPayload543Team, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => UserEventPayload539Team$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload539Team' from JSON`,
+    (x) => UserEventPayload543Team$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayload543Team' from JSON`,
+  );
+}
+
+/** @internal */
+export const FiveHundredAndFortyThree$inboundSchema: z.ZodType<
+  FiveHundredAndFortyThree,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    configuration: z.lazy(() => UserEventPayload543Configuration$inboundSchema),
+    peering: z.lazy(() => Peering$inboundSchema),
+    team: z.lazy(() => UserEventPayload543Team$inboundSchema),
+  })
+);
+
+export function fiveHundredAndFortyThreeFromJSON(
+  jsonString: string,
+): SafeParseResult<FiveHundredAndFortyThree, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => FiveHundredAndFortyThree$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'FiveHundredAndFortyThree' from JSON`,
+  );
+}
+
+/** @internal */
+export const FiveHundredAndFortyTwo$inboundSchema: z.ZodType<
+  FiveHundredAndFortyTwo,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    protectedProjectCount: types.number(),
+    protectionEnabled: types.boolean(),
+    vulnerabilities: z.array(types.string()),
+  })
+);
+
+export function fiveHundredAndFortyTwoFromJSON(
+  jsonString: string,
+): SafeParseResult<FiveHundredAndFortyTwo, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => FiveHundredAndFortyTwo$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'FiveHundredAndFortyTwo' from JSON`,
+  );
+}
+
+/** @internal */
+export const FiveHundredAndFortyOne$inboundSchema: z.ZodType<
+  FiveHundredAndFortyOne,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    commitSha: types.string(),
+    invocationId: types.string(),
+    organizationId: types.string(),
+    pullRequestNumber: types.number(),
+    repository: types.string(),
+  })
+);
+
+export function fiveHundredAndFortyOneFromJSON(
+  jsonString: string,
+): SafeParseResult<FiveHundredAndFortyOne, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => FiveHundredAndFortyOne$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'FiveHundredAndFortyOne' from JSON`,
+  );
+}
+
+/** @internal */
+export const FiveHundredAndForty$inboundSchema: z.ZodType<
+  FiveHundredAndForty,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ciEnabled: types.boolean(),
+    organizationId: types.string(),
+    repository: types.string(),
+  })
+);
+
+export function fiveHundredAndFortyFromJSON(
+  jsonString: string,
+): SafeParseResult<FiveHundredAndForty, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => FiveHundredAndForty$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'FiveHundredAndForty' from JSON`,
   );
 }
 
@@ -3783,9 +3877,10 @@ export const FiveHundredAndThirtyNine$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    configuration: z.lazy(() => UserEventPayload539Configuration$inboundSchema),
-    peering: z.lazy(() => Peering$inboundSchema),
-    team: z.lazy(() => UserEventPayload539Team$inboundSchema),
+    enabled: types.boolean(),
+    organizationId: types.optional(types.string()),
+    repository: types.optional(types.string()),
+    repositoryId: types.string(),
   })
 );
 
@@ -3806,101 +3901,6 @@ export const FiveHundredAndThirtyEight$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    protectedProjectCount: types.number(),
-    protectionEnabled: types.boolean(),
-    vulnerabilities: z.array(types.string()),
-  })
-);
-
-export function fiveHundredAndThirtyEightFromJSON(
-  jsonString: string,
-): SafeParseResult<FiveHundredAndThirtyEight, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => FiveHundredAndThirtyEight$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'FiveHundredAndThirtyEight' from JSON`,
-  );
-}
-
-/** @internal */
-export const FiveHundredAndThirtySeven$inboundSchema: z.ZodType<
-  FiveHundredAndThirtySeven,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    commitSha: types.string(),
-    invocationId: types.string(),
-    organizationId: types.string(),
-    pullRequestNumber: types.number(),
-    repository: types.string(),
-  })
-);
-
-export function fiveHundredAndThirtySevenFromJSON(
-  jsonString: string,
-): SafeParseResult<FiveHundredAndThirtySeven, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => FiveHundredAndThirtySeven$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'FiveHundredAndThirtySeven' from JSON`,
-  );
-}
-
-/** @internal */
-export const FiveHundredAndThirtySix$inboundSchema: z.ZodType<
-  FiveHundredAndThirtySix,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    ciEnabled: types.boolean(),
-    organizationId: types.string(),
-    repository: types.string(),
-  })
-);
-
-export function fiveHundredAndThirtySixFromJSON(
-  jsonString: string,
-): SafeParseResult<FiveHundredAndThirtySix, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => FiveHundredAndThirtySix$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'FiveHundredAndThirtySix' from JSON`,
-  );
-}
-
-/** @internal */
-export const FiveHundredAndThirtyFive$inboundSchema: z.ZodType<
-  FiveHundredAndThirtyFive,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    enabled: types.boolean(),
-    organizationId: types.optional(types.string()),
-    repository: types.optional(types.string()),
-    repositoryId: types.string(),
-  })
-);
-
-export function fiveHundredAndThirtyFiveFromJSON(
-  jsonString: string,
-): SafeParseResult<FiveHundredAndThirtyFive, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => FiveHundredAndThirtyFive$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'FiveHundredAndThirtyFive' from JSON`,
-  );
-}
-
-/** @internal */
-export const FiveHundredAndThirtyFour$inboundSchema: z.ZodType<
-  FiveHundredAndThirtyFour,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
     alertType: types.string(),
     groupId: types.string(),
     projectId: types.string(),
@@ -3912,13 +3912,13 @@ export const FiveHundredAndThirtyFour$inboundSchema: z.ZodType<
   })
 );
 
-export function fiveHundredAndThirtyFourFromJSON(
+export function fiveHundredAndThirtyEightFromJSON(
   jsonString: string,
-): SafeParseResult<FiveHundredAndThirtyFour, SDKValidationError> {
+): SafeParseResult<FiveHundredAndThirtyEight, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => FiveHundredAndThirtyFour$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'FiveHundredAndThirtyFour' from JSON`,
+    (x) => FiveHundredAndThirtyEight$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'FiveHundredAndThirtyEight' from JSON`,
   );
 }
 
@@ -4001,8 +4001,8 @@ export function payloadDestinationsFromJSON(
 }
 
 /** @internal */
-export const FiveHundredAndThirtyThree$inboundSchema: z.ZodType<
-  FiveHundredAndThirtyThree,
+export const FiveHundredAndThirtySeven$inboundSchema: z.ZodType<
+  FiveHundredAndThirtySeven,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -4016,13 +4016,13 @@ export const FiveHundredAndThirtyThree$inboundSchema: z.ZodType<
   })
 );
 
-export function fiveHundredAndThirtyThreeFromJSON(
+export function fiveHundredAndThirtySevenFromJSON(
   jsonString: string,
-): SafeParseResult<FiveHundredAndThirtyThree, SDKValidationError> {
+): SafeParseResult<FiveHundredAndThirtySeven, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => FiveHundredAndThirtyThree$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'FiveHundredAndThirtyThree' from JSON`,
+    (x) => FiveHundredAndThirtySeven$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'FiveHundredAndThirtySeven' from JSON`,
   );
 }
 
@@ -4099,8 +4099,8 @@ export function destinationsFromJSON(
 }
 
 /** @internal */
-export const FiveHundredAndThirtyTwo$inboundSchema: z.ZodType<
-  FiveHundredAndThirtyTwo,
+export const FiveHundredAndThirtySix$inboundSchema: z.ZodType<
+  FiveHundredAndThirtySix,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -4113,13 +4113,13 @@ export const FiveHundredAndThirtyTwo$inboundSchema: z.ZodType<
   })
 );
 
-export function fiveHundredAndThirtyTwoFromJSON(
+export function fiveHundredAndThirtySixFromJSON(
   jsonString: string,
-): SafeParseResult<FiveHundredAndThirtyTwo, SDKValidationError> {
+): SafeParseResult<FiveHundredAndThirtySix, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => FiveHundredAndThirtyTwo$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'FiveHundredAndThirtyTwo' from JSON`,
+    (x) => FiveHundredAndThirtySix$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'FiveHundredAndThirtySix' from JSON`,
   );
 }
 
@@ -4147,8 +4147,8 @@ export function detectionsFromJSON(
 }
 
 /** @internal */
-export const FiveHundredAndThirtyOne$inboundSchema: z.ZodType<
-  FiveHundredAndThirtyOne,
+export const FiveHundredAndThirtyFive$inboundSchema: z.ZodType<
+  FiveHundredAndThirtyFive,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -4159,6 +4159,94 @@ export const FiveHundredAndThirtyOne$inboundSchema: z.ZodType<
     severity: types.optional(types.string()),
     detectionCount: types.number(),
     detections: z.array(z.lazy(() => Detections$inboundSchema)),
+  })
+);
+
+export function fiveHundredAndThirtyFiveFromJSON(
+  jsonString: string,
+): SafeParseResult<FiveHundredAndThirtyFive, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => FiveHundredAndThirtyFive$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'FiveHundredAndThirtyFive' from JSON`,
+  );
+}
+
+/** @internal */
+export const FiveHundredAndThirtyFour$inboundSchema: z.ZodType<
+  FiveHundredAndThirtyFour,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    customAlertTitle: types.string(),
+  })
+);
+
+export function fiveHundredAndThirtyFourFromJSON(
+  jsonString: string,
+): SafeParseResult<FiveHundredAndThirtyFour, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => FiveHundredAndThirtyFour$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'FiveHundredAndThirtyFour' from JSON`,
+  );
+}
+
+/** @internal */
+export const FiveHundredAndThirtyThree$inboundSchema: z.ZodType<
+  FiveHundredAndThirtyThree,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    nextProjectCount: types.nullable(types.number()),
+    previousProjectCount: types.nullable(types.number()),
+  })
+);
+
+export function fiveHundredAndThirtyThreeFromJSON(
+  jsonString: string,
+): SafeParseResult<FiveHundredAndThirtyThree, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => FiveHundredAndThirtyThree$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'FiveHundredAndThirtyThree' from JSON`,
+  );
+}
+
+/** @internal */
+export const FiveHundredAndThirtyTwo$inboundSchema: z.ZodType<
+  FiveHundredAndThirtyTwo,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ruleName: types.string(),
+  })
+);
+
+export function fiveHundredAndThirtyTwoFromJSON(
+  jsonString: string,
+): SafeParseResult<FiveHundredAndThirtyTwo, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => FiveHundredAndThirtyTwo$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'FiveHundredAndThirtyTwo' from JSON`,
+  );
+}
+
+/** @internal */
+export const FiveHundredAndThirtyOne$inboundSchema: z.ZodType<
+  FiveHundredAndThirtyOne,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    projectId: types.string(),
+    projectName: types.string(),
+    removedTeamIds: z.array(types.string()),
+    repositoryName: types.string(),
   })
 );
 
@@ -4179,7 +4267,10 @@ export const FiveHundredAndThirty$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    customAlertTitle: types.string(),
+    projectId: types.string(),
+    projectName: types.string(),
+    public: types.boolean(),
+    repositoryName: types.string(),
   })
 );
 
@@ -4200,8 +4291,10 @@ export const FiveHundredAndTwentyNine$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    nextProjectCount: types.nullable(types.number()),
-    previousProjectCount: types.nullable(types.number()),
+    projectId: types.string(),
+    projectName: types.string(),
+    repositoryName: types.string(),
+    sharedWithTeamId: types.string(),
   })
 );
 
@@ -4222,7 +4315,11 @@ export const FiveHundredAndTwentyEight$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    ruleName: types.string(),
+    projectId: types.string(),
+    projectName: types.string(),
+    repositoryName: types.string(),
+    sharedWithTeamId: types.string(),
+    sharedWithTeamSlug: types.string(),
   })
 );
 
@@ -4245,7 +4342,7 @@ export const FiveHundredAndTwentySeven$inboundSchema: z.ZodType<
   z.object({
     projectId: types.string(),
     projectName: types.string(),
-    removedTeamIds: z.array(types.string()),
+    reference: types.string(),
     repositoryName: types.string(),
   })
 );
@@ -4267,9 +4364,10 @@ export const FiveHundredAndTwentySix$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    digest: types.string(),
     projectId: types.string(),
     projectName: types.string(),
-    public: types.boolean(),
+    reference: types.string(),
     repositoryName: types.string(),
   })
 );
@@ -4294,7 +4392,6 @@ export const FiveHundredAndTwentyFive$inboundSchema: z.ZodType<
     projectId: types.string(),
     projectName: types.string(),
     repositoryName: types.string(),
-    sharedWithTeamId: types.string(),
   })
 );
 
@@ -4309,17 +4406,23 @@ export function fiveHundredAndTwentyFiveFromJSON(
 }
 
 /** @internal */
+export const UserEventPayload524ActorType$inboundSchema: z.ZodNativeEnum<
+  typeof UserEventPayload524ActorType
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(UserEventPayload524ActorType)
+);
+
+/** @internal */
 export const FiveHundredAndTwentyFour$inboundSchema: z.ZodType<
   FiveHundredAndTwentyFour,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    projectId: types.string(),
-    projectName: types.string(),
-    repositoryName: types.string(),
-    sharedWithTeamId: types.string(),
-    sharedWithTeamSlug: types.string(),
+    username: types.string(),
+    actorId: types.string(),
+    actorName: types.optional(types.string()),
+    actorType: UserEventPayload524ActorType$inboundSchema,
   })
 );
 
@@ -4334,16 +4437,24 @@ export function fiveHundredAndTwentyFourFromJSON(
 }
 
 /** @internal */
+export const UserEventPayload523ActorType$inboundSchema: z.ZodNativeEnum<
+  typeof UserEventPayload523ActorType
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(UserEventPayload523ActorType)
+);
+
+/** @internal */
 export const FiveHundredAndTwentyThree$inboundSchema: z.ZodType<
   FiveHundredAndTwentyThree,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    projectId: types.string(),
-    projectName: types.string(),
-    reference: types.string(),
-    repositoryName: types.string(),
+    email: types.string(),
+    prevEmail: types.string(),
+    actorId: types.string(),
+    actorName: types.optional(types.string()),
+    actorType: UserEventPayload523ActorType$inboundSchema,
   })
 );
 
@@ -4364,11 +4475,8 @@ export const FiveHundredAndTwentyTwo$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    digest: types.string(),
-    projectId: types.string(),
-    projectName: types.string(),
-    reference: types.string(),
-    repositoryName: types.string(),
+    email: types.string(),
+    prevEmail: types.string(),
   })
 );
 
@@ -4379,114 +4487,6 @@ export function fiveHundredAndTwentyTwoFromJSON(
     jsonString,
     (x) => FiveHundredAndTwentyTwo$inboundSchema.parse(JSON.parse(x)),
     `Failed to parse 'FiveHundredAndTwentyTwo' from JSON`,
-  );
-}
-
-/** @internal */
-export const FiveHundredAndTwentyOne$inboundSchema: z.ZodType<
-  FiveHundredAndTwentyOne,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    projectId: types.string(),
-    projectName: types.string(),
-    repositoryName: types.string(),
-  })
-);
-
-export function fiveHundredAndTwentyOneFromJSON(
-  jsonString: string,
-): SafeParseResult<FiveHundredAndTwentyOne, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => FiveHundredAndTwentyOne$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'FiveHundredAndTwentyOne' from JSON`,
-  );
-}
-
-/** @internal */
-export const UserEventPayload520ActorType$inboundSchema: z.ZodNativeEnum<
-  typeof UserEventPayload520ActorType
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.nativeEnum(UserEventPayload520ActorType)
-);
-
-/** @internal */
-export const FiveHundredAndTwenty$inboundSchema: z.ZodType<
-  FiveHundredAndTwenty,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    username: types.string(),
-    actorId: types.string(),
-    actorName: types.optional(types.string()),
-    actorType: UserEventPayload520ActorType$inboundSchema,
-  })
-);
-
-export function fiveHundredAndTwentyFromJSON(
-  jsonString: string,
-): SafeParseResult<FiveHundredAndTwenty, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => FiveHundredAndTwenty$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'FiveHundredAndTwenty' from JSON`,
-  );
-}
-
-/** @internal */
-export const UserEventPayload519ActorType$inboundSchema: z.ZodNativeEnum<
-  typeof UserEventPayload519ActorType
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.nativeEnum(UserEventPayload519ActorType)
-);
-
-/** @internal */
-export const FiveHundredAndNineteen$inboundSchema: z.ZodType<
-  FiveHundredAndNineteen,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    email: types.string(),
-    prevEmail: types.string(),
-    actorId: types.string(),
-    actorName: types.optional(types.string()),
-    actorType: UserEventPayload519ActorType$inboundSchema,
-  })
-);
-
-export function fiveHundredAndNineteenFromJSON(
-  jsonString: string,
-): SafeParseResult<FiveHundredAndNineteen, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => FiveHundredAndNineteen$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'FiveHundredAndNineteen' from JSON`,
-  );
-}
-
-/** @internal */
-export const FiveHundredAndEighteen$inboundSchema: z.ZodType<
-  FiveHundredAndEighteen,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    email: types.string(),
-    prevEmail: types.string(),
-  })
-);
-
-export function fiveHundredAndEighteenFromJSON(
-  jsonString: string,
-): SafeParseResult<FiveHundredAndEighteen, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => FiveHundredAndEighteen$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'FiveHundredAndEighteen' from JSON`,
   );
 }
 

@@ -11,8 +11,8 @@ import { smartUnion } from "../types/smartUnion.js";
 import {
   Bindings,
   Bindings$inboundSchema,
-  CancelDeploymentHasDeploymentsResponse200ApplicationJSONResponseBodyServicesType,
-  CancelDeploymentHasDeploymentsResponse200ApplicationJSONResponseBodyServicesType$inboundSchema,
+  CancelDeploymentDestination2,
+  CancelDeploymentDestination2$inboundSchema,
   CancelDeploymentResourceConfig,
   CancelDeploymentResourceConfig$inboundSchema,
   CancelDeploymentRoutes,
@@ -25,15 +25,15 @@ import {
   SeatBlock$inboundSchema,
   ServicesBuilder,
   ServicesBuilder$inboundSchema,
-  ServicesDestination,
-  ServicesDestination$inboundSchema,
   ServicesFunctions,
   ServicesFunctions$inboundSchema,
   ServicesHeaders,
   ServicesHeaders$inboundSchema,
+  ServicesProxy,
+  ServicesProxy$inboundSchema,
   ServicesRedirects,
   ServicesRedirects$inboundSchema,
-} from "./canceldeploymenthasdeploymentsresponse200applicationjsonresponsebodyservicestype.js";
+} from "./canceldeploymentdestination2.js";
 import {
   AliasAssignedAt,
   AliasAssignedAt$inboundSchema,
@@ -99,6 +99,19 @@ import {
   Platform$inboundSchema,
 } from "./canceldeploymentprojectsettings.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
+
+export type ServicesDestination = CancelDeploymentDestination2 | string;
+
+export const CancelDeploymentHasDeploymentsResponse200ApplicationJSONResponseBodyServicesType =
+  {
+    Cookie: "cookie",
+    Header: "header",
+    Query: "query",
+  } as const;
+export type CancelDeploymentHasDeploymentsResponse200ApplicationJSONResponseBodyServicesType =
+  ClosedEnum<
+    typeof CancelDeploymentHasDeploymentsResponse200ApplicationJSONResponseBodyServicesType
+  >;
 
 export type CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RewritesHasEq =
   | string
@@ -273,7 +286,7 @@ export type ServicesTransforms = {
 };
 
 export type Rewrites = {
-  destination: ServicesDestination;
+  destination: CancelDeploymentDestination2 | string;
   env?: Array<string> | undefined;
   has?:
     | Array<
@@ -688,9 +701,17 @@ export type Services2 = {
   functions?: { [k: string]: ServicesFunctions } | undefined;
   headers?: Array<ServicesHeaders> | undefined;
   ignoreCommand?: string | undefined;
+  /**
+   * Prebuilt image the service runs instead of building one.
+   */
+  image?: string | undefined;
   installCommand?: string | undefined;
   name: string;
   outputDirectory?: string | undefined;
+  /**
+   * Routing Middleware for this service.
+   */
+  proxy?: ServicesProxy | undefined;
   redirects?: Array<ServicesRedirects> | undefined;
   rewrites?: Array<Rewrites> | undefined;
   /**
@@ -811,7 +832,11 @@ export type Daemon = {
    */
   bindings?: Array<CancelDeploymentServicesBindings> | undefined;
   command?: Array<string> | undefined;
-  entrypoint: string;
+  entrypoint?: string | undefined;
+  /**
+   * Prebuilt Vercel Container Registry image to run instead of building one.
+   */
+  image?: string | undefined;
   /**
    * Instance counts by region.
    */
@@ -825,7 +850,7 @@ export type Daemon = {
    */
   replicas?: { [k: string]: number } | undefined;
   resources?: ServicesResources | undefined;
-  root: string;
+  root?: string | undefined;
   terminationGracePeriodSeconds?: number | undefined;
   /**
    * Dockerfile stage from an `entrypoint` like `Dockerfile#worker`.
@@ -1405,6 +1430,35 @@ export type CancelDeploymentResponseBody = {
    */
   version: number;
 };
+
+/** @internal */
+export const ServicesDestination$inboundSchema: z.ZodType<
+  ServicesDestination,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([CancelDeploymentDestination2$inboundSchema, types.string()])
+);
+
+export function servicesDestinationFromJSON(
+  jsonString: string,
+): SafeParseResult<ServicesDestination, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ServicesDestination$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ServicesDestination' from JSON`,
+  );
+}
+
+/** @internal */
+export const CancelDeploymentHasDeploymentsResponse200ApplicationJSONResponseBodyServicesType$inboundSchema:
+  z.ZodNativeEnum<
+    typeof CancelDeploymentHasDeploymentsResponse200ApplicationJSONResponseBodyServicesType
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      CancelDeploymentHasDeploymentsResponse200ApplicationJSONResponseBodyServicesType,
+    )
+  );
 
 /** @internal */
 export const CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RewritesHasEq$inboundSchema:
@@ -2027,7 +2081,10 @@ export const Rewrites$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    destination: ServicesDestination$inboundSchema,
+    destination: smartUnion([
+      CancelDeploymentDestination2$inboundSchema,
+      types.string(),
+    ]),
     env: types.optional(z.array(types.string())),
     has: types.optional(z.array(z.union([
       z.lazy(() => CancelDeploymentHasDeploymentsResponse1$inboundSchema),
@@ -3128,9 +3185,11 @@ export const Services2$inboundSchema: z.ZodType<
     functions: types.optional(z.record(ServicesFunctions$inboundSchema)),
     headers: types.optional(z.array(ServicesHeaders$inboundSchema)),
     ignoreCommand: types.optional(types.string()),
+    image: types.optional(types.string()),
     installCommand: types.optional(types.string()),
     name: types.string(),
     outputDirectory: types.optional(types.string()),
+    proxy: types.optional(ServicesProxy$inboundSchema),
     redirects: types.optional(z.array(ServicesRedirects$inboundSchema)),
     rewrites: types.optional(z.array(z.lazy(() => Rewrites$inboundSchema))),
     root: types.string(),
@@ -3333,14 +3392,15 @@ export const Daemon$inboundSchema: z.ZodType<Daemon, z.ZodTypeDef, unknown> =
         z.array(z.lazy(() => CancelDeploymentServicesBindings$inboundSchema)),
       ),
       command: types.optional(z.array(types.string())),
-      entrypoint: types.string(),
+      entrypoint: types.optional(types.string()),
+      image: types.optional(types.string()),
       instances: types.optional(z.record(types.number())),
       livenessProbe: types.optional(
         z.lazy(() => ServicesLivenessProbe$inboundSchema),
       ),
       replicas: types.optional(z.record(types.number())),
       resources: types.optional(z.lazy(() => ServicesResources$inboundSchema)),
-      root: types.string(),
+      root: types.optional(types.string()),
       terminationGracePeriodSeconds: types.optional(types.number()),
       buildTarget: types.optional(types.string()),
       name: types.string(),

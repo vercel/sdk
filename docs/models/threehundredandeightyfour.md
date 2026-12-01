@@ -5,13 +5,11 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndEightyFour } from "@vercel/sdk/models/threehundredandtwentyfive.js";
+import { ThreeHundredAndEightyFour } from "@vercel/sdk/models/threehundredandthirtyone.js";
 
 let value: ThreeHundredAndEightyFour = {
   next: {
-    skewProtectionAllowedDomains: [
-      "<value 1>",
-    ],
+    skewProtectionMaxAge: 2614.2,
   },
   previous: {},
   projectId: "<id>",

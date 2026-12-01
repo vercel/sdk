@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { SiftRoute } from "@vercel/sdk/models/usereventpayloaddsyncmode.js";
+import { SiftRoute } from "@vercel/sdk/models/usereventpayload269mode.js";
 
 let value: SiftRoute = {
   name: "<value>",

@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { Prev } from "@vercel/sdk/models/usereventpayload195oldenvvartype.js";
+import { Prev } from "@vercel/sdk/models/payloadlasteditedbyprincipal.js";
 
 let value: Prev = {
   fallbackEnvironment: "<value>",

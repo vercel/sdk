@@ -5,21 +5,17 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndThirtyEight } from "@vercel/sdk/models/threehundredandeightysix.js";
+import { FourHundredAndThirtyEight } from "@vercel/sdk/models/threehundredandeightyeight.js";
 
 let value: FourHundredAndThirtyEight = {
-  next: {
-    enabled: true,
-  },
-  previous: {
-    enabled: false,
-  },
+  billingConsent: "security-review-usage-billing-v1",
+  source: "<value>",
 };
 ```
 
 ## Fields
 
-| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
-| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| `next`                                                                         | [models.UserEventPayload438Next](../models/usereventpayload438next.md)         | :heavy_check_mark:                                                             | N/A                                                                            |
-| `previous`                                                                     | [models.UserEventPayload438Previous](../models/usereventpayload438previous.md) | :heavy_check_mark:                                                             | N/A                                                                            |
+| Field                                                | Type                                                 | Required                                             | Description                                          |
+| ---------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------- |
+| `billingConsent`                                     | [models.BillingConsent](../models/billingconsent.md) | :heavy_check_mark:                                   | N/A                                                  |
+| `source`                                             | *string*                                             | :heavy_check_mark:                                   | N/A                                                  |

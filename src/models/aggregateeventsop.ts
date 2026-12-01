@@ -125,6 +125,9 @@ export type AggregateEventsRequest = {
 };
 
 export type AggregateEventsData2 = {
+  botCategory: string;
+  botName: string;
+  botStatus: string;
   browserName: string;
   country: string;
   deviceType: string;
@@ -151,6 +154,9 @@ export type AggregateEventsData2 = {
 };
 
 export type AggregateEventsData1 = {
+  botCategory?: string | undefined;
+  botName?: string | undefined;
+  botStatus?: string | undefined;
   browserName?: string | undefined;
   country?: string | undefined;
   deviceType?: string | undefined;
@@ -317,6 +323,9 @@ export const AggregateEventsData2$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   collectExtraKeys$(
     z.object({
+      botCategory: types.string(),
+      botName: types.string(),
+      botStatus: types.string(),
       browserName: types.string(),
       country: types.string(),
       deviceType: types.string(),
@@ -362,6 +371,9 @@ export const AggregateEventsData1$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    botCategory: types.optional(types.string()),
+    botName: types.optional(types.string()),
+    botStatus: types.optional(types.string()),
     browserName: types.optional(types.string()),
     country: types.optional(types.string()),
     deviceType: types.optional(types.string()),

@@ -378,7 +378,7 @@ export class Deployments extends ClientSDK {
    * List deployments
    *
    * @remarks
-   * List deployments under the authenticated user or team. If a deployment hasn't finished uploading (is incomplete), the `url` property will have a value of `null`.
+   * List deployments under the authenticated user or team. If a deployment hasn't finished uploading (is incomplete), the `url` property will have a value of `null`. To filter by a metadata key, add `meta-<key>=<value>` to the query string. For example, send `meta-prId=42` to get deployments that have `meta.prId` equal to `"42"`.
    */
   async getDeployments(
     request: GetDeploymentsRequest,

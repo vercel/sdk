@@ -25927,6 +25927,10 @@
                                               "entrypoint": {
                                                 "type": "string"
                                               },
+                                              "image": {
+                                                "type": "string",
+                                                "description": "Prebuilt Vercel Container Registry image to run instead of building one."
+                                              },
                                               "instances": {
                                                 "additionalProperties": {
                                                   "type": "number"
@@ -26046,13 +26050,11 @@
                                                 "type": "string"
                                               }
                                             },
-                                            "required": [
-                                              "entrypoint",
-                                              "name",
-                                              "root"
-                                            ],
                                             "type": "object",
-                                            "description": "Set when this build produces the named daemon."
+                                            "description": "Set when this build produces the named daemon.",
+                                            "required": [
+                                              "name"
+                                            ]
                                           },
                                           "debug": {
                                             "type": "boolean",
@@ -26711,6 +26713,10 @@
                                               "entrypoint": {
                                                 "type": "string"
                                               },
+                                              "image": {
+                                                "type": "string",
+                                                "description": "Prebuilt Vercel Container Registry image to run instead of building one."
+                                              },
                                               "instances": {
                                                 "additionalProperties": {
                                                   "type": "number"
@@ -26830,13 +26836,11 @@
                                                 "type": "string"
                                               }
                                             },
-                                            "required": [
-                                              "entrypoint",
-                                              "name",
-                                              "root"
-                                            ],
                                             "type": "object",
-                                            "description": "Set when this build produces the named daemon."
+                                            "description": "Set when this build produces the named daemon.",
+                                            "required": [
+                                              "name"
+                                            ]
                                           },
                                           "debug": {
                                             "type": "boolean",
@@ -27809,6 +27813,10 @@
                                   "ignoreCommand": {
                                     "type": "string"
                                   },
+                                  "image": {
+                                    "type": "string",
+                                    "description": "Prebuilt image the service runs instead of building one."
+                                  },
                                   "installCommand": {
                                     "type": "string"
                                   },
@@ -27817,6 +27825,33 @@
                                   },
                                   "outputDirectory": {
                                     "type": "string"
+                                  },
+                                  "proxy": {
+                                    "properties": {
+                                      "entrypoint": {
+                                        "type": "string",
+                                        "description": "A `.js` or `.ts` file path, or a Python `module:attr` entrypoint. Relative to the project root for the top-level `proxy`, and to the service's `root` for a service's `proxy`."
+                                      },
+                                      "matcher": {
+                                        "oneOf": [
+                                          {
+                                            "type": "string"
+                                          },
+                                          {
+                                            "items": {
+                                              "type": "string"
+                                            },
+                                            "type": "array",
+                                            "description": "Path matcher or matchers that select requests for the proxy."
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "entrypoint"
+                                    ],
+                                    "type": "object",
+                                    "description": "Routing Middleware for this service."
                                   },
                                   "redirects": {
                                     "items": {
@@ -35007,6 +35042,10 @@
                                               "entrypoint": {
                                                 "type": "string"
                                               },
+                                              "image": {
+                                                "type": "string",
+                                                "description": "Prebuilt Vercel Container Registry image to run instead of building one."
+                                              },
                                               "instances": {
                                                 "additionalProperties": {
                                                   "type": "number"
@@ -35126,13 +35165,11 @@
                                                 "type": "string"
                                               }
                                             },
-                                            "required": [
-                                              "entrypoint",
-                                              "name",
-                                              "root"
-                                            ],
                                             "type": "object",
-                                            "description": "Set when this build produces the named daemon."
+                                            "description": "Set when this build produces the named daemon.",
+                                            "required": [
+                                              "name"
+                                            ]
                                           },
                                           "debug": {
                                             "type": "boolean",
@@ -35791,6 +35828,10 @@
                                               "entrypoint": {
                                                 "type": "string"
                                               },
+                                              "image": {
+                                                "type": "string",
+                                                "description": "Prebuilt Vercel Container Registry image to run instead of building one."
+                                              },
                                               "instances": {
                                                 "additionalProperties": {
                                                   "type": "number"
@@ -35910,13 +35951,11 @@
                                                 "type": "string"
                                               }
                                             },
-                                            "required": [
-                                              "entrypoint",
-                                              "name",
-                                              "root"
-                                            ],
                                             "type": "object",
-                                            "description": "Set when this build produces the named daemon."
+                                            "description": "Set when this build produces the named daemon.",
+                                            "required": [
+                                              "name"
+                                            ]
                                           },
                                           "debug": {
                                             "type": "boolean",
@@ -36889,6 +36928,10 @@
                                   "ignoreCommand": {
                                     "type": "string"
                                   },
+                                  "image": {
+                                    "type": "string",
+                                    "description": "Prebuilt image the service runs instead of building one."
+                                  },
                                   "installCommand": {
                                     "type": "string"
                                   },
@@ -36897,6 +36940,33 @@
                                   },
                                   "outputDirectory": {
                                     "type": "string"
+                                  },
+                                  "proxy": {
+                                    "properties": {
+                                      "entrypoint": {
+                                        "type": "string",
+                                        "description": "A `.js` or `.ts` file path, or a Python `module:attr` entrypoint. Relative to the project root for the top-level `proxy`, and to the service's `root` for a service's `proxy`."
+                                      },
+                                      "matcher": {
+                                        "oneOf": [
+                                          {
+                                            "type": "string"
+                                          },
+                                          {
+                                            "items": {
+                                              "type": "string"
+                                            },
+                                            "type": "array",
+                                            "description": "Path matcher or matchers that select requests for the proxy."
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "entrypoint"
+                                    ],
+                                    "type": "object",
+                                    "description": "Routing Middleware for this service."
                                   },
                                   "redirects": {
                                     "items": {
@@ -43068,6 +43138,10 @@
                                           "entrypoint": {
                                             "type": "string"
                                           },
+                                          "image": {
+                                            "type": "string",
+                                            "description": "Prebuilt Vercel Container Registry image to run instead of building one."
+                                          },
                                           "instances": {
                                             "additionalProperties": {
                                               "type": "number"
@@ -43187,13 +43261,11 @@
                                             "type": "string"
                                           }
                                         },
-                                        "required": [
-                                          "entrypoint",
-                                          "name",
-                                          "root"
-                                        ],
                                         "type": "object",
-                                        "description": "Set when this build produces the named daemon."
+                                        "description": "Set when this build produces the named daemon.",
+                                        "required": [
+                                          "name"
+                                        ]
                                       },
                                       "debug": {
                                         "type": "boolean",
@@ -43852,6 +43924,10 @@
                                           "entrypoint": {
                                             "type": "string"
                                           },
+                                          "image": {
+                                            "type": "string",
+                                            "description": "Prebuilt Vercel Container Registry image to run instead of building one."
+                                          },
                                           "instances": {
                                             "additionalProperties": {
                                               "type": "number"
@@ -43971,13 +44047,11 @@
                                             "type": "string"
                                           }
                                         },
-                                        "required": [
-                                          "entrypoint",
-                                          "name",
-                                          "root"
-                                        ],
                                         "type": "object",
-                                        "description": "Set when this build produces the named daemon."
+                                        "description": "Set when this build produces the named daemon.",
+                                        "required": [
+                                          "name"
+                                        ]
                                       },
                                       "debug": {
                                         "type": "boolean",
@@ -44950,6 +45024,10 @@
                               "ignoreCommand": {
                                 "type": "string"
                               },
+                              "image": {
+                                "type": "string",
+                                "description": "Prebuilt image the service runs instead of building one."
+                              },
                               "installCommand": {
                                 "type": "string"
                               },
@@ -44958,6 +45036,33 @@
                               },
                               "outputDirectory": {
                                 "type": "string"
+                              },
+                              "proxy": {
+                                "properties": {
+                                  "entrypoint": {
+                                    "type": "string",
+                                    "description": "A `.js` or `.ts` file path, or a Python `module:attr` entrypoint. Relative to the project root for the top-level `proxy`, and to the service's `root` for a service's `proxy`."
+                                  },
+                                  "matcher": {
+                                    "oneOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "items": {
+                                          "type": "string"
+                                        },
+                                        "type": "array",
+                                        "description": "Path matcher or matchers that select requests for the proxy."
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "entrypoint"
+                                ],
+                                "type": "object",
+                                "description": "Routing Middleware for this service."
                               },
                               "redirects": {
                                 "items": {
@@ -133256,7 +133361,7 @@
                     "type": "array"
                   },
                   "framework": {
-                    "description": "The framework that is being used for this project. When `null` is used no framework is selected",
+                    "description": "The framework for this project. If you do not send this field, Vercel detects the framework on the first deployment. If you send `null`, the project uses the \\\"Other\\\" preset and Vercel does not detect the framework.",
                     "enum": [
                       null,
                       "container",
@@ -150435,7 +150540,7 @@
                     "type": "boolean"
                   },
                   "framework": {
-                    "description": "The framework that is being used for this project. When `null` is used no framework is selected",
+                    "description": "The framework for this project. If you do not send this field, the project keeps its current framework. If you send `null`, the project uses the \\\"Other\\\" preset and Vercel does not detect the framework.",
                     "enum": [
                       null,
                       "container",
@@ -180650,7 +180755,9 @@
                 "schema": {
                   "properties": {
                     "code": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "Code that can be used to accept the project transfer request.",
+                      "example": "f99cc49a-602e-4786-a748-762dfb205880"
                     }
                   },
                   "required": [
@@ -180677,6 +180784,9 @@
             "description": ""
           },
           "410": {
+            "description": ""
+          },
+          "500": {
             "description": ""
           }
         },
@@ -190992,9 +191102,9 @@
                     "description": "Name for the sandbox. Must be unique per project and URL-safe (alphanumeric, hyphens, underscores)."
                   },
                   "persistent": {
+                    "default": true,
                     "description": "Whether the sandbox persists its state across restarts via automatic snapshots. Defaults to true.",
-                    "type": "boolean",
-                    "default": true
+                    "type": "boolean"
                   },
                   "snapshotExpiration": {
                     "description": "Default snapshot expiration time in milliseconds. Set to 0 to disable expiration. When set, this value is used as the default expiration for all snapshots created for this sandbox.",
@@ -192689,8 +192799,8 @@
                     "example": 300000
                   },
                   "persistent": {
-                    "type": "boolean",
-                    "description": "Whether the sandbox persists its state across restarts via automatic snapshots."
+                    "description": "Whether the sandbox persists its state across restarts via automatic snapshots.",
+                    "type": "boolean"
                   },
                   "snapshotExpiration": {
                     "description": "Default snapshot expiration time in milliseconds. Set to 0 to disable expiration. When set, this value is used as the default expiration for all snapshots created for this sandbox.",
@@ -196971,9 +197081,9 @@
                     "description": "Name for the sandbox. Must be unique per project and URL-safe (alphanumeric, hyphens, underscores)."
                   },
                   "persistent": {
+                    "default": true,
                     "description": "Whether the sandbox persists its state across restarts via automatic snapshots. Defaults to true.",
-                    "type": "boolean",
-                    "default": true
+                    "type": "boolean"
                   },
                   "snapshotExpiration": {
                     "description": "Default snapshot expiration time in milliseconds. Set to 0 to disable expiration. When set, this value is used as the default expiration for all snapshots created for this sandbox.",
@@ -198745,9 +198855,9 @@
                     "description": "Name for the sandbox. Must be unique per project and URL-safe (alphanumeric, hyphens, underscores)."
                   },
                   "persistent": {
+                    "default": true,
                     "description": "Whether the sandbox persists its state across restarts via automatic snapshots. Defaults to true.",
-                    "type": "boolean",
-                    "default": true
+                    "type": "boolean"
                   },
                   "snapshotExpiration": {
                     "description": "Default snapshot expiration time in milliseconds. Defaults to 7 days. Set to 0 to disable expiration. When set, this value is used as the default expiration for all snapshots created for this sandbox.",
@@ -220869,6 +220979,9 @@
           "404": {
             "description": ""
           },
+          "409": {
+            "description": ""
+          },
           "410": {
             "description": ""
           },
@@ -220909,7 +221022,7 @@
     },
     "/v1/teams/{teamId}/members/{uid}": {
       "patch": {
-        "description": "Update the membership of a Team Member on the Team specified by `teamId`, such as changing the _role_ of the member, or confirming a request to join the Team for an unconfirmed member. Organization-directory-managed team access and roles must be changed through the organization's identity provider. Unsupported changes return `organization_directory_managed`; supported local assignments remain editable. The authenticated user must be an `OWNER` of the Team. An update that would leave the Team's organization without an organization admin is refused.",
+        "description": "Update the membership of a Team Member on the Team specified by `teamId`, such as changing the _role_ of the member, or confirming a request to join the Team for an unconfirmed member. Organization-directory-managed team access and roles must be changed through the organization's identity provider. Unsupported changes return `organization_directory_managed`; supported local assignments remain editable. A pending membership superseded by Directory Sync cannot receive direct v0 roles. The authenticated user must be an `OWNER` of the Team. An update that would leave the Team's organization without an organization admin is refused.",
         "operationId": "updateTeamMember",
         "security": [
           {
@@ -234509,6 +234622,15 @@
                         {
                           "items": {
                             "properties": {
+                              "botCategory": {
+                                "type": "string"
+                              },
+                              "botName": {
+                                "type": "string"
+                              },
+                              "botStatus": {
+                                "type": "string"
+                              },
                               "browserName": {
                                 "type": "string"
                               },
@@ -234584,6 +234706,15 @@
                         {
                           "items": {
                             "properties": {
+                              "botCategory": {
+                                "type": "string"
+                              },
+                              "botName": {
+                                "type": "string"
+                              },
+                              "botStatus": {
+                                "type": "string"
+                              },
                               "browserName": {
                                 "type": "string"
                               },
@@ -234646,6 +234777,9 @@
                               }
                             },
                             "required": [
+                              "botCategory",
+                              "botName",
+                              "botStatus",
                               "browserName",
                               "country",
                               "deviceType",
@@ -234933,6 +235067,15 @@
                         {
                           "items": {
                             "properties": {
+                              "botCategory": {
+                                "type": "string"
+                              },
+                              "botName": {
+                                "type": "string"
+                              },
+                              "botStatus": {
+                                "type": "string"
+                              },
                               "browserName": {
                                 "type": "string"
                               },
@@ -235014,6 +235157,15 @@
                         {
                           "items": {
                             "properties": {
+                              "botCategory": {
+                                "type": "string"
+                              },
+                              "botName": {
+                                "type": "string"
+                              },
+                              "botStatus": {
+                                "type": "string"
+                              },
                               "browserName": {
                                 "type": "string"
                               },
@@ -235082,6 +235234,9 @@
                               }
                             },
                             "required": [
+                              "botCategory",
+                              "botName",
+                              "botStatus",
                               "browserName",
                               "country",
                               "deviceType",
@@ -235374,6 +235529,15 @@
                       "oneOf": [
                         {
                           "properties": {
+                            "botCategory": {
+                              "type": "string"
+                            },
+                            "botName": {
+                              "type": "string"
+                            },
+                            "botStatus": {
+                              "type": "string"
+                            },
                             "browserName": {
                               "type": "string"
                             },
@@ -235436,6 +235600,9 @@
                             }
                           },
                           "required": [
+                            "botCategory",
+                            "botName",
+                            "botStatus",
                             "browserName",
                             "country",
                             "deviceType",
@@ -235639,6 +235806,15 @@
                       "oneOf": [
                         {
                           "properties": {
+                            "botCategory": {
+                              "type": "string"
+                            },
+                            "botName": {
+                              "type": "string"
+                            },
+                            "botStatus": {
+                              "type": "string"
+                            },
                             "browserName": {
                               "type": "string"
                             },
@@ -235707,6 +235883,9 @@
                             }
                           },
                           "required": [
+                            "botCategory",
+                            "botName",
+                            "botStatus",
                             "browserName",
                             "country",
                             "deviceType",
@@ -239894,7 +240073,7 @@
     },
     "/v7/deployments": {
       "get": {
-        "description": "List deployments under the authenticated user or team. If a deployment hasn't finished uploading (is incomplete), the `url` property will have a value of `null`.",
+        "description": "List deployments under the authenticated user or team. If a deployment hasn't finished uploading (is incomplete), the `url` property will have a value of `null`. To filter by a metadata key, add `meta-<key>=<value>` to the query string. For example, send `meta-prId=42` to get deployments that have `meta.prId` equal to `\"42\"`.",
         "operationId": "getDeployments",
         "security": [
           {
@@ -240938,19 +241117,19 @@
           },
           {
             "name": "branch",
-            "description": "Filter deployments based on the branch name",
+            "description": "Filter deployments by branch name. This filter matches `gitSource.ref`, `meta.githubCommitRef`, `meta.gitlabCommitRef`, `meta.bitbucketCommitRef`, `meta.cursorOriginCommitRef`, or `meta.gitCommitRef`.",
             "in": "query",
             "schema": {
-              "description": "Filter deployments based on the branch name",
+              "description": "Filter deployments by branch name. This filter matches `gitSource.ref`, `meta.githubCommitRef`, `meta.gitlabCommitRef`, `meta.bitbucketCommitRef`, `meta.cursorOriginCommitRef`, or `meta.gitCommitRef`.",
               "type": "string"
             }
           },
           {
             "name": "sha",
-            "description": "Filter deployments based on the SHA",
+            "description": "Filter deployments by commit SHA. This filter matches `gitSource.sha`, `meta.githubCommitSha`, `meta.gitlabCommitSha`, `meta.bitbucketCommitSha`, `meta.cursorOriginCommitSha`, or `meta.gitCommitSha`.",
             "in": "query",
             "schema": {
-              "description": "Filter deployments based on the SHA",
+              "description": "Filter deployments by commit SHA. This filter matches `gitSource.sha`, `meta.githubCommitSha`, `meta.gitlabCommitSha`, `meta.bitbucketCommitSha`, `meta.cursorOriginCommitSha`, or `meta.gitCommitSha`.",
               "type": "string"
             }
           },
@@ -260177,6 +260356,22 @@
                   "organizationId": {
                     "type": "string"
                   },
+                  "userId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "organizationId",
+                  "userId"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "organizationId": {
+                    "type": "string"
+                  },
                   "organizationSlug": {
                     "type": "string"
                   },
@@ -265859,6 +266054,140 @@
               },
               {
                 "properties": {
+                  "deliveryMode": {
+                    "type": "string",
+                    "enum": [
+                      "directed",
+                      "link"
+                    ]
+                  },
+                  "destinationAccountId": {
+                    "type": "string"
+                  },
+                  "destinationAccountName": {
+                    "type": "string"
+                  },
+                  "originAccountId": {
+                    "type": "string"
+                  },
+                  "originAccountName": {
+                    "type": "string"
+                  },
+                  "projectId": {
+                    "type": "string"
+                  },
+                  "projectName": {
+                    "type": "string"
+                  },
+                  "requestedByUserId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "deliveryMode",
+                  "originAccountId",
+                  "originAccountName",
+                  "projectId",
+                  "projectName"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "deliveryMode": {
+                    "type": "string",
+                    "enum": [
+                      "directed",
+                      "link"
+                    ]
+                  },
+                  "destinationAccountId": {
+                    "type": "string"
+                  },
+                  "destinationAccountName": {
+                    "type": "string"
+                  },
+                  "originAccountId": {
+                    "type": "string"
+                  },
+                  "originAccountName": {
+                    "type": "string"
+                  },
+                  "projectId": {
+                    "type": "string"
+                  },
+                  "projectName": {
+                    "type": "string"
+                  },
+                  "requestedByUserId": {
+                    "type": "string"
+                  },
+                  "expiresAt": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "deliveryMode",
+                  "expiresAt",
+                  "originAccountId",
+                  "originAccountName",
+                  "projectId",
+                  "projectName"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "deliveryMode": {
+                    "type": "string",
+                    "enum": [
+                      "directed",
+                      "link"
+                    ]
+                  },
+                  "destinationAccountId": {
+                    "type": "string"
+                  },
+                  "destinationAccountName": {
+                    "type": "string"
+                  },
+                  "originAccountId": {
+                    "type": "string"
+                  },
+                  "originAccountName": {
+                    "type": "string"
+                  },
+                  "projectId": {
+                    "type": "string"
+                  },
+                  "projectName": {
+                    "type": "string"
+                  },
+                  "requestedByUserId": {
+                    "type": "string"
+                  },
+                  "actorType": {
+                    "type": "string",
+                    "enum": [
+                      "admin"
+                    ]
+                  }
+                },
+                "required": [
+                  "actorType",
+                  "deliveryMode",
+                  "originAccountId",
+                  "originAccountName",
+                  "projectId",
+                  "projectName"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
                   "addedAddresses": {
                     "nullable": true,
                     "items": {
@@ -266140,6 +266469,13 @@
                       true
                     ]
                   },
+                  "attributeMappingOnly": {
+                    "type": "boolean",
+                    "enum": [
+                      true
+                    ],
+                    "description": "Only the attribute mapping changed; the IdP and its URLs are kept."
+                  },
                   "created": {
                     "type": "boolean",
                     "enum": [
@@ -266177,6 +266513,13 @@
                     "enum": [
                       true
                     ]
+                  },
+                  "attributeMappingOnly": {
+                    "type": "boolean",
+                    "enum": [
+                      true
+                    ],
+                    "description": "Only the attribute mapping changed; the IdP and its URLs are kept."
                   },
                   "certificateFingerprints": {
                     "items": {
@@ -273568,6 +273911,7 @@
               "admin-observability-disabled",
               "admin-plan-updated",
               "admin-preview-deployment-suffix-clear",
+              "admin-project-transfer-request-canceled",
               "admin-saml-idp-material-deleted",
               "admin-saml-idp-material-set",
               "admin-saml-sp-signing-key-created",
@@ -273975,6 +274319,7 @@
               "oidc-policy-deleted",
               "oidc-policy-updated",
               "oidc-policy-used-to-obtain-app-token",
+              "organization-admin-grant",
               "organization-admin-invite-revoked",
               "organization-admin-removed",
               "organization-avatar-update",
@@ -274160,6 +274505,11 @@
               "project-speed-insights-free-data-started",
               "project-sso-protection",
               "project-static-ips-updated",
+              "project-transfer-request-accepted",
+              "project-transfer-request-canceled",
+              "project-transfer-request-created",
+              "project-transfer-request-rejected",
+              "project-transfer-request-rejected-by-destination",
               "project-trusted-ips",
               "project-trusted-sources",
               "project-unpaused",
@@ -274657,6 +275007,7 @@
               "admin-observability-disabled",
               "admin-plan-updated",
               "admin-preview-deployment-suffix-clear",
+              "admin-project-transfer-request-canceled",
               "admin-saml-idp-material-deleted",
               "admin-saml-idp-material-set",
               "admin-saml-sp-signing-key-created",
@@ -275064,6 +275415,7 @@
               "oidc-policy-deleted",
               "oidc-policy-updated",
               "oidc-policy-used-to-obtain-app-token",
+              "organization-admin-grant",
               "organization-admin-invite-revoked",
               "organization-admin-removed",
               "organization-avatar-update",
@@ -275249,6 +275601,11 @@
               "project-speed-insights-free-data-started",
               "project-sso-protection",
               "project-static-ips-updated",
+              "project-transfer-request-accepted",
+              "project-transfer-request-canceled",
+              "project-transfer-request-created",
+              "project-transfer-request-rejected",
+              "project-transfer-request-rejected-by-destination",
               "project-trusted-ips",
               "project-trusted-sources",
               "project-unpaused",
@@ -275504,6 +275861,7 @@
                 "admin-observability-disabled",
                 "admin-plan-updated",
                 "admin-preview-deployment-suffix-clear",
+                "admin-project-transfer-request-canceled",
                 "admin-saml-idp-material-deleted",
                 "admin-saml-idp-material-set",
                 "admin-saml-sp-signing-key-created",
@@ -275911,6 +276269,7 @@
                 "oidc-policy-deleted",
                 "oidc-policy-updated",
                 "oidc-policy-used-to-obtain-app-token",
+                "organization-admin-grant",
                 "organization-admin-invite-revoked",
                 "organization-admin-removed",
                 "organization-avatar-update",
@@ -276096,6 +276455,11 @@
                 "project-speed-insights-free-data-started",
                 "project-sso-protection",
                 "project-static-ips-updated",
+                "project-transfer-request-accepted",
+                "project-transfer-request-canceled",
+                "project-transfer-request-created",
+                "project-transfer-request-rejected",
+                "project-transfer-request-rejected-by-destination",
                 "project-trusted-ips",
                 "project-trusted-sources",
                 "project-unpaused",

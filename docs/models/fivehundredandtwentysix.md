@@ -8,9 +8,10 @@ The payload of the event, if requested.
 import { FiveHundredAndTwentySix } from "@vercel/sdk/models/payloadoutcome.js";
 
 let value: FiveHundredAndTwentySix = {
+  digest: "<value>",
   projectId: "<id>",
   projectName: "<value>",
-  public: true,
+  reference: "<value>",
   repositoryName: "<value>",
 };
 ```
@@ -19,7 +20,8 @@ let value: FiveHundredAndTwentySix = {
 
 | Field              | Type               | Required           | Description        |
 | ------------------ | ------------------ | ------------------ | ------------------ |
+| `digest`           | *string*           | :heavy_check_mark: | N/A                |
 | `projectId`        | *string*           | :heavy_check_mark: | N/A                |
 | `projectName`      | *string*           | :heavy_check_mark: | N/A                |
-| `public`           | *boolean*          | :heavy_check_mark: | N/A                |
+| `reference`        | *string*           | :heavy_check_mark: | N/A                |
 | `repositoryName`   | *string*           | :heavy_check_mark: | N/A                |

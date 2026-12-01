@@ -5,7 +5,7 @@ Builder selected by the resolver.
 ## Example Usage
 
 ```typescript
-import { ServicesBuilder } from "@vercel/sdk/models/canceldeploymenthasdeploymentsresponse200applicationjsonresponsebodyservicestype.js";
+import { ServicesBuilder } from "@vercel/sdk/models/canceldeploymentdestination2.js";
 
 let value: ServicesBuilder = {
   use: "<value>",

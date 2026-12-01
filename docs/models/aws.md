@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { Aws } from "@vercel/sdk/models/usereventpayloaddsyncmode.js";
+import { Aws } from "@vercel/sdk/models/usereventpayload269mode.js";
 
 let value: Aws = {
   subnetIds: [],

@@ -7,6 +7,9 @@
 
 ```typescript
 const value: models.CountPageviewsData1 = {
+  botCategory: "<value>",
+  botName: "<value>",
+  botStatus: "<value>",
   browserName: "<value>",
   country: "Armenia",
   deviceType: "<value>",

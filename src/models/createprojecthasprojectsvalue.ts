@@ -93,7 +93,7 @@ export type EnvironmentVariables = {
 };
 
 /**
- * The framework that is being used for this project. When `null` is used no framework is selected
+ * The framework for this project. If you do not send this field, Vercel detects the framework on the first deployment. If you send `null`, the project uses the \"Other\" preset and Vercel does not detect the framework.
  */
 export const CreateProjectFramework = {
   Container: "container",
@@ -172,7 +172,7 @@ export const CreateProjectFramework = {
   Mastra: "mastra",
 } as const;
 /**
- * The framework that is being used for this project. When `null` is used no framework is selected
+ * The framework for this project. If you do not send this field, Vercel detects the framework on the first deployment. If you send `null`, the project uses the \"Other\" preset and Vercel does not detect the framework.
  */
 export type CreateProjectFramework = ClosedEnum<typeof CreateProjectFramework>;
 
@@ -449,7 +449,7 @@ export type CreateProjectRequestBody = {
    */
   environmentVariables?: Array<EnvironmentVariables> | undefined;
   /**
-   * The framework that is being used for this project. When `null` is used no framework is selected
+   * The framework for this project. If you do not send this field, Vercel detects the framework on the first deployment. If you send `null`, the project uses the \"Other\" preset and Vercel does not detect the framework.
    */
   framework?: CreateProjectFramework | undefined;
   /**

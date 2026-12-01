@@ -5,7 +5,7 @@ The git provider type associated with gitUserId.
 ## Example Usage
 
 ```typescript
-import { CancelDeploymentGitProvider } from "@vercel/sdk/models/canceldeploymenthasdeploymentsresponse200applicationjsonresponsebodyservicestype.js";
+import { CancelDeploymentGitProvider } from "@vercel/sdk/models/canceldeploymentdestination2.js";
 
 let value: CancelDeploymentGitProvider = "gitlab";
 ```

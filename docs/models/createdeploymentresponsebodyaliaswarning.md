@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { CreateDeploymentResponseBodyAliasWarning } from "@vercel/sdk/models/createdeploymentresponsebodytarget.js";
+import { CreateDeploymentResponseBodyAliasWarning } from "@vercel/sdk/models/createdeploymentresponsebodyduration.js";
 
 let value: CreateDeploymentResponseBodyAliasWarning = {
   code: "<value>",

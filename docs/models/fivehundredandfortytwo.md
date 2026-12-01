@@ -8,22 +8,16 @@ The payload of the event, if requested.
 import { FiveHundredAndFortyTwo } from "@vercel/sdk/models/payloadoutcome.js";
 
 let value: FiveHundredAndFortyTwo = {
-  cadence: "weekly",
-  projectIds: [
-    "<value 1>",
-    "<value 2>",
-    "<value 3>",
-  ],
-  team: {
-    id: "<id>",
-  },
+  protectedProjectCount: 5926.85,
+  protectionEnabled: false,
+  vulnerabilities: [],
 };
 ```
 
 ## Fields
 
-| Field                                                                  | Type                                                                   | Required                                                               | Description                                                            |
-| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `cadence`                                                              | [models.Cadence](../models/cadence.md)                                 | :heavy_check_mark:                                                     | N/A                                                                    |
-| `projectIds`                                                           | *string*[]                                                             | :heavy_check_mark:                                                     | N/A                                                                    |
-| `team`                                                                 | [models.UserEventPayload542Team](../models/usereventpayload542team.md) | :heavy_check_mark:                                                     | N/A                                                                    |
+| Field                   | Type                    | Required                | Description             |
+| ----------------------- | ----------------------- | ----------------------- | ----------------------- |
+| `protectedProjectCount` | *number*                | :heavy_check_mark:      | N/A                     |
+| `protectionEnabled`     | *boolean*               | :heavy_check_mark:      | N/A                     |
+| `vulnerabilities`       | *string*[]              | :heavy_check_mark:      | N/A                     |

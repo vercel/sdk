@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { QueryType } from "@vercel/sdk/models/usereventpayload195oldenvvartype.js";
+import { QueryType } from "@vercel/sdk/models/payloadlasteditedbyprincipal.js";
 
 let value: QueryType = "user";
 ```

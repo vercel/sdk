@@ -1336,7 +1336,11 @@ export type CreateDeploymentServicesDeploymentsDaemon = {
    */
   bindings?: Array<CreateDeploymentServicesDeploymentsBindings> | undefined;
   command?: Array<string> | undefined;
-  entrypoint: string;
+  entrypoint?: string | undefined;
+  /**
+   * Prebuilt Vercel Container Registry image to run instead of building one.
+   */
+  image?: string | undefined;
   /**
    * Instance counts by region.
    */
@@ -1350,7 +1354,7 @@ export type CreateDeploymentServicesDeploymentsDaemon = {
    */
   replicas?: { [k: string]: number } | undefined;
   resources?: CreateDeploymentServicesDeploymentsResources | undefined;
-  root: string;
+  root?: string | undefined;
   terminationGracePeriodSeconds?: number | undefined;
   /**
    * Dockerfile stage from an `entrypoint` like `Dockerfile#worker`.
@@ -4022,7 +4026,8 @@ export const CreateDeploymentServicesDeploymentsDaemon$inboundSchema: z.ZodType<
       CreateDeploymentServicesDeploymentsBindings$inboundSchema
     ))),
     command: types.optional(z.array(types.string())),
-    entrypoint: types.string(),
+    entrypoint: types.optional(types.string()),
+    image: types.optional(types.string()),
     instances: types.optional(z.record(types.number())),
     livenessProbe: types.optional(z.lazy(() =>
       CreateDeploymentServicesDeploymentsLivenessProbe$inboundSchema
@@ -4031,7 +4036,7 @@ export const CreateDeploymentServicesDeploymentsDaemon$inboundSchema: z.ZodType<
     resources: types.optional(z.lazy(() =>
       CreateDeploymentServicesDeploymentsResources$inboundSchema
     )),
-    root: types.string(),
+    root: types.optional(types.string()),
     terminationGracePeriodSeconds: types.optional(types.number()),
     buildTarget: types.optional(types.string()),
     name: types.string(),

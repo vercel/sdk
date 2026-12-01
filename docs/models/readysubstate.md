@@ -5,7 +5,7 @@ Substate of deployment when readyState is 'READY' Tracks whether or not deployme
 ## Example Usage
 
 ```typescript
-import { ReadySubstate } from "@vercel/sdk/models/canceldeploymenthasdeploymentsresponse200applicationjsonresponsebodyservicestype.js";
+import { ReadySubstate } from "@vercel/sdk/models/canceldeploymentdestination2.js";
 
 let value: ReadySubstate = "PROMOTED";
 ```

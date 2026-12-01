@@ -5,21 +5,21 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { TwoHundredAndEightyNine } from "@vercel/sdk/models/usereventpayloaddsyncmode.js";
+import { TwoHundredAndEightyNine } from "@vercel/sdk/models/usereventpayload269mode.js";
 
 let value: TwoHundredAndEightyNine = {
-  next: [],
-  previous: [],
-  projectId: "<id>",
-  projectName: "<value>",
+  perimeter: {
+    id: "<id>",
+    name: "<value>",
+    version: 3866.64,
+  },
+  sourceVersion: 3463.4,
 };
 ```
 
 ## Fields
 
-| Field                                                                            | Type                                                                             | Required                                                                         | Description                                                                      |
-| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `next`                                                                           | [models.UserEventPayload289Next](../models/usereventpayload289next.md)[]         | :heavy_check_mark:                                                               | N/A                                                                              |
-| `previous`                                                                       | [models.UserEventPayload289Previous](../models/usereventpayload289previous.md)[] | :heavy_check_mark:                                                               | N/A                                                                              |
-| `projectId`                                                                      | *string*                                                                         | :heavy_check_mark:                                                               | N/A                                                                              |
-| `projectName`                                                                    | *string*                                                                         | :heavy_check_mark:                                                               | N/A                                                                              |
+| Field                                                    | Type                                                     | Required                                                 | Description                                              |
+| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
+| `perimeter`                                              | [models.PayloadPerimeter](../models/payloadperimeter.md) | :heavy_check_mark:                                       | N/A                                                      |
+| `sourceVersion`                                          | *number*                                                 | :heavy_check_mark:                                       | N/A                                                      |

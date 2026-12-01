@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { PayloadRequestKind } from "@vercel/sdk/models/usereventpayload195oldenvvartype.js";
+import { PayloadRequestKind } from "@vercel/sdk/models/payloadlasteditedbyprincipal.js";
 
 let value: PayloadRequestKind = "list_keys";
 ```

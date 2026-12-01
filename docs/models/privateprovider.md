@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { PrivateProvider } from "@vercel/sdk/models/usereventpayload27provider.js";
+import { PrivateProvider } from "@vercel/sdk/models/thirty.js";
 
 let value: PrivateProvider = {
   slug: "<value>",

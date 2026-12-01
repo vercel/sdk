@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { Committer } from "@vercel/sdk/models/usereventjobpayload1405provider.js";
+import { Committer } from "@vercel/sdk/models/usereventjobpayload1406headinfo.js";
 
 let value: Committer = {
   date: "2024-01-07",

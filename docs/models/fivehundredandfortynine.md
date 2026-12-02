@@ -5,21 +5,17 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndFortyNine } from "@vercel/sdk/models/payloadoutcome.js";
+import { FiveHundredAndFortyNine } from "@vercel/sdk/models/payloaddecision.js";
 
 let value: FiveHundredAndFortyNine = {
-  next: {
-    access: "none",
-  },
-  previous: {
-    access: "unlimited",
-  },
+  id: "<id>",
+  url: "https://parallel-validity.net/",
 };
 ```
 
 ## Fields
 
-| Field                                | Type                                 | Required                             | Description                          |
-| ------------------------------------ | ------------------------------------ | ------------------------------------ | ------------------------------------ |
-| `next`                               | *models.UserEventPayload549Next*     | :heavy_check_mark:                   | N/A                                  |
-| `previous`                           | *models.UserEventPayload549Previous* | :heavy_check_mark:                   | N/A                                  |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `id`               | *string*           | :heavy_check_mark: | N/A                |
+| `url`              | *string*           | :heavy_check_mark: | N/A                |

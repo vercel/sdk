@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { UserEventPayload244Project } from "@vercel/sdk/models/usereventpayload195oldenvvartype.js";
+import { UserEventPayload244Project } from "@vercel/sdk/models/usereventlasteditedbyprincipal1.js";
 
 let value: UserEventPayload244Project = {
   id: "<id>",

@@ -5,18 +5,22 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndNinetyTwo } from "@vercel/sdk/models/fourhundredandfortyfive.js";
+import { FourHundredAndNinetyTwo } from "@vercel/sdk/models/fourhundredandfifty.js";
 
 let value: FourHundredAndNinetyTwo = {
-  projectId: "<id>",
-  projectName: "<value>",
+  exportId: "<id>",
+  format: "<value>",
+  from: 4832.16,
+  to: 9229.55,
 };
 ```
 
 ## Fields
 
-| Field                                      | Type                                       | Required                                   | Description                                |
-| ------------------------------------------ | ------------------------------------------ | ------------------------------------------ | ------------------------------------------ |
-| `projectId`                                | *string*                                   | :heavy_check_mark:                         | N/A                                        |
-| `projectName`                              | *string*                                   | :heavy_check_mark:                         | N/A                                        |
-| `sampling`                                 | [models.Sampling](../models/sampling.md)[] | :heavy_minus_sign:                         | N/A                                        |
+| Field                                  | Type                                   | Required                               | Description                            |
+| -------------------------------------- | -------------------------------------- | -------------------------------------- | -------------------------------------- |
+| `exportId`                             | *string*                               | :heavy_check_mark:                     | N/A                                    |
+| `filters`                              | [models.Filters](../models/filters.md) | :heavy_minus_sign:                     | N/A                                    |
+| `format`                               | *string*                               | :heavy_check_mark:                     | N/A                                    |
+| `from`                                 | *number*                               | :heavy_check_mark:                     | N/A                                    |
+| `to`                                   | *number*                               | :heavy_check_mark:                     | N/A                                    |

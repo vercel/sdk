@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { PreviousRule } from "@vercel/sdk/models/usereventjobpayload1405provider.js";
+import { PreviousRule } from "@vercel/sdk/models/usereventjobpayload140project.js";
 
 let value: PreviousRule = {
   email: "Meggie.Schoen4@gmail.com",

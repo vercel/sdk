@@ -7,6 +7,9 @@ import { CountPageviewsResponseBody } from "@vercel/sdk/models/countpageviewsop.
 
 let value: CountPageviewsResponseBody = {
   data: {
+    botCategory: "<value>",
+    botName: "<value>",
+    botStatus: "<value>",
     browserName: "<value>",
     country: "France",
     deviceType: "<value>",

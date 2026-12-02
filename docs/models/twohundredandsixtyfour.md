@@ -5,25 +5,27 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { TwoHundredAndSixtyFour } from "@vercel/sdk/models/usereventpayloaddsyncmode.js";
+import { TwoHundredAndSixtyFour } from "@vercel/sdk/models/usereventlasteditedbyprincipal1.js";
 
 let value: TwoHundredAndSixtyFour = {
-  connectionType: "<value>",
-  enforced: true,
+  next: {
+    dsyncMode: "organization",
+  },
   organizationId: "<id>",
-  organizationSlug: "<value>",
-  sourceTeamId: "<id>",
-  sourceTeamName: "<value>",
+  previous: {
+    dsyncMode: "team",
+  },
+  teamId: "<id>",
+  teamName: "<value>",
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `connectionType`   | *string*           | :heavy_check_mark: | N/A                |
-| `enforced`         | *boolean*          | :heavy_check_mark: | N/A                |
-| `organizationId`   | *string*           | :heavy_check_mark: | N/A                |
-| `organizationSlug` | *string*           | :heavy_check_mark: | N/A                |
-| `sourceTeamId`     | *string*           | :heavy_check_mark: | N/A                |
-| `sourceTeamName`   | *string*           | :heavy_check_mark: | N/A                |
+| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `next`                                                                         | [models.UserEventPayload264Next](../models/usereventpayload264next.md)         | :heavy_check_mark:                                                             | N/A                                                                            |
+| `organizationId`                                                               | *string*                                                                       | :heavy_check_mark:                                                             | N/A                                                                            |
+| `previous`                                                                     | [models.UserEventPayload264Previous](../models/usereventpayload264previous.md) | :heavy_check_mark:                                                             | N/A                                                                            |
+| `teamId`                                                                       | *string*                                                                       | :heavy_check_mark:                                                             | N/A                                                                            |
+| `teamName`                                                                     | *string*                                                                       | :heavy_check_mark:                                                             | N/A                                                                            |

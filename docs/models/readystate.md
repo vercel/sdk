@@ -1,11 +1,11 @@
 # ReadyState
 
-The state of the deployment depending on the process of deploying, or if it is ready or in an error state
+The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
 
 ## Example Usage
 
 ```typescript
-import { ReadyState } from "@vercel/sdk/models/canceldeploymenthasdeploymentsresponse200applicationjsonresponsebodyservicestype.js";
+import { ReadyState } from "@vercel/sdk/models/canceldeploymentdestination2.js";
 
 let value: ReadyState = "READY";
 ```

@@ -62,11 +62,11 @@ export type GetDeploymentsRequest = {
    */
   rollbackCandidate?: boolean | undefined;
   /**
-   * Filter deployments based on the branch name
+   * Filter deployments by branch name. This filter matches `gitSource.ref`, `meta.githubCommitRef`, `meta.gitlabCommitRef`, `meta.bitbucketCommitRef`, `meta.cursorOriginCommitRef`, or `meta.gitCommitRef`.
    */
   branch?: string | undefined;
   /**
-   * Filter deployments based on the SHA
+   * Filter deployments by commit SHA. This filter matches `gitSource.sha`, `meta.githubCommitSha`, `meta.gitlabCommitSha`, `meta.bitbucketCommitSha`, `meta.cursorOriginCommitSha`, or `meta.gitCommitSha`.
    */
   sha?: string | undefined;
   /**
@@ -553,6 +553,9 @@ export type GetDeploymentsProjectSettings = {
   webAnalytics?: GetDeploymentsWebAnalytics | undefined;
 };
 
+/**
+ * The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
+ */
 export const GetDeploymentsReadyState = {
   Blocked: "BLOCKED",
   Building: "BUILDING",
@@ -563,12 +566,15 @@ export const GetDeploymentsReadyState = {
   Queued: "QUEUED",
   Ready: "READY",
 } as const;
+/**
+ * The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
+ */
 export type GetDeploymentsReadyState = ClosedEnum<
   typeof GetDeploymentsReadyState
 >;
 
 /**
- * Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of gradually transitioning production traffic - PROMOTED: has seen production traffic
+ * The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production.
  */
 export const GetDeploymentsReadySubstate = {
   Promoted: "PROMOTED",
@@ -576,7 +582,7 @@ export const GetDeploymentsReadySubstate = {
   Staged: "STAGED",
 } as const;
 /**
- * Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of gradually transitioning production traffic - PROMOTED: has seen production traffic
+ * The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production.
  */
 export type GetDeploymentsReadySubstate = ClosedEnum<
   typeof GetDeploymentsReadySubstate
@@ -810,9 +816,12 @@ export type Deployments = {
    * Timestamp of when the deployment got ready.
    */
   ready?: number | undefined;
+  /**
+   * The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
+   */
   readyState: GetDeploymentsReadyState;
   /**
-   * Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of gradually transitioning production traffic - PROMOTED: has seen production traffic
+   * The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production.
    */
   readySubstate?: GetDeploymentsReadySubstate | undefined;
   /**
@@ -840,7 +849,7 @@ export type Deployments = {
    */
   type: GetDeploymentsType;
   /**
-   * The unique identifier of the deployment.
+   * The deployment ID. `GET /v13/deployments/{idOrUrl}` and `POST /v13/deployments` return this value in the `id` field. Send this value where other deployment endpoints ask for a deployment ID.
    */
   uid: string;
   /**

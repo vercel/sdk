@@ -3,15 +3,15 @@
 ## Example Usage
 
 ```typescript
-import { UserEventPayload330Previous } from "@vercel/sdk/models/threehundredandtwentyfive.js";
+import { UserEventPayload330Previous } from "@vercel/sdk/models/twohundredandseventy.js";
 
 let value: UserEventPayload330Previous = {
-  functionDefaultMemoryType: "<value>",
+  functionDefaultTimeout: 6346.69,
 };
 ```
 
 ## Fields
 
-| Field                       | Type                        | Required                    | Description                 |
-| --------------------------- | --------------------------- | --------------------------- | --------------------------- |
-| `functionDefaultMemoryType` | *string*                    | :heavy_check_mark:          | N/A                         |
+| Field                    | Type                     | Required                 | Description              |
+| ------------------------ | ------------------------ | ------------------------ | ------------------------ |
+| `functionDefaultTimeout` | *number*                 | :heavy_check_mark:       | N/A                      |

@@ -5,7 +5,7 @@ Represents configuration for remote caching
 ## Example Usage
 
 ```typescript
-import { PayloadRemoteCaching } from "@vercel/sdk/models/fourhundredandfortyfive.js";
+import { PayloadRemoteCaching } from "@vercel/sdk/models/fourhundredandfifty.js";
 
 let value: PayloadRemoteCaching = {};
 ```

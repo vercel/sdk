@@ -16,6 +16,10 @@ export type Organization = {
    */
   name?: string | undefined;
   organizationId: string;
+  /**
+   * Whether the user must sign in again, for example with SSO, to access the organization. Present when listing organizations.
+   */
+  requiresAuthentication?: boolean | undefined;
   slug: string;
   teamCount: number;
   teamId: string;
@@ -37,6 +41,7 @@ export const Organization$inboundSchema: z.ZodType<
     createdAt: types.string(),
     name: types.optional(types.string()),
     organizationId: types.string(),
+    requiresAuthentication: types.optional(types.boolean()),
     slug: types.string(),
     teamCount: types.number(),
     teamId: types.string(),

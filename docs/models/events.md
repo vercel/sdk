@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { Events } from "@vercel/sdk/models/payloadoutcome.js";
+import { Events } from "@vercel/sdk/models/payloaddecision.js";
 
 let value: Events = {
   cacheCreationInputTokens: 8264.37,

@@ -13,6 +13,7 @@ import { SDKValidationError } from "./sdkvalidationerror.js";
 
 export type GetDrainRequest = {
   id: string;
+  includeMetadata?: boolean | undefined;
   /**
    * Include `deliveryStats` with the delivery health of the drain over the last 24 hours. Ignored for teams without drain delivery metrics.
    */
@@ -386,12 +387,17 @@ export type GetDrainResponseBody = {
    * Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
    */
   deliveryStats?: DeliveryStats | undefined;
+  /**
+   * Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way.
+   */
+  enableAutoPause?: boolean | undefined;
   filterV2?: FilterV2 | undefined;
 };
 
 /** @internal */
 export type GetDrainRequest$Outbound = {
   id: string;
+  includeMetadata: boolean;
   includeDeliveryStats: boolean;
   teamId?: string | undefined;
   slug?: string | undefined;
@@ -405,6 +411,7 @@ export const GetDrainRequest$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     id: z.string(),
+    includeMetadata: z.boolean().default(false),
     includeDeliveryStats: z.boolean().default(false),
     teamId: z.string().optional(),
     slug: z.string().optional(),
@@ -1256,6 +1263,7 @@ export const GetDrainResponseBody$inboundSchema: z.ZodType<
     teamId: z.nullable(types.string()).optional(),
     updatedAt: types.number(),
     deliveryStats: types.optional(z.lazy(() => DeliveryStats$inboundSchema)),
+    enableAutoPause: types.optional(types.boolean()),
     filterV2: types.optional(z.lazy(() => FilterV2$inboundSchema)),
   })
 );

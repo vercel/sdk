@@ -818,7 +818,7 @@ export type GetDeploymentResponseBodyProject = {
 };
 
 /**
- * The state of the deployment depending on the process of deploying, or if it is ready or in an error state
+ * The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
  */
 export const GetDeploymentResponseBodyReadyState = {
   Blocked: "BLOCKED",
@@ -830,14 +830,14 @@ export const GetDeploymentResponseBodyReadyState = {
   Ready: "READY",
 } as const;
 /**
- * The state of the deployment depending on the process of deploying, or if it is ready or in an error state
+ * The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
  */
 export type GetDeploymentResponseBodyReadyState = ClosedEnum<
   typeof GetDeploymentResponseBodyReadyState
 >;
 
 /**
- * Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic
+ * The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production.
  */
 export const ResponseBodyReadySubstate = {
   Promoted: "PROMOTED",
@@ -845,7 +845,7 @@ export const ResponseBodyReadySubstate = {
   Staged: "STAGED",
 } as const;
 /**
- * Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic
+ * The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production.
  */
 export type ResponseBodyReadySubstate = ClosedEnum<
   typeof ResponseBodyReadySubstate
@@ -1042,12 +1042,12 @@ export type GetDeploymentResponseBody3 = {
   public: boolean;
   ready?: number | undefined;
   /**
-   * The state of the deployment depending on the process of deploying, or if it is ready or in an error state
+   * The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
    */
   readyState: GetDeploymentResponseBodyReadyState;
   readyStateReason?: string | undefined;
   /**
-   * Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic
+   * The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production.
    */
   readySubstate?: ResponseBodyReadySubstate | undefined;
   /**

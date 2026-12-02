@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { CreateDeploymentServicesDeploymentsResponseMode } from "@vercel/sdk/models/createdeploymentresponsebodytarget.js";
+import { CreateDeploymentServicesDeploymentsResponseMode } from "@vercel/sdk/models/createdeploymentresponsebodyduration.js";
 
 let value: CreateDeploymentServicesDeploymentsResponseMode = "strict";
 ```

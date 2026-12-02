@@ -82,7 +82,7 @@ export type ApproveRollingReleaseStageAdvancementType = ClosedEnum<
 >;
 
 /**
- * The state of the deployment depending on the process of deploying, or if it is ready or in an error state
+ * The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
  */
 export const ApproveRollingReleaseStageReadyState = {
   Blocked: "BLOCKED",
@@ -94,7 +94,7 @@ export const ApproveRollingReleaseStageReadyState = {
   Ready: "READY",
 } as const;
 /**
- * The state of the deployment depending on the process of deploying, or if it is ready or in an error state
+ * The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
  */
 export type ApproveRollingReleaseStageReadyState = ClosedEnum<
   typeof ApproveRollingReleaseStageReadyState
@@ -153,7 +153,7 @@ export type ApproveRollingReleaseStageCanaryDeployment = {
    */
   name: string;
   /**
-   * The state of the deployment depending on the process of deploying, or if it is ready or in an error state
+   * The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
    */
   readyState: ApproveRollingReleaseStageReadyState;
   readyStateAt?: number | undefined;
@@ -172,7 +172,7 @@ export type ApproveRollingReleaseStageCanaryDeployment = {
 };
 
 /**
- * The state of the deployment depending on the process of deploying, or if it is ready or in an error state
+ * The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
  */
 export const ApproveRollingReleaseStageRollingReleaseReadyState = {
   Blocked: "BLOCKED",
@@ -184,7 +184,7 @@ export const ApproveRollingReleaseStageRollingReleaseReadyState = {
   Ready: "READY",
 } as const;
 /**
- * The state of the deployment depending on the process of deploying, or if it is ready or in an error state
+ * The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
  */
 export type ApproveRollingReleaseStageRollingReleaseReadyState = ClosedEnum<
   typeof ApproveRollingReleaseStageRollingReleaseReadyState
@@ -243,7 +243,7 @@ export type ApproveRollingReleaseStageCurrentDeployment = {
    */
   name: string;
   /**
-   * The state of the deployment depending on the process of deploying, or if it is ready or in an error state
+   * The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
    */
   readyState: ApproveRollingReleaseStageRollingReleaseReadyState;
   readyStateAt?: number | undefined;

@@ -1,6 +1,6 @@
 # GetDeploymentResponseBodyDeploymentsReadyState
 
-The state of the deployment depending on the process of deploying, or if it is ready or in an error state
+The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
 
 ## Example Usage
 

@@ -734,6 +734,10 @@ export type GetMicrofrontendsInGroupPermissions = {
   /**
    * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
    */
+  ciRepository?: Array<ACLAction> | undefined;
+  /**
+   * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+   */
   codeChecks?: Array<ACLAction> | undefined;
   /**
    * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -4024,6 +4028,7 @@ export const GetMicrofrontendsInGroupPermissions$inboundSchema: z.ZodType<
     cacheArtifactUsageEvent: types.optional(z.array(ACLAction$inboundSchema)),
     ciInvocations: types.optional(z.array(ACLAction$inboundSchema)),
     ciLogs: types.optional(z.array(ACLAction$inboundSchema)),
+    ciRepository: types.optional(z.array(ACLAction$inboundSchema)),
     codeChecks: types.optional(z.array(ACLAction$inboundSchema)),
     codeOwners: types.optional(z.array(ACLAction$inboundSchema)),
     concurrentBuilds: types.optional(z.array(ACLAction$inboundSchema)),

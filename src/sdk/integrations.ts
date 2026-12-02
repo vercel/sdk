@@ -11,6 +11,7 @@ import { integrationsGetConfiguration } from "../funcs/integrationsGetConfigurat
 import { integrationsGetConfigurationProducts } from "../funcs/integrationsGetConfigurationProducts.js";
 import { integrationsGetConfigurations } from "../funcs/integrationsGetConfigurations.js";
 import { integrationsGitNamespaces } from "../funcs/integrationsGitNamespaces.js";
+import { integrationsResolveConfiguration } from "../funcs/integrationsResolveConfiguration.js";
 import { integrationsSearchRepo } from "../funcs/integrationsSearchRepo.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import { ConnectIntegrationResourceToProjectRequest } from "../models/connectintegrationresourcetoprojectop.js";
@@ -35,6 +36,10 @@ import {
   GitNamespacesResponseBody,
 } from "../models/gitnamespacesop.js";
 import { GetConfigurationProductsRequest } from "../models/properties7.js";
+import {
+  ResolveConfigurationRequestBody,
+  ResolveConfigurationResponseBody,
+} from "../models/resolveconfigurationop.js";
 import {
   SearchRepoRequest,
   SearchRepoResponseBody,
@@ -139,6 +144,23 @@ export class Integrations extends ClientSDK {
     options?: RequestOptions,
   ): Promise<GetConfigurationsResponseBody> {
     return unwrapAsync(integrationsGetConfigurations(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Resolve the installation of an access token
+   *
+   * @remarks
+   * Returns the ID of the installation that the authenticating access token belongs to, for an integration that stored a token without its installation ID. Renewing short-lived access tokens requires that ID. Authenticated by the access token plus the integration's client ID and secret, so a leaked access token on its own cannot be mapped to its installation. The installation is read from the token, never from the request.
+   */
+  async resolveConfiguration(
+    request?: ResolveConfigurationRequestBody | undefined,
+    options?: RequestOptions,
+  ): Promise<ResolveConfigurationResponseBody> {
+    return unwrapAsync(integrationsResolveConfiguration(
       this,
       request,
       options,

@@ -106,6 +106,7 @@ async function $do(
 
   const query = encodeFormQuery({
     "includeDeliveryStats": payload.includeDeliveryStats,
+    "includeMetadata": payload.includeMetadata,
     "slug": payload.slug,
     "teamId": payload.teamId,
   });

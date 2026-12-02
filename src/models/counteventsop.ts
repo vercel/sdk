@@ -86,6 +86,9 @@ export type CountEventsData2 = {
 };
 
 export type CountEventsData1 = {
+  botCategory: string;
+  botName: string;
+  botStatus: string;
   browserName: string;
   country: string;
   deviceType: string;
@@ -225,6 +228,9 @@ export const CountEventsData1$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   collectExtraKeys$(
     z.object({
+      botCategory: types.string(),
+      botName: types.string(),
+      botStatus: types.string(),
       browserName: types.string(),
       country: types.string(),
       deviceType: types.string(),

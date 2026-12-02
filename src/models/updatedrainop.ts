@@ -261,6 +261,10 @@ export type UpdateDrainRequestBody = {
     | UpdateDrain13
     | UpdateDrainSource2
     | undefined;
+  /**
+   * Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Defaults to `true`. Failure emails are sent either way.
+   */
+  enableAutoPause?: boolean | undefined;
 };
 
 export type UpdateDrainRequest = {
@@ -717,6 +721,10 @@ export type UpdateDrainResponseBody2 = {
    * Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
    */
   deliveryStats?: UpdateDrainResponseBodyDrainsDeliveryStats | undefined;
+  /**
+   * Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way.
+   */
+  enableAutoPause?: boolean | undefined;
   filterV2?: UpdateDrainResponseBodyDrainsFilterV2 | undefined;
   integrationConfigurationUri?: string | undefined;
   integrationIcon?: string | undefined;
@@ -1113,6 +1121,10 @@ export type UpdateDrainResponseBody1 = {
    * Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
    */
   deliveryStats?: UpdateDrainResponseBodyDeliveryStats | undefined;
+  /**
+   * Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way.
+   */
+  enableAutoPause?: boolean | undefined;
   filterV2?: UpdateDrainResponseBodyFilterV2 | undefined;
 };
 
@@ -1820,6 +1832,7 @@ export type UpdateDrainRequestBody$Outbound = {
     | UpdateDrain13$Outbound
     | UpdateDrainSource2$Outbound
     | undefined;
+  enableAutoPause?: boolean | undefined;
 };
 
 /** @internal */
@@ -1858,6 +1871,7 @@ export const UpdateDrainRequestBody$outboundSchema: z.ZodType<
       ]),
       z.lazy(() => UpdateDrainSource2$outboundSchema),
     ]).optional(),
+    enableAutoPause: z.boolean().optional(),
   })
 );
 
@@ -2948,6 +2962,7 @@ export const UpdateDrainResponseBody2$inboundSchema: z.ZodType<
     deliveryStats: types.optional(
       z.lazy(() => UpdateDrainResponseBodyDrainsDeliveryStats$inboundSchema),
     ),
+    enableAutoPause: types.optional(types.boolean()),
     filterV2: types.optional(
       z.lazy(() => UpdateDrainResponseBodyDrainsFilterV2$inboundSchema),
     ),
@@ -3876,6 +3891,7 @@ export const UpdateDrainResponseBody1$inboundSchema: z.ZodType<
     deliveryStats: types.optional(
       z.lazy(() => UpdateDrainResponseBodyDeliveryStats$inboundSchema),
     ),
+    enableAutoPause: types.optional(types.boolean()),
     filterV2: types.optional(
       z.lazy(() => UpdateDrainResponseBodyFilterV2$inboundSchema),
     ),

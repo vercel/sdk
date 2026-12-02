@@ -553,7 +553,7 @@ export type CreateDeploymentResponseBodyProjectSettings = {
 };
 
 /**
- * The state of the deployment depending on the process of deploying, or if it is ready or in an error state
+ * The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
  */
 export const CreateDeploymentResponseBodyDeploymentsReadyState = {
   Blocked: "BLOCKED",
@@ -565,14 +565,14 @@ export const CreateDeploymentResponseBodyDeploymentsReadyState = {
   Ready: "READY",
 } as const;
 /**
- * The state of the deployment depending on the process of deploying, or if it is ready or in an error state
+ * The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
  */
 export type CreateDeploymentResponseBodyDeploymentsReadyState = ClosedEnum<
   typeof CreateDeploymentResponseBodyDeploymentsReadyState
 >;
 
 /**
- * Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic
+ * The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production.
  */
 export const CreateDeploymentResponseBodyReadySubstate = {
   Promoted: "PROMOTED",
@@ -580,7 +580,7 @@ export const CreateDeploymentResponseBodyReadySubstate = {
   Staged: "STAGED",
 } as const;
 /**
- * Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic
+ * The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production.
  */
 export type CreateDeploymentResponseBodyReadySubstate = ClosedEnum<
   typeof CreateDeploymentResponseBodyReadySubstate
@@ -1336,7 +1336,11 @@ export type CreateDeploymentServicesDeploymentsDaemon = {
    */
   bindings?: Array<CreateDeploymentServicesDeploymentsBindings> | undefined;
   command?: Array<string> | undefined;
-  entrypoint: string;
+  entrypoint?: string | undefined;
+  /**
+   * Prebuilt Vercel Container Registry image to run instead of building one.
+   */
+  image?: string | undefined;
   /**
    * Instance counts by region.
    */
@@ -1350,7 +1354,7 @@ export type CreateDeploymentServicesDeploymentsDaemon = {
    */
   replicas?: { [k: string]: number } | undefined;
   resources?: CreateDeploymentServicesDeploymentsResources | undefined;
-  root: string;
+  root?: string | undefined;
   terminationGracePeriodSeconds?: number | undefined;
   /**
    * Dockerfile stage from an `entrypoint` like `Dockerfile#worker`.
@@ -4022,7 +4026,8 @@ export const CreateDeploymentServicesDeploymentsDaemon$inboundSchema: z.ZodType<
       CreateDeploymentServicesDeploymentsBindings$inboundSchema
     ))),
     command: types.optional(z.array(types.string())),
-    entrypoint: types.string(),
+    entrypoint: types.optional(types.string()),
+    image: types.optional(types.string()),
     instances: types.optional(z.record(types.number())),
     livenessProbe: types.optional(z.lazy(() =>
       CreateDeploymentServicesDeploymentsLivenessProbe$inboundSchema
@@ -4031,7 +4036,7 @@ export const CreateDeploymentServicesDeploymentsDaemon$inboundSchema: z.ZodType<
     resources: types.optional(z.lazy(() =>
       CreateDeploymentServicesDeploymentsResources$inboundSchema
     )),
-    root: types.string(),
+    root: types.optional(types.string()),
     terminationGracePeriodSeconds: types.optional(types.number()),
     buildTarget: types.optional(types.string()),
     name: types.string(),

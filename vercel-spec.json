@@ -6153,7 +6153,7 @@
     },
     "/v1/billing/charges": {
       "get": {
-        "description": "Returns the billing charge data in FOCUS v1.3 JSONL format for a specified Vercel team, within a date range specified by `from` and `to` query parameters. Supports 1-day granularity with a maximum date range of 1 year. The response is streamed as newline-delimited JSON (JSONL) and can be optionally compressed with gzip if the `Accept-Encoding: gzip` header is provided. `SkuId` is the stable product ID. For unmapped items, it is derived from the item identifier. `SubAccountId` and `SubAccountName` are the team. With `orgId` instead of a team, returns a row per team and product in an organization with Enterprise teams, plus Organization (unallocated) rows for spend no single team used; this requires the OrgAdmin or OrgViewer role. A team in such an organization, including the one that holds its subscription, gets only its own rows. Those rows are not split by region or project, and `x_CostAttribution` marks how cost was split between teams. This is only available for Owner, Member, Developer, Security, Billing, and Enterprise Viewer roles for the supplied team.",
+        "description": "Returns the billing charge data in FOCUS v1.3 JSONL format for a specified Vercel team, within a date range specified by `from` and `to` query parameters. Supports 1-day granularity with a maximum date range of 1 year. Each charge covers one day starting at midnight in America/Los_Angeles, so `ChargePeriodStart` is 08:00 UTC in winter and 07:00 UTC in summer. The response is streamed as newline-delimited JSON (JSONL) and can be optionally compressed with gzip if the `Accept-Encoding: gzip` header is provided. `SkuId` is the stable product ID. For unmapped items, it is derived from the item identifier. Days with no cost and no usage for a product are omitted. `ServiceCategory` is the closest FOCUS service category, and `x_ServiceCategory` is the Vercel product category. `BillingAccountId` and `BillingAccountName` are the account that is invoiced: the organization for a team in an organization with Enterprise teams, otherwise the team. `SubAccountId` and `SubAccountName` are the team. With `orgId` instead of a team, returns a row per team and product in an organization with Enterprise teams, plus Organization (unallocated) rows for spend no single team used; this requires the OrgAdmin or OrgViewer role. A team in such an organization, including the one that holds its subscription, gets only its own rows. Those rows are not split by region or project, and `x_CostAttribution` marks how cost was split between teams. This is only available for Owner, Member, Developer, Security, Billing, and Enterprise Viewer roles for the supplied team. Requests are rate limited per team; the `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset` response headers report the current limit. Returns a 503 with a `Retry-After` header, in seconds, when billing data is temporarily unavailable. The error code is `billing_data_rate_limited` when the billing provider is rate limiting requests and `billing_data_unavailable` when it is unreachable or failing. Retry after the given delay.",
         "operationId": "listBillingCharges",
         "security": [
           {
@@ -6166,21 +6166,43 @@
         ],
         "responses": {
           "200": {
-            "description": "",
+            "description": "One FOCUS charge per line, as JSONL.",
             "content": {
               "application/jsonl": {
                 "schema": {
                   "properties": {
                     "BilledCost": {
                       "type": "number",
-                      "description": "Charge amount serving as the basis for invoicing"
+                      "description": "Charge amount serving as the basis for invoicing: the part of the charge not covered by commitment credits",
+                      "example": 2.5
+                    },
+                    "BillingAccountId": {
+                      "type": "string",
+                      "description": "The account that is invoiced: the organization ID for a team in an organization with Enterprise teams, otherwise the team ID.",
+                      "example": "team_nLlpyC6REAqxydlFKbrMDlud"
+                    },
+                    "BillingAccountName": {
+                      "type": "string",
+                      "description": "Name of the invoiced organization or team",
+                      "example": "Acme"
                     },
                     "BillingCurrency": {
                       "type": "string",
                       "enum": [
                         "USD"
                       ],
-                      "description": "Currency used for billing (ISO 4217)"
+                      "description": "Currency used for billing (ISO 4217)",
+                      "example": "USD"
+                    },
+                    "BillingPeriodEnd": {
+                      "type": "string",
+                      "description": "Exclusive end of the invoice period the charge falls in (ISO 8601 UTC)",
+                      "example": "2025-02-01T08:00:00.000Z"
+                    },
+                    "BillingPeriodStart": {
+                      "type": "string",
+                      "description": "Inclusive start of the invoice period the charge falls in (ISO 8601 UTC). Monthly periods stepped from the billed team's current billing period, or calendar months in America/Los_Angeles when it has none.",
+                      "example": "2025-01-01T08:00:00.000Z"
                     },
                     "ChargeCategory": {
                       "type": "string",
@@ -6191,29 +6213,76 @@
                         "Tax",
                         "Usage"
                       ],
-                      "description": "Classification of the charge. `Usage` for measured consumption; `Purchase` for flat-fee or licensed charges without a consumption unit."
+                      "description": "Classification of the charge. `Usage` for measured consumption; `Purchase` for flat-fee or licensed charges without a consumption unit.",
+                      "example": "Usage"
+                    },
+                    "ChargeClass": {
+                      "nullable": true,
+                      "type": "string",
+                      "enum": [
+                        "Correction",
+                        null
+                      ],
+                      "description": "`Correction` marks a row that corrects a previously invoiced billing period. No row does, so this is always null.",
+                      "example": null
+                    },
+                    "ChargeDescription": {
+                      "type": "string",
+                      "description": "Short description of the charge. The service name.",
+                      "example": "Edge Requests"
                     },
                     "ChargePeriodEnd": {
                       "type": "string",
-                      "description": "Exclusive end of the charge period (ISO 8601 UTC) - Required in v1.3"
+                      "description": "Exclusive end of the charge period (ISO 8601 UTC) - Required in v1.3",
+                      "example": "2025-01-02T08:00:00.000Z"
                     },
                     "ChargePeriodStart": {
                       "type": "string",
-                      "description": "Inclusive start of the charge period (ISO 8601 UTC)"
+                      "description": "Inclusive start of the charge period (ISO 8601 UTC). Each period is one day starting at midnight in America/Los_Angeles, so 08:00 UTC in winter and 07:00 UTC in summer.",
+                      "example": "2025-01-01T08:00:00.000Z"
                     },
                     "ConsumedQuantity": {
                       "nullable": true,
                       "type": "number",
-                      "description": "Volume of resource consumed. Null when ChargeCategory is not `Usage`; always paired with a non-null ConsumedUnit."
+                      "description": "Volume of resource consumed. Null when ChargeCategory is not `Usage`; always paired with a non-null ConsumedUnit.",
+                      "example": 6250000
                     },
                     "ConsumedUnit": {
                       "nullable": true,
                       "type": "string",
-                      "description": "Unit of measurement for consumed quantity. Null when the charge is not measured in units."
+                      "description": "Unit of measurement for consumed quantity. Null when the charge is not measured in units.",
+                      "example": "Requests"
+                    },
+                    "ContractedCost": {
+                      "type": "number",
+                      "description": "Cost of the charge at the contracted price, before commitment credits are applied. Equal to `EffectiveCost`.",
+                      "example": 12.5
                     },
                     "EffectiveCost": {
                       "type": "number",
-                      "description": "Amortized cost representation including discounts, pre-commitment credit purchase amount, etc."
+                      "description": "Cost of the charge including the portion covered by commitment credits",
+                      "example": 12.5
+                    },
+                    "HostProviderName": {
+                      "type": "string",
+                      "enum": [
+                        "Vercel"
+                      ],
+                      "description": "Always `Vercel`",
+                      "example": "Vercel"
+                    },
+                    "InvoiceIssuerName": {
+                      "type": "string",
+                      "enum": [
+                        "Vercel"
+                      ],
+                      "description": "Always `Vercel`",
+                      "example": "Vercel"
+                    },
+                    "ListCost": {
+                      "type": "number",
+                      "description": "Cost of the charge before commitment credits are applied. Equal to `EffectiveCost`, since no separate list price is published per charge.",
+                      "example": 12.5
                     },
                     "PricingCategory": {
                       "type": "string",
@@ -6223,27 +6292,54 @@
                         "Other",
                         "Standard"
                       ],
-                      "description": "Pricing model used for the charge."
+                      "description": "`Committed` when commitment credits cover the charge, `Other` when part or all of it is billed instead, such as overage beyond the commitment, and `Standard` for teams without a commitment.",
+                      "example": "Other"
                     },
                     "PricingCurrency": {
                       "type": "string",
                       "enum": [
                         "USD"
-                      ]
+                      ],
+                      "description": "Pricing currency (ISO 4217). Always `USD`, including when `PricingUnit` is `MIUs`.",
+                      "example": "USD"
                     },
                     "PricingQuantity": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Gross cost of the charge before commitment credits are applied, in `PricingUnit`",
+                      "example": 12.5
                     },
                     "PricingUnit": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "Unit of `PricingQuantity`: `USD`, or `MIUs` for Enterprise contracts priced in Managed Infrastructure Units",
+                      "example": "USD"
+                    },
+                    "ProviderName": {
+                      "type": "string",
+                      "enum": [
+                        "Vercel"
+                      ],
+                      "description": "Always `Vercel`. Deprecated in FOCUS v1.3 but still required.",
+                      "example": "Vercel"
+                    },
+                    "PublisherName": {
+                      "type": "string",
+                      "enum": [
+                        "Vercel"
+                      ],
+                      "description": "Always `Vercel`. Deprecated in FOCUS v1.3 but still required.",
+                      "example": "Vercel"
                     },
                     "RegionId": {
+                      "nullable": true,
                       "type": "string",
-                      "description": "Provider-assigned region identifier"
+                      "description": "Provider-assigned region identifier. Null when the charge is not split by region.",
+                      "example": "iad1"
                     },
                     "RegionName": {
+                      "nullable": true,
                       "type": "string",
-                      "description": "Display name for the region"
+                      "description": "Display name for the region. Null when `RegionId` is null or has no name.",
+                      "example": "Washington, D.C., USA"
                     },
                     "ServiceCategory": {
                       "type": "string",
@@ -6268,33 +6364,40 @@
                         "Storage",
                         "Web"
                       ],
-                      "description": "High-level category of the service"
+                      "description": "FOCUS category of the service. `Other` for services without a closer FOCUS category. The Vercel category is in `x_ServiceCategory`.",
+                      "example": "Networking"
                     },
                     "ServiceName": {
                       "type": "string",
-                      "description": "Display name for the service/product"
+                      "description": "Display name for the service/product",
+                      "example": "Edge Requests"
                     },
                     "ServiceProviderName": {
                       "type": "string",
-                      "description": "Entity making the resource/service available for purchase (v1.3)"
+                      "description": "Entity making the resource/service available for purchase (v1.3)",
+                      "example": "Vercel"
                     },
                     "SkuId": {
                       "type": "string",
-                      "description": "Stable identifier for the charged product or item"
+                      "description": "Stable identifier for the charged product or item",
+                      "example": "prod_01jvt9p8hmecssvt0bbmvc9wan"
                     },
                     "SkuPriceId": {
                       "type": "string",
-                      "description": "Identifier for the price applied to the charge. Equal to `SkuId`, which FOCUS allows."
+                      "description": "Identifier for the price applied to the charge. Equal to `SkuId`, which FOCUS allows.",
+                      "example": "prod_01jvt9p8hmecssvt0bbmvc9wan"
                     },
                     "SubAccountId": {
                       "nullable": true,
                       "type": "string",
-                      "description": "Vercel team the charge belongs to. Null on an org root's Organization (unallocated) rows, which no single team used."
+                      "description": "Vercel team the charge belongs to. Null on an org root's Organization (unallocated) rows, which no single team used.",
+                      "example": "team_nLlpyC6REAqxydlFKbrMDlud"
                     },
                     "SubAccountName": {
                       "nullable": true,
                       "type": "string",
-                      "description": "Team name, or `Organization (unallocated)`"
+                      "description": "Team name, or `Organization (unallocated)`",
+                      "example": "Acme"
                     },
                     "SubAccountType": {
                       "nullable": true,
@@ -6303,14 +6406,19 @@
                         "Team",
                         null
                       ],
-                      "description": "`Team`, or null on Organization (unallocated) rows"
+                      "description": "`Team`, or null on Organization (unallocated) rows",
+                      "example": "Team"
                     },
                     "Tags": {
                       "additionalProperties": {
                         "type": "string"
                       },
                       "type": "object",
-                      "description": "Charge metadata including the Vercel ProjectId and ProjectName information"
+                      "description": "Charge metadata including the Vercel ProjectId and ProjectName information",
+                      "example": {
+                        "ProjectId": "prj_12HKQaOmR5t5Uy6vdcQsNIiZgHGB",
+                        "ProjectName": "my-app"
+                      }
                     },
                     "x_CostAttribution": {
                       "nullable": true,
@@ -6320,22 +6428,44 @@
                         "uncalibrated_estimate",
                         null
                       ],
-                      "description": "How the row's cost was split between teams. `uncalibrated_estimate` divides billed usage by each team's usage share; `calibrated_estimate` also scales each team to its rated cycle subtotal. Null on rows not split between teams. Product and day totals are billed amounts either way."
+                      "description": "How the row's cost was split between teams. `uncalibrated_estimate` divides billed usage by each team's usage share; `calibrated_estimate` also scales each team to its rated cycle subtotal. Null on rows not split between teams. Product and day totals are billed amounts either way.",
+                      "example": null
+                    },
+                    "x_ServiceCategory": {
+                      "nullable": true,
+                      "type": "string",
+                      "description": "Vercel product category, such as `Vercel Functions`. Null when the product has none.",
+                      "example": "Vercel Delivery Network"
                     }
                   },
                   "required": [
                     "BilledCost",
+                    "BillingAccountId",
+                    "BillingAccountName",
                     "BillingCurrency",
+                    "BillingPeriodEnd",
+                    "BillingPeriodStart",
                     "ChargeCategory",
+                    "ChargeClass",
+                    "ChargeDescription",
                     "ChargePeriodEnd",
                     "ChargePeriodStart",
                     "ConsumedQuantity",
                     "ConsumedUnit",
+                    "ContractedCost",
                     "EffectiveCost",
+                    "HostProviderName",
+                    "InvoiceIssuerName",
+                    "ListCost",
                     "PricingCategory",
                     "PricingCurrency",
                     "PricingQuantity",
                     "PricingUnit",
+                    "ProviderName",
+                    "PublisherName",
+                    "RegionId",
+                    "RegionName",
+                    "ServiceCategory",
                     "ServiceName",
                     "ServiceProviderName",
                     "SkuId",
@@ -6344,7 +6474,8 @@
                     "SubAccountName",
                     "SubAccountType",
                     "Tags",
-                    "x_CostAttribution"
+                    "x_CostAttribution",
+                    "x_ServiceCategory"
                   ],
                   "type": "object",
                   "description": "Extension of the base schema for Focus charges. Includes pricing information for all customers."
@@ -6362,16 +6493,19 @@
             "description": "You do not have permission to access this resource."
           },
           "404": {
-            "description": ""
+            "description": "The endpoint is not enabled for this team, or no billing costs exist for it in the requested range."
           },
           "410": {
             "description": ""
           },
+          "429": {
+            "description": "Too many requests for this team. Retry after the time in the `X-RateLimit-Reset` header."
+          },
           "500": {
-            "description": ""
+            "description": "An internal error occurred. Retry with backoff."
           },
           "503": {
-            "description": ""
+            "description": "The service or its billing data is temporarily unavailable. Retry with backoff, after the `Retry-After` header when it is present."
           }
         },
         "parameters": [
@@ -22127,7 +22261,7 @@
                             "QUEUED",
                             "READY"
                           ],
-                          "description": "The state of the deployment depending on the process of deploying, or if it is ready or in an error state",
+                          "description": "The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
                           "example": "READY"
                         },
                         "target": {
@@ -24971,7 +25105,7 @@
                             "QUEUED",
                             "READY"
                           ],
-                          "description": "The state of the deployment depending on the process of deploying, or if it is ready or in an error state",
+                          "description": "The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
                           "example": "READY"
                         },
                         "readyStateReason": {
@@ -24984,7 +25118,7 @@
                             "ROLLING",
                             "STAGED"
                           ],
-                          "description": "Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic"
+                          "description": "The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production."
                         },
                         "regions": {
                           "items": {
@@ -25927,6 +26061,10 @@
                                               "entrypoint": {
                                                 "type": "string"
                                               },
+                                              "image": {
+                                                "type": "string",
+                                                "description": "Prebuilt Vercel Container Registry image to run instead of building one."
+                                              },
                                               "instances": {
                                                 "additionalProperties": {
                                                   "type": "number"
@@ -26046,13 +26184,11 @@
                                                 "type": "string"
                                               }
                                             },
-                                            "required": [
-                                              "entrypoint",
-                                              "name",
-                                              "root"
-                                            ],
                                             "type": "object",
-                                            "description": "Set when this build produces the named daemon."
+                                            "description": "Set when this build produces the named daemon.",
+                                            "required": [
+                                              "name"
+                                            ]
                                           },
                                           "debug": {
                                             "type": "boolean",
@@ -26711,6 +26847,10 @@
                                               "entrypoint": {
                                                 "type": "string"
                                               },
+                                              "image": {
+                                                "type": "string",
+                                                "description": "Prebuilt Vercel Container Registry image to run instead of building one."
+                                              },
                                               "instances": {
                                                 "additionalProperties": {
                                                   "type": "number"
@@ -26830,13 +26970,11 @@
                                                 "type": "string"
                                               }
                                             },
-                                            "required": [
-                                              "entrypoint",
-                                              "name",
-                                              "root"
-                                            ],
                                             "type": "object",
-                                            "description": "Set when this build produces the named daemon."
+                                            "description": "Set when this build produces the named daemon.",
+                                            "required": [
+                                              "name"
+                                            ]
                                           },
                                           "debug": {
                                             "type": "boolean",
@@ -27809,6 +27947,10 @@
                                   "ignoreCommand": {
                                     "type": "string"
                                   },
+                                  "image": {
+                                    "type": "string",
+                                    "description": "Prebuilt image the service runs instead of building one."
+                                  },
                                   "installCommand": {
                                     "type": "string"
                                   },
@@ -27817,6 +27959,33 @@
                                   },
                                   "outputDirectory": {
                                     "type": "string"
+                                  },
+                                  "proxy": {
+                                    "properties": {
+                                      "entrypoint": {
+                                        "type": "string",
+                                        "description": "A `.js` or `.ts` file path, or a Python `module:attr` entrypoint. Relative to the project root for the top-level `proxy`, and to the service's `root` for a service's `proxy`."
+                                      },
+                                      "matcher": {
+                                        "oneOf": [
+                                          {
+                                            "type": "string"
+                                          },
+                                          {
+                                            "items": {
+                                              "type": "string"
+                                            },
+                                            "type": "array",
+                                            "description": "Path matcher or matchers that select requests for the proxy."
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "entrypoint"
+                                    ],
+                                    "type": "object",
+                                    "description": "Routing Middleware for this service."
                                   },
                                   "redirects": {
                                     "items": {
@@ -30833,7 +31002,7 @@
                             "QUEUED",
                             "READY"
                           ],
-                          "description": "The state of the deployment depending on the process of deploying, or if it is ready or in an error state",
+                          "description": "The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
                           "example": "READY"
                         },
                         "readyStateReason": {
@@ -30846,7 +31015,7 @@
                             "ROLLING",
                             "STAGED"
                           ],
-                          "description": "Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic"
+                          "description": "The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production."
                         },
                         "regions": {
                           "items": {
@@ -31207,7 +31376,7 @@
                             "QUEUED",
                             "READY"
                           ],
-                          "description": "The state of the deployment depending on the process of deploying, or if it is ready or in an error state",
+                          "description": "The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
                           "example": "READY"
                         },
                         "target": {
@@ -34051,7 +34220,7 @@
                             "QUEUED",
                             "READY"
                           ],
-                          "description": "The state of the deployment depending on the process of deploying, or if it is ready or in an error state",
+                          "description": "The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
                           "example": "READY"
                         },
                         "readyStateReason": {
@@ -34064,7 +34233,7 @@
                             "ROLLING",
                             "STAGED"
                           ],
-                          "description": "Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic"
+                          "description": "The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production."
                         },
                         "regions": {
                           "items": {
@@ -35007,6 +35176,10 @@
                                               "entrypoint": {
                                                 "type": "string"
                                               },
+                                              "image": {
+                                                "type": "string",
+                                                "description": "Prebuilt Vercel Container Registry image to run instead of building one."
+                                              },
                                               "instances": {
                                                 "additionalProperties": {
                                                   "type": "number"
@@ -35126,13 +35299,11 @@
                                                 "type": "string"
                                               }
                                             },
-                                            "required": [
-                                              "entrypoint",
-                                              "name",
-                                              "root"
-                                            ],
                                             "type": "object",
-                                            "description": "Set when this build produces the named daemon."
+                                            "description": "Set when this build produces the named daemon.",
+                                            "required": [
+                                              "name"
+                                            ]
                                           },
                                           "debug": {
                                             "type": "boolean",
@@ -35791,6 +35962,10 @@
                                               "entrypoint": {
                                                 "type": "string"
                                               },
+                                              "image": {
+                                                "type": "string",
+                                                "description": "Prebuilt Vercel Container Registry image to run instead of building one."
+                                              },
                                               "instances": {
                                                 "additionalProperties": {
                                                   "type": "number"
@@ -35910,13 +36085,11 @@
                                                 "type": "string"
                                               }
                                             },
-                                            "required": [
-                                              "entrypoint",
-                                              "name",
-                                              "root"
-                                            ],
                                             "type": "object",
-                                            "description": "Set when this build produces the named daemon."
+                                            "description": "Set when this build produces the named daemon.",
+                                            "required": [
+                                              "name"
+                                            ]
                                           },
                                           "debug": {
                                             "type": "boolean",
@@ -36889,6 +37062,10 @@
                                   "ignoreCommand": {
                                     "type": "string"
                                   },
+                                  "image": {
+                                    "type": "string",
+                                    "description": "Prebuilt image the service runs instead of building one."
+                                  },
                                   "installCommand": {
                                     "type": "string"
                                   },
@@ -36897,6 +37074,33 @@
                                   },
                                   "outputDirectory": {
                                     "type": "string"
+                                  },
+                                  "proxy": {
+                                    "properties": {
+                                      "entrypoint": {
+                                        "type": "string",
+                                        "description": "A `.js` or `.ts` file path, or a Python `module:attr` entrypoint. Relative to the project root for the top-level `proxy`, and to the service's `root` for a service's `proxy`."
+                                      },
+                                      "matcher": {
+                                        "oneOf": [
+                                          {
+                                            "type": "string"
+                                          },
+                                          {
+                                            "items": {
+                                              "type": "string"
+                                            },
+                                            "type": "array",
+                                            "description": "Path matcher or matchers that select requests for the proxy."
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "entrypoint"
+                                    ],
+                                    "type": "object",
+                                    "description": "Routing Middleware for this service."
                                   },
                                   "redirects": {
                                     "items": {
@@ -42112,7 +42316,7 @@
                         "QUEUED",
                         "READY"
                       ],
-                      "description": "The state of the deployment depending on the process of deploying, or if it is ready or in an error state",
+                      "description": "The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
                       "example": "READY"
                     },
                     "readyStateReason": {
@@ -42125,7 +42329,7 @@
                         "ROLLING",
                         "STAGED"
                       ],
-                      "description": "Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic"
+                      "description": "The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production."
                     },
                     "regions": {
                       "items": {
@@ -43068,6 +43272,10 @@
                                           "entrypoint": {
                                             "type": "string"
                                           },
+                                          "image": {
+                                            "type": "string",
+                                            "description": "Prebuilt Vercel Container Registry image to run instead of building one."
+                                          },
                                           "instances": {
                                             "additionalProperties": {
                                               "type": "number"
@@ -43187,13 +43395,11 @@
                                             "type": "string"
                                           }
                                         },
-                                        "required": [
-                                          "entrypoint",
-                                          "name",
-                                          "root"
-                                        ],
                                         "type": "object",
-                                        "description": "Set when this build produces the named daemon."
+                                        "description": "Set when this build produces the named daemon.",
+                                        "required": [
+                                          "name"
+                                        ]
                                       },
                                       "debug": {
                                         "type": "boolean",
@@ -43852,6 +44058,10 @@
                                           "entrypoint": {
                                             "type": "string"
                                           },
+                                          "image": {
+                                            "type": "string",
+                                            "description": "Prebuilt Vercel Container Registry image to run instead of building one."
+                                          },
                                           "instances": {
                                             "additionalProperties": {
                                               "type": "number"
@@ -43971,13 +44181,11 @@
                                             "type": "string"
                                           }
                                         },
-                                        "required": [
-                                          "entrypoint",
-                                          "name",
-                                          "root"
-                                        ],
                                         "type": "object",
-                                        "description": "Set when this build produces the named daemon."
+                                        "description": "Set when this build produces the named daemon.",
+                                        "required": [
+                                          "name"
+                                        ]
                                       },
                                       "debug": {
                                         "type": "boolean",
@@ -44950,6 +45158,10 @@
                               "ignoreCommand": {
                                 "type": "string"
                               },
+                              "image": {
+                                "type": "string",
+                                "description": "Prebuilt image the service runs instead of building one."
+                              },
                               "installCommand": {
                                 "type": "string"
                               },
@@ -44958,6 +45170,33 @@
                               },
                               "outputDirectory": {
                                 "type": "string"
+                              },
+                              "proxy": {
+                                "properties": {
+                                  "entrypoint": {
+                                    "type": "string",
+                                    "description": "A `.js` or `.ts` file path, or a Python `module:attr` entrypoint. Relative to the project root for the top-level `proxy`, and to the service's `root` for a service's `proxy`."
+                                  },
+                                  "matcher": {
+                                    "oneOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "items": {
+                                          "type": "string"
+                                        },
+                                        "type": "array",
+                                        "description": "Path matcher or matchers that select requests for the proxy."
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "entrypoint"
+                                ],
+                                "type": "object",
+                                "description": "Routing Middleware for this service."
                               },
                               "redirects": {
                                 "items": {
@@ -55018,6 +55257,14 @@
                                     "type": "object",
                                     "description": "Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window."
                                   },
+                                  "enableAutoPause": {
+                                    "type": "boolean",
+                                    "enum": [
+                                      false,
+                                      true
+                                    ],
+                                    "description": "Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way."
+                                  },
                                   "filterV2": {
                                     "properties": {
                                       "filter": {
@@ -55594,6 +55841,14 @@
                                     ],
                                     "type": "object",
                                     "description": "Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window."
+                                  },
+                                  "enableAutoPause": {
+                                    "type": "boolean",
+                                    "enum": [
+                                      false,
+                                      true
+                                    ],
+                                    "description": "Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way."
                                   },
                                   "filterV2": {
                                     "properties": {
@@ -56490,6 +56745,14 @@
                           "type": "object",
                           "description": "Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window."
                         },
+                        "enableAutoPause": {
+                          "type": "boolean",
+                          "enum": [
+                            false,
+                            true
+                          ],
+                          "description": "Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way."
+                        },
                         "filterV2": {
                           "properties": {
                             "filter": {
@@ -57063,6 +57326,14 @@
                           ],
                           "type": "object",
                           "description": "Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window."
+                        },
+                        "enableAutoPause": {
+                          "type": "boolean",
+                          "enum": [
+                            false,
+                            true
+                          ],
+                          "description": "Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way."
                         },
                         "filterV2": {
                           "properties": {
@@ -57696,6 +57967,10 @@
                         ]
                       }
                     ]
+                  },
+                  "enableAutoPause": {
+                    "type": "boolean",
+                    "description": "Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Defaults to `true`. Failure emails are sent either way."
                   }
                 }
               }
@@ -58181,6 +58456,14 @@
                                 ],
                                 "type": "object",
                                 "description": "Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window."
+                              },
+                              "enableAutoPause": {
+                                "type": "boolean",
+                                "enum": [
+                                  false,
+                                  true
+                                ],
+                                "description": "Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way."
                               },
                               "filterV2": {
                                 "properties": {
@@ -58758,6 +59041,14 @@
                                 ],
                                 "type": "object",
                                 "description": "Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window."
+                              },
+                              "enableAutoPause": {
+                                "type": "boolean",
+                                "enum": [
+                                  false,
+                                  true
+                                ],
+                                "description": "Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way."
                               },
                               "filterV2": {
                                 "properties": {
@@ -59555,6 +59846,14 @@
                       "type": "object",
                       "description": "Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window."
                     },
+                    "enableAutoPause": {
+                      "type": "boolean",
+                      "enum": [
+                        false,
+                        true
+                      ],
+                      "description": "Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way."
+                    },
                     "filterV2": {
                       "properties": {
                         "filter": {
@@ -59701,6 +60000,15 @@
             "required": true,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "includeMetadata",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
             }
           },
           {
@@ -60209,6 +60517,14 @@
                           ],
                           "type": "object",
                           "description": "Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window."
+                        },
+                        "enableAutoPause": {
+                          "type": "boolean",
+                          "enum": [
+                            false,
+                            true
+                          ],
+                          "description": "Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way."
                         },
                         "filterV2": {
                           "properties": {
@@ -60783,6 +61099,14 @@
                           ],
                           "type": "object",
                           "description": "Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window."
+                        },
+                        "enableAutoPause": {
+                          "type": "boolean",
+                          "enum": [
+                            false,
+                            true
+                          ],
+                          "description": "Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way."
                         },
                         "filterV2": {
                           "properties": {
@@ -61436,6 +61760,10 @@
                         ]
                       }
                     ]
+                  },
+                  "enableAutoPause": {
+                    "type": "boolean",
+                    "description": "Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Defaults to `true`. Failure emails are sent either way."
                   }
                 }
               }
@@ -81454,6 +81782,81 @@
         "x-speakeasy-test": false
       }
     },
+    "/v1/integrations/configuration/resolve": {
+      "post": {
+        "description": "Returns the ID of the installation that the authenticating access token belongs to, for an integration that stored a token without its installation ID. Renewing short-lived access tokens requires that ID. Authenticated by the access token plus the integration's client ID and secret, so a leaked access token on its own cannot be mapped to its installation. The installation is read from the token, never from the request.",
+        "operationId": "resolveConfiguration",
+        "security": [
+          {
+            "bearerToken": []
+          }
+        ],
+        "summary": "Resolve the installation of an access token",
+        "tags": [
+          "integrations"
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "installationId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "installationId"
+                  ],
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "One of the provided values in the request body is invalid."
+          },
+          "401": {
+            "description": "The request is not authorized."
+          },
+          "403": {
+            "description": "You do not have permission to access this resource."
+          },
+          "404": {
+            "description": ""
+          },
+          "410": {
+            "description": ""
+          }
+        },
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "client_id",
+                  "client_secret"
+                ],
+                "properties": {
+                  "client_id": {
+                    "type": "string",
+                    "maxLength": 256
+                  },
+                  "client_secret": {
+                    "type": "string",
+                    "maxLength": 512
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/integrations/configuration/{id}": {
       "get": {
         "description": "Allows to retrieve a the configuration with the provided id in case it exists. The authenticated user or team must be the owner of the config in order to access it.",
@@ -94860,6 +95263,13 @@
                                 "type": "array",
                                 "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                               },
+                              "ciRepository": {
+                                "items": {
+                                  "$ref": "#/components/schemas/ACLAction"
+                                },
+                                "type": "array",
+                                "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                              },
                               "codeChecks": {
                                 "items": {
                                   "$ref": "#/components/schemas/ACLAction"
@@ -100024,7 +100434,56 @@
                   "properties": {
                     "organizations": {
                       "items": {
-                        "$ref": "#/components/schemas/Organization"
+                        "properties": {
+                          "avatar": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "createdAt": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string",
+                            "description": "The organization's display name. Optional: organizations created before the name attribute existed have no stored value. New orgs always get one (provided or slug-derived) via the service layer."
+                          },
+                          "organizationId": {
+                            "type": "string"
+                          },
+                          "requiresAuthentication": {
+                            "type": "boolean",
+                            "enum": [
+                              false,
+                              true
+                            ],
+                            "description": "Whether the user must sign in again, for example with SSO, to access the organization. Present when listing organizations."
+                          },
+                          "slug": {
+                            "type": "string"
+                          },
+                          "teamCount": {
+                            "type": "number"
+                          },
+                          "teamId": {
+                            "type": "string"
+                          },
+                          "updatedAt": {
+                            "type": "string"
+                          },
+                          "userRole": {
+                            "type": "string",
+                            "description": "The authenticated user's role in the organization. Present on read endpoints when the user holds an organization role."
+                          }
+                        },
+                        "required": [
+                          "avatar",
+                          "createdAt",
+                          "organizationId",
+                          "slug",
+                          "teamCount",
+                          "teamId",
+                          "updatedAt"
+                        ],
+                        "type": "object"
                       },
                       "type": "array"
                     }
@@ -100047,6 +100506,9 @@
             "description": "You do not have permission to access this resource."
           },
           "410": {
+            "description": ""
+          },
+          "500": {
             "description": ""
           }
         },
@@ -120512,6 +120974,13 @@
                                     "type": "array",
                                     "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                                   },
+                                  "ciRepository": {
+                                    "items": {
+                                      "$ref": "#/components/schemas/ACLAction"
+                                    },
+                                    "type": "array",
+                                    "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                                  },
                                   "codeChecks": {
                                     "items": {
                                       "$ref": "#/components/schemas/ACLAction"
@@ -129200,6 +129669,13 @@
                           "type": "array",
                           "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                         },
+                        "ciRepository": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
                         "codeChecks": {
                           "items": {
                             "$ref": "#/components/schemas/ACLAction"
@@ -133256,7 +133732,7 @@
                     "type": "array"
                   },
                   "framework": {
-                    "description": "The framework that is being used for this project. When `null` is used no framework is selected",
+                    "description": "The framework for this project. If you do not send this field, Vercel detects the framework on the first deployment. If you send `null`, the project uses the \\\"Other\\\" preset and Vercel does not detect the framework.",
                     "enum": [
                       null,
                       "container",
@@ -138189,6 +138665,13 @@
                           "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                         },
                         "ciLogs": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
+                        "ciRepository": {
                           "items": {
                             "$ref": "#/components/schemas/ACLAction"
                           },
@@ -146447,6 +146930,13 @@
                           "type": "array",
                           "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                         },
+                        "ciRepository": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
                         "codeChecks": {
                           "items": {
                             "$ref": "#/components/schemas/ACLAction"
@@ -150435,7 +150925,7 @@
                     "type": "boolean"
                   },
                   "framework": {
-                    "description": "The framework that is being used for this project. When `null` is used no framework is selected",
+                    "description": "The framework for this project. If you do not send this field, the project keeps its current framework. If you send `null`, the project uses the \\\"Other\\\" preset and Vercel does not detect the framework.",
                     "enum": [
                       null,
                       "container",
@@ -156061,6 +156551,13 @@
                           "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                         },
                         "ciLogs": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
+                        "ciRepository": {
                           "items": {
                             "$ref": "#/components/schemas/ACLAction"
                           },
@@ -164316,6 +164813,13 @@
                           "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                         },
                         "ciLogs": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
+                        "ciRepository": {
                           "items": {
                             "$ref": "#/components/schemas/ACLAction"
                           },
@@ -178394,7 +178898,7 @@
                                 "QUEUED",
                                 "READY"
                               ],
-                              "description": "The state of the deployment depending on the process of deploying, or if it is ready or in an error state",
+                              "description": "The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
                               "example": "READY"
                             },
                             "readyStateAt": {
@@ -178487,7 +178991,7 @@
                                 "QUEUED",
                                 "READY"
                               ],
-                              "description": "The state of the deployment depending on the process of deploying, or if it is ready or in an error state",
+                              "description": "The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
                               "example": "READY"
                             },
                             "readyStateAt": {
@@ -178978,7 +179482,7 @@
                                 "QUEUED",
                                 "READY"
                               ],
-                              "description": "The state of the deployment depending on the process of deploying, or if it is ready or in an error state",
+                              "description": "The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
                               "example": "READY"
                             },
                             "readyStateAt": {
@@ -179071,7 +179575,7 @@
                                 "QUEUED",
                                 "READY"
                               ],
-                              "description": "The state of the deployment depending on the process of deploying, or if it is ready or in an error state",
+                              "description": "The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
                               "example": "READY"
                             },
                             "readyStateAt": {
@@ -179573,7 +180077,7 @@
                                 "QUEUED",
                                 "READY"
                               ],
-                              "description": "The state of the deployment depending on the process of deploying, or if it is ready or in an error state",
+                              "description": "The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
                               "example": "READY"
                             },
                             "readyStateAt": {
@@ -179666,7 +180170,7 @@
                                 "QUEUED",
                                 "READY"
                               ],
-                              "description": "The state of the deployment depending on the process of deploying, or if it is ready or in an error state",
+                              "description": "The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
                               "example": "READY"
                             },
                             "readyStateAt": {
@@ -180166,7 +180670,7 @@
                                 "QUEUED",
                                 "READY"
                               ],
-                              "description": "The state of the deployment depending on the process of deploying, or if it is ready or in an error state",
+                              "description": "The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
                               "example": "READY"
                             },
                             "readyStateAt": {
@@ -180259,7 +180763,7 @@
                                 "QUEUED",
                                 "READY"
                               ],
-                              "description": "The state of the deployment depending on the process of deploying, or if it is ready or in an error state",
+                              "description": "The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
                               "example": "READY"
                             },
                             "readyStateAt": {
@@ -180650,7 +181154,9 @@
                 "schema": {
                   "properties": {
                     "code": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "Code that can be used to accept the project transfer request.",
+                      "example": "f99cc49a-602e-4786-a748-762dfb205880"
                     }
                   },
                   "required": [
@@ -180677,6 +181183,9 @@
             "description": ""
           },
           "410": {
+            "description": ""
+          },
+          "500": {
             "description": ""
           }
         },
@@ -185637,6 +186146,13 @@
                           "type": "array",
                           "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                         },
+                        "ciRepository": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
                         "codeChecks": {
                           "items": {
                             "$ref": "#/components/schemas/ACLAction"
@@ -189610,7 +190126,7 @@
     },
     "/v10/projects/{projectId}/promote/{deploymentId}": {
       "post": {
-        "description": "Allows users to promote a deployment to production. Note: This does NOT rebuild the deployment. If you need that, then call create-deployments endpoint.",
+        "description": "Promotes a deployment to production without a rebuild. This endpoint promotes only deployments with `target: \"production\"`. If the deployment has a different `target` (such as a preview deployment where `target` is `null`), the API returns `422` (`unprocessable_entity`). To deploy a preview to production, send `POST /v13/deployments` with `name`, `target: \"production\"`, and the preview ID as `deploymentId`. That request builds the deployment again with your production environment.",
         "operationId": "requestPromote",
         "security": [
           {
@@ -190992,9 +191508,9 @@
                     "description": "Name for the sandbox. Must be unique per project and URL-safe (alphanumeric, hyphens, underscores)."
                   },
                   "persistent": {
+                    "default": true,
                     "description": "Whether the sandbox persists its state across restarts via automatic snapshots. Defaults to true.",
-                    "type": "boolean",
-                    "default": true
+                    "type": "boolean"
                   },
                   "snapshotExpiration": {
                     "description": "Default snapshot expiration time in milliseconds. Set to 0 to disable expiration. When set, this value is used as the default expiration for all snapshots created for this sandbox.",
@@ -192689,8 +193205,8 @@
                     "example": 300000
                   },
                   "persistent": {
-                    "type": "boolean",
-                    "description": "Whether the sandbox persists its state across restarts via automatic snapshots."
+                    "description": "Whether the sandbox persists its state across restarts via automatic snapshots.",
+                    "type": "boolean"
                   },
                   "snapshotExpiration": {
                     "description": "Default snapshot expiration time in milliseconds. Set to 0 to disable expiration. When set, this value is used as the default expiration for all snapshots created for this sandbox.",
@@ -195397,7 +195913,7 @@
     },
     "/v2/sandboxes/{name}/fork": {
       "post": {
-        "description": "Forks a named sandbox, creating a new named sandbox from the source's configuration. Resources, timeout, ports, tags, network policy, mounts, Connect network, image, persistence, snapshot settings and — unlike the SDK-side fork — environment variables are copied from the source automatically (`interactive` is not). When the source has a snapshot the fork starts from it; otherwise it starts from the source's runtime/image. Any field provided in the request body overrides the value copied from the source.",
+        "description": "Forks a named sandbox, creating a new named sandbox from the source's configuration. Resources, timeout, ports, tags, network policy, mounts, Connect network, image, persistence, snapshot settings and — unlike the SDK-side fork — environment variables are copied from the source automatically (`interactive` is not). When the source has a snapshot the fork starts from it; otherwise it starts from the source's runtime/image. Any field provided in the request body overrides the value copied from the source. Forking requires Sandbox Read and Create in the project. The caller must be allowed by any stored source principals policy, which the fork inherits. Private image overrides require registry read access unless the repository is shared with the team. Connect networks must be actively linked to the project.",
         "operationId": "createSandboxesByNameForkV2",
         "security": [
           {
@@ -196971,9 +197487,9 @@
                     "description": "Name for the sandbox. Must be unique per project and URL-safe (alphanumeric, hyphens, underscores)."
                   },
                   "persistent": {
+                    "default": true,
                     "description": "Whether the sandbox persists its state across restarts via automatic snapshots. Defaults to true.",
-                    "type": "boolean",
-                    "default": true
+                    "type": "boolean"
                   },
                   "snapshotExpiration": {
                     "description": "Default snapshot expiration time in milliseconds. Set to 0 to disable expiration. When set, this value is used as the default expiration for all snapshots created for this sandbox.",
@@ -197164,7 +197680,7 @@
     },
     "/v3/sandboxes/{name}/fork": {
       "post": {
-        "description": "Forks a named sandbox, creating a new named sandbox from the source's configuration. Resources, timeout, ports, tags, network policy, mounts, Connect network, image, persistence, snapshot settings and — unlike the SDK-side fork — environment variables are copied from the source automatically (`interactive` is not). When the source has a snapshot the fork starts from it; otherwise it starts from the source's runtime/image. Any field provided in the request body overrides the value copied from the source. Unlike v2, when neither the body nor the source provides a value, snapshots expire after 7 days by default and persistent sandboxes keep only their most recent snapshot (`keepLastSnapshots: null` disables the limit).",
+        "description": "Forks a named sandbox, creating a new named sandbox from the source's configuration. Resources, timeout, ports, tags, network policy, mounts, Connect network, image, persistence, snapshot settings and — unlike the SDK-side fork — environment variables are copied from the source automatically (`interactive` is not). When the source has a snapshot the fork starts from it; otherwise it starts from the source's runtime/image. Any field provided in the request body overrides the value copied from the source. Forking requires Sandbox Read and Create in the project. The caller must be allowed by any stored source principals policy, which the fork inherits. Private image overrides require registry read access unless the repository is shared with the team. Connect networks must be actively linked to the project. Unlike v2, when neither the body nor the source provides a value, snapshots expire after 7 days by default and persistent sandboxes keep only their most recent snapshot (`keepLastSnapshots: null` disables the limit).",
         "operationId": "createSandboxesByNameForkV3",
         "security": [
           {
@@ -198745,9 +199261,9 @@
                     "description": "Name for the sandbox. Must be unique per project and URL-safe (alphanumeric, hyphens, underscores)."
                   },
                   "persistent": {
+                    "default": true,
                     "description": "Whether the sandbox persists its state across restarts via automatic snapshots. Defaults to true.",
-                    "type": "boolean",
-                    "default": true
+                    "type": "boolean"
                   },
                   "snapshotExpiration": {
                     "description": "Default snapshot expiration time in milliseconds. Defaults to 7 days. Set to 0 to disable expiration. When set, this value is used as the default expiration for all snapshots created for this sandbox.",
@@ -220869,6 +221385,9 @@
           "404": {
             "description": ""
           },
+          "409": {
+            "description": ""
+          },
           "410": {
             "description": ""
           },
@@ -220909,7 +221428,7 @@
     },
     "/v1/teams/{teamId}/members/{uid}": {
       "patch": {
-        "description": "Update the membership of a Team Member on the Team specified by `teamId`, such as changing the _role_ of the member, or confirming a request to join the Team for an unconfirmed member. Organization-directory-managed team access and roles must be changed through the organization's identity provider. Unsupported changes return `organization_directory_managed`; supported local assignments remain editable. The authenticated user must be an `OWNER` of the Team. An update that would leave the Team's organization without an organization admin is refused.",
+        "description": "Update the membership of a Team Member on the Team specified by `teamId`, such as changing the _role_ of the member, or confirming a request to join the Team for an unconfirmed member. Organization-directory-managed team access and roles must be changed through the organization's identity provider. Unsupported changes return `organization_directory_managed`; supported local assignments remain editable. A pending membership superseded by Directory Sync cannot receive direct v0 roles. The authenticated user must be an `OWNER` of the Team. An update that would leave the Team's organization without an organization admin is refused.",
         "operationId": "updateTeamMember",
         "security": [
           {
@@ -234509,6 +235028,15 @@
                         {
                           "items": {
                             "properties": {
+                              "botCategory": {
+                                "type": "string"
+                              },
+                              "botName": {
+                                "type": "string"
+                              },
+                              "botStatus": {
+                                "type": "string"
+                              },
                               "browserName": {
                                 "type": "string"
                               },
@@ -234584,6 +235112,15 @@
                         {
                           "items": {
                             "properties": {
+                              "botCategory": {
+                                "type": "string"
+                              },
+                              "botName": {
+                                "type": "string"
+                              },
+                              "botStatus": {
+                                "type": "string"
+                              },
                               "browserName": {
                                 "type": "string"
                               },
@@ -234646,6 +235183,9 @@
                               }
                             },
                             "required": [
+                              "botCategory",
+                              "botName",
+                              "botStatus",
                               "browserName",
                               "country",
                               "deviceType",
@@ -234933,6 +235473,15 @@
                         {
                           "items": {
                             "properties": {
+                              "botCategory": {
+                                "type": "string"
+                              },
+                              "botName": {
+                                "type": "string"
+                              },
+                              "botStatus": {
+                                "type": "string"
+                              },
                               "browserName": {
                                 "type": "string"
                               },
@@ -235014,6 +235563,15 @@
                         {
                           "items": {
                             "properties": {
+                              "botCategory": {
+                                "type": "string"
+                              },
+                              "botName": {
+                                "type": "string"
+                              },
+                              "botStatus": {
+                                "type": "string"
+                              },
                               "browserName": {
                                 "type": "string"
                               },
@@ -235082,6 +235640,9 @@
                               }
                             },
                             "required": [
+                              "botCategory",
+                              "botName",
+                              "botStatus",
                               "browserName",
                               "country",
                               "deviceType",
@@ -235374,6 +235935,15 @@
                       "oneOf": [
                         {
                           "properties": {
+                            "botCategory": {
+                              "type": "string"
+                            },
+                            "botName": {
+                              "type": "string"
+                            },
+                            "botStatus": {
+                              "type": "string"
+                            },
                             "browserName": {
                               "type": "string"
                             },
@@ -235436,6 +236006,9 @@
                             }
                           },
                           "required": [
+                            "botCategory",
+                            "botName",
+                            "botStatus",
                             "browserName",
                             "country",
                             "deviceType",
@@ -235639,6 +236212,15 @@
                       "oneOf": [
                         {
                           "properties": {
+                            "botCategory": {
+                              "type": "string"
+                            },
+                            "botName": {
+                              "type": "string"
+                            },
+                            "botStatus": {
+                              "type": "string"
+                            },
                             "browserName": {
                               "type": "string"
                             },
@@ -235707,6 +236289,9 @@
                             }
                           },
                           "required": [
+                            "botCategory",
+                            "botName",
+                            "botStatus",
                             "browserName",
                             "country",
                             "deviceType",
@@ -239894,7 +240479,7 @@
     },
     "/v7/deployments": {
       "get": {
-        "description": "List deployments under the authenticated user or team. If a deployment hasn't finished uploading (is incomplete), the `url` property will have a value of `null`.",
+        "description": "List deployments under the authenticated user or team. If a deployment hasn't finished uploading (is incomplete), the `url` property will have a value of `null`. To filter by a metadata key, add `meta-<key>=<value>` to the query string. For example, send `meta-prId=42` to get deployments that have `meta.prId` equal to `\"42\"`.",
         "operationId": "getDeployments",
         "security": [
           {
@@ -240615,7 +241200,9 @@
                               "INITIALIZING",
                               "QUEUED",
                               "READY"
-                            ]
+                            ],
+                            "description": "The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
+                            "example": "READY"
                           },
                           "readySubstate": {
                             "type": "string",
@@ -240624,7 +241211,7 @@
                               "ROLLING",
                               "STAGED"
                             ],
-                            "description": "Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of gradually transitioning production traffic - PROMOTED: has seen production traffic"
+                            "description": "The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production."
                           },
                           "seatBlock": {
                             "properties": {
@@ -240736,7 +241323,7 @@
                           },
                           "uid": {
                             "type": "string",
-                            "description": "The unique identifier of the deployment.",
+                            "description": "The deployment ID. `GET /v13/deployments/{idOrUrl}` and `POST /v13/deployments` return this value in the `id` field. Send this value where other deployment endpoints ask for a deployment ID.",
                             "example": "dpl_2euZBFqxYdDMDG1jTrHFnNZ2eUVa"
                           },
                           "undeleted": {
@@ -240938,19 +241525,19 @@
           },
           {
             "name": "branch",
-            "description": "Filter deployments based on the branch name",
+            "description": "Filter deployments by branch name. This filter matches `gitSource.ref`, `meta.githubCommitRef`, `meta.gitlabCommitRef`, `meta.bitbucketCommitRef`, `meta.cursorOriginCommitRef`, or `meta.gitCommitRef`.",
             "in": "query",
             "schema": {
-              "description": "Filter deployments based on the branch name",
+              "description": "Filter deployments by branch name. This filter matches `gitSource.ref`, `meta.githubCommitRef`, `meta.gitlabCommitRef`, `meta.bitbucketCommitRef`, `meta.cursorOriginCommitRef`, or `meta.gitCommitRef`.",
               "type": "string"
             }
           },
           {
             "name": "sha",
-            "description": "Filter deployments based on the SHA",
+            "description": "Filter deployments by commit SHA. This filter matches `gitSource.sha`, `meta.githubCommitSha`, `meta.gitlabCommitSha`, `meta.bitbucketCommitSha`, `meta.cursorOriginCommitSha`, or `meta.gitCommitSha`.",
             "in": "query",
             "schema": {
-              "description": "Filter deployments based on the SHA",
+              "description": "Filter deployments by commit SHA. This filter matches `gitSource.sha`, `meta.githubCommitSha`, `meta.gitlabCommitSha`, `meta.bitbucketCommitSha`, `meta.cursorOriginCommitSha`, or `meta.gitCommitSha`.",
               "type": "string"
             }
           },
@@ -260177,6 +260764,22 @@
                   "organizationId": {
                     "type": "string"
                   },
+                  "userId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "organizationId",
+                  "userId"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "organizationId": {
+                    "type": "string"
+                  },
                   "organizationSlug": {
                     "type": "string"
                   },
@@ -265859,6 +266462,140 @@
               },
               {
                 "properties": {
+                  "deliveryMode": {
+                    "type": "string",
+                    "enum": [
+                      "directed",
+                      "link"
+                    ]
+                  },
+                  "destinationAccountId": {
+                    "type": "string"
+                  },
+                  "destinationAccountName": {
+                    "type": "string"
+                  },
+                  "originAccountId": {
+                    "type": "string"
+                  },
+                  "originAccountName": {
+                    "type": "string"
+                  },
+                  "projectId": {
+                    "type": "string"
+                  },
+                  "projectName": {
+                    "type": "string"
+                  },
+                  "requestedByUserId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "deliveryMode",
+                  "originAccountId",
+                  "originAccountName",
+                  "projectId",
+                  "projectName"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "deliveryMode": {
+                    "type": "string",
+                    "enum": [
+                      "directed",
+                      "link"
+                    ]
+                  },
+                  "destinationAccountId": {
+                    "type": "string"
+                  },
+                  "destinationAccountName": {
+                    "type": "string"
+                  },
+                  "originAccountId": {
+                    "type": "string"
+                  },
+                  "originAccountName": {
+                    "type": "string"
+                  },
+                  "projectId": {
+                    "type": "string"
+                  },
+                  "projectName": {
+                    "type": "string"
+                  },
+                  "requestedByUserId": {
+                    "type": "string"
+                  },
+                  "expiresAt": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "deliveryMode",
+                  "expiresAt",
+                  "originAccountId",
+                  "originAccountName",
+                  "projectId",
+                  "projectName"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "deliveryMode": {
+                    "type": "string",
+                    "enum": [
+                      "directed",
+                      "link"
+                    ]
+                  },
+                  "destinationAccountId": {
+                    "type": "string"
+                  },
+                  "destinationAccountName": {
+                    "type": "string"
+                  },
+                  "originAccountId": {
+                    "type": "string"
+                  },
+                  "originAccountName": {
+                    "type": "string"
+                  },
+                  "projectId": {
+                    "type": "string"
+                  },
+                  "projectName": {
+                    "type": "string"
+                  },
+                  "requestedByUserId": {
+                    "type": "string"
+                  },
+                  "actorType": {
+                    "type": "string",
+                    "enum": [
+                      "admin"
+                    ]
+                  }
+                },
+                "required": [
+                  "actorType",
+                  "deliveryMode",
+                  "originAccountId",
+                  "originAccountName",
+                  "projectId",
+                  "projectName"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
                   "addedAddresses": {
                     "nullable": true,
                     "items": {
@@ -266140,6 +266877,13 @@
                       true
                     ]
                   },
+                  "attributeMappingOnly": {
+                    "type": "boolean",
+                    "enum": [
+                      true
+                    ],
+                    "description": "Only the attribute mapping changed; the IdP and its URLs are kept."
+                  },
                   "created": {
                     "type": "boolean",
                     "enum": [
@@ -266177,6 +266921,13 @@
                     "enum": [
                       true
                     ]
+                  },
+                  "attributeMappingOnly": {
+                    "type": "boolean",
+                    "enum": [
+                      true
+                    ],
+                    "description": "Only the attribute mapping changed; the IdP and its URLs are kept."
                   },
                   "certificateFingerprints": {
                     "items": {
@@ -266267,8 +267018,8 @@
                   "to": {
                     "type": "string",
                     "enum": [
-                      "vercel",
-                      "workos"
+                      "previous",
+                      "vercel"
                     ]
                   },
                   "certificateFingerprints": {
@@ -271677,6 +272428,30 @@
               },
               {
                 "properties": {
+                  "analysisId": {
+                    "type": "string"
+                  },
+                  "commitSha": {
+                    "type": "string"
+                  },
+                  "organizationId": {
+                    "type": "string"
+                  },
+                  "repository": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "analysisId",
+                  "commitSha",
+                  "organizationId",
+                  "repository"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
                   "protectedProjectCount": {
                     "type": "number"
                   },
@@ -273568,6 +274343,7 @@
               "admin-observability-disabled",
               "admin-plan-updated",
               "admin-preview-deployment-suffix-clear",
+              "admin-project-transfer-request-canceled",
               "admin-saml-idp-material-deleted",
               "admin-saml-idp-material-set",
               "admin-saml-sp-signing-key-created",
@@ -273975,6 +274751,7 @@
               "oidc-policy-deleted",
               "oidc-policy-updated",
               "oidc-policy-used-to-obtain-app-token",
+              "organization-admin-grant",
               "organization-admin-invite-revoked",
               "organization-admin-removed",
               "organization-avatar-update",
@@ -274160,6 +274937,11 @@
               "project-speed-insights-free-data-started",
               "project-sso-protection",
               "project-static-ips-updated",
+              "project-transfer-request-accepted",
+              "project-transfer-request-canceled",
+              "project-transfer-request-created",
+              "project-transfer-request-rejected",
+              "project-transfer-request-rejected-by-destination",
               "project-trusted-ips",
               "project-trusted-sources",
               "project-unpaused",
@@ -274384,6 +275166,7 @@
               "vercel-ci-repository-github-runners-updated",
               "vercel-ci-repository-settings-updated",
               "vercel-ci-run-approved",
+              "vercel-ci-task-analysis-created",
               "vercel-toolbar",
               "vpc-peering-connection-accepted",
               "vpc-peering-connection-deleted",
@@ -274657,6 +275440,7 @@
               "admin-observability-disabled",
               "admin-plan-updated",
               "admin-preview-deployment-suffix-clear",
+              "admin-project-transfer-request-canceled",
               "admin-saml-idp-material-deleted",
               "admin-saml-idp-material-set",
               "admin-saml-sp-signing-key-created",
@@ -275064,6 +275848,7 @@
               "oidc-policy-deleted",
               "oidc-policy-updated",
               "oidc-policy-used-to-obtain-app-token",
+              "organization-admin-grant",
               "organization-admin-invite-revoked",
               "organization-admin-removed",
               "organization-avatar-update",
@@ -275249,6 +276034,11 @@
               "project-speed-insights-free-data-started",
               "project-sso-protection",
               "project-static-ips-updated",
+              "project-transfer-request-accepted",
+              "project-transfer-request-canceled",
+              "project-transfer-request-created",
+              "project-transfer-request-rejected",
+              "project-transfer-request-rejected-by-destination",
               "project-trusted-ips",
               "project-trusted-sources",
               "project-unpaused",
@@ -275473,6 +276263,7 @@
               "vercel-ci-repository-github-runners-updated",
               "vercel-ci-repository-settings-updated",
               "vercel-ci-run-approved",
+              "vercel-ci-task-analysis-created",
               "vercel-toolbar",
               "vpc-peering-connection-accepted",
               "vpc-peering-connection-deleted",
@@ -275504,6 +276295,7 @@
                 "admin-observability-disabled",
                 "admin-plan-updated",
                 "admin-preview-deployment-suffix-clear",
+                "admin-project-transfer-request-canceled",
                 "admin-saml-idp-material-deleted",
                 "admin-saml-idp-material-set",
                 "admin-saml-sp-signing-key-created",
@@ -275911,6 +276703,7 @@
                 "oidc-policy-deleted",
                 "oidc-policy-updated",
                 "oidc-policy-used-to-obtain-app-token",
+                "organization-admin-grant",
                 "organization-admin-invite-revoked",
                 "organization-admin-removed",
                 "organization-avatar-update",
@@ -276096,6 +276889,11 @@
                 "project-speed-insights-free-data-started",
                 "project-sso-protection",
                 "project-static-ips-updated",
+                "project-transfer-request-accepted",
+                "project-transfer-request-canceled",
+                "project-transfer-request-created",
+                "project-transfer-request-rejected",
+                "project-transfer-request-rejected-by-destination",
                 "project-trusted-ips",
                 "project-trusted-sources",
                 "project-unpaused",
@@ -276320,6 +277118,7 @@
                 "vercel-ci-repository-github-runners-updated",
                 "vercel-ci-repository-settings-updated",
                 "vercel-ci-run-approved",
+                "vercel-ci-task-analysis-created",
                 "vercel-toolbar",
                 "vpc-peering-connection-accepted",
                 "vpc-peering-connection-deleted",
@@ -277889,6 +278688,14 @@
           },
           "organizationId": {
             "type": "string"
+          },
+          "requiresAuthentication": {
+            "type": "boolean",
+            "enum": [
+              false,
+              true
+            ],
+            "description": "Whether the user must sign in again, for example with SSO, to access the organization. Present when listing organizations."
           },
           "slug": {
             "type": "string"

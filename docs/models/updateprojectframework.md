@@ -1,6 +1,6 @@
 # UpdateProjectFramework
 
-The framework that is being used for this project. When `null` is used no framework is selected
+The framework for this project. If you do not send this field, the project keeps its current framework. If you send `null`, the project uses the \"Other\" preset and Vercel does not detect the framework.
 
 ## Example Usage
 

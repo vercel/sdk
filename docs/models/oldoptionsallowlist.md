@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { OldOptionsAllowlist } from "@vercel/sdk/models/threehundredandtwentyfive.js";
+import { OldOptionsAllowlist } from "@vercel/sdk/models/usereventpayload331previous.js";
 
 let value: OldOptionsAllowlist = {
   paths: [

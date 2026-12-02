@@ -7,6 +7,9 @@
 
 ```typescript
 const value: models.CountEventsData1 = {
+  botCategory: "<value>",
+  botName: "<value>",
+  botStatus: "<value>",
   browserName: "<value>",
   country: "Bahamas",
   deviceType: "<value>",

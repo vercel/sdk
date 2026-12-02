@@ -5,7 +5,7 @@ optional since entries prior to 2026-04-23 do not contain this field
 ## Example Usage
 
 ```typescript
-import { UserEventPayloadGeolocation } from "@vercel/sdk/models/payloadoutcome.js";
+import { UserEventPayloadGeolocation } from "@vercel/sdk/models/payloaddecision.js";
 
 let value: UserEventPayloadGeolocation = {
   country: {

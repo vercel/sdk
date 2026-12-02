@@ -29,7 +29,7 @@ let value: GetDeploymentsResponseBody = {
       oomReport: "out-of-memory",
       projectId: "<id>",
       ready: 1609492210000,
-      readyState: "CANCELED",
+      readyState: "READY",
       softDeletedByRetention: true,
       source: "cli",
       state: "READY",

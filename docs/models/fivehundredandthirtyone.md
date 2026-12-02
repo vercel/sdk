@@ -5,30 +5,23 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndThirtyOne } from "@vercel/sdk/models/payloadoutcome.js";
+import { FiveHundredAndThirtyOne } from "@vercel/sdk/models/payloaddecision.js";
 
 let value: FiveHundredAndThirtyOne = {
-  alertType: "<value>",
-  groupId: "<id>",
   projectId: "<id>",
-  detectionCount: 2918.23,
-  detections: [
-    {
-      alertId: "<id>",
-      startedAt: 5557.32,
-      title: "<value>",
-    },
+  projectName: "<value>",
+  removedTeamIds: [
+    "<value 1>",
   ],
+  repositoryName: "<value>",
 };
 ```
 
 ## Fields
 
-| Field                                          | Type                                           | Required                                       | Description                                    |
-| ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- |
-| `alertType`                                    | *string*                                       | :heavy_check_mark:                             | N/A                                            |
-| `groupId`                                      | *string*                                       | :heavy_check_mark:                             | N/A                                            |
-| `projectId`                                    | *string*                                       | :heavy_check_mark:                             | N/A                                            |
-| `severity`                                     | *string*                                       | :heavy_minus_sign:                             | N/A                                            |
-| `detectionCount`                               | *number*                                       | :heavy_check_mark:                             | N/A                                            |
-| `detections`                                   | [models.Detections](../models/detections.md)[] | :heavy_check_mark:                             | N/A                                            |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `projectId`        | *string*           | :heavy_check_mark: | N/A                |
+| `projectName`      | *string*           | :heavy_check_mark: | N/A                |
+| `removedTeamIds`   | *string*[]         | :heavy_check_mark: | N/A                |
+| `repositoryName`   | *string*           | :heavy_check_mark: | N/A                |

@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ToPlan } from "@vercel/sdk/models/usereventpayload27provider.js";
+import { ToPlan } from "@vercel/sdk/models/userevent.js";
 
 let value: ToPlan = "hobby";
 ```

@@ -442,6 +442,10 @@ export type Drains2 = {
    * Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
    */
   deliveryStats?: GetDrainsDrainsDeliveryStats | undefined;
+  /**
+   * Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way.
+   */
+  enableAutoPause?: boolean | undefined;
   filterV2?: GetDrainsDrainsFilterV2 | undefined;
   integrationConfigurationUri?: string | undefined;
   integrationIcon?: string | undefined;
@@ -814,6 +818,10 @@ export type Drains1 = {
    * Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
    */
   deliveryStats?: DrainsDeliveryStats | undefined;
+  /**
+   * Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way.
+   */
+  enableAutoPause?: boolean | undefined;
   filterV2?: DrainsFilterV2 | undefined;
 };
 
@@ -1838,6 +1846,7 @@ export const Drains2$inboundSchema: z.ZodType<Drains2, z.ZodTypeDef, unknown> =
       deliveryStats: types.optional(
         z.lazy(() => GetDrainsDrainsDeliveryStats$inboundSchema),
       ),
+      enableAutoPause: types.optional(types.boolean()),
       filterV2: types.optional(
         z.lazy(() => GetDrainsDrainsFilterV2$inboundSchema),
       ),
@@ -2716,6 +2725,7 @@ export const Drains1$inboundSchema: z.ZodType<Drains1, z.ZodTypeDef, unknown> =
       deliveryStats: types.optional(
         z.lazy(() => DrainsDeliveryStats$inboundSchema),
       ),
+      enableAutoPause: types.optional(types.boolean()),
       filterV2: types.optional(z.lazy(() => DrainsFilterV2$inboundSchema)),
     })
   );

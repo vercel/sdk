@@ -6,6 +6,9 @@
 import { AggregateEventsData2 } from "@vercel/sdk/models/aggregateeventsop.js";
 
 let value: AggregateEventsData2 = {
+  botCategory: "<value>",
+  botName: "<value>",
+  botStatus: "<value>",
   browserName: "<value>",
   country: "Bahamas",
   deviceType: "<value>",
@@ -35,6 +38,9 @@ let value: AggregateEventsData2 = {
 
 | Field                    | Type                     | Required                 | Description              |
 | ------------------------ | ------------------------ | ------------------------ | ------------------------ |
+| `botCategory`            | *string*                 | :heavy_check_mark:       | N/A                      |
+| `botName`                | *string*                 | :heavy_check_mark:       | N/A                      |
+| `botStatus`              | *string*                 | :heavy_check_mark:       | N/A                      |
 | `browserName`            | *string*                 | :heavy_check_mark:       | N/A                      |
 | `country`                | *string*                 | :heavy_check_mark:       | N/A                      |
 | `deviceType`             | *string*                 | :heavy_check_mark:       | N/A                      |

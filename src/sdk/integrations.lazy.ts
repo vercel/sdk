@@ -26,6 +26,10 @@ import {
 } from "../models/gitnamespacesop.js";
 import { GetConfigurationProductsRequest } from "../models/properties7.js";
 import {
+  ResolveConfigurationRequestBody,
+  ResolveConfigurationResponseBody,
+} from "../models/resolveconfigurationop.js";
+import {
   SearchRepoRequest,
   SearchRepoResponseBody,
 } from "../models/searchrepoop.js";
@@ -155,6 +159,26 @@ const integrationsGetConfigurations =
         module.integrationsGetConfigurations(...args).$inspect()
       ),
     )) as typeof import("../funcs/integrationsGetConfigurations.js").integrationsGetConfigurations;
+
+let integrationsResolveConfiguration$module:
+  | Promise<typeof import("../funcs/integrationsResolveConfiguration.js")>
+  | undefined;
+const integrationsResolveConfiguration =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/integrationsResolveConfiguration.js").integrationsResolveConfiguration
+    >
+  ) =>
+    new APIPromise(
+      (integrationsResolveConfiguration$module ??= import(
+        "../funcs/integrationsResolveConfiguration.js"
+      ).catch((error: unknown) => {
+        integrationsResolveConfiguration$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.integrationsResolveConfiguration(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/integrationsResolveConfiguration.js").integrationsResolveConfiguration;
 
 let integrationsGetConfiguration$module:
   | Promise<typeof import("../funcs/integrationsGetConfiguration.js")>
@@ -335,6 +359,23 @@ export class Integrations extends ClientSDK {
     options?: RequestOptions,
   ): Promise<GetConfigurationsResponseBody> {
     return unwrapAsync(integrationsGetConfigurations(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Resolve the installation of an access token
+   *
+   * @remarks
+   * Returns the ID of the installation that the authenticating access token belongs to, for an integration that stored a token without its installation ID. Renewing short-lived access tokens requires that ID. Authenticated by the access token plus the integration's client ID and secret, so a leaked access token on its own cannot be mapped to its installation. The installation is read from the token, never from the request.
+   */
+  async resolveConfiguration(
+    request?: ResolveConfigurationRequestBody | undefined,
+    options?: RequestOptions,
+  ): Promise<ResolveConfigurationResponseBody> {
+    return unwrapAsync(integrationsResolveConfiguration(
       this,
       request,
       options,

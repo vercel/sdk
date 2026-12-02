@@ -18,6 +18,9 @@ const value: models.AggregateEventsData1[] = [
 ```typescript
 const value: models.AggregateEventsData2[] = [
   {
+    botCategory: "<value>",
+    botName: "<value>",
+    botStatus: "<value>",
     browserName: "<value>",
     country: "Republic of Korea",
     deviceType: "<value>",

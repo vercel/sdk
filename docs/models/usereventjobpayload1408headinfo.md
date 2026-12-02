@@ -5,7 +5,7 @@ Vercel
 ## Example Usage
 
 ```typescript
-import { UserEventJobPayload1408HeadInfo } from "@vercel/sdk/models/usereventjobpayload1405provider.js";
+import { UserEventJobPayload1408HeadInfo } from "@vercel/sdk/models/usereventjobpayload140project.js";
 
 let value: UserEventJobPayload1408HeadInfo = {
   org: "<value>",

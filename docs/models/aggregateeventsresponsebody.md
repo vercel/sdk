@@ -8,6 +8,9 @@ import { AggregateEventsResponseBody } from "@vercel/sdk/models/aggregateeventso
 let value: AggregateEventsResponseBody = {
   data: [
     {
+      botCategory: "<value>",
+      botName: "<value>",
+      botStatus: "<value>",
       browserName: "<value>",
       country: "Svalbard & Jan Mayen Islands",
       deviceType: "<value>",

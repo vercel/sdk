@@ -51,11 +51,11 @@ import {
 import {
   GetDeploymentServices2,
   GetDeploymentServices2$inboundSchema,
-  GetDeploymentServicesDeploymentsBindings,
-  GetDeploymentServicesDeploymentsBindings$inboundSchema,
-  GetDeploymentServicesDeploymentsHttpHeaders,
-  GetDeploymentServicesDeploymentsHttpHeaders$inboundSchema,
-} from "./getdeploymentservicesdeploymentshttpheaders.js";
+  GetDeploymentServicesDeploymentsFormat,
+  GetDeploymentServicesDeploymentsFormat$inboundSchema,
+  GetDeploymentServicesDeploymentsResponse200ApplicationJSONType,
+  GetDeploymentServicesDeploymentsResponse200ApplicationJSONType$inboundSchema,
+} from "./getdeploymentservicesdeploymentsresponse200applicationjsontype.js";
 import {
   GetDeploymentResponseBodyGitSource,
   GetDeploymentResponseBodyGitSource$inboundSchema,
@@ -95,6 +95,35 @@ import {
   ResponseBodyReadyState$inboundSchema,
 } from "./getdeploymentserviceshttpget.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
+
+/**
+ * Bindings to services in the same deployment.
+ */
+export type GetDeploymentServicesDeploymentsBindings = {
+  /**
+   * Environment variable name that will store the generated value
+   */
+  env: string;
+  /**
+   * Generated value shape, must be `"url"`.
+   */
+  format: GetDeploymentServicesDeploymentsFormat;
+  /**
+   * Target service name from `services`.
+   */
+  service: string;
+  /**
+   * If present, must be `"service"` for Service-to-Service HTTP bindings.
+   */
+  type?:
+    | GetDeploymentServicesDeploymentsResponse200ApplicationJSONType
+    | undefined;
+};
+
+export type GetDeploymentServicesDeploymentsHttpHeaders = {
+  name: string;
+  value: string;
+};
 
 export const GetDeploymentServicesDeploymentsScheme = {
   Http: "HTTP",
@@ -151,7 +180,11 @@ export type GetDeploymentServicesDaemon = {
    */
   bindings?: Array<GetDeploymentServicesDeploymentsBindings> | undefined;
   command?: Array<string> | undefined;
-  entrypoint: string;
+  entrypoint?: string | undefined;
+  /**
+   * Prebuilt Vercel Container Registry image to run instead of building one.
+   */
+  image?: string | undefined;
   /**
    * Instance counts by region.
    */
@@ -165,7 +198,7 @@ export type GetDeploymentServicesDaemon = {
    */
   replicas?: { [k: string]: number } | undefined;
   resources?: GetDeploymentServicesDeploymentsResources | undefined;
-  root: string;
+  root?: string | undefined;
   terminationGracePeriodSeconds?: number | undefined;
   /**
    * Dockerfile stage from an `entrypoint` like `Dockerfile#worker`.
@@ -705,12 +738,12 @@ export type GetDeploymentResponseBody2 = {
   public: boolean;
   ready?: number | undefined;
   /**
-   * The state of the deployment depending on the process of deploying, or if it is ready or in an error state
+   * The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
    */
   readyState: ResponseBodyReadyState;
   readyStateReason?: string | undefined;
   /**
-   * Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic
+   * The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production.
    */
   readySubstate?: GetDeploymentResponseBodyReadySubstate | undefined;
   /**
@@ -815,7 +848,7 @@ export type GetDeploymentResponseBodyDeploymentsDuration = {
 };
 
 /**
- * The state of the deployment depending on the process of deploying, or if it is ready or in an error state
+ * The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
  */
 export const GetDeploymentResponseBodyDeploymentsReadyState = {
   Blocked: "BLOCKED",
@@ -827,7 +860,7 @@ export const GetDeploymentResponseBodyDeploymentsReadyState = {
   Ready: "READY",
 } as const;
 /**
- * The state of the deployment depending on the process of deploying, or if it is ready or in an error state
+ * The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
  */
 export type GetDeploymentResponseBodyDeploymentsReadyState = ClosedEnum<
   typeof GetDeploymentResponseBodyDeploymentsReadyState
@@ -870,7 +903,7 @@ export type GetDeploymentResponseBody1 = {
    */
   id: string;
   /**
-   * The state of the deployment depending on the process of deploying, or if it is ready or in an error state
+   * The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
    */
   readyState: GetDeploymentResponseBodyDeploymentsReadyState;
   /**
@@ -891,6 +924,67 @@ export type GetDeploymentResponseBody =
   | GetDeploymentResponseBody1;
 
 /** @internal */
+export const GetDeploymentServicesDeploymentsBindings$inboundSchema: z.ZodType<
+  GetDeploymentServicesDeploymentsBindings,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    env: types.string(),
+    format: GetDeploymentServicesDeploymentsFormat$inboundSchema,
+    service: types.string(),
+    type: types.optional(
+      GetDeploymentServicesDeploymentsResponse200ApplicationJSONType$inboundSchema,
+    ),
+  })
+);
+
+export function getDeploymentServicesDeploymentsBindingsFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  GetDeploymentServicesDeploymentsBindings,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetDeploymentServicesDeploymentsBindings$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'GetDeploymentServicesDeploymentsBindings' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentServicesDeploymentsHttpHeaders$inboundSchema:
+  z.ZodType<
+    GetDeploymentServicesDeploymentsHttpHeaders,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      name: types.string(),
+      value: types.string(),
+    })
+  );
+
+export function getDeploymentServicesDeploymentsHttpHeadersFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  GetDeploymentServicesDeploymentsHttpHeaders,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetDeploymentServicesDeploymentsHttpHeaders$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'GetDeploymentServicesDeploymentsHttpHeaders' from JSON`,
+  );
+}
+
+/** @internal */
 export const GetDeploymentServicesDeploymentsScheme$inboundSchema:
   z.ZodNativeEnum<typeof GetDeploymentServicesDeploymentsScheme> =
     /* @__PURE__ */ lazySchema$(() =>
@@ -905,9 +999,9 @@ export const GetDeploymentServicesDeploymentsHttpGet$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     host: types.optional(types.string()),
-    httpHeaders: types.optional(
-      z.array(GetDeploymentServicesDeploymentsHttpHeaders$inboundSchema),
-    ),
+    httpHeaders: types.optional(z.array(z.lazy(() =>
+      GetDeploymentServicesDeploymentsHttpHeaders$inboundSchema
+    ))),
     path: types.optional(types.string()),
     port: types.number(),
     scheme: types.optional(
@@ -1037,20 +1131,21 @@ export const GetDeploymentServicesDaemon$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    bindings: types.optional(
-      z.array(GetDeploymentServicesDeploymentsBindings$inboundSchema),
-    ),
+    bindings: types.optional(z.array(z.lazy(() =>
+      GetDeploymentServicesDeploymentsBindings$inboundSchema
+    ))),
     command: types.optional(z.array(types.string())),
-    entrypoint: types.string(),
+    entrypoint: types.optional(types.string()),
+    image: types.optional(types.string()),
     instances: types.optional(z.record(types.number())),
-    livenessProbe: types.optional(
-      z.lazy(() => GetDeploymentServicesDeploymentsLivenessProbe$inboundSchema),
-    ),
+    livenessProbe: types.optional(z.lazy(() =>
+      GetDeploymentServicesDeploymentsLivenessProbe$inboundSchema
+    )),
     replicas: types.optional(z.record(types.number())),
-    resources: types.optional(
-      z.lazy(() => GetDeploymentServicesDeploymentsResources$inboundSchema),
-    ),
-    root: types.string(),
+    resources: types.optional(z.lazy(() =>
+      GetDeploymentServicesDeploymentsResources$inboundSchema
+    )),
+    root: types.optional(types.string()),
     terminationGracePeriodSeconds: types.optional(types.number()),
     buildTarget: types.optional(types.string()),
     name: types.string(),

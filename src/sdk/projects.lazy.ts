@@ -1238,7 +1238,7 @@ export class Projects extends ClientSDK {
    * Point production traffic to a given deployment
    *
    * @remarks
-   * Allows users to promote a deployment to production. Note: This does NOT rebuild the deployment. If you need that, then call create-deployments endpoint.
+   * Promotes a deployment to production without a rebuild. This endpoint promotes only deployments with `target: "production"`. If the deployment has a different `target` (such as a preview deployment where `target` is `null`), the API returns `422` (`unprocessable_entity`). To deploy a preview to production, send `POST /v13/deployments` with `name`, `target: "production"`, and the preview ID as `deploymentId`. That request builds the deployment again with your production environment.
    */
   async requestPromote(
     request: RequestPromoteRequest,

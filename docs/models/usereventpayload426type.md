@@ -3,13 +3,13 @@
 ## Example Usage
 
 ```typescript
-import { UserEventPayload426Type } from "@vercel/sdk/models/threehundredandeightysix.js";
+import { UserEventPayload426Type } from "@vercel/sdk/models/deliverymode.js";
 
-let value: UserEventPayload426Type = "integration";
+let value: UserEventPayload426Type = "fixed";
 ```
 
 ## Values
 
 ```typescript
-"blob" | "edge-config" | "integration" | "postgres" | "redis"
+"fixed"
 ```

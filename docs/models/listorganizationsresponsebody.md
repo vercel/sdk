@@ -8,13 +8,13 @@ import { ListOrganizationsResponseBody } from "@vercel/sdk/models/listorganizati
 let value: ListOrganizationsResponseBody = {
   organizations: [
     {
-      avatar: "https://picsum.photos/seed/z4oCL/3461/3177",
-      createdAt: "1711416668904",
+      avatar: "https://picsum.photos/seed/PMAmFU3E2p/3771/2599",
+      createdAt: "1718341950926",
       organizationId: "<id>",
       slug: "<value>",
-      teamCount: 1770.76,
+      teamCount: 3573.17,
       teamId: "<id>",
-      updatedAt: "1735624453044",
+      updatedAt: "1735639654994",
     },
   ],
 };
@@ -22,6 +22,6 @@ let value: ListOrganizationsResponseBody = {
 
 ## Fields
 
-| Field                                              | Type                                               | Required                                           | Description                                        |
-| -------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- |
-| `organizations`                                    | [models.Organization](../models/organization.md)[] | :heavy_check_mark:                                 | N/A                                                |
+| Field                                                | Type                                                 | Required                                             | Description                                          |
+| ---------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------- |
+| `organizations`                                      | [models.Organizations](../models/organizations.md)[] | :heavy_check_mark:                                   | N/A                                                  |

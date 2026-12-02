@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { PasswordProtection1 } from "@vercel/sdk/models/threehundredandtwentyfive.js";
+import { PasswordProtection1 } from "@vercel/sdk/models/usereventpayload331previous.js";
 
 let value: PasswordProtection1 = {
   deploymentType: "all",

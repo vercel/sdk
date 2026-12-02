@@ -5,12 +5,64 @@
 import * as z from "zod/v3";
 import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
-import { Organization, Organization$inboundSchema } from "./organization.js";
+import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
 
-export type ListOrganizationsResponseBody = {
-  organizations: Array<Organization>;
+export type Organizations = {
+  avatar: string | null;
+  createdAt: string;
+  /**
+   * The organization's display name. Optional: organizations created before the name attribute existed have no stored value. New orgs always get one (provided or slug-derived) via the service layer.
+   */
+  name?: string | undefined;
+  organizationId: string;
+  /**
+   * Whether the user must sign in again, for example with SSO, to access the organization. Present when listing organizations.
+   */
+  requiresAuthentication?: boolean | undefined;
+  slug: string;
+  teamCount: number;
+  teamId: string;
+  updatedAt: string;
+  /**
+   * The authenticated user's role in the organization. Present on read endpoints when the user holds an organization role.
+   */
+  userRole?: string | undefined;
 };
+
+export type ListOrganizationsResponseBody = {
+  organizations: Array<Organizations>;
+};
+
+/** @internal */
+export const Organizations$inboundSchema: z.ZodType<
+  Organizations,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    avatar: types.nullable(types.string()),
+    createdAt: types.string(),
+    name: types.optional(types.string()),
+    organizationId: types.string(),
+    requiresAuthentication: types.optional(types.boolean()),
+    slug: types.string(),
+    teamCount: types.number(),
+    teamId: types.string(),
+    updatedAt: types.string(),
+    userRole: types.optional(types.string()),
+  })
+);
+
+export function organizationsFromJSON(
+  jsonString: string,
+): SafeParseResult<Organizations, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => Organizations$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'Organizations' from JSON`,
+  );
+}
 
 /** @internal */
 export const ListOrganizationsResponseBody$inboundSchema: z.ZodType<
@@ -19,7 +71,7 @@ export const ListOrganizationsResponseBody$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    organizations: z.array(Organization$inboundSchema),
+    organizations: z.array(z.lazy(() => Organizations$inboundSchema)),
   })
 );
 

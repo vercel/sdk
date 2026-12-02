@@ -458,6 +458,10 @@ export type GetAllLogDrainsDrains2 = {
    * Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
    */
   deliveryStats?: GetAllLogDrainsDrainsLogDrainsDeliveryStats | undefined;
+  /**
+   * Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way.
+   */
+  enableAutoPause?: boolean | undefined;
   filterV2?: GetAllLogDrainsDrainsLogDrainsFilterV2 | undefined;
   integrationConfigurationUri?: string | undefined;
   integrationIcon?: string | undefined;
@@ -864,6 +868,10 @@ export type GetAllLogDrainsDrains1 = {
    * Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
    */
   deliveryStats?: GetAllLogDrainsDrainsDeliveryStats | undefined;
+  /**
+   * Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way.
+   */
+  enableAutoPause?: boolean | undefined;
   filterV2?: GetAllLogDrainsDrainsFilterV2 | undefined;
 };
 
@@ -2059,6 +2067,7 @@ export const GetAllLogDrainsDrains2$inboundSchema: z.ZodType<
     deliveryStats: types.optional(
       z.lazy(() => GetAllLogDrainsDrainsLogDrainsDeliveryStats$inboundSchema),
     ),
+    enableAutoPause: types.optional(types.boolean()),
     filterV2: types.optional(
       z.lazy(() => GetAllLogDrainsDrainsLogDrainsFilterV2$inboundSchema),
     ),
@@ -3026,6 +3035,7 @@ export const GetAllLogDrainsDrains1$inboundSchema: z.ZodType<
     deliveryStats: types.optional(
       z.lazy(() => GetAllLogDrainsDrainsDeliveryStats$inboundSchema),
     ),
+    enableAutoPause: types.optional(types.boolean()),
     filterV2: types.optional(
       z.lazy(() => GetAllLogDrainsDrainsFilterV2$inboundSchema),
     ),

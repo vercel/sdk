@@ -5,18 +5,15 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiftySix } from "@vercel/sdk/models/accesspolicy.js";
+import { FiftySix } from "@vercel/sdk/models/thirtytwo.js";
 
 let value: FiftySix = {
-  retention: {
-    ceilingMode: "days",
-    defaultMode: "days",
-  },
+  headerNames: [],
 };
 ```
 
 ## Fields
 
-| Field                                      | Type                                       | Required                                   | Description                                |
-| ------------------------------------------ | ------------------------------------------ | ------------------------------------------ | ------------------------------------------ |
-| `retention`                                | [models.Retention](../models/retention.md) | :heavy_check_mark:                         | N/A                                        |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `headerNames`      | *string*[]         | :heavy_check_mark: | N/A                |

@@ -1,0 +1,24 @@
+# GetDeploymentsGitSource5
+
+The Git source the deployment was created from, if any.
+
+## Example Usage
+
+```typescript
+import { GetDeploymentsGitSource5 } from "@vercel/sdk/models/getdeploymentsop.js";
+
+let value: GetDeploymentsGitSource5 = {
+  repoId: "<id>",
+  type: "github-limited",
+};
+```
+
+## Fields
+
+| Field                                                                                                                                                    | Type                                                                                                                                                     | Required                                                                                                                                                 | Description                                                                                                                                              |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `prId`                                                                                                                                                   | *number*                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                       | N/A                                                                                                                                                      |
+| `ref`                                                                                                                                                    | *string*                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                       | N/A                                                                                                                                                      |
+| `repoId`                                                                                                                                                 | *models.GetDeploymentsGitSourceDeploymentsResponseRepoId*                                                                                                | :heavy_check_mark:                                                                                                                                       | N/A                                                                                                                                                      |
+| `sha`                                                                                                                                                    | *string*                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                       | N/A                                                                                                                                                      |
+| `type`                                                                                                                                                   | [models.GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONType](../models/getdeploymentsgitsourcedeploymentsresponse200applicationjsontype.md) | :heavy_check_mark:                                                                                                                                       | N/A                                                                                                                                                      |

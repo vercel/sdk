@@ -5,19 +5,21 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndFortyThree } from "@vercel/sdk/models/payloaddecision.js";
+import { FiveHundredAndFortyThree } from "@vercel/sdk/models/mxoutcome.js";
 
 let value: FiveHundredAndFortyThree = {
-  protectedProjectCount: 5542.06,
-  protectionEnabled: true,
-  vulnerabilities: [],
+  analysisId: "<id>",
+  commitSha: "<value>",
+  organizationId: "<id>",
+  repository: "<value>",
 };
 ```
 
 ## Fields
 
-| Field                   | Type                    | Required                | Description             |
-| ----------------------- | ----------------------- | ----------------------- | ----------------------- |
-| `protectedProjectCount` | *number*                | :heavy_check_mark:      | N/A                     |
-| `protectionEnabled`     | *boolean*               | :heavy_check_mark:      | N/A                     |
-| `vulnerabilities`       | *string*[]              | :heavy_check_mark:      | N/A                     |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `analysisId`       | *string*           | :heavy_check_mark: | N/A                |
+| `commitSha`        | *string*           | :heavy_check_mark: | N/A                |
+| `organizationId`   | *string*           | :heavy_check_mark: | N/A                |
+| `repository`       | *string*           | :heavy_check_mark: | N/A                |

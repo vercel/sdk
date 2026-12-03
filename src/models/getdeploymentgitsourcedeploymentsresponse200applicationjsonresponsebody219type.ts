@@ -85,11 +85,15 @@ export type GetDeploymentResponseBodyDeploymentsResponseType = ClosedEnum<
 /**
  * Information about the deployment creator
  */
-export type ResponseBodyCreator = {
+export type GetDeploymentResponseBodyCreator = {
   /**
    * The avatar of the user that created the deployment
    */
   avatar?: string | undefined;
+  /**
+   * The display name of an app or integration creator. Not set for users; use `username`.
+   */
+  name?: string | undefined;
   /**
    * Principal type of the deployment creator.
    */
@@ -958,7 +962,7 @@ export type GetDeploymentResponseBody3 = {
   /**
    * Information about the deployment creator
    */
-  creator: ResponseBodyCreator;
+  creator: GetDeploymentResponseBodyCreator;
   customEnvironment?:
     | GetDeploymentCustomEnvironment1
     | GetDeploymentCustomEnvironment2
@@ -1071,7 +1075,6 @@ export type GetDeploymentResponseBody3 = {
    * The team that owns the deployment if any
    */
   team?: ResponseBodyTeam | undefined;
-  ttyBuildLogs?: boolean | undefined;
   type: GetDeploymentResponseBodyDeploymentsType;
   /**
    * A number containing the date when the deployment was undeleted at milliseconds
@@ -1400,11 +1403,15 @@ export type GetDeploymentResponseBodyDeploymentsResponse200Type = ClosedEnum<
 /**
  * Information about the deployment creator
  */
-export type GetDeploymentResponseBodyCreator = {
+export type ResponseBodyCreator = {
   /**
    * The avatar of the user that created the deployment
    */
   avatar?: string | undefined;
+  /**
+   * The display name of an app or integration creator. Not set for users; use `username`.
+   */
+  name?: string | undefined;
   /**
    * Principal type of the deployment creator.
    */
@@ -1967,13 +1974,14 @@ export const GetDeploymentResponseBodyDeploymentsResponseType$inboundSchema:
     );
 
 /** @internal */
-export const ResponseBodyCreator$inboundSchema: z.ZodType<
-  ResponseBodyCreator,
+export const GetDeploymentResponseBodyCreator$inboundSchema: z.ZodType<
+  GetDeploymentResponseBodyCreator,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     avatar: types.optional(types.string()),
+    name: types.optional(types.string()),
     type: types.optional(
       GetDeploymentResponseBodyDeploymentsResponseType$inboundSchema,
     ),
@@ -1982,13 +1990,13 @@ export const ResponseBodyCreator$inboundSchema: z.ZodType<
   })
 );
 
-export function responseBodyCreatorFromJSON(
+export function getDeploymentResponseBodyCreatorFromJSON(
   jsonString: string,
-): SafeParseResult<ResponseBodyCreator, SDKValidationError> {
+): SafeParseResult<GetDeploymentResponseBodyCreator, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => ResponseBodyCreator$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'ResponseBodyCreator' from JSON`,
+    (x) => GetDeploymentResponseBodyCreator$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDeploymentResponseBodyCreator' from JSON`,
   );
 }
 
@@ -3492,7 +3500,7 @@ export const GetDeploymentResponseBody3$inboundSchema: z.ZodType<
     ),
     checksState: types.optional(ResponseBodyChecksState$inboundSchema),
     createdAt: types.number(),
-    creator: z.lazy(() => ResponseBodyCreator$inboundSchema),
+    creator: z.lazy(() => GetDeploymentResponseBodyCreator$inboundSchema),
     customEnvironment: types.optional(
       smartUnion([
         z.lazy(() => GetDeploymentCustomEnvironment1$inboundSchema),
@@ -3566,7 +3574,6 @@ export const GetDeploymentResponseBody3$inboundSchema: z.ZodType<
     target: z.nullable(GetDeploymentResponseBodyDeploymentsTarget$inboundSchema)
       .optional(),
     team: types.optional(z.lazy(() => ResponseBodyTeam$inboundSchema)),
-    ttyBuildLogs: types.optional(types.boolean()),
     type: GetDeploymentResponseBodyDeploymentsType$inboundSchema,
     undeletedAt: types.optional(types.number()),
     url: types.string(),
@@ -4153,13 +4160,14 @@ export const GetDeploymentResponseBodyDeploymentsResponse200Type$inboundSchema:
     );
 
 /** @internal */
-export const GetDeploymentResponseBodyCreator$inboundSchema: z.ZodType<
-  GetDeploymentResponseBodyCreator,
+export const ResponseBodyCreator$inboundSchema: z.ZodType<
+  ResponseBodyCreator,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     avatar: types.optional(types.string()),
+    name: types.optional(types.string()),
     type: types.optional(
       GetDeploymentResponseBodyDeploymentsResponse200Type$inboundSchema,
     ),
@@ -4168,13 +4176,13 @@ export const GetDeploymentResponseBodyCreator$inboundSchema: z.ZodType<
   })
 );
 
-export function getDeploymentResponseBodyCreatorFromJSON(
+export function responseBodyCreatorFromJSON(
   jsonString: string,
-): SafeParseResult<GetDeploymentResponseBodyCreator, SDKValidationError> {
+): SafeParseResult<ResponseBodyCreator, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => GetDeploymentResponseBodyCreator$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'GetDeploymentResponseBodyCreator' from JSON`,
+    (x) => ResponseBodyCreator$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ResponseBodyCreator' from JSON`,
   );
 }
 

@@ -301,6 +301,7 @@ export const ListVercelCiInvocationsConclusion = {
   Succeeded: "succeeded",
   Failed: "failed",
   Skipped: "skipped",
+  Canceled: "canceled",
 } as const;
 export type ListVercelCiInvocationsConclusion = ClosedEnum<
   typeof ListVercelCiInvocationsConclusion
@@ -331,13 +332,14 @@ export const ListVercelCiInvocationsVercelCiResult = {
   Succeeded: "succeeded",
   Failed: "failed",
   Skipped: "skipped",
+  Canceled: "canceled",
 } as const;
 export type ListVercelCiInvocationsVercelCiResult = ClosedEnum<
   typeof ListVercelCiInvocationsVercelCiResult
 >;
 
 /**
- * The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows.
+ * The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job → "canceled"; else any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows.
  */
 export type RunConclusion = {
   result: ListVercelCiInvocationsVercelCiResult;
@@ -384,7 +386,7 @@ export type Invocations = {
    */
   setupConclusion?: SetupConclusion | undefined;
   /**
-   * The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows.
+   * The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job → "canceled"; else any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows.
    */
   runConclusion?: RunConclusion | undefined;
   status: ListVercelCiInvocationsStatus;

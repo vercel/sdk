@@ -5,18 +5,11 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FortyFour } from "@vercel/sdk/models/accesspolicy.js";
+import { FortyFour } from "@vercel/sdk/models/thirtytwo.js";
 
 let value: FortyFour = {
-  added: [
-    "<value 1>",
-    "<value 2>",
-  ],
-  removed: [
-    "<value 1>",
-    "<value 2>",
-    "<value 3>",
-  ],
+  amount: "650.69",
+  purchaseIntentId: "<id>",
 };
 ```
 
@@ -24,5 +17,5 @@ let value: FortyFour = {
 
 | Field              | Type               | Required           | Description        |
 | ------------------ | ------------------ | ------------------ | ------------------ |
-| `added`            | *string*[]         | :heavy_check_mark: | N/A                |
-| `removed`          | *string*[]         | :heavy_check_mark: | N/A                |
+| `amount`           | *string*           | :heavy_check_mark: | N/A                |
+| `purchaseIntentId` | *string*           | :heavy_check_mark: | N/A                |

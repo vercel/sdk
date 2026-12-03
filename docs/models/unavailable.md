@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { Unavailable } from "@vercel/sdk/models/payloaddecision.js";
+import { Unavailable } from "@vercel/sdk/models/mxoutcome.js";
 
 let value: Unavailable = "slack";
 ```

@@ -35,6 +35,7 @@ const value: models.GetDeploymentResponseBody2 = {
   createdAt: 1540257589405,
   createdIn: "<value>",
   creator: {
+    name: "Vercel CLI",
     uid: "96SnxkFiMyVKsK3pnoHfx3Hz",
     username: "john-doe",
   },
@@ -94,6 +95,7 @@ const value: models.GetDeploymentResponseBody3 = {
   buildSkipped: false,
   createdAt: 1540257589405,
   creator: {
+    name: "Vercel CLI",
     uid: "96SnxkFiMyVKsK3pnoHfx3Hz",
     username: "john-doe",
   },

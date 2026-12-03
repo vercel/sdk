@@ -31,12 +31,34 @@ export type DeleteRedirectsRequest = {
   requestBody?: DeleteRedirectsRequestBody | undefined;
 };
 
+/**
+ * Who created the version. Unset on versions created before it was recorded.
+ */
+export type DeleteRedirectsResponseBodyBulkRedirectsResponseCreator = {
+  /**
+   * The ID of the creator.
+   */
+  id: string;
+  /**
+   * The display name of the creator, when available. Only set when listing versions.
+   */
+  name?: string | undefined;
+  /**
+   * The type of the creator.
+   */
+  type: string;
+};
+
 export type DeleteRedirectsResponseBodyBulkRedirectsResponseVersion = {
   /**
    * The staging link for previewing redirects in this version.
    */
   alias?: string | undefined;
   createdBy: string;
+  /**
+   * Who created the version. Unset on versions created before it was recorded.
+   */
+  creator?: DeleteRedirectsResponseBodyBulkRedirectsResponseCreator | undefined;
   /**
    * The unique identifier for the version.
    */
@@ -69,12 +91,34 @@ export type DeleteRedirectsResponseBody3 = {
   version: DeleteRedirectsResponseBodyBulkRedirectsResponseVersion;
 };
 
+/**
+ * Who created the version. Unset on versions created before it was recorded.
+ */
+export type DeleteRedirectsResponseBodyBulkRedirectsCreator = {
+  /**
+   * The ID of the creator.
+   */
+  id: string;
+  /**
+   * The display name of the creator, when available. Only set when listing versions.
+   */
+  name?: string | undefined;
+  /**
+   * The type of the creator.
+   */
+  type: string;
+};
+
 export type DeleteRedirectsResponseBodyBulkRedirectsVersion = {
   /**
    * The staging link for previewing redirects in this version.
    */
   alias?: string | undefined;
   createdBy: string;
+  /**
+   * Who created the version. Unset on versions created before it was recorded.
+   */
+  creator?: DeleteRedirectsResponseBodyBulkRedirectsCreator | undefined;
   /**
    * The unique identifier for the version.
    */
@@ -107,12 +151,34 @@ export type DeleteRedirectsResponseBody2 = {
   version: DeleteRedirectsResponseBodyBulkRedirectsVersion;
 };
 
+/**
+ * Who created the version. Unset on versions created before it was recorded.
+ */
+export type DeleteRedirectsResponseBodyCreator = {
+  /**
+   * The ID of the creator.
+   */
+  id: string;
+  /**
+   * The display name of the creator, when available. Only set when listing versions.
+   */
+  name?: string | undefined;
+  /**
+   * The type of the creator.
+   */
+  type: string;
+};
+
 export type DeleteRedirectsResponseBodyVersion = {
   /**
    * The staging link for previewing redirects in this version.
    */
   alias?: string | undefined;
   createdBy: string;
+  /**
+   * Who created the version. Unset on versions created before it was recorded.
+   */
+  creator?: DeleteRedirectsResponseBodyCreator | undefined;
   /**
    * The unique identifier for the version.
    */
@@ -212,6 +278,35 @@ export function deleteRedirectsRequestToJSON(
 }
 
 /** @internal */
+export const DeleteRedirectsResponseBodyBulkRedirectsResponseCreator$inboundSchema:
+  z.ZodType<
+    DeleteRedirectsResponseBodyBulkRedirectsResponseCreator,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      id: types.string(),
+      name: types.optional(types.string()),
+      type: types.string(),
+    })
+  );
+
+export function deleteRedirectsResponseBodyBulkRedirectsResponseCreatorFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  DeleteRedirectsResponseBodyBulkRedirectsResponseCreator,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      DeleteRedirectsResponseBodyBulkRedirectsResponseCreator$inboundSchema
+        .parse(JSON.parse(x)),
+    `Failed to parse 'DeleteRedirectsResponseBodyBulkRedirectsResponseCreator' from JSON`,
+  );
+}
+
+/** @internal */
 export const DeleteRedirectsResponseBodyBulkRedirectsResponseVersion$inboundSchema:
   z.ZodType<
     DeleteRedirectsResponseBodyBulkRedirectsResponseVersion,
@@ -221,6 +316,9 @@ export const DeleteRedirectsResponseBodyBulkRedirectsResponseVersion$inboundSche
     z.object({
       alias: types.optional(types.string()),
       createdBy: types.string(),
+      creator: types.optional(z.lazy(() =>
+        DeleteRedirectsResponseBodyBulkRedirectsResponseCreator$inboundSchema
+      )),
       id: types.string(),
       isLive: types.optional(types.boolean()),
       isStaging: types.optional(types.boolean()),
@@ -271,6 +369,36 @@ export function deleteRedirectsResponseBody3FromJSON(
 }
 
 /** @internal */
+export const DeleteRedirectsResponseBodyBulkRedirectsCreator$inboundSchema:
+  z.ZodType<
+    DeleteRedirectsResponseBodyBulkRedirectsCreator,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      id: types.string(),
+      name: types.optional(types.string()),
+      type: types.string(),
+    })
+  );
+
+export function deleteRedirectsResponseBodyBulkRedirectsCreatorFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  DeleteRedirectsResponseBodyBulkRedirectsCreator,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      DeleteRedirectsResponseBodyBulkRedirectsCreator$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'DeleteRedirectsResponseBodyBulkRedirectsCreator' from JSON`,
+  );
+}
+
+/** @internal */
 export const DeleteRedirectsResponseBodyBulkRedirectsVersion$inboundSchema:
   z.ZodType<
     DeleteRedirectsResponseBodyBulkRedirectsVersion,
@@ -280,6 +408,9 @@ export const DeleteRedirectsResponseBodyBulkRedirectsVersion$inboundSchema:
     z.object({
       alias: types.optional(types.string()),
       createdBy: types.string(),
+      creator: types.optional(z.lazy(() =>
+        DeleteRedirectsResponseBodyBulkRedirectsCreator$inboundSchema
+      )),
       id: types.string(),
       isLive: types.optional(types.boolean()),
       isStaging: types.optional(types.boolean()),
@@ -331,6 +462,30 @@ export function deleteRedirectsResponseBody2FromJSON(
 }
 
 /** @internal */
+export const DeleteRedirectsResponseBodyCreator$inboundSchema: z.ZodType<
+  DeleteRedirectsResponseBodyCreator,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: types.string(),
+    name: types.optional(types.string()),
+    type: types.string(),
+  })
+);
+
+export function deleteRedirectsResponseBodyCreatorFromJSON(
+  jsonString: string,
+): SafeParseResult<DeleteRedirectsResponseBodyCreator, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      DeleteRedirectsResponseBodyCreator$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'DeleteRedirectsResponseBodyCreator' from JSON`,
+  );
+}
+
+/** @internal */
 export const DeleteRedirectsResponseBodyVersion$inboundSchema: z.ZodType<
   DeleteRedirectsResponseBodyVersion,
   z.ZodTypeDef,
@@ -339,6 +494,9 @@ export const DeleteRedirectsResponseBodyVersion$inboundSchema: z.ZodType<
   z.object({
     alias: types.optional(types.string()),
     createdBy: types.string(),
+    creator: types.optional(
+      z.lazy(() => DeleteRedirectsResponseBodyCreator$inboundSchema),
+    ),
     id: types.string(),
     isLive: types.optional(types.boolean()),
     isStaging: types.optional(types.boolean()),

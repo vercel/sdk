@@ -5,13 +5,16 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiftyFour } from "@vercel/sdk/models/accesspolicy.js";
+import { FiftyFour } from "@vercel/sdk/models/thirtytwo.js";
 
 let value: FiftyFour = {};
 ```
 
 ## Fields
 
-| Field                            | Type                             | Required                         | Description                      |
-| -------------------------------- | -------------------------------- | -------------------------------- | -------------------------------- |
-| `previousSecretGracePeriodHours` | *number*                         | :heavy_minus_sign:               | N/A                              |
+| Field                                          | Type                                           | Required                                       | Description                                    |
+| ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- |
+| `failureMode`                                  | [models.FailureMode](../models/failuremode.md) | :heavy_minus_sign:                             | N/A                                            |
+| `mode`                                         | [models.PayloadMode](../models/payloadmode.md) | :heavy_minus_sign:                             | N/A                                            |
+| `rolloutPercent`                               | *number*                                       | :heavy_minus_sign:                             | N/A                                            |
+| `timeoutMs`                                    | *number*                                       | :heavy_minus_sign:                             | N/A                                            |

@@ -5,20 +5,21 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndFiftyFive } from "@vercel/sdk/models/payloaddecision.js";
+import { FiveHundredAndFiftyFive } from "@vercel/sdk/models/mxoutcome.js";
 
 let value: FiveHundredAndFiftyFive = {
-  deploymentId: "<id>",
-  projectId: "<id>",
-  runId: "<id>",
+  next: {
+    access: "unlimited",
+  },
+  previous: {
+    access: "none",
+  },
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `deploymentId`     | *string*           | :heavy_check_mark: | N/A                |
-| `projectId`        | *string*           | :heavy_check_mark: | N/A                |
-| `projectName`      | *string*           | :heavy_minus_sign: | N/A                |
-| `runId`            | *string*           | :heavy_check_mark: | N/A                |
+| Field                                | Type                                 | Required                             | Description                          |
+| ------------------------------------ | ------------------------------------ | ------------------------------------ | ------------------------------------ |
+| `next`                               | *models.UserEventPayload555Next*     | :heavy_check_mark:                   | N/A                                  |
+| `previous`                           | *models.UserEventPayload555Previous* | :heavy_check_mark:                   | N/A                                  |

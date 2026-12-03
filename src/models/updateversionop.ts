@@ -36,12 +36,34 @@ export type UpdateVersionRequest = {
   requestBody?: UpdateVersionRequestBody | undefined;
 };
 
+/**
+ * Who created the version. Unset on versions created before it was recorded.
+ */
+export type UpdateVersionCreator = {
+  /**
+   * The ID of the creator.
+   */
+  id: string;
+  /**
+   * The display name of the creator, when available. Only set when listing versions.
+   */
+  name?: string | undefined;
+  /**
+   * The type of the creator.
+   */
+  type: string;
+};
+
 export type UpdateVersionVersion = {
   /**
    * The staging link for previewing redirects in this version.
    */
   alias?: string | undefined;
   createdBy: string;
+  /**
+   * Who created the version. Unset on versions created before it was recorded.
+   */
+  creator?: UpdateVersionCreator | undefined;
   /**
    * The unique identifier for the version.
    */
@@ -142,6 +164,29 @@ export function updateVersionRequestToJSON(
 }
 
 /** @internal */
+export const UpdateVersionCreator$inboundSchema: z.ZodType<
+  UpdateVersionCreator,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: types.string(),
+    name: types.optional(types.string()),
+    type: types.string(),
+  })
+);
+
+export function updateVersionCreatorFromJSON(
+  jsonString: string,
+): SafeParseResult<UpdateVersionCreator, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UpdateVersionCreator$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UpdateVersionCreator' from JSON`,
+  );
+}
+
+/** @internal */
 export const UpdateVersionVersion$inboundSchema: z.ZodType<
   UpdateVersionVersion,
   z.ZodTypeDef,
@@ -150,6 +195,7 @@ export const UpdateVersionVersion$inboundSchema: z.ZodType<
   z.object({
     alias: types.optional(types.string()),
     createdBy: types.string(),
+    creator: types.optional(z.lazy(() => UpdateVersionCreator$inboundSchema)),
     id: types.string(),
     isLive: types.optional(types.boolean()),
     isStaging: types.optional(types.boolean()),

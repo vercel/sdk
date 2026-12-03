@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { CloseReason } from "@vercel/sdk/models/deliverymode.js";
+import { CloseReason } from "@vercel/sdk/models/threehundredandninety.js";
 
 let value: CloseReason = "resolved";
 ```

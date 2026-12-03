@@ -225,6 +225,7 @@ export const GetVercelCiInvocationTreeConclusion = {
   Succeeded: "succeeded",
   Failed: "failed",
   Skipped: "skipped",
+  Canceled: "canceled",
 } as const;
 export type GetVercelCiInvocationTreeConclusion = ClosedEnum<
   typeof GetVercelCiInvocationTreeConclusion
@@ -255,13 +256,14 @@ export const GetVercelCiInvocationTreeVercelCiResult = {
   Succeeded: "succeeded",
   Failed: "failed",
   Skipped: "skipped",
+  Canceled: "canceled",
 } as const;
 export type GetVercelCiInvocationTreeVercelCiResult = ClosedEnum<
   typeof GetVercelCiInvocationTreeVercelCiResult
 >;
 
 /**
- * The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows.
+ * The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job → "canceled"; else any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows.
  */
 export type GetVercelCiInvocationTreeRunConclusion = {
   result: GetVercelCiInvocationTreeVercelCiResult;
@@ -314,7 +316,7 @@ export type Invocation = {
    */
   setupConclusion?: GetVercelCiInvocationTreeSetupConclusion | undefined;
   /**
-   * The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows.
+   * The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job → "canceled"; else any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows.
    */
   runConclusion?: GetVercelCiInvocationTreeRunConclusion | undefined;
   status: GetVercelCiInvocationTreeStatus;

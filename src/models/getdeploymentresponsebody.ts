@@ -25,8 +25,6 @@ import {
   GetDeploymentResponseBodyChecksConclusion$inboundSchema,
   GetDeploymentResponseBodyChecksState,
   GetDeploymentResponseBodyChecksState$inboundSchema,
-  GetDeploymentResponseBodyCreator,
-  GetDeploymentResponseBodyCreator$inboundSchema,
   GetDeploymentResponseBodyCrons,
   GetDeploymentResponseBodyCrons$inboundSchema,
   GetDeploymentResponseBodyFlags,
@@ -43,6 +41,8 @@ import {
   ResponseBodyChecks$inboundSchema,
   ResponseBodyConfig,
   ResponseBodyConfig$inboundSchema,
+  ResponseBodyCreator,
+  ResponseBodyCreator$inboundSchema,
   ResponseBodyCustomEnvironment,
   ResponseBodyCustomEnvironment$inboundSchema,
   ResponseBodyDuration,
@@ -649,7 +649,7 @@ export type GetDeploymentResponseBody2 = {
   /**
    * Information about the deployment creator
    */
-  creator: GetDeploymentResponseBodyCreator;
+  creator: ResponseBodyCreator;
   crons?: Array<GetDeploymentResponseBodyCrons> | undefined;
   customEnvironment?: ResponseBodyCustomEnvironment | undefined;
   /**
@@ -777,7 +777,6 @@ export type GetDeploymentResponseBody2 = {
    * The team that owns the deployment if any
    */
   team?: GetDeploymentResponseBodyTeam | undefined;
-  ttyBuildLogs?: boolean | undefined;
   type: GetDeploymentResponseBodyType;
   /**
    * A number containing the date when the deployment was undeleted at milliseconds
@@ -1959,7 +1958,7 @@ export const GetDeploymentResponseBody2$inboundSchema: z.ZodType<
     connectConfigurationId: types.optional(types.string()),
     createdAt: types.number(),
     createdIn: types.string(),
-    creator: GetDeploymentResponseBodyCreator$inboundSchema,
+    creator: ResponseBodyCreator$inboundSchema,
     crons: types.optional(
       z.array(GetDeploymentResponseBodyCrons$inboundSchema),
     ),
@@ -2051,7 +2050,6 @@ export const GetDeploymentResponseBody2$inboundSchema: z.ZodType<
     team: types.optional(
       z.lazy(() => GetDeploymentResponseBodyTeam$inboundSchema),
     ),
-    ttyBuildLogs: types.optional(types.boolean()),
     type: GetDeploymentResponseBodyType$inboundSchema,
     undeletedAt: types.optional(types.number()),
     url: types.string(),

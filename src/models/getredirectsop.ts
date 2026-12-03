@@ -67,12 +67,34 @@ export type GetRedirectsResponseBodyRedirects = {
   statusCode?: number | undefined;
 };
 
+/**
+ * Who created the version. Unset on versions created before it was recorded.
+ */
+export type GetRedirectsResponseBodyCreator = {
+  /**
+   * The ID of the creator.
+   */
+  id: string;
+  /**
+   * The display name of the creator, when available. Only set when listing versions.
+   */
+  name?: string | undefined;
+  /**
+   * The type of the creator.
+   */
+  type: string;
+};
+
 export type GetRedirectsResponseBodyVersion = {
   /**
    * The staging link for previewing redirects in this version.
    */
   alias?: string | undefined;
   createdBy: string;
+  /**
+   * Who created the version. Unset on versions created before it was recorded.
+   */
+  creator?: GetRedirectsResponseBodyCreator | undefined;
   /**
    * The unique identifier for the version.
    */
@@ -123,12 +145,34 @@ export type ResponseBodyRedirects = {
   statusCode?: number | undefined;
 };
 
+/**
+ * Who created the version. Unset on versions created before it was recorded.
+ */
+export type GetRedirectsResponseBodyBulkRedirectsCreator = {
+  /**
+   * The ID of the creator.
+   */
+  id: string;
+  /**
+   * The display name of the creator, when available. Only set when listing versions.
+   */
+  name?: string | undefined;
+  /**
+   * The type of the creator.
+   */
+  type: string;
+};
+
 export type ResponseBodyVersion = {
   /**
    * The staging link for previewing redirects in this version.
    */
   alias?: string | undefined;
   createdBy: string;
+  /**
+   * Who created the version. Unset on versions created before it was recorded.
+   */
+  creator?: GetRedirectsResponseBodyBulkRedirectsCreator | undefined;
   /**
    * The unique identifier for the version.
    */
@@ -303,6 +347,29 @@ export function getRedirectsResponseBodyRedirectsFromJSON(
 }
 
 /** @internal */
+export const GetRedirectsResponseBodyCreator$inboundSchema: z.ZodType<
+  GetRedirectsResponseBodyCreator,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: types.string(),
+    name: types.optional(types.string()),
+    type: types.string(),
+  })
+);
+
+export function getRedirectsResponseBodyCreatorFromJSON(
+  jsonString: string,
+): SafeParseResult<GetRedirectsResponseBodyCreator, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetRedirectsResponseBodyCreator$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetRedirectsResponseBodyCreator' from JSON`,
+  );
+}
+
+/** @internal */
 export const GetRedirectsResponseBodyVersion$inboundSchema: z.ZodType<
   GetRedirectsResponseBodyVersion,
   z.ZodTypeDef,
@@ -311,6 +378,9 @@ export const GetRedirectsResponseBodyVersion$inboundSchema: z.ZodType<
   z.object({
     alias: types.optional(types.string()),
     createdBy: types.string(),
+    creator: types.optional(
+      z.lazy(() => GetRedirectsResponseBodyCreator$inboundSchema),
+    ),
     id: types.string(),
     isLive: types.optional(types.boolean()),
     isStaging: types.optional(types.boolean()),
@@ -415,6 +485,36 @@ export function responseBodyRedirectsFromJSON(
 }
 
 /** @internal */
+export const GetRedirectsResponseBodyBulkRedirectsCreator$inboundSchema:
+  z.ZodType<
+    GetRedirectsResponseBodyBulkRedirectsCreator,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      id: types.string(),
+      name: types.optional(types.string()),
+      type: types.string(),
+    })
+  );
+
+export function getRedirectsResponseBodyBulkRedirectsCreatorFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  GetRedirectsResponseBodyBulkRedirectsCreator,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetRedirectsResponseBodyBulkRedirectsCreator$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'GetRedirectsResponseBodyBulkRedirectsCreator' from JSON`,
+  );
+}
+
+/** @internal */
 export const ResponseBodyVersion$inboundSchema: z.ZodType<
   ResponseBodyVersion,
   z.ZodTypeDef,
@@ -423,6 +523,9 @@ export const ResponseBodyVersion$inboundSchema: z.ZodType<
   z.object({
     alias: types.optional(types.string()),
     createdBy: types.string(),
+    creator: types.optional(
+      z.lazy(() => GetRedirectsResponseBodyBulkRedirectsCreator$inboundSchema),
+    ),
     id: types.string(),
     isLive: types.optional(types.boolean()),
     isStaging: types.optional(types.boolean()),

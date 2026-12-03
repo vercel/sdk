@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { UserEventPayload245Project } from "@vercel/sdk/models/usereventlasteditedbyprincipal1.js";
+import { UserEventPayload245Project } from "@vercel/sdk/models/usereventlasteditedbyprincipal2.js";
 
 let value: UserEventPayload245Project = {
   id: "<id>",
@@ -13,8 +13,7 @@ let value: UserEventPayload245Project = {
 
 ## Fields
 
-| Field                   | Type                    | Required                | Description             |
-| ----------------------- | ----------------------- | ----------------------- | ----------------------- |
-| `id`                    | *string*                | :heavy_check_mark:      | N/A                     |
-| `microfrontends`        | *models.Microfrontends* | :heavy_minus_sign:      | N/A                     |
-| `name`                  | *string*                | :heavy_check_mark:      | N/A                     |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `id`               | *string*           | :heavy_check_mark: | N/A                |
+| `name`             | *string*           | :heavy_check_mark: | N/A                |

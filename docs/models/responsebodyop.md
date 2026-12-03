@@ -3,13 +3,13 @@
 ## Example Usage
 
 ```typescript
-import { ResponseBodyOp } from "@vercel/sdk/models/getconditionalbypassop.js";
+import { ResponseBodyOp } from "@vercel/sdk/models/getprojectsresponsebodyprojectsplan.js";
 
-let value: ResponseBodyOp = "nex";
+let value: ResponseBodyOp = "append";
 ```
 
 ## Values
 
 ```typescript
-"eq" | "ex" | "gt" | "gte" | "inc" | "list" | "lt" | "lte" | "neq" | "nex" | "ninc" | "pre" | "re" | "sub" | "suf"
+"append"
 ```

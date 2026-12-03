@@ -35,6 +35,7 @@ const value: models.CreateDeploymentResponseBody2 = {
   createdAt: 1540257589405,
   createdIn: "<value>",
   creator: {
+    name: "Vercel CLI",
     uid: "96SnxkFiMyVKsK3pnoHfx3Hz",
     username: "john-doe",
   },

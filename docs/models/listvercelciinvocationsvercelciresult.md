@@ -11,5 +11,5 @@ let value: ListVercelCiInvocationsVercelCiResult = "failed";
 ## Values
 
 ```typescript
-"succeeded" | "failed" | "skipped"
+"succeeded" | "failed" | "skipped" | "canceled"
 ```

@@ -15,6 +15,7 @@ let value: GetDeploymentsResponseBody = {
         email: "example@example.com",
         githubLogin: "johndoe",
         gitlabLogin: "johndoe",
+        name: "Vercel CLI",
         uid: "eLrCnEgbKhsHyfbiNR7E8496",
         username: "johndoe",
       },
@@ -23,10 +24,12 @@ let value: GetDeploymentsResponseBody = {
       errorCode: "BUILD_FAILED",
       errorMessage:
         "The Deployment has been canceled because this project was not affected",
+      id: "dpl_2euZBFqxYdDMDG1jTrHFnNZ2eUVa",
       inspectorUrl:
         "https://vercel.com/acme/nextjs/J1hXN00qjUeoYfpEEf7dnDtpSiVq",
       name: "docs",
       oomReport: "out-of-memory",
+      ownerId: "team_LLHUOMOoDlqOp8wPE4kFo9pE",
       projectId: "<id>",
       ready: 1609492210000,
       readyState: "READY",
@@ -34,6 +37,11 @@ let value: GetDeploymentsResponseBody = {
       source: "cli",
       state: "READY",
       target: "production",
+      team: {
+        id: "<id>",
+        name: "<value>",
+        slug: "<value>",
+      },
       type: "LAMBDAS",
       uid: "dpl_2euZBFqxYdDMDG1jTrHFnNZ2eUVa",
       undeleted: 1609492210000,

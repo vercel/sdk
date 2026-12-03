@@ -8,17 +8,9 @@ import {
   AddBypassIpResponseBody,
 } from "../models/addbypassipop.js";
 import {
-  CreateConditionalBypassRequest,
-  CreateConditionalBypassResponseBody,
-} from "../models/createconditionalbypassop.js";
-import {
   CreateSecurityFirewallConfigByConfigVersionActivateRequest,
   CreateSecurityFirewallConfigByConfigVersionActivateResponseBody,
 } from "../models/createsecurityfirewallconfigbyconfigversionactivateop.js";
-import {
-  DeleteConditionalBypassRequest,
-  DeleteConditionalBypassResponseBody,
-} from "../models/deleteconditionalbypassop.js";
 import {
   DeleteSecurityFirewallConfigByConfigVersionRequest,
   DeleteSecurityFirewallConfigByConfigVersionResponseBody,
@@ -35,10 +27,6 @@ import {
   GetBypassIpRequest,
   GetBypassIpResponseBody,
 } from "../models/getbypassipop.js";
-import {
-  GetConditionalBypassRequest,
-  GetConditionalBypassResponseBody,
-} from "../models/getconditionalbypassop.js";
 import {
   GetFirewallConfigRequest,
   GetFirewallConfigResponseBody,
@@ -64,10 +52,6 @@ import {
   UpdateAttackChallengeModeRequest,
   UpdateAttackChallengeModeResponseBody,
 } from "../models/updateattackchallengemodeop.js";
-import {
-  UpdateConditionalBypassRequest,
-  UpdateConditionalBypassResponseBody,
-} from "../models/updateconditionalbypassop.js";
 import {
   UpdateFirewallConfigRequest,
   UpdateFirewallConfigResponseBody,
@@ -295,86 +279,6 @@ const securityRemoveBypassIp =
         throw error;
       })).then((module) => module.securityRemoveBypassIp(...args).$inspect()),
     )) as typeof import("../funcs/securityRemoveBypassIp.js").securityRemoveBypassIp;
-
-let securityGetConditionalBypass$module:
-  | Promise<typeof import("../funcs/securityGetConditionalBypass.js")>
-  | undefined;
-const securityGetConditionalBypass =
-  ((
-    ...args: Parameters<
-      typeof import("../funcs/securityGetConditionalBypass.js").securityGetConditionalBypass
-    >
-  ) =>
-    new APIPromise(
-      (securityGetConditionalBypass$module ??= import(
-        "../funcs/securityGetConditionalBypass.js"
-      ).catch((error: unknown) => {
-        securityGetConditionalBypass$module = undefined;
-        throw error;
-      })).then((module) =>
-        module.securityGetConditionalBypass(...args).$inspect()
-      ),
-    )) as typeof import("../funcs/securityGetConditionalBypass.js").securityGetConditionalBypass;
-
-let securityCreateConditionalBypass$module:
-  | Promise<typeof import("../funcs/securityCreateConditionalBypass.js")>
-  | undefined;
-const securityCreateConditionalBypass =
-  ((
-    ...args: Parameters<
-      typeof import("../funcs/securityCreateConditionalBypass.js").securityCreateConditionalBypass
-    >
-  ) =>
-    new APIPromise(
-      (securityCreateConditionalBypass$module ??= import(
-        "../funcs/securityCreateConditionalBypass.js"
-      ).catch((error: unknown) => {
-        securityCreateConditionalBypass$module = undefined;
-        throw error;
-      })).then((module) =>
-        module.securityCreateConditionalBypass(...args).$inspect()
-      ),
-    )) as typeof import("../funcs/securityCreateConditionalBypass.js").securityCreateConditionalBypass;
-
-let securityUpdateConditionalBypass$module:
-  | Promise<typeof import("../funcs/securityUpdateConditionalBypass.js")>
-  | undefined;
-const securityUpdateConditionalBypass =
-  ((
-    ...args: Parameters<
-      typeof import("../funcs/securityUpdateConditionalBypass.js").securityUpdateConditionalBypass
-    >
-  ) =>
-    new APIPromise(
-      (securityUpdateConditionalBypass$module ??= import(
-        "../funcs/securityUpdateConditionalBypass.js"
-      ).catch((error: unknown) => {
-        securityUpdateConditionalBypass$module = undefined;
-        throw error;
-      })).then((module) =>
-        module.securityUpdateConditionalBypass(...args).$inspect()
-      ),
-    )) as typeof import("../funcs/securityUpdateConditionalBypass.js").securityUpdateConditionalBypass;
-
-let securityDeleteConditionalBypass$module:
-  | Promise<typeof import("../funcs/securityDeleteConditionalBypass.js")>
-  | undefined;
-const securityDeleteConditionalBypass =
-  ((
-    ...args: Parameters<
-      typeof import("../funcs/securityDeleteConditionalBypass.js").securityDeleteConditionalBypass
-    >
-  ) =>
-    new APIPromise(
-      (securityDeleteConditionalBypass$module ??= import(
-        "../funcs/securityDeleteConditionalBypass.js"
-      ).catch((error: unknown) => {
-        securityDeleteConditionalBypass$module = undefined;
-        throw error;
-      })).then((module) =>
-        module.securityDeleteConditionalBypass(...args).$inspect()
-      ),
-    )) as typeof import("../funcs/securityDeleteConditionalBypass.js").securityDeleteConditionalBypass;
 
 let securityGetSecurityFirewallEvents$module:
   | Promise<typeof import("../funcs/securityGetSecurityFirewallEvents.js")>
@@ -620,74 +524,6 @@ export class Security extends ClientSDK {
     options?: RequestOptions,
   ): Promise<RemoveBypassIpResponseBody> {
     return unwrapAsync(securityRemoveBypassIp(
-      this,
-      request,
-      options,
-    ));
-  }
-
-  /**
-   * Get conditional firewall bypasses
-   *
-   * @remarks
-   * Retrieve conditional firewall bypass rules for a project.
-   */
-  async getConditionalBypass(
-    request: GetConditionalBypassRequest,
-    options?: RequestOptions,
-  ): Promise<GetConditionalBypassResponseBody> {
-    return unwrapAsync(securityGetConditionalBypass(
-      this,
-      request,
-      options,
-    ));
-  }
-
-  /**
-   * Create conditional firewall bypass
-   *
-   * @remarks
-   * Create a conditional firewall bypass rule for a project domain.
-   */
-  async createConditionalBypass(
-    request: CreateConditionalBypassRequest,
-    options?: RequestOptions,
-  ): Promise<CreateConditionalBypassResponseBody> {
-    return unwrapAsync(securityCreateConditionalBypass(
-      this,
-      request,
-      options,
-    ));
-  }
-
-  /**
-   * Update conditional firewall bypass
-   *
-   * @remarks
-   * Update a conditional firewall bypass rule for a project domain. Replaces conditions and the note for the domain's existing rule. Omitting `note` clears it. The rule ID, domain, creator, and creation time are preserved. Missing or deleted rules are not created.
-   */
-  async updateConditionalBypass(
-    request: UpdateConditionalBypassRequest,
-    options?: RequestOptions,
-  ): Promise<UpdateConditionalBypassResponseBody> {
-    return unwrapAsync(securityUpdateConditionalBypass(
-      this,
-      request,
-      options,
-    ));
-  }
-
-  /**
-   * Delete conditional firewall bypass
-   *
-   * @remarks
-   * Delete a conditional firewall bypass rule from a project domain.
-   */
-  async deleteConditionalBypass(
-    request: DeleteConditionalBypassRequest,
-    options?: RequestOptions,
-  ): Promise<DeleteConditionalBypassResponseBody> {
-    return unwrapAsync(securityDeleteConditionalBypass(
       this,
       request,
       options,

@@ -322,6 +322,10 @@ export type CancelDeploymentCreator = {
    */
   avatar?: string | undefined;
   /**
+   * The display name of an app or integration creator. Not set for users; use `username`.
+   */
+  name?: string | undefined;
+  /**
    * Principal type of the deployment creator.
    */
   type?: CancelDeploymentDeploymentsType | undefined;
@@ -2196,6 +2200,7 @@ export const CancelDeploymentCreator$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     avatar: types.optional(types.string()),
+    name: types.optional(types.string()),
     type: types.optional(CancelDeploymentDeploymentsType$inboundSchema),
     uid: types.string(),
     username: types.optional(types.string()),

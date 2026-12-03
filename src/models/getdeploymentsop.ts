@@ -46,6 +46,10 @@ export type GetDeploymentsRequest = {
    */
   users?: string | undefined;
   /**
+   * Filter out deployments based on their creators.
+   */
+  creators?: string | undefined;
+  /**
    * Get Deployments created after this JavaScript timestamp.
    */
   since?: number | undefined;
@@ -251,6 +255,10 @@ export type GetDeploymentsCreator = {
    */
   gitlabLogin?: string | undefined;
   /**
+   * The display name of an app or integration creator. Not set for users; use `username`.
+   */
+  name?: string | undefined;
+  /**
    * Principal type of the deployment creator. Defaults to `"user"` if absent (legacy deployments created before principal attribution was recorded).
    */
   type?: GetDeploymentsDeploymentsType | undefined;
@@ -271,6 +279,484 @@ export type GetDeploymentsCustomEnvironment = {
   id: string;
   slug?: string | undefined;
 };
+
+export const GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments19Type =
+  {
+    CursorOrigin: "cursor-origin",
+  } as const;
+export type GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments19Type =
+  ClosedEnum<
+    typeof GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments19Type
+  >;
+
+/**
+ * The Git source the deployment was created from, if any.
+ */
+export type GetDeploymentsGitSource19 = {
+  owner: string;
+  ref: string;
+  repo: string;
+  repoId: string;
+  sha: string;
+  type:
+    GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments19Type;
+};
+
+export type GetDeploymentsGitSourceDeploymentsAuthor = {
+  date: string;
+  email: string;
+  name: string;
+};
+
+export type GetDeploymentsGitSourceDeploymentsCommitter = {
+  date: string;
+  email: string;
+  name: string;
+};
+
+export type GetDeploymentsGitSourceDeploymentsCommitMetadata = {
+  author: GetDeploymentsGitSourceDeploymentsAuthor;
+  committer: GetDeploymentsGitSourceDeploymentsCommitter;
+  message: string;
+};
+
+export const GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments18Type =
+  {
+    Vercel: "vercel",
+  } as const;
+export type GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments18Type =
+  ClosedEnum<
+    typeof GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments18Type
+  >;
+
+/**
+ * The Git source the deployment was created from, if any.
+ */
+export type GetDeploymentsGitSource18 = {
+  commitMetadata?: GetDeploymentsGitSourceDeploymentsCommitMetadata | undefined;
+  org: string;
+  ref: string;
+  repo: string;
+  repoId?: string | undefined;
+  repoPushedAt?: number | undefined;
+  sha: string;
+  type:
+    GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments18Type;
+};
+
+export const GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments17Type =
+  {
+    Bitbucket: "bitbucket",
+  } as const;
+export type GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments17Type =
+  ClosedEnum<
+    typeof GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments17Type
+  >;
+
+/**
+ * The Git source the deployment was created from, if any.
+ */
+export type GetDeploymentsGitSource17 = {
+  owner?: string | undefined;
+  ref: string;
+  repoUuid: string;
+  sha: string;
+  slug?: string | undefined;
+  type:
+    GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments17Type;
+  workspaceUuid: string;
+};
+
+export const GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments16Type =
+  {
+    Gitlab: "gitlab",
+  } as const;
+export type GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments16Type =
+  ClosedEnum<
+    typeof GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments16Type
+  >;
+
+/**
+ * The Git source the deployment was created from, if any.
+ */
+export type GetDeploymentsGitSource16 = {
+  projectId: number;
+  ref: string;
+  sha: string;
+  type:
+    GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments16Type;
+};
+
+export const GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments15Type =
+  {
+    GithubLimited: "github-limited",
+  } as const;
+export type GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments15Type =
+  ClosedEnum<
+    typeof GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments15Type
+  >;
+
+/**
+ * The Git source the deployment was created from, if any.
+ */
+export type GetDeploymentsGitSource15 = {
+  org?: string | undefined;
+  ref: string;
+  repo?: string | undefined;
+  repoId: number;
+  sha: string;
+  type:
+    GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments15Type;
+};
+
+export const GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments14Type =
+  {
+    GithubCustomHost: "github-custom-host",
+  } as const;
+export type GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments14Type =
+  ClosedEnum<
+    typeof GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments14Type
+  >;
+
+/**
+ * The Git source the deployment was created from, if any.
+ */
+export type GetDeploymentsGitSource14 = {
+  host: string;
+  org?: string | undefined;
+  ref: string;
+  repo?: string | undefined;
+  repoId: number;
+  sha: string;
+  type:
+    GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments14Type;
+};
+
+export const GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments13Type =
+  {
+    Github: "github",
+  } as const;
+export type GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments13Type =
+  ClosedEnum<
+    typeof GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments13Type
+  >;
+
+/**
+ * The Git source the deployment was created from, if any.
+ */
+export type GetDeploymentsGitSource13 = {
+  org?: string | undefined;
+  ref: string;
+  repo?: string | undefined;
+  repoId: number;
+  sha: string;
+  type:
+    GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments13Type;
+};
+
+export const GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments12Type =
+  {
+    Custom: "custom",
+  } as const;
+export type GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments12Type =
+  ClosedEnum<
+    typeof GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments12Type
+  >;
+
+/**
+ * The Git source the deployment was created from, if any.
+ */
+export type GetDeploymentsGitSource12 = {
+  gitUrl: string;
+  ref: string;
+  sha: string;
+  type:
+    GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments12Type;
+};
+
+export const GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments11Type =
+  {
+    CursorOrigin: "cursor-origin",
+  } as const;
+export type GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments11Type =
+  ClosedEnum<
+    typeof GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments11Type
+  >;
+
+/**
+ * The Git source the deployment was created from, if any.
+ */
+export type GetDeploymentsGitSource11 = {
+  /**
+   * Owner (namespace) slug.
+   */
+  owner?: string | undefined;
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repo?: string | undefined;
+  /**
+   * Origin repository id.
+   */
+  repoId: string;
+  sha?: string | undefined;
+  type:
+    GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments11Type;
+};
+
+export type GetDeploymentsGitSourceAuthor = {
+  date: string;
+  email: string;
+  name: string;
+};
+
+export type GetDeploymentsGitSourceCommitter = {
+  date: string;
+  email: string;
+  name: string;
+};
+
+export type GetDeploymentsGitSourceCommitMetadata = {
+  author: GetDeploymentsGitSourceAuthor;
+  committer: GetDeploymentsGitSourceCommitter;
+  message: string;
+};
+
+export const GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments10Type =
+  {
+    Vercel: "vercel",
+  } as const;
+export type GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments10Type =
+  ClosedEnum<
+    typeof GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments10Type
+  >;
+
+/**
+ * The Git source the deployment was created from, if any.
+ */
+export type GetDeploymentsGitSource10 = {
+  commitMetadata?: GetDeploymentsGitSourceCommitMetadata | undefined;
+  org?: string | undefined;
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repo?: string | undefined;
+  repoId: string;
+  repoPushedAt?: number | undefined;
+  sha: string;
+  type:
+    GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments10Type;
+};
+
+export const GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments9Type =
+  {
+    Bitbucket: "bitbucket",
+  } as const;
+export type GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments9Type =
+  ClosedEnum<
+    typeof GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments9Type
+  >;
+
+/**
+ * The Git source the deployment was created from, if any.
+ */
+export type GetDeploymentsGitSource9 = {
+  owner: string;
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  sha?: string | undefined;
+  slug: string;
+  type:
+    GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments9Type;
+};
+
+export const GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments8Type =
+  {
+    Bitbucket: "bitbucket",
+  } as const;
+export type GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments8Type =
+  ClosedEnum<
+    typeof GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments8Type
+  >;
+
+/**
+ * The Git source the deployment was created from, if any.
+ */
+export type GetDeploymentsGitSource8 = {
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repoUuid: string;
+  sha?: string | undefined;
+  type:
+    GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments8Type;
+  workspaceUuid?: string | undefined;
+};
+
+export type GetDeploymentsGitSourceProjectId = string | number;
+
+export const GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeploymentsType =
+  {
+    Gitlab: "gitlab",
+  } as const;
+export type GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeploymentsType =
+  ClosedEnum<
+    typeof GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeploymentsType
+  >;
+
+/**
+ * The Git source the deployment was created from, if any.
+ */
+export type GetDeploymentsGitSource7 = {
+  prId?: number | null | undefined;
+  projectId: string | number;
+  ref?: string | null | undefined;
+  sha?: string | undefined;
+  type:
+    GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeploymentsType;
+};
+
+export const GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyType =
+  {
+    GithubLimited: "github-limited",
+  } as const;
+export type GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyType =
+  ClosedEnum<
+    typeof GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyType
+  >;
+
+/**
+ * The Git source the deployment was created from, if any.
+ */
+export type GetDeploymentsGitSource6 = {
+  org: string;
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repo: string;
+  sha?: string | undefined;
+  type:
+    GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyType;
+};
+
+export type GetDeploymentsGitSourceDeploymentsResponseRepoId = string | number;
+
+export const GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONType =
+  {
+    GithubLimited: "github-limited",
+  } as const;
+export type GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONType =
+  ClosedEnum<
+    typeof GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONType
+  >;
+
+/**
+ * The Git source the deployment was created from, if any.
+ */
+export type GetDeploymentsGitSource5 = {
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repoId: string | number;
+  sha?: string | undefined;
+  type: GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONType;
+};
+
+export const GetDeploymentsGitSourceDeploymentsResponse200Type = {
+  GithubCustomHost: "github-custom-host",
+} as const;
+export type GetDeploymentsGitSourceDeploymentsResponse200Type = ClosedEnum<
+  typeof GetDeploymentsGitSourceDeploymentsResponse200Type
+>;
+
+/**
+ * The Git source the deployment was created from, if any.
+ */
+export type GetDeploymentsGitSource4 = {
+  host: string;
+  org: string;
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repo: string;
+  sha?: string | undefined;
+  type: GetDeploymentsGitSourceDeploymentsResponse200Type;
+};
+
+export type GetDeploymentsGitSourceDeploymentsRepoId = string | number;
+
+export const GetDeploymentsGitSourceDeploymentsResponseType = {
+  GithubCustomHost: "github-custom-host",
+} as const;
+export type GetDeploymentsGitSourceDeploymentsResponseType = ClosedEnum<
+  typeof GetDeploymentsGitSourceDeploymentsResponseType
+>;
+
+/**
+ * The Git source the deployment was created from, if any.
+ */
+export type GetDeploymentsGitSource3 = {
+  host: string;
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repoId: string | number;
+  sha?: string | undefined;
+  type: GetDeploymentsGitSourceDeploymentsResponseType;
+};
+
+export const GetDeploymentsGitSourceDeploymentsType = {
+  Github: "github",
+} as const;
+export type GetDeploymentsGitSourceDeploymentsType = ClosedEnum<
+  typeof GetDeploymentsGitSourceDeploymentsType
+>;
+
+/**
+ * The Git source the deployment was created from, if any.
+ */
+export type GetDeploymentsGitSource2 = {
+  org: string;
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repo: string;
+  sha?: string | undefined;
+  type: GetDeploymentsGitSourceDeploymentsType;
+};
+
+export type GetDeploymentsGitSourceRepoId = string | number;
+
+export const GetDeploymentsGitSourceType = {
+  Github: "github",
+} as const;
+export type GetDeploymentsGitSourceType = ClosedEnum<
+  typeof GetDeploymentsGitSourceType
+>;
+
+/**
+ * The Git source the deployment was created from, if any.
+ */
+export type GetDeploymentsGitSource1 = {
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repoId: string | number;
+  sha?: string | undefined;
+  type: GetDeploymentsGitSourceType;
+};
+
+export type GetDeploymentsGitSource =
+  | GetDeploymentsGitSource19
+  | GetDeploymentsGitSource14
+  | GetDeploymentsGitSource17
+  | GetDeploymentsGitSource18
+  | GetDeploymentsGitSource4
+  | GetDeploymentsGitSource12
+  | GetDeploymentsGitSource13
+  | GetDeploymentsGitSource15
+  | GetDeploymentsGitSource16
+  | GetDeploymentsGitSource2
+  | GetDeploymentsGitSource3
+  | GetDeploymentsGitSource6
+  | GetDeploymentsGitSource9
+  | GetDeploymentsGitSource10
+  | GetDeploymentsGitSource1
+  | GetDeploymentsGitSource5
+  | GetDeploymentsGitSource7
+  | GetDeploymentsGitSource8
+  | GetDeploymentsGitSource11;
 
 /**
  * Current provisioning state
@@ -693,6 +1179,16 @@ export const GetDeploymentsTarget = {
 export type GetDeploymentsTarget = ClosedEnum<typeof GetDeploymentsTarget>;
 
 /**
+ * The team the deployment belongs to.
+ */
+export type GetDeploymentsTeam = {
+  avatar?: string | undefined;
+  id: string;
+  name: string;
+  slug: string;
+};
+
+/**
  * The type of the deployment.
  */
 export const GetDeploymentsType = {
@@ -770,6 +1266,31 @@ export type Deployments = {
    * The expiration configured by the project retention policy
    */
   expiration?: number | undefined;
+  gitSource?:
+    | GetDeploymentsGitSource19
+    | GetDeploymentsGitSource14
+    | GetDeploymentsGitSource17
+    | GetDeploymentsGitSource18
+    | GetDeploymentsGitSource4
+    | GetDeploymentsGitSource12
+    | GetDeploymentsGitSource13
+    | GetDeploymentsGitSource15
+    | GetDeploymentsGitSource16
+    | GetDeploymentsGitSource2
+    | GetDeploymentsGitSource3
+    | GetDeploymentsGitSource6
+    | GetDeploymentsGitSource9
+    | GetDeploymentsGitSource10
+    | GetDeploymentsGitSource1
+    | GetDeploymentsGitSource5
+    | GetDeploymentsGitSource7
+    | GetDeploymentsGitSource8
+    | GetDeploymentsGitSource11
+    | undefined;
+  /**
+   * The unique identifier of the deployment. Same value as `uid`.
+   */
+  id: string;
   /**
    * Vercel URL to inspect the deployment.
    */
@@ -791,6 +1312,10 @@ export type Deployments = {
    * Indicates if the deployment encountered an out-of-memory error.
    */
   oomReport?: GetDeploymentsOomReport | undefined;
+  /**
+   * The unique ID of the user or team the deployment belongs to.
+   */
+  ownerId: string;
   /**
    * The ID of Secure Compute network used for this deployment's passive functions
    */
@@ -845,6 +1370,10 @@ export type Deployments = {
    */
   target?: GetDeploymentsTarget | null | undefined;
   /**
+   * The team the deployment belongs to.
+   */
+  team: GetDeploymentsTeam;
+  /**
    * The type of the deployment.
    */
   type: GetDeploymentsType;
@@ -880,6 +1409,7 @@ export type GetDeploymentsRequest$Outbound = {
   target?: string | undefined;
   to?: number | undefined;
   users?: string | undefined;
+  creators?: string | undefined;
   since?: number | undefined;
   until?: number | undefined;
   state?: string | undefined;
@@ -905,6 +1435,7 @@ export const GetDeploymentsRequest$outboundSchema: z.ZodType<
     target: z.string().optional(),
     to: z.number().optional(),
     users: z.string().optional(),
+    creators: z.string().optional(),
     since: z.number().optional(),
     until: z.number().optional(),
     state: z.string().optional(),
@@ -1167,6 +1698,7 @@ export const GetDeploymentsCreator$inboundSchema: z.ZodType<
     email: types.optional(types.string()),
     githubLogin: types.optional(types.string()),
     gitlabLogin: types.optional(types.string()),
+    name: types.optional(types.string()),
     type: types.optional(GetDeploymentsDeploymentsType$inboundSchema),
     uid: types.string(),
     username: types.optional(types.string()),
@@ -1202,6 +1734,990 @@ export function getDeploymentsCustomEnvironmentFromJSON(
     jsonString,
     (x) => GetDeploymentsCustomEnvironment$inboundSchema.parse(JSON.parse(x)),
     `Failed to parse 'GetDeploymentsCustomEnvironment' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments19Type$inboundSchema:
+  z.ZodNativeEnum<
+    typeof GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments19Type
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments19Type,
+    )
+  );
+
+/** @internal */
+export const GetDeploymentsGitSource19$inboundSchema: z.ZodType<
+  GetDeploymentsGitSource19,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    owner: types.string(),
+    ref: types.string(),
+    repo: types.string(),
+    repoId: types.string(),
+    sha: types.string(),
+    type:
+      GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments19Type$inboundSchema,
+  })
+);
+
+export function getDeploymentsGitSource19FromJSON(
+  jsonString: string,
+): SafeParseResult<GetDeploymentsGitSource19, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetDeploymentsGitSource19$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDeploymentsGitSource19' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentsGitSourceDeploymentsAuthor$inboundSchema: z.ZodType<
+  GetDeploymentsGitSourceDeploymentsAuthor,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    date: types.string(),
+    email: types.string(),
+    name: types.string(),
+  })
+);
+
+export function getDeploymentsGitSourceDeploymentsAuthorFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  GetDeploymentsGitSourceDeploymentsAuthor,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetDeploymentsGitSourceDeploymentsAuthor$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'GetDeploymentsGitSourceDeploymentsAuthor' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentsGitSourceDeploymentsCommitter$inboundSchema:
+  z.ZodType<
+    GetDeploymentsGitSourceDeploymentsCommitter,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      date: types.string(),
+      email: types.string(),
+      name: types.string(),
+    })
+  );
+
+export function getDeploymentsGitSourceDeploymentsCommitterFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  GetDeploymentsGitSourceDeploymentsCommitter,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetDeploymentsGitSourceDeploymentsCommitter$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'GetDeploymentsGitSourceDeploymentsCommitter' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentsGitSourceDeploymentsCommitMetadata$inboundSchema:
+  z.ZodType<
+    GetDeploymentsGitSourceDeploymentsCommitMetadata,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      author: z.lazy(() =>
+        GetDeploymentsGitSourceDeploymentsAuthor$inboundSchema
+      ),
+      committer: z.lazy(() =>
+        GetDeploymentsGitSourceDeploymentsCommitter$inboundSchema
+      ),
+      message: types.string(),
+    })
+  );
+
+export function getDeploymentsGitSourceDeploymentsCommitMetadataFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  GetDeploymentsGitSourceDeploymentsCommitMetadata,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetDeploymentsGitSourceDeploymentsCommitMetadata$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'GetDeploymentsGitSourceDeploymentsCommitMetadata' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments18Type$inboundSchema:
+  z.ZodNativeEnum<
+    typeof GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments18Type
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments18Type,
+    )
+  );
+
+/** @internal */
+export const GetDeploymentsGitSource18$inboundSchema: z.ZodType<
+  GetDeploymentsGitSource18,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    commitMetadata: types.optional(z.lazy(() =>
+      GetDeploymentsGitSourceDeploymentsCommitMetadata$inboundSchema
+    )),
+    org: types.string(),
+    ref: types.string(),
+    repo: types.string(),
+    repoId: types.optional(types.string()),
+    repoPushedAt: types.optional(types.number()),
+    sha: types.string(),
+    type:
+      GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments18Type$inboundSchema,
+  })
+);
+
+export function getDeploymentsGitSource18FromJSON(
+  jsonString: string,
+): SafeParseResult<GetDeploymentsGitSource18, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetDeploymentsGitSource18$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDeploymentsGitSource18' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments17Type$inboundSchema:
+  z.ZodNativeEnum<
+    typeof GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments17Type
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments17Type,
+    )
+  );
+
+/** @internal */
+export const GetDeploymentsGitSource17$inboundSchema: z.ZodType<
+  GetDeploymentsGitSource17,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    owner: types.optional(types.string()),
+    ref: types.string(),
+    repoUuid: types.string(),
+    sha: types.string(),
+    slug: types.optional(types.string()),
+    type:
+      GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments17Type$inboundSchema,
+    workspaceUuid: types.string(),
+  })
+);
+
+export function getDeploymentsGitSource17FromJSON(
+  jsonString: string,
+): SafeParseResult<GetDeploymentsGitSource17, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetDeploymentsGitSource17$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDeploymentsGitSource17' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments16Type$inboundSchema:
+  z.ZodNativeEnum<
+    typeof GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments16Type
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments16Type,
+    )
+  );
+
+/** @internal */
+export const GetDeploymentsGitSource16$inboundSchema: z.ZodType<
+  GetDeploymentsGitSource16,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    projectId: types.number(),
+    ref: types.string(),
+    sha: types.string(),
+    type:
+      GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments16Type$inboundSchema,
+  })
+);
+
+export function getDeploymentsGitSource16FromJSON(
+  jsonString: string,
+): SafeParseResult<GetDeploymentsGitSource16, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetDeploymentsGitSource16$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDeploymentsGitSource16' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments15Type$inboundSchema:
+  z.ZodNativeEnum<
+    typeof GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments15Type
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments15Type,
+    )
+  );
+
+/** @internal */
+export const GetDeploymentsGitSource15$inboundSchema: z.ZodType<
+  GetDeploymentsGitSource15,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    org: types.optional(types.string()),
+    ref: types.string(),
+    repo: types.optional(types.string()),
+    repoId: types.number(),
+    sha: types.string(),
+    type:
+      GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments15Type$inboundSchema,
+  })
+);
+
+export function getDeploymentsGitSource15FromJSON(
+  jsonString: string,
+): SafeParseResult<GetDeploymentsGitSource15, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetDeploymentsGitSource15$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDeploymentsGitSource15' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments14Type$inboundSchema:
+  z.ZodNativeEnum<
+    typeof GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments14Type
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments14Type,
+    )
+  );
+
+/** @internal */
+export const GetDeploymentsGitSource14$inboundSchema: z.ZodType<
+  GetDeploymentsGitSource14,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    host: types.string(),
+    org: types.optional(types.string()),
+    ref: types.string(),
+    repo: types.optional(types.string()),
+    repoId: types.number(),
+    sha: types.string(),
+    type:
+      GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments14Type$inboundSchema,
+  })
+);
+
+export function getDeploymentsGitSource14FromJSON(
+  jsonString: string,
+): SafeParseResult<GetDeploymentsGitSource14, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetDeploymentsGitSource14$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDeploymentsGitSource14' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments13Type$inboundSchema:
+  z.ZodNativeEnum<
+    typeof GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments13Type
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments13Type,
+    )
+  );
+
+/** @internal */
+export const GetDeploymentsGitSource13$inboundSchema: z.ZodType<
+  GetDeploymentsGitSource13,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    org: types.optional(types.string()),
+    ref: types.string(),
+    repo: types.optional(types.string()),
+    repoId: types.number(),
+    sha: types.string(),
+    type:
+      GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments13Type$inboundSchema,
+  })
+);
+
+export function getDeploymentsGitSource13FromJSON(
+  jsonString: string,
+): SafeParseResult<GetDeploymentsGitSource13, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetDeploymentsGitSource13$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDeploymentsGitSource13' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments12Type$inboundSchema:
+  z.ZodNativeEnum<
+    typeof GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments12Type
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments12Type,
+    )
+  );
+
+/** @internal */
+export const GetDeploymentsGitSource12$inboundSchema: z.ZodType<
+  GetDeploymentsGitSource12,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    gitUrl: types.string(),
+    ref: types.string(),
+    sha: types.string(),
+    type:
+      GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments12Type$inboundSchema,
+  })
+);
+
+export function getDeploymentsGitSource12FromJSON(
+  jsonString: string,
+): SafeParseResult<GetDeploymentsGitSource12, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetDeploymentsGitSource12$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDeploymentsGitSource12' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments11Type$inboundSchema:
+  z.ZodNativeEnum<
+    typeof GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments11Type
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments11Type,
+    )
+  );
+
+/** @internal */
+export const GetDeploymentsGitSource11$inboundSchema: z.ZodType<
+  GetDeploymentsGitSource11,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    owner: types.optional(types.string()),
+    prId: z.nullable(types.number()).optional(),
+    ref: z.nullable(types.string()).optional(),
+    repo: types.optional(types.string()),
+    repoId: types.string(),
+    sha: types.optional(types.string()),
+    type:
+      GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments11Type$inboundSchema,
+  })
+);
+
+export function getDeploymentsGitSource11FromJSON(
+  jsonString: string,
+): SafeParseResult<GetDeploymentsGitSource11, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetDeploymentsGitSource11$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDeploymentsGitSource11' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentsGitSourceAuthor$inboundSchema: z.ZodType<
+  GetDeploymentsGitSourceAuthor,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    date: types.string(),
+    email: types.string(),
+    name: types.string(),
+  })
+);
+
+export function getDeploymentsGitSourceAuthorFromJSON(
+  jsonString: string,
+): SafeParseResult<GetDeploymentsGitSourceAuthor, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetDeploymentsGitSourceAuthor$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDeploymentsGitSourceAuthor' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentsGitSourceCommitter$inboundSchema: z.ZodType<
+  GetDeploymentsGitSourceCommitter,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    date: types.string(),
+    email: types.string(),
+    name: types.string(),
+  })
+);
+
+export function getDeploymentsGitSourceCommitterFromJSON(
+  jsonString: string,
+): SafeParseResult<GetDeploymentsGitSourceCommitter, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetDeploymentsGitSourceCommitter$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDeploymentsGitSourceCommitter' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentsGitSourceCommitMetadata$inboundSchema: z.ZodType<
+  GetDeploymentsGitSourceCommitMetadata,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    author: z.lazy(() => GetDeploymentsGitSourceAuthor$inboundSchema),
+    committer: z.lazy(() => GetDeploymentsGitSourceCommitter$inboundSchema),
+    message: types.string(),
+  })
+);
+
+export function getDeploymentsGitSourceCommitMetadataFromJSON(
+  jsonString: string,
+): SafeParseResult<GetDeploymentsGitSourceCommitMetadata, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetDeploymentsGitSourceCommitMetadata$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDeploymentsGitSourceCommitMetadata' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments10Type$inboundSchema:
+  z.ZodNativeEnum<
+    typeof GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments10Type
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments10Type,
+    )
+  );
+
+/** @internal */
+export const GetDeploymentsGitSource10$inboundSchema: z.ZodType<
+  GetDeploymentsGitSource10,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    commitMetadata: types.optional(
+      z.lazy(() => GetDeploymentsGitSourceCommitMetadata$inboundSchema),
+    ),
+    org: types.optional(types.string()),
+    prId: z.nullable(types.number()).optional(),
+    ref: z.nullable(types.string()).optional(),
+    repo: types.optional(types.string()),
+    repoId: types.string(),
+    repoPushedAt: types.optional(types.number()),
+    sha: types.string(),
+    type:
+      GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments10Type$inboundSchema,
+  })
+);
+
+export function getDeploymentsGitSource10FromJSON(
+  jsonString: string,
+): SafeParseResult<GetDeploymentsGitSource10, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetDeploymentsGitSource10$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDeploymentsGitSource10' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments9Type$inboundSchema:
+  z.ZodNativeEnum<
+    typeof GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments9Type
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments9Type,
+    )
+  );
+
+/** @internal */
+export const GetDeploymentsGitSource9$inboundSchema: z.ZodType<
+  GetDeploymentsGitSource9,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    owner: types.string(),
+    prId: z.nullable(types.number()).optional(),
+    ref: z.nullable(types.string()).optional(),
+    sha: types.optional(types.string()),
+    slug: types.string(),
+    type:
+      GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments9Type$inboundSchema,
+  })
+);
+
+export function getDeploymentsGitSource9FromJSON(
+  jsonString: string,
+): SafeParseResult<GetDeploymentsGitSource9, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetDeploymentsGitSource9$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDeploymentsGitSource9' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments8Type$inboundSchema:
+  z.ZodNativeEnum<
+    typeof GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments8Type
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments8Type,
+    )
+  );
+
+/** @internal */
+export const GetDeploymentsGitSource8$inboundSchema: z.ZodType<
+  GetDeploymentsGitSource8,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    prId: z.nullable(types.number()).optional(),
+    ref: z.nullable(types.string()).optional(),
+    repoUuid: types.string(),
+    sha: types.optional(types.string()),
+    type:
+      GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments8Type$inboundSchema,
+    workspaceUuid: types.optional(types.string()),
+  })
+);
+
+export function getDeploymentsGitSource8FromJSON(
+  jsonString: string,
+): SafeParseResult<GetDeploymentsGitSource8, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetDeploymentsGitSource8$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDeploymentsGitSource8' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentsGitSourceProjectId$inboundSchema: z.ZodType<
+  GetDeploymentsGitSourceProjectId,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([types.string(), types.number()])
+);
+
+export function getDeploymentsGitSourceProjectIdFromJSON(
+  jsonString: string,
+): SafeParseResult<GetDeploymentsGitSourceProjectId, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetDeploymentsGitSourceProjectId$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDeploymentsGitSourceProjectId' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeploymentsType$inboundSchema:
+  z.ZodNativeEnum<
+    typeof GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeploymentsType
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeploymentsType,
+    )
+  );
+
+/** @internal */
+export const GetDeploymentsGitSource7$inboundSchema: z.ZodType<
+  GetDeploymentsGitSource7,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    prId: z.nullable(types.number()).optional(),
+    projectId: smartUnion([types.string(), types.number()]),
+    ref: z.nullable(types.string()).optional(),
+    sha: types.optional(types.string()),
+    type:
+      GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeploymentsType$inboundSchema,
+  })
+);
+
+export function getDeploymentsGitSource7FromJSON(
+  jsonString: string,
+): SafeParseResult<GetDeploymentsGitSource7, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetDeploymentsGitSource7$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDeploymentsGitSource7' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyType$inboundSchema:
+  z.ZodNativeEnum<
+    typeof GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyType
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyType,
+    )
+  );
+
+/** @internal */
+export const GetDeploymentsGitSource6$inboundSchema: z.ZodType<
+  GetDeploymentsGitSource6,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    org: types.string(),
+    prId: z.nullable(types.number()).optional(),
+    ref: z.nullable(types.string()).optional(),
+    repo: types.string(),
+    sha: types.optional(types.string()),
+    type:
+      GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyType$inboundSchema,
+  })
+);
+
+export function getDeploymentsGitSource6FromJSON(
+  jsonString: string,
+): SafeParseResult<GetDeploymentsGitSource6, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetDeploymentsGitSource6$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDeploymentsGitSource6' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentsGitSourceDeploymentsResponseRepoId$inboundSchema:
+  z.ZodType<
+    GetDeploymentsGitSourceDeploymentsResponseRepoId,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    smartUnion([types.string(), types.number()])
+  );
+
+export function getDeploymentsGitSourceDeploymentsResponseRepoIdFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  GetDeploymentsGitSourceDeploymentsResponseRepoId,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetDeploymentsGitSourceDeploymentsResponseRepoId$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'GetDeploymentsGitSourceDeploymentsResponseRepoId' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONType$inboundSchema:
+  z.ZodNativeEnum<
+    typeof GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONType
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONType,
+    )
+  );
+
+/** @internal */
+export const GetDeploymentsGitSource5$inboundSchema: z.ZodType<
+  GetDeploymentsGitSource5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    prId: z.nullable(types.number()).optional(),
+    ref: z.nullable(types.string()).optional(),
+    repoId: smartUnion([types.string(), types.number()]),
+    sha: types.optional(types.string()),
+    type:
+      GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONType$inboundSchema,
+  })
+);
+
+export function getDeploymentsGitSource5FromJSON(
+  jsonString: string,
+): SafeParseResult<GetDeploymentsGitSource5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetDeploymentsGitSource5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDeploymentsGitSource5' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentsGitSourceDeploymentsResponse200Type$inboundSchema:
+  z.ZodNativeEnum<typeof GetDeploymentsGitSourceDeploymentsResponse200Type> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetDeploymentsGitSourceDeploymentsResponse200Type)
+    );
+
+/** @internal */
+export const GetDeploymentsGitSource4$inboundSchema: z.ZodType<
+  GetDeploymentsGitSource4,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    host: types.string(),
+    org: types.string(),
+    prId: z.nullable(types.number()).optional(),
+    ref: z.nullable(types.string()).optional(),
+    repo: types.string(),
+    sha: types.optional(types.string()),
+    type: GetDeploymentsGitSourceDeploymentsResponse200Type$inboundSchema,
+  })
+);
+
+export function getDeploymentsGitSource4FromJSON(
+  jsonString: string,
+): SafeParseResult<GetDeploymentsGitSource4, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetDeploymentsGitSource4$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDeploymentsGitSource4' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentsGitSourceDeploymentsRepoId$inboundSchema: z.ZodType<
+  GetDeploymentsGitSourceDeploymentsRepoId,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([types.string(), types.number()])
+);
+
+export function getDeploymentsGitSourceDeploymentsRepoIdFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  GetDeploymentsGitSourceDeploymentsRepoId,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetDeploymentsGitSourceDeploymentsRepoId$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'GetDeploymentsGitSourceDeploymentsRepoId' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentsGitSourceDeploymentsResponseType$inboundSchema:
+  z.ZodNativeEnum<typeof GetDeploymentsGitSourceDeploymentsResponseType> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetDeploymentsGitSourceDeploymentsResponseType)
+    );
+
+/** @internal */
+export const GetDeploymentsGitSource3$inboundSchema: z.ZodType<
+  GetDeploymentsGitSource3,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    host: types.string(),
+    prId: z.nullable(types.number()).optional(),
+    ref: z.nullable(types.string()).optional(),
+    repoId: smartUnion([types.string(), types.number()]),
+    sha: types.optional(types.string()),
+    type: GetDeploymentsGitSourceDeploymentsResponseType$inboundSchema,
+  })
+);
+
+export function getDeploymentsGitSource3FromJSON(
+  jsonString: string,
+): SafeParseResult<GetDeploymentsGitSource3, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetDeploymentsGitSource3$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDeploymentsGitSource3' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentsGitSourceDeploymentsType$inboundSchema:
+  z.ZodNativeEnum<typeof GetDeploymentsGitSourceDeploymentsType> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetDeploymentsGitSourceDeploymentsType)
+    );
+
+/** @internal */
+export const GetDeploymentsGitSource2$inboundSchema: z.ZodType<
+  GetDeploymentsGitSource2,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    org: types.string(),
+    prId: z.nullable(types.number()).optional(),
+    ref: z.nullable(types.string()).optional(),
+    repo: types.string(),
+    sha: types.optional(types.string()),
+    type: GetDeploymentsGitSourceDeploymentsType$inboundSchema,
+  })
+);
+
+export function getDeploymentsGitSource2FromJSON(
+  jsonString: string,
+): SafeParseResult<GetDeploymentsGitSource2, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetDeploymentsGitSource2$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDeploymentsGitSource2' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentsGitSourceRepoId$inboundSchema: z.ZodType<
+  GetDeploymentsGitSourceRepoId,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([types.string(), types.number()])
+);
+
+export function getDeploymentsGitSourceRepoIdFromJSON(
+  jsonString: string,
+): SafeParseResult<GetDeploymentsGitSourceRepoId, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetDeploymentsGitSourceRepoId$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDeploymentsGitSourceRepoId' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentsGitSourceType$inboundSchema: z.ZodNativeEnum<
+  typeof GetDeploymentsGitSourceType
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(GetDeploymentsGitSourceType)
+);
+
+/** @internal */
+export const GetDeploymentsGitSource1$inboundSchema: z.ZodType<
+  GetDeploymentsGitSource1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    prId: z.nullable(types.number()).optional(),
+    ref: z.nullable(types.string()).optional(),
+    repoId: smartUnion([types.string(), types.number()]),
+    sha: types.optional(types.string()),
+    type: GetDeploymentsGitSourceType$inboundSchema,
+  })
+);
+
+export function getDeploymentsGitSource1FromJSON(
+  jsonString: string,
+): SafeParseResult<GetDeploymentsGitSource1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetDeploymentsGitSource1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDeploymentsGitSource1' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentsGitSource$inboundSchema: z.ZodType<
+  GetDeploymentsGitSource,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([
+    z.lazy(() => GetDeploymentsGitSource19$inboundSchema),
+    z.lazy(() => GetDeploymentsGitSource14$inboundSchema),
+    z.lazy(() => GetDeploymentsGitSource17$inboundSchema),
+    z.lazy(() => GetDeploymentsGitSource18$inboundSchema),
+    z.lazy(() => GetDeploymentsGitSource4$inboundSchema),
+    z.lazy(() => GetDeploymentsGitSource12$inboundSchema),
+    z.lazy(() => GetDeploymentsGitSource13$inboundSchema),
+    z.lazy(() => GetDeploymentsGitSource15$inboundSchema),
+    z.lazy(() => GetDeploymentsGitSource16$inboundSchema),
+    z.lazy(() => GetDeploymentsGitSource2$inboundSchema),
+    z.lazy(() => GetDeploymentsGitSource3$inboundSchema),
+    z.lazy(() => GetDeploymentsGitSource6$inboundSchema),
+    z.lazy(() => GetDeploymentsGitSource9$inboundSchema),
+    z.lazy(() => GetDeploymentsGitSource10$inboundSchema),
+    z.lazy(() => GetDeploymentsGitSource1$inboundSchema),
+    z.lazy(() => GetDeploymentsGitSource5$inboundSchema),
+    z.lazy(() => GetDeploymentsGitSource7$inboundSchema),
+    z.lazy(() => GetDeploymentsGitSource8$inboundSchema),
+    z.lazy(() => GetDeploymentsGitSource11$inboundSchema),
+  ])
+);
+
+export function getDeploymentsGitSourceFromJSON(
+  jsonString: string,
+): SafeParseResult<GetDeploymentsGitSource, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetDeploymentsGitSource$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDeploymentsGitSource' from JSON`,
   );
 }
 
@@ -1568,6 +3084,30 @@ export const GetDeploymentsTarget$inboundSchema: z.ZodNativeEnum<
 > = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(GetDeploymentsTarget));
 
 /** @internal */
+export const GetDeploymentsTeam$inboundSchema: z.ZodType<
+  GetDeploymentsTeam,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    avatar: types.optional(types.string()),
+    id: types.string(),
+    name: types.string(),
+    slug: types.string(),
+  })
+);
+
+export function getDeploymentsTeamFromJSON(
+  jsonString: string,
+): SafeParseResult<GetDeploymentsTeam, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetDeploymentsTeam$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDeploymentsTeam' from JSON`,
+  );
+}
+
+/** @internal */
 export const GetDeploymentsType$inboundSchema: z.ZodNativeEnum<
   typeof GetDeploymentsType
 > = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(GetDeploymentsType));
@@ -1605,18 +3145,41 @@ export const Deployments$inboundSchema: z.ZodType<
     errorCode: types.optional(types.string()),
     errorMessage: z.nullable(types.string()).optional(),
     expiration: types.optional(types.number()),
+    gitSource: types.optional(smartUnion([
+      z.lazy(() => GetDeploymentsGitSource19$inboundSchema),
+      z.lazy(() => GetDeploymentsGitSource14$inboundSchema),
+      z.lazy(() => GetDeploymentsGitSource17$inboundSchema),
+      z.lazy(() => GetDeploymentsGitSource18$inboundSchema),
+      z.lazy(() => GetDeploymentsGitSource4$inboundSchema),
+      z.lazy(() => GetDeploymentsGitSource12$inboundSchema),
+      z.lazy(() => GetDeploymentsGitSource13$inboundSchema),
+      z.lazy(() => GetDeploymentsGitSource15$inboundSchema),
+      z.lazy(() => GetDeploymentsGitSource16$inboundSchema),
+      z.lazy(() => GetDeploymentsGitSource2$inboundSchema),
+      z.lazy(() => GetDeploymentsGitSource3$inboundSchema),
+      z.lazy(() => GetDeploymentsGitSource6$inboundSchema),
+      z.lazy(() => GetDeploymentsGitSource9$inboundSchema),
+      z.lazy(() => GetDeploymentsGitSource10$inboundSchema),
+      z.lazy(() => GetDeploymentsGitSource1$inboundSchema),
+      z.lazy(() => GetDeploymentsGitSource5$inboundSchema),
+      z.lazy(() => GetDeploymentsGitSource7$inboundSchema),
+      z.lazy(() => GetDeploymentsGitSource8$inboundSchema),
+      z.lazy(() => GetDeploymentsGitSource11$inboundSchema),
+    ])),
+    id: types.string(),
     inspectorUrl: types.nullable(types.string()),
     isRollbackCandidate: z.nullable(types.boolean()).optional(),
-    manualProvisioning: types.optional(
-      z.lazy(() => GetDeploymentsManualProvisioning$inboundSchema),
-    ),
+    manualProvisioning: types.optional(z.lazy(() =>
+      GetDeploymentsManualProvisioning$inboundSchema
+    )),
     meta: types.optional(z.record(types.string())),
     name: types.string(),
     oomReport: types.optional(GetDeploymentsOomReport$inboundSchema),
+    ownerId: types.string(),
     passiveConnectConfigurationId: types.optional(types.string()),
-    platform: types.optional(
-      z.lazy(() => GetDeploymentsPlatform$inboundSchema),
-    ),
+    platform: types.optional(z.lazy(() =>
+      GetDeploymentsPlatform$inboundSchema
+    )),
     prebuilt: types.optional(types.boolean()),
     projectId: types.string(),
     projectSettings: types.optional(
@@ -1633,6 +3196,7 @@ export const Deployments$inboundSchema: z.ZodType<
     source: types.optional(GetDeploymentsSource$inboundSchema),
     state: types.optional(GetDeploymentsState$inboundSchema),
     target: z.nullable(GetDeploymentsTarget$inboundSchema).optional(),
+    team: z.lazy(() => GetDeploymentsTeam$inboundSchema),
     type: GetDeploymentsType$inboundSchema,
     uid: types.string(),
     undeleted: types.optional(types.number()),

@@ -5,17 +5,13 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiftyFive } from "@vercel/sdk/models/accesspolicy.js";
+import { FiftyFive } from "@vercel/sdk/models/thirtytwo.js";
 
-let value: FiftyFive = {
-  headerNames: [
-    "<value 1>",
-  ],
-};
+let value: FiftyFive = {};
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `headerNames`      | *string*[]         | :heavy_check_mark: | N/A                |
+| Field                            | Type                             | Required                         | Description                      |
+| -------------------------------- | -------------------------------- | -------------------------------- | -------------------------------- |
+| `previousSecretGracePeriodHours` | *number*                         | :heavy_minus_sign:               | N/A                              |

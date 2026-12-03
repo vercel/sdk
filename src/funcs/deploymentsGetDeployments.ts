@@ -98,6 +98,7 @@ async function $do(
   const query = encodeFormQuery({
     "app": payload.app,
     "branch": payload.branch,
+    "creators": payload.creators,
     "from": payload.from,
     "limit": payload.limit,
     "projectId": payload.projectId,

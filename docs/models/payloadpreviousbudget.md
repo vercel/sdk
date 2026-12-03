@@ -5,7 +5,7 @@
 ## Example Usage
 
 ```typescript
-import { PayloadPreviousBudget } from "@vercel/sdk/models/accesspolicy.js";
+import { PayloadPreviousBudget } from "@vercel/sdk/models/thirtytwo.js";
 
 let value: PayloadPreviousBudget = {
   limitAmount: 4633.42,
@@ -20,5 +20,5 @@ let value: PayloadPreviousBudget = {
 | `alertThresholds`                                                                                                  | *number*[]                                                                                                         | :heavy_minus_sign:                                                                                                 | N/A                                                                                                                |
 | `expiresAt`                                                                                                        | *number*                                                                                                           | :heavy_minus_sign:                                                                                                 | When the budget lapses to the scope's default, in ms since the epoch.                                              |
 | `limitAmount`                                                                                                      | *number*                                                                                                           | :heavy_check_mark:                                                                                                 | Spend cap, in dollars.                                                                                             |
-| `refreshPeriod`                                                                                                    | [models.UserEventPayload37PreviousBudgetRefreshPeriod](../models/usereventpayload37previousbudgetrefreshperiod.md) | :heavy_check_mark:                                                                                                 | N/A                                                                                                                |
+| `refreshPeriod`                                                                                                    | [models.UserEventPayload38PreviousBudgetRefreshPeriod](../models/usereventpayload38previousbudgetrefreshperiod.md) | :heavy_check_mark:                                                                                                 | N/A                                                                                                                |
 | `appliesTo`                                                                                                        | [models.UserEventPayloadAppliesTo](../models/usereventpayloadappliesto.md)[]                                       | :heavy_minus_sign:                                                                                                 | N/A                                                                                                                |

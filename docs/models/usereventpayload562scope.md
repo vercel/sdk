@@ -1,9 +1,11 @@
 # UserEventPayload562Scope
 
+Scope of the token: - `'user'`: full-account token (not tied to any team). - `'team'`: scoped to a single team. - `'project'`: scoped to a single project within a team.
+
 ## Example Usage
 
 ```typescript
-import { UserEventPayload562Scope } from "@vercel/sdk/models/payloaddecision.js";
+import { UserEventPayload562Scope } from "@vercel/sdk/models/mxoutcome.js";
 
 let value: UserEventPayload562Scope = "project";
 ```

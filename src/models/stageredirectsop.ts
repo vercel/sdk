@@ -42,12 +42,34 @@ export type StageRedirectsRequest = {
   requestBody?: StageRedirectsRequestBody | undefined;
 };
 
+/**
+ * Who created the version. Unset on versions created before it was recorded.
+ */
+export type StageRedirectsCreator = {
+  /**
+   * The ID of the creator.
+   */
+  id: string;
+  /**
+   * The display name of the creator, when available. Only set when listing versions.
+   */
+  name?: string | undefined;
+  /**
+   * The type of the creator.
+   */
+  type: string;
+};
+
 export type Version = {
   /**
    * The staging link for previewing redirects in this version.
    */
   alias?: string | undefined;
   createdBy: string;
+  /**
+   * Who created the version. Unset on versions created before it was recorded.
+   */
+  creator?: StageRedirectsCreator | undefined;
   /**
    * The unique identifier for the version.
    */
@@ -192,11 +214,37 @@ export function stageRedirectsRequestToJSON(
 }
 
 /** @internal */
+export const StageRedirectsCreator$inboundSchema: z.ZodType<
+  StageRedirectsCreator,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: types.string(),
+    name: types.optional(types.string()),
+    type: types.string(),
+  })
+);
+
+export function stageRedirectsCreatorFromJSON(
+  jsonString: string,
+): SafeParseResult<StageRedirectsCreator, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => StageRedirectsCreator$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'StageRedirectsCreator' from JSON`,
+  );
+}
+
+/** @internal */
 export const Version$inboundSchema: z.ZodType<Version, z.ZodTypeDef, unknown> =
   /* @__PURE__ */ lazySchema$(() =>
     z.object({
       alias: types.optional(types.string()),
       createdBy: types.string(),
+      creator: types.optional(
+        z.lazy(() => StageRedirectsCreator$inboundSchema),
+      ),
       id: types.string(),
       isLive: types.optional(types.boolean()),
       isStaging: types.optional(types.boolean()),

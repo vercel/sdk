@@ -5,13 +5,16 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndFiftySix } from "@vercel/sdk/models/usereventpayload331previous.js";
+import { ThreeHundredAndFiftySix } from "@vercel/sdk/models/usereventpayload332next.js";
 
 let value: ThreeHundredAndFiftySix = {
   project: {
-    invitedUserName: "<value>",
     name: "<value>",
-    role: "PROJECT_DEVELOPER",
+  },
+  projectMembership: {
+    createdAt: 9120.6,
+    role: "PROJECT_VIEWER",
+    uid: "<id>",
   },
 };
 ```
@@ -21,3 +24,4 @@ let value: ThreeHundredAndFiftySix = {
 | Field                                                                        | Type                                                                         | Required                                                                     | Description                                                                  |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
 | `project`                                                                    | [models.UserEventPayload356Project](../models/usereventpayload356project.md) | :heavy_check_mark:                                                           | N/A                                                                          |
+| `projectMembership`                                                          | [models.ProjectMembership](../models/projectmembership.md)                   | :heavy_check_mark:                                                           | N/A                                                                          |

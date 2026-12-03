@@ -1279,12 +1279,10 @@ export const TierRequirement = {
 } as const;
 export type TierRequirement = ClosedEnum<typeof TierRequirement>;
 
-export const GetProjectsResponseBodyOp = {
+export const ResponseBodyOp = {
   Append: "append",
 } as const;
-export type GetProjectsResponseBodyOp = ClosedEnum<
-  typeof GetProjectsResponseBodyOp
->;
+export type ResponseBodyOp = ClosedEnum<typeof ResponseBodyOp>;
 
 export type GetProjectsResponseBodyProjectsResponse200ApplicationJson1Target = {
   key: string;
@@ -1301,7 +1299,7 @@ export type GetProjectsResponseBodyProjectsResponse200ApplicationJson1SecurityFi
 
 export type GetProjectsResponseBodyTransforms = {
   args: string;
-  op: GetProjectsResponseBodyOp;
+  op: ResponseBodyOp;
   target: GetProjectsResponseBodyProjectsResponse200ApplicationJson1Target;
   type:
     GetProjectsResponseBodyProjectsResponse200ApplicationJson1SecurityFirewallRoutesTransformsType;
@@ -3974,9 +3972,9 @@ export const TierRequirement$inboundSchema: z.ZodNativeEnum<
 > = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(TierRequirement));
 
 /** @internal */
-export const GetProjectsResponseBodyOp$inboundSchema: z.ZodNativeEnum<
-  typeof GetProjectsResponseBodyOp
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(GetProjectsResponseBodyOp));
+export const ResponseBodyOp$inboundSchema: z.ZodNativeEnum<
+  typeof ResponseBodyOp
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ResponseBodyOp));
 
 /** @internal */
 export const GetProjectsResponseBodyProjectsResponse200ApplicationJson1Target$inboundSchema:
@@ -4023,7 +4021,7 @@ export const GetProjectsResponseBodyTransforms$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     args: types.string(),
-    op: GetProjectsResponseBodyOp$inboundSchema,
+    op: ResponseBodyOp$inboundSchema,
     target: z.lazy(() =>
       GetProjectsResponseBodyProjectsResponse200ApplicationJson1Target$inboundSchema
     ),

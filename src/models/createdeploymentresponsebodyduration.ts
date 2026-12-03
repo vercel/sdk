@@ -1781,7 +1781,6 @@ export type CreateDeploymentResponseBody2 = {
    * The team that owns the deployment if any
    */
   team?: CreateDeploymentResponseBodyTeam | undefined;
-  ttyBuildLogs?: boolean | undefined;
   type: CreateDeploymentResponseBodyType;
   /**
    * A number containing the date when the deployment was undeleted at milliseconds
@@ -5820,7 +5819,6 @@ export const CreateDeploymentResponseBody2$inboundSchema: z.ZodType<
     team: types.optional(z.lazy(() =>
       CreateDeploymentResponseBodyTeam$inboundSchema
     )),
-    ttyBuildLogs: types.optional(types.boolean()),
     type: CreateDeploymentResponseBodyType$inboundSchema,
     undeletedAt: types.optional(types.number()),
     url: types.string(),

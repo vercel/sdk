@@ -217,6 +217,7 @@ export const GetVercelCiInvocationConclusion = {
   Succeeded: "succeeded",
   Failed: "failed",
   Skipped: "skipped",
+  Canceled: "canceled",
 } as const;
 export type GetVercelCiInvocationConclusion = ClosedEnum<
   typeof GetVercelCiInvocationConclusion
@@ -247,13 +248,14 @@ export const GetVercelCiInvocationVercelCiResult = {
   Succeeded: "succeeded",
   Failed: "failed",
   Skipped: "skipped",
+  Canceled: "canceled",
 } as const;
 export type GetVercelCiInvocationVercelCiResult = ClosedEnum<
   typeof GetVercelCiInvocationVercelCiResult
 >;
 
 /**
- * The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows.
+ * The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job → "canceled"; else any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows.
  */
 export type GetVercelCiInvocationRunConclusion = {
   result: GetVercelCiInvocationVercelCiResult;
@@ -302,7 +304,7 @@ export type GetVercelCiInvocationInvocation = {
    */
   setupConclusion?: GetVercelCiInvocationSetupConclusion | undefined;
   /**
-   * The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows.
+   * The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job → "canceled"; else any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows.
    */
   runConclusion?: GetVercelCiInvocationRunConclusion | undefined;
   status: GetVercelCiInvocationStatus;

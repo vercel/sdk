@@ -5,7 +5,7 @@ Which rule blocked the deploy.
 ## Example Usage
 
 ```typescript
-import { RuleName } from "@vercel/sdk/models/usereventjobpayload140project.js";
+import { RuleName } from "@vercel/sdk/models/usereventjobpayloadgithashtagvercel.js";
 
 let value: RuleName = "deploymentSources";
 ```

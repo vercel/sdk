@@ -5,10 +5,10 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { Fifty } from "@vercel/sdk/models/accesspolicy.js";
+import { Fifty } from "@vercel/sdk/models/thirtytwo.js";
 
 let value: Fifty = {
-  countries: [
+  regions: [
     "<value 1>",
   ],
 };
@@ -18,4 +18,4 @@ let value: Fifty = {
 
 | Field              | Type               | Required           | Description        |
 | ------------------ | ------------------ | ------------------ | ------------------ |
-| `countries`        | *string*[]         | :heavy_check_mark: | N/A                |
+| `regions`          | *string*[]         | :heavy_check_mark: | N/A                |

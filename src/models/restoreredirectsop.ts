@@ -30,12 +30,34 @@ export type RestoreRedirectsRequest = {
   requestBody?: RestoreRedirectsRequestBody | undefined;
 };
 
+/**
+ * Who created the version. Unset on versions created before it was recorded.
+ */
+export type RestoreRedirectsCreator = {
+  /**
+   * The ID of the creator.
+   */
+  id: string;
+  /**
+   * The display name of the creator, when available. Only set when listing versions.
+   */
+  name?: string | undefined;
+  /**
+   * The type of the creator.
+   */
+  type: string;
+};
+
 export type RestoreRedirectsVersion = {
   /**
    * The staging link for previewing redirects in this version.
    */
   alias?: string | undefined;
   createdBy: string;
+  /**
+   * Who created the version. Unset on versions created before it was recorded.
+   */
+  creator?: RestoreRedirectsCreator | undefined;
   /**
    * The unique identifier for the version.
    */
@@ -133,6 +155,29 @@ export function restoreRedirectsRequestToJSON(
 }
 
 /** @internal */
+export const RestoreRedirectsCreator$inboundSchema: z.ZodType<
+  RestoreRedirectsCreator,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: types.string(),
+    name: types.optional(types.string()),
+    type: types.string(),
+  })
+);
+
+export function restoreRedirectsCreatorFromJSON(
+  jsonString: string,
+): SafeParseResult<RestoreRedirectsCreator, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => RestoreRedirectsCreator$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'RestoreRedirectsCreator' from JSON`,
+  );
+}
+
+/** @internal */
 export const RestoreRedirectsVersion$inboundSchema: z.ZodType<
   RestoreRedirectsVersion,
   z.ZodTypeDef,
@@ -141,6 +186,9 @@ export const RestoreRedirectsVersion$inboundSchema: z.ZodType<
   z.object({
     alias: types.optional(types.string()),
     createdBy: types.string(),
+    creator: types.optional(
+      z.lazy(() => RestoreRedirectsCreator$inboundSchema),
+    ),
     id: types.string(),
     isLive: types.optional(types.boolean()),
     isStaging: types.optional(types.boolean()),

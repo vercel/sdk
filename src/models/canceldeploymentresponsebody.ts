@@ -1407,7 +1407,6 @@ export type CancelDeploymentResponseBody = {
    * The team that owns the deployment if any
    */
   team?: CancelDeploymentTeam | undefined;
-  ttyBuildLogs?: boolean | undefined;
   type: CancelDeploymentType;
   /**
    * A number containing the date when the deployment was undeleted at milliseconds
@@ -4204,7 +4203,6 @@ export const CancelDeploymentResponseBody$inboundSchema: z.ZodType<
     status: CancelDeploymentStatus$inboundSchema,
     target: z.nullable(CancelDeploymentTarget$inboundSchema).optional(),
     team: types.optional(z.lazy(() => CancelDeploymentTeam$inboundSchema)),
-    ttyBuildLogs: types.optional(types.boolean()),
     type: CancelDeploymentType$inboundSchema,
     undeletedAt: types.optional(types.number()),
     url: types.string(),

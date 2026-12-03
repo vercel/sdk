@@ -5,12 +5,11 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndForty } from "@vercel/sdk/models/payloaddecision.js";
+import { FiveHundredAndForty } from "@vercel/sdk/models/mxoutcome.js";
 
 let value: FiveHundredAndForty = {
-  ciEnabled: true,
-  organizationId: "<id>",
-  repository: "<value>",
+  enabled: true,
+  repositoryId: "<id>",
 };
 ```
 
@@ -18,6 +17,7 @@ let value: FiveHundredAndForty = {
 
 | Field              | Type               | Required           | Description        |
 | ------------------ | ------------------ | ------------------ | ------------------ |
-| `ciEnabled`        | *boolean*          | :heavy_check_mark: | N/A                |
-| `organizationId`   | *string*           | :heavy_check_mark: | N/A                |
-| `repository`       | *string*           | :heavy_check_mark: | N/A                |
+| `enabled`          | *boolean*          | :heavy_check_mark: | N/A                |
+| `organizationId`   | *string*           | :heavy_minus_sign: | N/A                |
+| `repository`       | *string*           | :heavy_minus_sign: | N/A                |
+| `repositoryId`     | *string*           | :heavy_check_mark: | N/A                |

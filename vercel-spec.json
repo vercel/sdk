@@ -3079,6 +3079,9 @@
           "404": {
             "description": ""
           },
+          "409": {
+            "description": ""
+          },
           "410": {
             "description": ""
           },
@@ -3755,6 +3758,9 @@
             "description": "You do not have permission to access this resource."
           },
           "404": {
+            "description": ""
+          },
+          "409": {
             "description": ""
           },
           "410": {
@@ -8765,6 +8771,28 @@
                         "createdBy": {
                           "type": "string"
                         },
+                        "creator": {
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "description": "The ID of the creator."
+                            },
+                            "name": {
+                              "type": "string",
+                              "description": "The display name of the creator, when available. Only set when listing versions."
+                            },
+                            "type": {
+                              "type": "string",
+                              "description": "The type of the creator."
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "type"
+                          ],
+                          "type": "object",
+                          "description": "Who created the version. Unset on versions created before it was recorded."
+                        },
                         "id": {
                           "type": "string",
                           "description": "The unique identifier for the version."
@@ -9039,6 +9067,28 @@
                             "createdBy": {
                               "type": "string"
                             },
+                            "creator": {
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "description": "The ID of the creator."
+                                },
+                                "name": {
+                                  "type": "string",
+                                  "description": "The display name of the creator, when available. Only set when listing versions."
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "description": "The type of the creator."
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "type"
+                              ],
+                              "type": "object",
+                              "description": "Who created the version. Unset on versions created before it was recorded."
+                            },
                             "id": {
                               "type": "string",
                               "description": "The unique identifier for the version."
@@ -9175,6 +9225,28 @@
                             },
                             "createdBy": {
                               "type": "string"
+                            },
+                            "creator": {
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "description": "The ID of the creator."
+                                },
+                                "name": {
+                                  "type": "string",
+                                  "description": "The display name of the creator, when available. Only set when listing versions."
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "description": "The type of the creator."
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "type"
+                              ],
+                              "type": "object",
+                              "description": "Who created the version. Unset on versions created before it was recorded."
                             },
                             "id": {
                               "type": "string",
@@ -9389,6 +9461,28 @@
                             "createdBy": {
                               "type": "string"
                             },
+                            "creator": {
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "description": "The ID of the creator."
+                                },
+                                "name": {
+                                  "type": "string",
+                                  "description": "The display name of the creator, when available. Only set when listing versions."
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "description": "The type of the creator."
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "type"
+                              ],
+                              "type": "object",
+                              "description": "Who created the version. Unset on versions created before it was recorded."
+                            },
                             "id": {
                               "type": "string",
                               "description": "The unique identifier for the version."
@@ -9452,6 +9546,28 @@
                             },
                             "createdBy": {
                               "type": "string"
+                            },
+                            "creator": {
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "description": "The ID of the creator."
+                                },
+                                "name": {
+                                  "type": "string",
+                                  "description": "The display name of the creator, when available. Only set when listing versions."
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "description": "The type of the creator."
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "type"
+                              ],
+                              "type": "object",
+                              "description": "Who created the version. Unset on versions created before it was recorded."
                             },
                             "id": {
                               "type": "string",
@@ -9518,6 +9634,28 @@
                             },
                             "createdBy": {
                               "type": "string"
+                            },
+                            "creator": {
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "description": "The ID of the creator."
+                                },
+                                "name": {
+                                  "type": "string",
+                                  "description": "The display name of the creator, when available. Only set when listing versions."
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "description": "The type of the creator."
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "type"
+                              ],
+                              "type": "object",
+                              "description": "Who created the version. Unset on versions created before it was recorded."
                             },
                             "id": {
                               "type": "string",
@@ -9680,6 +9818,28 @@
                         },
                         "createdBy": {
                           "type": "string"
+                        },
+                        "creator": {
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "description": "The ID of the creator."
+                            },
+                            "name": {
+                              "type": "string",
+                              "description": "The display name of the creator, when available. Only set when listing versions."
+                            },
+                            "type": {
+                              "type": "string",
+                              "description": "The type of the creator."
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "type"
+                          ],
+                          "type": "object",
+                          "description": "Who created the version. Unset on versions created before it was recorded."
                         },
                         "id": {
                           "type": "string",
@@ -9878,6 +10038,28 @@
                         "createdBy": {
                           "type": "string"
                         },
+                        "creator": {
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "description": "The ID of the creator."
+                            },
+                            "name": {
+                              "type": "string",
+                              "description": "The display name of the creator, when available. Only set when listing versions."
+                            },
+                            "type": {
+                              "type": "string",
+                              "description": "The type of the creator."
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "type"
+                          ],
+                          "type": "object",
+                          "description": "Who created the version. Unset on versions created before it was recorded."
+                        },
                         "id": {
                           "type": "string",
                           "description": "The unique identifier for the version."
@@ -10039,6 +10221,28 @@
                           "createdBy": {
                             "type": "string"
                           },
+                          "creator": {
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "description": "The ID of the creator."
+                              },
+                              "name": {
+                                "type": "string",
+                                "description": "The display name of the creator, when available. Only set when listing versions."
+                              },
+                              "type": {
+                                "type": "string",
+                                "description": "The type of the creator."
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "type"
+                            ],
+                            "type": "object",
+                            "description": "Who created the version. Unset on versions created before it was recorded."
+                          },
                           "id": {
                             "type": "string",
                             "description": "The unique identifier for the version."
@@ -10169,6 +10373,28 @@
                         },
                         "createdBy": {
                           "type": "string"
+                        },
+                        "creator": {
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "description": "The ID of the creator."
+                            },
+                            "name": {
+                              "type": "string",
+                              "description": "The display name of the creator, when available. Only set when listing versions."
+                            },
+                            "type": {
+                              "type": "string",
+                              "description": "The type of the creator."
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "type"
+                          ],
+                          "type": "object",
+                          "description": "Who created the version. Unset on versions created before it was recorded."
                         },
                         "id": {
                           "type": "string",
@@ -22772,6 +22998,11 @@
                               "type": "string",
                               "description": "The avatar of the user that created the deployment"
                             },
+                            "name": {
+                              "type": "string",
+                              "description": "The display name of an app or integration creator. Not set for users; use `username`.",
+                              "example": "Vercel CLI"
+                            },
                             "type": {
                               "type": "string",
                               "enum": [
@@ -29524,13 +29755,6 @@
                           "type": "object",
                           "description": "The team that owns the deployment if any"
                         },
-                        "ttyBuildLogs": {
-                          "type": "boolean",
-                          "enum": [
-                            false,
-                            true
-                          ]
-                        },
                         "type": {
                           "type": "string",
                           "enum": [
@@ -29731,6 +29955,11 @@
                             "avatar": {
                               "type": "string",
                               "description": "The avatar of the user that created the deployment"
+                            },
+                            "name": {
+                              "type": "string",
+                              "description": "The display name of an app or integration creator. Not set for users; use `username`.",
+                              "example": "Vercel CLI"
                             },
                             "type": {
                               "type": "string",
@@ -31099,13 +31328,6 @@
                           "type": "object",
                           "description": "The team that owns the deployment if any"
                         },
-                        "ttyBuildLogs": {
-                          "type": "boolean",
-                          "enum": [
-                            false,
-                            true
-                          ]
-                        },
                         "type": {
                           "type": "string",
                           "enum": [
@@ -31886,6 +32108,11 @@
                             "avatar": {
                               "type": "string",
                               "description": "The avatar of the user that created the deployment"
+                            },
+                            "name": {
+                              "type": "string",
+                              "description": "The display name of an app or integration creator. Not set for users; use `username`.",
+                              "example": "Vercel CLI"
                             },
                             "type": {
                               "type": "string",
@@ -38639,13 +38866,6 @@
                           "type": "object",
                           "description": "The team that owns the deployment if any"
                         },
-                        "ttyBuildLogs": {
-                          "type": "boolean",
-                          "enum": [
-                            false,
-                            true
-                          ]
-                        },
                         "type": {
                           "type": "string",
                           "enum": [
@@ -39982,6 +40202,11 @@
                         "avatar": {
                           "type": "string",
                           "description": "The avatar of the user that created the deployment"
+                        },
+                        "name": {
+                          "type": "string",
+                          "description": "The display name of an app or integration creator. Not set for users; use `username`.",
+                          "example": "Vercel CLI"
                         },
                         "type": {
                           "type": "string",
@@ -46734,13 +46959,6 @@
                       ],
                       "type": "object",
                       "description": "The team that owns the deployment if any"
-                    },
-                    "ttyBuildLogs": {
-                      "type": "boolean",
-                      "enum": [
-                        false,
-                        true
-                      ]
                     },
                     "type": {
                       "type": "string",
@@ -100918,7 +101136,7 @@
     },
     "/v1/organizations/{organizationId}/teams/{targetTeamId}": {
       "delete": {
-        "description": "Delete a team from an organization. This endpoint is in private beta. Contact your Vercel account team for access.",
+        "description": "Delete a team in an organization. This call deletes the team. The team does not continue as a team outside the organization. Vercel deletes the projects, domains, aliases, and deployments of the team in the background. After the call, `GET /v2/teams/{teamId}` returns `403` (`Not authorized`), not `404`. The team does not appear in `GET /v1/organizations/{organizationId}/teams`. This endpoint is in private beta. Contact your Vercel account team for access.",
         "operationId": "removeOrganizationTeam",
         "security": [
           {
@@ -100987,12 +101205,12 @@
           },
           {
             "name": "targetTeamId",
-            "description": "The ID of the team to remove.",
+            "description": "The ID of the team to delete.",
             "in": "path",
             "required": true,
             "schema": {
               "type": "string",
-              "description": "The ID of the team to remove."
+              "description": "The ID of the team to delete."
             }
           }
         ]
@@ -212820,1234 +213038,6 @@
         }
       }
     },
-    "/v1/security/firewall/bypass/rules": {
-      "get": {
-        "description": "Retrieve conditional firewall bypass rules for a project.",
-        "operationId": "getConditionalBypass",
-        "security": [
-          {
-            "bearerToken": []
-          }
-        ],
-        "summary": "Get conditional firewall bypasses",
-        "tags": [
-          "security"
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "oneOf": [
-                    {
-                      "properties": {
-                        "condition": {
-                          "type": "string"
-                        },
-                        "conditionGroup": {
-                          "items": {
-                            "properties": {
-                              "conditions": {
-                                "items": {
-                                  "properties": {
-                                    "key": {
-                                      "type": "string"
-                                    },
-                                    "neg": {
-                                      "type": "boolean",
-                                      "enum": [
-                                        false,
-                                        true
-                                      ]
-                                    },
-                                    "op": {
-                                      "type": "string",
-                                      "enum": [
-                                        "eq",
-                                        "ex",
-                                        "gt",
-                                        "gte",
-                                        "inc",
-                                        "list",
-                                        "lt",
-                                        "lte",
-                                        "neq",
-                                        "nex",
-                                        "ninc",
-                                        "pre",
-                                        "re",
-                                        "sub",
-                                        "suf"
-                                      ]
-                                    },
-                                    "type": {
-                                      "type": "string",
-                                      "enum": [
-                                        "bot_category",
-                                        "bot_name",
-                                        "bot_protection",
-                                        "bot_status",
-                                        "cookie",
-                                        "domain_environment",
-                                        "environment",
-                                        "geo_as_number",
-                                        "geo_city",
-                                        "geo_continent",
-                                        "geo_country",
-                                        "geo_country_region",
-                                        "header",
-                                        "host",
-                                        "ip_address",
-                                        "ja3_digest",
-                                        "ja4_digest",
-                                        "method",
-                                        "path",
-                                        "protocol",
-                                        "query",
-                                        "rate_limit_api_id",
-                                        "raw_path",
-                                        "region",
-                                        "response_code",
-                                        "response_header",
-                                        "route",
-                                        "ruleset",
-                                        "scheme",
-                                        "server_action",
-                                        "shared_condition",
-                                        "target_path",
-                                        "traffic_source",
-                                        "trusted_source",
-                                        "user_agent"
-                                      ]
-                                    },
-                                    "value": {
-                                      "oneOf": [
-                                        {
-                                          "type": "string"
-                                        },
-                                        {
-                                          "type": "number"
-                                        },
-                                        {
-                                          "items": {
-                                            "type": "string"
-                                          },
-                                          "type": "array"
-                                        }
-                                      ]
-                                    }
-                                  },
-                                  "required": [
-                                    "op",
-                                    "type"
-                                  ],
-                                  "type": "object"
-                                },
-                                "type": "array"
-                              }
-                            },
-                            "required": [
-                              "conditions"
-                            ],
-                            "type": "object"
-                          },
-                          "type": "array"
-                        },
-                        "createdAt": {
-                          "type": "string"
-                        },
-                        "domain": {
-                          "type": "string"
-                        },
-                        "id": {
-                          "type": "string"
-                        },
-                        "note": {
-                          "type": "string"
-                        },
-                        "projectId": {
-                          "type": "string"
-                        },
-                        "updatedAt": {
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "condition",
-                        "conditionGroup",
-                        "createdAt",
-                        "domain",
-                        "id",
-                        "projectId",
-                        "updatedAt"
-                      ],
-                      "type": "object"
-                    },
-                    {
-                      "properties": {
-                        "rules": {
-                          "items": {
-                            "properties": {
-                              "condition": {
-                                "type": "string"
-                              },
-                              "conditionGroup": {
-                                "items": {
-                                  "properties": {
-                                    "conditions": {
-                                      "items": {
-                                        "properties": {
-                                          "key": {
-                                            "type": "string"
-                                          },
-                                          "neg": {
-                                            "type": "boolean",
-                                            "enum": [
-                                              false,
-                                              true
-                                            ]
-                                          },
-                                          "op": {
-                                            "type": "string",
-                                            "enum": [
-                                              "eq",
-                                              "ex",
-                                              "gt",
-                                              "gte",
-                                              "inc",
-                                              "list",
-                                              "lt",
-                                              "lte",
-                                              "neq",
-                                              "nex",
-                                              "ninc",
-                                              "pre",
-                                              "re",
-                                              "sub",
-                                              "suf"
-                                            ]
-                                          },
-                                          "type": {
-                                            "type": "string",
-                                            "enum": [
-                                              "bot_category",
-                                              "bot_name",
-                                              "bot_protection",
-                                              "bot_status",
-                                              "cookie",
-                                              "domain_environment",
-                                              "environment",
-                                              "geo_as_number",
-                                              "geo_city",
-                                              "geo_continent",
-                                              "geo_country",
-                                              "geo_country_region",
-                                              "header",
-                                              "host",
-                                              "ip_address",
-                                              "ja3_digest",
-                                              "ja4_digest",
-                                              "method",
-                                              "path",
-                                              "protocol",
-                                              "query",
-                                              "rate_limit_api_id",
-                                              "raw_path",
-                                              "region",
-                                              "response_code",
-                                              "response_header",
-                                              "route",
-                                              "ruleset",
-                                              "scheme",
-                                              "server_action",
-                                              "shared_condition",
-                                              "target_path",
-                                              "traffic_source",
-                                              "trusted_source",
-                                              "user_agent"
-                                            ]
-                                          },
-                                          "value": {
-                                            "oneOf": [
-                                              {
-                                                "type": "string"
-                                              },
-                                              {
-                                                "type": "number"
-                                              },
-                                              {
-                                                "items": {
-                                                  "type": "string"
-                                                },
-                                                "type": "array"
-                                              }
-                                            ]
-                                          }
-                                        },
-                                        "required": [
-                                          "op",
-                                          "type"
-                                        ],
-                                        "type": "object"
-                                      },
-                                      "type": "array"
-                                    }
-                                  },
-                                  "required": [
-                                    "conditions"
-                                  ],
-                                  "type": "object"
-                                },
-                                "type": "array"
-                              },
-                              "createdAt": {
-                                "type": "string"
-                              },
-                              "domain": {
-                                "type": "string"
-                              },
-                              "id": {
-                                "type": "string"
-                              },
-                              "note": {
-                                "type": "string"
-                              },
-                              "projectId": {
-                                "type": "string"
-                              },
-                              "updatedAt": {
-                                "type": "string"
-                              }
-                            },
-                            "required": [
-                              "condition",
-                              "conditionGroup",
-                              "createdAt",
-                              "domain",
-                              "id",
-                              "projectId",
-                              "updatedAt"
-                            ],
-                            "type": "object"
-                          },
-                          "type": "array"
-                        }
-                      },
-                      "required": [
-                        "rules"
-                      ],
-                      "type": "object"
-                    }
-                  ]
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "One of the provided values in the request query is invalid."
-          },
-          "401": {
-            "description": "The request is not authorized."
-          },
-          "403": {
-            "description": "You do not have permission to access this resource."
-          },
-          "404": {
-            "description": ""
-          },
-          "410": {
-            "description": ""
-          }
-        },
-        "parameters": [
-          {
-            "name": "projectId",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "slug",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "example": "my-team-url-slug"
-            }
-          },
-          {
-            "name": "domain",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "description": "The Team identifier to perform the request on behalf of.",
-            "in": "query",
-            "name": "teamId",
-            "schema": {
-              "type": "string",
-              "example": "team_1a2b3c4d5e6f7g8h9i0j1k2l"
-            }
-          }
-        ]
-      },
-      "post": {
-        "description": "Create a conditional firewall bypass rule for a project domain.",
-        "operationId": "createConditionalBypass",
-        "security": [
-          {
-            "bearerToken": []
-          }
-        ],
-        "summary": "Create conditional firewall bypass",
-        "tags": [
-          "security"
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "properties": {
-                    "condition": {
-                      "type": "string"
-                    },
-                    "conditionGroup": {
-                      "items": {
-                        "properties": {
-                          "conditions": {
-                            "items": {
-                              "properties": {
-                                "key": {
-                                  "type": "string"
-                                },
-                                "neg": {
-                                  "type": "boolean",
-                                  "enum": [
-                                    false,
-                                    true
-                                  ]
-                                },
-                                "op": {
-                                  "type": "string",
-                                  "enum": [
-                                    "eq",
-                                    "ex",
-                                    "gt",
-                                    "gte",
-                                    "inc",
-                                    "list",
-                                    "lt",
-                                    "lte",
-                                    "neq",
-                                    "nex",
-                                    "ninc",
-                                    "pre",
-                                    "re",
-                                    "sub",
-                                    "suf"
-                                  ]
-                                },
-                                "type": {
-                                  "type": "string",
-                                  "enum": [
-                                    "bot_category",
-                                    "bot_name",
-                                    "bot_protection",
-                                    "bot_status",
-                                    "cookie",
-                                    "domain_environment",
-                                    "environment",
-                                    "geo_as_number",
-                                    "geo_city",
-                                    "geo_continent",
-                                    "geo_country",
-                                    "geo_country_region",
-                                    "header",
-                                    "host",
-                                    "ip_address",
-                                    "ja3_digest",
-                                    "ja4_digest",
-                                    "method",
-                                    "path",
-                                    "protocol",
-                                    "query",
-                                    "rate_limit_api_id",
-                                    "raw_path",
-                                    "region",
-                                    "response_code",
-                                    "response_header",
-                                    "route",
-                                    "ruleset",
-                                    "scheme",
-                                    "server_action",
-                                    "shared_condition",
-                                    "target_path",
-                                    "traffic_source",
-                                    "trusted_source",
-                                    "user_agent"
-                                  ]
-                                },
-                                "value": {
-                                  "oneOf": [
-                                    {
-                                      "type": "string"
-                                    },
-                                    {
-                                      "type": "number"
-                                    },
-                                    {
-                                      "items": {
-                                        "type": "string"
-                                      },
-                                      "type": "array"
-                                    }
-                                  ]
-                                }
-                              },
-                              "required": [
-                                "op",
-                                "type"
-                              ],
-                              "type": "object"
-                            },
-                            "type": "array"
-                          }
-                        },
-                        "required": [
-                          "conditions"
-                        ],
-                        "type": "object"
-                      },
-                      "type": "array"
-                    },
-                    "createdAt": {
-                      "type": "string"
-                    },
-                    "domain": {
-                      "type": "string"
-                    },
-                    "id": {
-                      "type": "string"
-                    },
-                    "note": {
-                      "type": "string"
-                    },
-                    "projectId": {
-                      "type": "string"
-                    },
-                    "updatedAt": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "condition",
-                    "conditionGroup",
-                    "createdAt",
-                    "domain",
-                    "id",
-                    "projectId",
-                    "updatedAt"
-                  ],
-                  "type": "object"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "One of the provided values in the request body is invalid.\nOne of the provided values in the request query is invalid."
-          },
-          "401": {
-            "description": "The request is not authorized."
-          },
-          "403": {
-            "description": "You do not have permission to access this resource."
-          },
-          "404": {
-            "description": ""
-          },
-          "409": {
-            "description": ""
-          },
-          "410": {
-            "description": ""
-          }
-        },
-        "parameters": [
-          {
-            "name": "projectId",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "slug",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "example": "my-team-url-slug"
-            }
-          },
-          {
-            "description": "The Team identifier to perform the request on behalf of.",
-            "in": "query",
-            "name": "teamId",
-            "schema": {
-              "type": "string",
-              "example": "team_1a2b3c4d5e6f7g8h9i0j1k2l"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "additionalProperties": false,
-                "required": [
-                  "domain",
-                  "conditionGroup"
-                ],
-                "properties": {
-                  "domain": {
-                    "type": "string"
-                  },
-                  "conditionGroup": {
-                    "type": "array",
-                    "minItems": 1,
-                    "maxItems": 25,
-                    "items": {
-                      "type": "object",
-                      "required": [
-                        "conditions"
-                      ],
-                      "properties": {
-                        "conditions": {
-                          "type": "array",
-                          "minItems": 1,
-                          "maxItems": 65,
-                          "items": {
-                            "oneOf": [
-                              {
-                                "type": "object",
-                                "additionalProperties": false,
-                                "required": [
-                                  "type",
-                                  "op",
-                                  "value"
-                                ],
-                                "properties": {
-                                  "type": {
-                                    "type": "string",
-                                    "enum": [
-                                      "user_agent"
-                                    ]
-                                  },
-                                  "op": {
-                                    "type": "string",
-                                    "enum": [
-                                      "eq",
-                                      "pre",
-                                      "suf",
-                                      "sub"
-                                    ]
-                                  },
-                                  "value": {
-                                    "type": "string",
-                                    "maxLength": 500
-                                  },
-                                  "key": {
-                                    "type": "string",
-                                    "enum": [
-                                      "user-agent"
-                                    ]
-                                  }
-                                }
-                              },
-                              {
-                                "type": "object",
-                                "additionalProperties": false,
-                                "required": [
-                                  "type",
-                                  "op",
-                                  "value"
-                                ],
-                                "properties": {
-                                  "type": {
-                                    "type": "string",
-                                    "enum": [
-                                      "path"
-                                    ]
-                                  },
-                                  "op": {
-                                    "type": "string",
-                                    "enum": [
-                                      "eq",
-                                      "pre",
-                                      "suf",
-                                      "sub"
-                                    ]
-                                  },
-                                  "value": {
-                                    "type": "string",
-                                    "maxLength": 500
-                                  }
-                                }
-                              },
-                              {
-                                "type": "object",
-                                "additionalProperties": false,
-                                "required": [
-                                  "type",
-                                  "op",
-                                  "key",
-                                  "value"
-                                ],
-                                "properties": {
-                                  "type": {
-                                    "type": "string",
-                                    "enum": [
-                                      "header"
-                                    ]
-                                  },
-                                  "op": {
-                                    "type": "string",
-                                    "enum": [
-                                      "eq",
-                                      "pre",
-                                      "suf",
-                                      "sub"
-                                    ]
-                                  },
-                                  "key": {
-                                    "type": "string",
-                                    "maxLength": 128,
-                                    "pattern": "^[!#$%&'*+.^_`|~0-9A-Za-z-]+$"
-                                  },
-                                  "value": {
-                                    "type": "string",
-                                    "maxLength": 500
-                                  }
-                                }
-                              },
-                              {
-                                "type": "object",
-                                "additionalProperties": false,
-                                "required": [
-                                  "type",
-                                  "op",
-                                  "key"
-                                ],
-                                "properties": {
-                                  "type": {
-                                    "type": "string",
-                                    "enum": [
-                                      "header"
-                                    ]
-                                  },
-                                  "op": {
-                                    "type": "string",
-                                    "enum": [
-                                      "ex"
-                                    ]
-                                  },
-                                  "key": {
-                                    "type": "string",
-                                    "maxLength": 128,
-                                    "pattern": "^[!#$%&'*+.^_`|~0-9A-Za-z-]+$"
-                                  }
-                                }
-                              }
-                            ]
-                          }
-                        }
-                      }
-                    }
-                  },
-                  "note": {
-                    "type": "string",
-                    "maxLength": 500
-                  }
-                }
-              }
-            }
-          }
-        }
-      },
-      "put": {
-        "description": "Update a conditional firewall bypass rule for a project domain. Replaces conditions and the note for the domain's existing rule. Omitting `note` clears it. The rule ID, domain, creator, and creation time are preserved. Missing or deleted rules are not created.",
-        "operationId": "updateConditionalBypass",
-        "security": [
-          {
-            "bearerToken": []
-          }
-        ],
-        "summary": "Update conditional firewall bypass",
-        "tags": [
-          "security"
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "properties": {
-                    "condition": {
-                      "type": "string"
-                    },
-                    "conditionGroup": {
-                      "items": {
-                        "properties": {
-                          "conditions": {
-                            "items": {
-                              "properties": {
-                                "key": {
-                                  "type": "string"
-                                },
-                                "neg": {
-                                  "type": "boolean",
-                                  "enum": [
-                                    false,
-                                    true
-                                  ]
-                                },
-                                "op": {
-                                  "type": "string",
-                                  "enum": [
-                                    "eq",
-                                    "ex",
-                                    "gt",
-                                    "gte",
-                                    "inc",
-                                    "list",
-                                    "lt",
-                                    "lte",
-                                    "neq",
-                                    "nex",
-                                    "ninc",
-                                    "pre",
-                                    "re",
-                                    "sub",
-                                    "suf"
-                                  ]
-                                },
-                                "type": {
-                                  "type": "string",
-                                  "enum": [
-                                    "bot_category",
-                                    "bot_name",
-                                    "bot_protection",
-                                    "bot_status",
-                                    "cookie",
-                                    "domain_environment",
-                                    "environment",
-                                    "geo_as_number",
-                                    "geo_city",
-                                    "geo_continent",
-                                    "geo_country",
-                                    "geo_country_region",
-                                    "header",
-                                    "host",
-                                    "ip_address",
-                                    "ja3_digest",
-                                    "ja4_digest",
-                                    "method",
-                                    "path",
-                                    "protocol",
-                                    "query",
-                                    "rate_limit_api_id",
-                                    "raw_path",
-                                    "region",
-                                    "response_code",
-                                    "response_header",
-                                    "route",
-                                    "ruleset",
-                                    "scheme",
-                                    "server_action",
-                                    "shared_condition",
-                                    "target_path",
-                                    "traffic_source",
-                                    "trusted_source",
-                                    "user_agent"
-                                  ]
-                                },
-                                "value": {
-                                  "oneOf": [
-                                    {
-                                      "type": "string"
-                                    },
-                                    {
-                                      "type": "number"
-                                    },
-                                    {
-                                      "items": {
-                                        "type": "string"
-                                      },
-                                      "type": "array"
-                                    }
-                                  ]
-                                }
-                              },
-                              "required": [
-                                "op",
-                                "type"
-                              ],
-                              "type": "object"
-                            },
-                            "type": "array"
-                          }
-                        },
-                        "required": [
-                          "conditions"
-                        ],
-                        "type": "object"
-                      },
-                      "type": "array"
-                    },
-                    "createdAt": {
-                      "type": "string"
-                    },
-                    "domain": {
-                      "type": "string"
-                    },
-                    "id": {
-                      "type": "string"
-                    },
-                    "note": {
-                      "type": "string"
-                    },
-                    "projectId": {
-                      "type": "string"
-                    },
-                    "updatedAt": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "condition",
-                    "conditionGroup",
-                    "createdAt",
-                    "domain",
-                    "id",
-                    "projectId",
-                    "updatedAt"
-                  ],
-                  "type": "object"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "One of the provided values in the request body is invalid.\nOne of the provided values in the request query is invalid."
-          },
-          "401": {
-            "description": "The request is not authorized."
-          },
-          "403": {
-            "description": "You do not have permission to access this resource."
-          },
-          "404": {
-            "description": ""
-          },
-          "410": {
-            "description": ""
-          }
-        },
-        "parameters": [
-          {
-            "name": "projectId",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "slug",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "example": "my-team-url-slug"
-            }
-          },
-          {
-            "description": "The Team identifier to perform the request on behalf of.",
-            "in": "query",
-            "name": "teamId",
-            "schema": {
-              "type": "string",
-              "example": "team_1a2b3c4d5e6f7g8h9i0j1k2l"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "additionalProperties": false,
-                "required": [
-                  "domain",
-                  "conditionGroup"
-                ],
-                "properties": {
-                  "domain": {
-                    "type": "string"
-                  },
-                  "conditionGroup": {
-                    "type": "array",
-                    "minItems": 1,
-                    "maxItems": 25,
-                    "items": {
-                      "type": "object",
-                      "required": [
-                        "conditions"
-                      ],
-                      "properties": {
-                        "conditions": {
-                          "type": "array",
-                          "minItems": 1,
-                          "maxItems": 65,
-                          "items": {
-                            "oneOf": [
-                              {
-                                "type": "object",
-                                "additionalProperties": false,
-                                "required": [
-                                  "type",
-                                  "op",
-                                  "value"
-                                ],
-                                "properties": {
-                                  "type": {
-                                    "type": "string",
-                                    "enum": [
-                                      "user_agent"
-                                    ]
-                                  },
-                                  "op": {
-                                    "type": "string",
-                                    "enum": [
-                                      "eq",
-                                      "pre",
-                                      "suf",
-                                      "sub"
-                                    ]
-                                  },
-                                  "value": {
-                                    "type": "string",
-                                    "maxLength": 500
-                                  },
-                                  "key": {
-                                    "type": "string",
-                                    "enum": [
-                                      "user-agent"
-                                    ]
-                                  }
-                                }
-                              },
-                              {
-                                "type": "object",
-                                "additionalProperties": false,
-                                "required": [
-                                  "type",
-                                  "op",
-                                  "value"
-                                ],
-                                "properties": {
-                                  "type": {
-                                    "type": "string",
-                                    "enum": [
-                                      "path"
-                                    ]
-                                  },
-                                  "op": {
-                                    "type": "string",
-                                    "enum": [
-                                      "eq",
-                                      "pre",
-                                      "suf",
-                                      "sub"
-                                    ]
-                                  },
-                                  "value": {
-                                    "type": "string",
-                                    "maxLength": 500
-                                  }
-                                }
-                              },
-                              {
-                                "type": "object",
-                                "additionalProperties": false,
-                                "required": [
-                                  "type",
-                                  "op",
-                                  "key",
-                                  "value"
-                                ],
-                                "properties": {
-                                  "type": {
-                                    "type": "string",
-                                    "enum": [
-                                      "header"
-                                    ]
-                                  },
-                                  "op": {
-                                    "type": "string",
-                                    "enum": [
-                                      "eq",
-                                      "pre",
-                                      "suf",
-                                      "sub"
-                                    ]
-                                  },
-                                  "key": {
-                                    "type": "string",
-                                    "maxLength": 128,
-                                    "pattern": "^[!#$%&'*+.^_`|~0-9A-Za-z-]+$"
-                                  },
-                                  "value": {
-                                    "type": "string",
-                                    "maxLength": 500
-                                  }
-                                }
-                              },
-                              {
-                                "type": "object",
-                                "additionalProperties": false,
-                                "required": [
-                                  "type",
-                                  "op",
-                                  "key"
-                                ],
-                                "properties": {
-                                  "type": {
-                                    "type": "string",
-                                    "enum": [
-                                      "header"
-                                    ]
-                                  },
-                                  "op": {
-                                    "type": "string",
-                                    "enum": [
-                                      "ex"
-                                    ]
-                                  },
-                                  "key": {
-                                    "type": "string",
-                                    "maxLength": 128,
-                                    "pattern": "^[!#$%&'*+.^_`|~0-9A-Za-z-]+$"
-                                  }
-                                }
-                              }
-                            ]
-                          }
-                        }
-                      }
-                    }
-                  },
-                  "note": {
-                    "type": "string",
-                    "maxLength": 500
-                  }
-                }
-              }
-            }
-          }
-        }
-      },
-      "delete": {
-        "description": "Delete a conditional firewall bypass rule from a project domain.",
-        "operationId": "deleteConditionalBypass",
-        "security": [
-          {
-            "bearerToken": []
-          }
-        ],
-        "summary": "Delete conditional firewall bypass",
-        "tags": [
-          "security"
-        ],
-        "responses": {
-          "204": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "string",
-                  "enum": [
-                    ""
-                  ]
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "One of the provided values in the request query is invalid."
-          },
-          "401": {
-            "description": "The request is not authorized."
-          },
-          "403": {
-            "description": "You do not have permission to access this resource."
-          },
-          "404": {
-            "description": ""
-          },
-          "410": {
-            "description": ""
-          }
-        },
-        "parameters": [
-          {
-            "name": "projectId",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "slug",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "example": "my-team-url-slug"
-            }
-          },
-          {
-            "name": "domain",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "description": "The Team identifier to perform the request on behalf of.",
-            "in": "query",
-            "name": "teamId",
-            "schema": {
-              "type": "string",
-              "example": "team_1a2b3c4d5e6f7g8h9i0j1k2l"
-            }
-          }
-        ]
-      }
-    },
     "/v1/security/firewall/events": {
       "get": {
         "description": "Retrieve firewall actions for a project Rule names are resolved against the project's *current* active firewall configuration and the team's active rulesets, so a rule that has since been renamed reports its new name and one that has been deleted reports `null`. System rules such as `sys_dos_mitigation` and `ip_blocking` have no configured name and always report `null`. Filters (`ip`, `isActive`, `action`, `actionType`, `ruleKind`, `ruleId`, `hosts`) are ANDed across params and ORed within a repeated param. They are applied to the policies before `limit`/`cursor`, so pages only count matching policies. A policy with no matching requests yields no action row, so a page can hold fewer than `limit` actions; only `pagination.next` signals the end. A `cursor` is only valid with the filters it was issued for.",
@@ -227494,6 +226484,10 @@
                                   {
                                     "const": "skipped",
                                     "type": "string"
+                                  },
+                                  {
+                                    "const": "canceled",
+                                    "type": "string"
                                   }
                                 ]
                               }
@@ -227528,7 +226522,7 @@
                             ]
                           },
                           "runConclusion": {
-                            "description": "The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job → \"failed\"; any (non-cascade) skipped job → \"skipped\"; else \"succeeded\". Present on completed invocations written after the field shipped; absent on older rows.",
+                            "description": "The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job → \"canceled\"; else any failed job → \"failed\"; any (non-cascade) skipped job → \"skipped\"; else \"succeeded\". Present on completed invocations written after the field shipped; absent on older rows.",
                             "type": "object",
                             "properties": {
                               "result": {
@@ -227543,6 +226537,10 @@
                                   },
                                   {
                                     "const": "skipped",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "const": "canceled",
                                     "type": "string"
                                   }
                                 ]
@@ -229383,6 +228381,10 @@
                                   {
                                     "const": "skipped",
                                     "type": "string"
+                                  },
+                                  {
+                                    "const": "canceled",
+                                    "type": "string"
                                   }
                                 ]
                               }
@@ -229417,7 +228419,7 @@
                             ]
                           },
                           "runConclusion": {
-                            "description": "The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job → \"failed\"; any (non-cascade) skipped job → \"skipped\"; else \"succeeded\". Present on completed invocations written after the field shipped; absent on older rows.",
+                            "description": "The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job → \"canceled\"; else any failed job → \"failed\"; any (non-cascade) skipped job → \"skipped\"; else \"succeeded\". Present on completed invocations written after the field shipped; absent on older rows.",
                             "type": "object",
                             "properties": {
                               "result": {
@@ -229432,6 +228434,10 @@
                                   },
                                   {
                                     "const": "skipped",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "const": "canceled",
                                     "type": "string"
                                   }
                                 ]
@@ -229918,6 +228924,10 @@
                                 {
                                   "const": "skipped",
                                   "type": "string"
+                                },
+                                {
+                                  "const": "canceled",
+                                  "type": "string"
                                 }
                               ]
                             }
@@ -229952,7 +228962,7 @@
                           ]
                         },
                         "runConclusion": {
-                          "description": "The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job → \"failed\"; any (non-cascade) skipped job → \"skipped\"; else \"succeeded\". Present on completed invocations written after the field shipped; absent on older rows.",
+                          "description": "The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job → \"canceled\"; else any failed job → \"failed\"; any (non-cascade) skipped job → \"skipped\"; else \"succeeded\". Present on completed invocations written after the field shipped; absent on older rows.",
                           "type": "object",
                           "properties": {
                             "result": {
@@ -229967,6 +228977,10 @@
                                 },
                                 {
                                   "const": "skipped",
+                                  "type": "string"
+                                },
+                                {
+                                  "const": "canceled",
                                   "type": "string"
                                 }
                               ]
@@ -230878,6 +229892,10 @@
                                 {
                                   "const": "skipped",
                                   "type": "string"
+                                },
+                                {
+                                  "const": "canceled",
+                                  "type": "string"
                                 }
                               ]
                             }
@@ -230912,7 +229930,7 @@
                           ]
                         },
                         "runConclusion": {
-                          "description": "The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job → \"failed\"; any (non-cascade) skipped job → \"skipped\"; else \"succeeded\". Present on completed invocations written after the field shipped; absent on older rows.",
+                          "description": "The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job → \"canceled\"; else any failed job → \"failed\"; any (non-cascade) skipped job → \"skipped\"; else \"succeeded\". Present on completed invocations written after the field shipped; absent on older rows.",
                           "type": "object",
                           "properties": {
                             "result": {
@@ -230927,6 +229945,10 @@
                                 },
                                 {
                                   "const": "skipped",
+                                  "type": "string"
+                                },
+                                {
+                                  "const": "canceled",
                                   "type": "string"
                                 }
                               ]
@@ -240710,6 +239732,11 @@
                                 "description": "The GitLab login of the user.",
                                 "example": "johndoe"
                               },
+                              "name": {
+                                "type": "string",
+                                "description": "The display name of an app or integration creator. Not set for users; use `username`.",
+                                "example": "Vercel CLI"
+                              },
                               "type": {
                                 "type": "string",
                                 "enum": [
@@ -240778,6 +239805,786 @@
                             "type": "number",
                             "description": "The expiration configured by the project retention policy"
                           },
+                          "gitSource": {
+                            "oneOf": [
+                              {
+                                "properties": {
+                                  "prId": {
+                                    "nullable": true,
+                                    "type": "number"
+                                  },
+                                  "ref": {
+                                    "nullable": true,
+                                    "type": "string"
+                                  },
+                                  "repoId": {
+                                    "oneOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "number"
+                                      }
+                                    ]
+                                  },
+                                  "sha": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "github"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "repoId",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "The Git source the deployment was created from, if any."
+                              },
+                              {
+                                "properties": {
+                                  "org": {
+                                    "type": "string"
+                                  },
+                                  "prId": {
+                                    "nullable": true,
+                                    "type": "number"
+                                  },
+                                  "ref": {
+                                    "nullable": true,
+                                    "type": "string"
+                                  },
+                                  "repo": {
+                                    "type": "string"
+                                  },
+                                  "sha": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "github"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "org",
+                                  "repo",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "The Git source the deployment was created from, if any."
+                              },
+                              {
+                                "properties": {
+                                  "host": {
+                                    "type": "string"
+                                  },
+                                  "prId": {
+                                    "nullable": true,
+                                    "type": "number"
+                                  },
+                                  "ref": {
+                                    "nullable": true,
+                                    "type": "string"
+                                  },
+                                  "repoId": {
+                                    "oneOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "number"
+                                      }
+                                    ]
+                                  },
+                                  "sha": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "github-custom-host"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "host",
+                                  "repoId",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "The Git source the deployment was created from, if any."
+                              },
+                              {
+                                "properties": {
+                                  "host": {
+                                    "type": "string"
+                                  },
+                                  "org": {
+                                    "type": "string"
+                                  },
+                                  "prId": {
+                                    "nullable": true,
+                                    "type": "number"
+                                  },
+                                  "ref": {
+                                    "nullable": true,
+                                    "type": "string"
+                                  },
+                                  "repo": {
+                                    "type": "string"
+                                  },
+                                  "sha": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "github-custom-host"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "host",
+                                  "org",
+                                  "repo",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "The Git source the deployment was created from, if any."
+                              },
+                              {
+                                "properties": {
+                                  "prId": {
+                                    "nullable": true,
+                                    "type": "number"
+                                  },
+                                  "ref": {
+                                    "nullable": true,
+                                    "type": "string"
+                                  },
+                                  "repoId": {
+                                    "oneOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "number"
+                                      }
+                                    ]
+                                  },
+                                  "sha": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "github-limited"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "repoId",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "The Git source the deployment was created from, if any."
+                              },
+                              {
+                                "properties": {
+                                  "org": {
+                                    "type": "string"
+                                  },
+                                  "prId": {
+                                    "nullable": true,
+                                    "type": "number"
+                                  },
+                                  "ref": {
+                                    "nullable": true,
+                                    "type": "string"
+                                  },
+                                  "repo": {
+                                    "type": "string"
+                                  },
+                                  "sha": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "github-limited"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "org",
+                                  "repo",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "The Git source the deployment was created from, if any."
+                              },
+                              {
+                                "properties": {
+                                  "prId": {
+                                    "nullable": true,
+                                    "type": "number"
+                                  },
+                                  "projectId": {
+                                    "oneOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "number"
+                                      }
+                                    ]
+                                  },
+                                  "ref": {
+                                    "nullable": true,
+                                    "type": "string"
+                                  },
+                                  "sha": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "gitlab"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "projectId",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "The Git source the deployment was created from, if any."
+                              },
+                              {
+                                "properties": {
+                                  "prId": {
+                                    "nullable": true,
+                                    "type": "number"
+                                  },
+                                  "ref": {
+                                    "nullable": true,
+                                    "type": "string"
+                                  },
+                                  "repoUuid": {
+                                    "type": "string"
+                                  },
+                                  "sha": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "bitbucket"
+                                    ]
+                                  },
+                                  "workspaceUuid": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "repoUuid",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "The Git source the deployment was created from, if any."
+                              },
+                              {
+                                "properties": {
+                                  "owner": {
+                                    "type": "string"
+                                  },
+                                  "prId": {
+                                    "nullable": true,
+                                    "type": "number"
+                                  },
+                                  "ref": {
+                                    "nullable": true,
+                                    "type": "string"
+                                  },
+                                  "sha": {
+                                    "type": "string"
+                                  },
+                                  "slug": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "bitbucket"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "owner",
+                                  "slug",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "The Git source the deployment was created from, if any."
+                              },
+                              {
+                                "properties": {
+                                  "commitMetadata": {
+                                    "properties": {
+                                      "author": {
+                                        "properties": {
+                                          "date": {
+                                            "type": "string"
+                                          },
+                                          "email": {
+                                            "type": "string"
+                                          },
+                                          "name": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "date",
+                                          "email",
+                                          "name"
+                                        ],
+                                        "type": "object"
+                                      },
+                                      "committer": {
+                                        "properties": {
+                                          "date": {
+                                            "type": "string"
+                                          },
+                                          "email": {
+                                            "type": "string"
+                                          },
+                                          "name": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "date",
+                                          "email",
+                                          "name"
+                                        ],
+                                        "type": "object"
+                                      },
+                                      "message": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "author",
+                                      "committer",
+                                      "message"
+                                    ],
+                                    "type": "object"
+                                  },
+                                  "org": {
+                                    "type": "string"
+                                  },
+                                  "prId": {
+                                    "nullable": true,
+                                    "type": "number"
+                                  },
+                                  "ref": {
+                                    "nullable": true,
+                                    "type": "string"
+                                  },
+                                  "repo": {
+                                    "type": "string"
+                                  },
+                                  "repoId": {
+                                    "type": "string"
+                                  },
+                                  "repoPushedAt": {
+                                    "type": "number"
+                                  },
+                                  "sha": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "vercel"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "repoId",
+                                  "sha",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "The Git source the deployment was created from, if any."
+                              },
+                              {
+                                "properties": {
+                                  "owner": {
+                                    "type": "string",
+                                    "description": "Owner (namespace) slug."
+                                  },
+                                  "prId": {
+                                    "nullable": true,
+                                    "type": "number"
+                                  },
+                                  "ref": {
+                                    "nullable": true,
+                                    "type": "string"
+                                  },
+                                  "repo": {
+                                    "type": "string"
+                                  },
+                                  "repoId": {
+                                    "type": "string",
+                                    "description": "Origin repository id."
+                                  },
+                                  "sha": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "cursor-origin"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "repoId",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "The Git source the deployment was created from, if any."
+                              },
+                              {
+                                "properties": {
+                                  "gitUrl": {
+                                    "type": "string"
+                                  },
+                                  "ref": {
+                                    "type": "string"
+                                  },
+                                  "sha": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "custom"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "gitUrl",
+                                  "ref",
+                                  "sha",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "The Git source the deployment was created from, if any."
+                              },
+                              {
+                                "properties": {
+                                  "org": {
+                                    "type": "string"
+                                  },
+                                  "ref": {
+                                    "type": "string"
+                                  },
+                                  "repo": {
+                                    "type": "string"
+                                  },
+                                  "repoId": {
+                                    "type": "number"
+                                  },
+                                  "sha": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "github"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "ref",
+                                  "repoId",
+                                  "sha",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "The Git source the deployment was created from, if any."
+                              },
+                              {
+                                "properties": {
+                                  "host": {
+                                    "type": "string"
+                                  },
+                                  "org": {
+                                    "type": "string"
+                                  },
+                                  "ref": {
+                                    "type": "string"
+                                  },
+                                  "repo": {
+                                    "type": "string"
+                                  },
+                                  "repoId": {
+                                    "type": "number"
+                                  },
+                                  "sha": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "github-custom-host"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "host",
+                                  "ref",
+                                  "repoId",
+                                  "sha",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "The Git source the deployment was created from, if any."
+                              },
+                              {
+                                "properties": {
+                                  "org": {
+                                    "type": "string"
+                                  },
+                                  "ref": {
+                                    "type": "string"
+                                  },
+                                  "repo": {
+                                    "type": "string"
+                                  },
+                                  "repoId": {
+                                    "type": "number"
+                                  },
+                                  "sha": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "github-limited"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "ref",
+                                  "repoId",
+                                  "sha",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "The Git source the deployment was created from, if any."
+                              },
+                              {
+                                "properties": {
+                                  "projectId": {
+                                    "type": "number"
+                                  },
+                                  "ref": {
+                                    "type": "string"
+                                  },
+                                  "sha": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "gitlab"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "projectId",
+                                  "ref",
+                                  "sha",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "The Git source the deployment was created from, if any."
+                              },
+                              {
+                                "properties": {
+                                  "owner": {
+                                    "type": "string"
+                                  },
+                                  "ref": {
+                                    "type": "string"
+                                  },
+                                  "repoUuid": {
+                                    "type": "string"
+                                  },
+                                  "sha": {
+                                    "type": "string"
+                                  },
+                                  "slug": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "bitbucket"
+                                    ]
+                                  },
+                                  "workspaceUuid": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "ref",
+                                  "repoUuid",
+                                  "sha",
+                                  "type",
+                                  "workspaceUuid"
+                                ],
+                                "type": "object",
+                                "description": "The Git source the deployment was created from, if any."
+                              },
+                              {
+                                "properties": {
+                                  "commitMetadata": {
+                                    "properties": {
+                                      "author": {
+                                        "properties": {
+                                          "date": {
+                                            "type": "string"
+                                          },
+                                          "email": {
+                                            "type": "string"
+                                          },
+                                          "name": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "date",
+                                          "email",
+                                          "name"
+                                        ],
+                                        "type": "object"
+                                      },
+                                      "committer": {
+                                        "properties": {
+                                          "date": {
+                                            "type": "string"
+                                          },
+                                          "email": {
+                                            "type": "string"
+                                          },
+                                          "name": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "date",
+                                          "email",
+                                          "name"
+                                        ],
+                                        "type": "object"
+                                      },
+                                      "message": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "author",
+                                      "committer",
+                                      "message"
+                                    ],
+                                    "type": "object"
+                                  },
+                                  "org": {
+                                    "type": "string"
+                                  },
+                                  "ref": {
+                                    "type": "string"
+                                  },
+                                  "repo": {
+                                    "type": "string"
+                                  },
+                                  "repoId": {
+                                    "type": "string"
+                                  },
+                                  "repoPushedAt": {
+                                    "type": "number"
+                                  },
+                                  "sha": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "vercel"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "org",
+                                  "ref",
+                                  "repo",
+                                  "sha",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "The Git source the deployment was created from, if any."
+                              },
+                              {
+                                "properties": {
+                                  "owner": {
+                                    "type": "string"
+                                  },
+                                  "ref": {
+                                    "type": "string"
+                                  },
+                                  "repo": {
+                                    "type": "string"
+                                  },
+                                  "repoId": {
+                                    "type": "string"
+                                  },
+                                  "sha": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "cursor-origin"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "owner",
+                                  "ref",
+                                  "repo",
+                                  "repoId",
+                                  "sha",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "The Git source the deployment was created from, if any."
+                              }
+                            ]
+                          },
+                          "id": {
+                            "type": "string",
+                            "description": "The unique identifier of the deployment. Same value as `uid`.",
+                            "example": "dpl_2euZBFqxYdDMDG1jTrHFnNZ2eUVa"
+                          },
                           "inspectorUrl": {
                             "nullable": true,
                             "type": "string",
@@ -240835,6 +240642,11 @@
                             ],
                             "description": "Indicates if the deployment encountered an out-of-memory error.",
                             "example": "out-of-memory"
+                          },
+                          "ownerId": {
+                            "type": "string",
+                            "description": "The unique ID of the user or team the deployment belongs to.",
+                            "example": "team_LLHUOMOoDlqOp8wPE4kFo9pE"
                           },
                           "passiveConnectConfigurationId": {
                             "type": "string",
@@ -241313,6 +241125,29 @@
                             "description": "On which environment has the deployment been deployed to.",
                             "example": "production"
                           },
+                          "team": {
+                            "properties": {
+                              "avatar": {
+                                "type": "string"
+                              },
+                              "id": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "slug": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "slug"
+                            ],
+                            "type": "object",
+                            "description": "The team the deployment belongs to."
+                          },
                           "type": {
                             "type": "string",
                             "enum": [
@@ -241341,10 +241176,13 @@
                           "created",
                           "createdAt",
                           "creator",
+                          "id",
                           "inspectorUrl",
                           "name",
+                          "ownerId",
                           "projectId",
                           "readyState",
+                          "team",
                           "type",
                           "uid",
                           "url"
@@ -241481,7 +241319,18 @@
             "schema": {
               "description": "Filter out deployments based on users who have created the deployment.",
               "type": "string",
-              "example": "kr1PsOIzqEL5Xg6M4VZcZosf,K4amb7K9dAt5R2vBJWF32bmY"
+              "example": "kr1PsOIzqEL5Xg6M4VZcZosf,K4amb7K9dAt5R2vBJWF32bmY",
+              "deprecated": true
+            }
+          },
+          {
+            "name": "creators",
+            "description": "Filter out deployments based on their creators.",
+            "in": "query",
+            "schema": {
+              "description": "Filter out deployments based on their creators.",
+              "type": "string",
+              "example": "kr1PsOIzqEL5Xg6M4VZcZosf,cl_x7Bk2mQ9sV4nP1rT"
             }
           },
           {
@@ -249016,6 +248865,41 @@
                   "channelId",
                   "fields",
                   "operationId"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "boardId": {
+                    "type": "string"
+                  },
+                  "channelId": {
+                    "type": "string"
+                  },
+                  "environment": {
+                    "type": "string"
+                  },
+                  "operationId": {
+                    "type": "string"
+                  },
+                  "projectId": {
+                    "type": "string",
+                    "description": "Set when a deployment asked, which a user event has no author for."
+                  },
+                  "source": {
+                    "type": "string"
+                  },
+                  "syncId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "boardId",
+                  "channelId",
+                  "operationId",
+                  "source",
+                  "syncId"
                 ],
                 "type": "object",
                 "description": "The payload of the event, if requested."
@@ -272666,6 +272550,13 @@
                     },
                     "type": "array"
                   },
+                  "scope": {
+                    "type": "string",
+                    "enum": [
+                      "all",
+                      "selected"
+                    ]
+                  },
                   "team": {
                     "properties": {
                       "id": {
@@ -274718,12 +274609,16 @@
               "messageboard-private-grant-updated",
               "messageboard-private-project-granted",
               "messageboard-private-project-revoked",
+              "messageboard-private-sync-created",
+              "messageboard-private-sync-removed",
               "messageboard-project-channel-created",
               "messageboard-project-created",
               "messageboard-project-granted",
               "messageboard-project-private-channel-created",
               "messageboard-project-revoked",
               "messageboard-schema-registered",
+              "messageboard-sync-created",
+              "messageboard-sync-removed",
               "messageboard-visibility-updated",
               "microfrontend-group-added",
               "microfrontend-group-deleted",
@@ -275815,12 +275710,16 @@
               "messageboard-private-grant-updated",
               "messageboard-private-project-granted",
               "messageboard-private-project-revoked",
+              "messageboard-private-sync-created",
+              "messageboard-private-sync-removed",
               "messageboard-project-channel-created",
               "messageboard-project-created",
               "messageboard-project-granted",
               "messageboard-project-private-channel-created",
               "messageboard-project-revoked",
               "messageboard-schema-registered",
+              "messageboard-sync-created",
+              "messageboard-sync-removed",
               "messageboard-visibility-updated",
               "microfrontend-group-added",
               "microfrontend-group-deleted",
@@ -276670,12 +276569,16 @@
                 "messageboard-private-grant-updated",
                 "messageboard-private-project-granted",
                 "messageboard-private-project-revoked",
+                "messageboard-private-sync-created",
+                "messageboard-private-sync-removed",
                 "messageboard-project-channel-created",
                 "messageboard-project-created",
                 "messageboard-project-granted",
                 "messageboard-project-private-channel-created",
                 "messageboard-project-revoked",
                 "messageboard-schema-registered",
+                "messageboard-sync-created",
+                "messageboard-sync-removed",
                 "messageboard-visibility-updated",
                 "microfrontend-group-added",
                 "microfrontend-group-deleted",

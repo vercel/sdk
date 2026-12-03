@@ -47,12 +47,34 @@ export type EditRedirectRequest = {
   requestBody?: EditRedirectRequestBody | undefined;
 };
 
+/**
+ * Who created the version. Unset on versions created before it was recorded.
+ */
+export type EditRedirectCreator = {
+  /**
+   * The ID of the creator.
+   */
+  id: string;
+  /**
+   * The display name of the creator, when available. Only set when listing versions.
+   */
+  name?: string | undefined;
+  /**
+   * The type of the creator.
+   */
+  type: string;
+};
+
 export type EditRedirectVersion = {
   /**
    * The staging link for previewing redirects in this version.
    */
   alias?: string | undefined;
   createdBy: string;
+  /**
+   * Who created the version. Unset on versions created before it was recorded.
+   */
+  creator?: EditRedirectCreator | undefined;
   /**
    * The unique identifier for the version.
    */
@@ -181,6 +203,29 @@ export function editRedirectRequestToJSON(
 }
 
 /** @internal */
+export const EditRedirectCreator$inboundSchema: z.ZodType<
+  EditRedirectCreator,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: types.string(),
+    name: types.optional(types.string()),
+    type: types.string(),
+  })
+);
+
+export function editRedirectCreatorFromJSON(
+  jsonString: string,
+): SafeParseResult<EditRedirectCreator, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => EditRedirectCreator$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'EditRedirectCreator' from JSON`,
+  );
+}
+
+/** @internal */
 export const EditRedirectVersion$inboundSchema: z.ZodType<
   EditRedirectVersion,
   z.ZodTypeDef,
@@ -189,6 +234,7 @@ export const EditRedirectVersion$inboundSchema: z.ZodType<
   z.object({
     alias: types.optional(types.string()),
     createdBy: types.string(),
+    creator: types.optional(z.lazy(() => EditRedirectCreator$inboundSchema)),
     id: types.string(),
     isLive: types.optional(types.boolean()),
     isStaging: types.optional(types.boolean()),

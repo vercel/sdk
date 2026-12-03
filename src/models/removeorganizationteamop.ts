@@ -14,7 +14,7 @@ export type RemoveOrganizationTeamRequest = {
    */
   organizationId: string;
   /**
-   * The ID of the team to remove.
+   * The ID of the team to delete.
    */
   targetTeamId: string;
 };

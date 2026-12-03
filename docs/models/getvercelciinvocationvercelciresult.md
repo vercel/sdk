@@ -5,11 +5,11 @@
 ```typescript
 import { GetVercelCiInvocationVercelCiResult } from "@vercel/sdk/models/getvercelciinvocationop.js";
 
-let value: GetVercelCiInvocationVercelCiResult = "skipped";
+let value: GetVercelCiInvocationVercelCiResult = "canceled";
 ```
 
 ## Values
 
 ```typescript
-"succeeded" | "failed" | "skipped"
+"succeeded" | "failed" | "skipped" | "canceled"
 ```

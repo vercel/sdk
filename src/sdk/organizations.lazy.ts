@@ -343,7 +343,7 @@ export class Organizations extends ClientSDK {
    * Delete Team from Organization
    *
    * @remarks
-   * Delete a team from an organization. This endpoint is in private beta. Contact your Vercel account team for access.
+   * Delete a team in an organization. This call deletes the team. The team does not continue as a team outside the organization. Vercel deletes the projects, domains, aliases, and deployments of the team in the background. After the call, `GET /v2/teams/{teamId}` returns `403` (`Not authorized`), not `404`. The team does not appear in `GET /v1/organizations/{organizationId}/teams`. This endpoint is in private beta. Contact your Vercel account team for access.
    */
   async removeOrganizationTeam(
     request: RemoveOrganizationTeamRequest,

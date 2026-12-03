@@ -12,7 +12,7 @@ let value: ListEventType = {
     "deployment",
   ],
   description: "mummify medium whirlwind vanish via glaring yum",
-  name: "project-card-widget-preference-updated",
+  name: "project-build-logs-and-source-protection-updated",
 };
 ```
 

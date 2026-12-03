@@ -220,6 +220,7 @@ export const ListVercelCiInvocationAttemptsConclusion = {
   Succeeded: "succeeded",
   Failed: "failed",
   Skipped: "skipped",
+  Canceled: "canceled",
 } as const;
 export type ListVercelCiInvocationAttemptsConclusion = ClosedEnum<
   typeof ListVercelCiInvocationAttemptsConclusion
@@ -250,13 +251,14 @@ export const ListVercelCiInvocationAttemptsVercelCiResult = {
   Succeeded: "succeeded",
   Failed: "failed",
   Skipped: "skipped",
+  Canceled: "canceled",
 } as const;
 export type ListVercelCiInvocationAttemptsVercelCiResult = ClosedEnum<
   typeof ListVercelCiInvocationAttemptsVercelCiResult
 >;
 
 /**
- * The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows.
+ * The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job → "canceled"; else any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows.
  */
 export type ListVercelCiInvocationAttemptsRunConclusion = {
   result: ListVercelCiInvocationAttemptsVercelCiResult;
@@ -313,7 +315,7 @@ export type Attempts = {
    */
   setupConclusion?: ListVercelCiInvocationAttemptsSetupConclusion | undefined;
   /**
-   * The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows.
+   * The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job → "canceled"; else any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows.
    */
   runConclusion?: ListVercelCiInvocationAttemptsRunConclusion | undefined;
   status: ListVercelCiInvocationAttemptsStatus;

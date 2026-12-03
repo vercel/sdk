@@ -5,7 +5,7 @@ Recognition context that should remain visible in a compact feed row.
 ## Example Usage
 
 ```typescript
-import { Display } from "@vercel/sdk/models/payloaddecision.js";
+import { Display } from "@vercel/sdk/models/mxoutcome.js";
 
 let value: Display = "inline";
 ```

@@ -1,6 +1,6 @@
 # ListVercelCiInvocationAttemptsRunConclusion
 
-The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows.
+The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job → "canceled"; else any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows.
 
 ## Example Usage
 
@@ -8,7 +8,7 @@ The aggregate outcome of every job in the invocation. Omitted while jobs are sti
 import { ListVercelCiInvocationAttemptsRunConclusion } from "@vercel/sdk/models/listvercelciinvocationattemptsop.js";
 
 let value: ListVercelCiInvocationAttemptsRunConclusion = {
-  result: "skipped",
+  result: "canceled",
 };
 ```
 

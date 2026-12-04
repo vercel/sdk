@@ -5,7 +5,7 @@ Attribution metadata for the deployment, linking commit author to git and Vercel
 ## Example Usage
 
 ```typescript
-import { CancelDeploymentAttribution } from "@vercel/sdk/models/canceldeploymentprojectsettings.js";
+import { CancelDeploymentAttribution } from "@vercel/sdk/models/canceldeploymentproject.js";
 
 let value: CancelDeploymentAttribution = {};
 ```

@@ -5,7 +5,7 @@ Project resource config returned by the API. `buildMachineType` is a fixed machi
 ## Example Usage
 
 ```typescript
-import { UpdateMicrofrontendsResourceConfig } from "@vercel/sdk/models/updatemicrofrontendstoprojects2.js";
+import { UpdateMicrofrontendsResourceConfig } from "@vercel/sdk/models/updatemicrofrontendsfrom.js";
 
 let value: UpdateMicrofrontendsResourceConfig = {
   functionDefaultRegions: [

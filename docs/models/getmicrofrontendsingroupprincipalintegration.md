@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetMicrofrontendsInGroupPrincipalIntegration } from "@vercel/sdk/models/getmicrofrontendsingrouptomicrofrontendsresponsepreset.js";
+import { GetMicrofrontendsInGroupPrincipalIntegration } from "@vercel/sdk/models/getmicrofrontendsingrouptomicrofrontendsresponse200preset.js";
 
 let value: GetMicrofrontendsInGroupPrincipalIntegration = {
   configurationId: "<id>",

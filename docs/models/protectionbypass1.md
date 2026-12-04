@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ProtectionBypass1 } from "@vercel/sdk/models/createprojectprojectsresponse200applicationjsonresponsebodytargetstype.js";
+import { ProtectionBypass1 } from "@vercel/sdk/models/createprojectprojectsreadystate.js";
 
 let value: ProtectionBypass1 = {
   configurationId: "<id>",

@@ -5,7 +5,7 @@ Password protection settings returned without the secret password hash.
 ## Example Usage
 
 ```typescript
-import { DeleteProjectAvatarPasswordProtection } from "@vercel/sdk/models/deleteprojectavatartoprojectsresponsepreset.js";
+import { DeleteProjectAvatarPasswordProtection } from "@vercel/sdk/models/deleteprojectavatartoprojectsresponse200preset.js";
 
 let value: DeleteProjectAvatarPasswordProtection = {
   deploymentType: "all",

@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { CreateProjectMicrofrontends2 } from "@vercel/sdk/models/createprojectprojectsresponse200applicationjsonresponsebodytargetstype.js";
+import { CreateProjectMicrofrontends2 } from "@vercel/sdk/models/createprojectprojectsreadystate.js";
 
 let value: CreateProjectMicrofrontends2 = {
   enabled: true,

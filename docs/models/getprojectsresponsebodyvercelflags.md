@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetProjectsResponseBodyVercelFlags } from "@vercel/sdk/models/getprojectsresponsebodybuildmachinetype.js";
+import { GetProjectsResponseBodyVercelFlags } from "@vercel/sdk/models/getprojectselasticbuildmachineprojects2.js";
 
 let value: GetProjectsResponseBodyVercelFlags = {};
 ```

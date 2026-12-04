@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetMicrofrontendsInGroupBuildMachineElasticReason } from "@vercel/sdk/models/getmicrofrontendsingrouptomicrofrontendsresponsepreset.js";
+import { GetMicrofrontendsInGroupBuildMachineElasticReason } from "@vercel/sdk/models/getmicrofrontendsingrouptomicrofrontendsresponse200preset.js";
 
 let value: GetMicrofrontendsInGroupBuildMachineElasticReason =
   "sustained-high-cpu";

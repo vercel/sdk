@@ -1,5 +1,7 @@
 # PutOrganizationDsyncGroupAssignments
 
+The group's configuration. Empty assignments record an explicit decision to grant the group no access.
+
 ## Example Usage
 
 ```typescript

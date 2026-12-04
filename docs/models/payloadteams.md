@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { PayloadTeams } from "@vercel/sdk/models/usereventlasteditedbyprincipal2.js";
+import { PayloadTeams } from "@vercel/sdk/models/twohundred.js";
 
 let value: PayloadTeams = {
   teamRoles: [
@@ -16,4 +16,4 @@ let value: PayloadTeams = {
 
 | Field                                                                              | Type                                                                               | Required                                                                           | Description                                                                        |
 | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| `teamRoles`                                                                        | [models.UserEventPayload257TeamRoles](../models/usereventpayload257teamroles.md)[] | :heavy_check_mark:                                                                 | N/A                                                                                |
+| `teamRoles`                                                                        | [models.UserEventPayload258TeamRoles](../models/usereventpayload258teamroles.md)[] | :heavy_check_mark:                                                                 | N/A                                                                                |

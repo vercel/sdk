@@ -14,7 +14,7 @@ export type DeleteOrganizationDsyncGroupRequest = {
   organizationId: string;
   groupId: string;
   /**
-   * Delete even if it would leave the root team without an owner or the acting admin without the Owner role on it.
+   * Delete even if it would leave the root team without an owner or an Organization Admin.
    */
   overrideLockout?: boolean | undefined;
   /**

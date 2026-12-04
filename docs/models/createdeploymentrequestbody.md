@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { CreateDeploymentRequestBody } from "@vercel/sdk/models/createdeploymentgitsource1.js";
+import { CreateDeploymentRequestBody } from "@vercel/sdk/models/createdeploymentgitsource4.js";
 
 let value: CreateDeploymentRequestBody = {
   customEnvironmentSlugOrId: "staging",
@@ -29,8 +29,9 @@ let value: CreateDeploymentRequestBody = {
     rootDirectory: "apps/web",
   },
   gitSource: {
+    org: "vercel",
     ref: "main",
-    repoId: 123456789,
+    repo: "next.js",
     sha: "a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0",
     type: "github-limited",
   },

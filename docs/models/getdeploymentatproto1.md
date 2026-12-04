@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetDeploymentAtproto1 } from "@vercel/sdk/models/getdeploymentgitsourcedeploymentsresponse200applicationjsonresponsebody219type.js";
+import { GetDeploymentAtproto1 } from "@vercel/sdk/models/getdeploymentgitrepo3.js";
 
 let value: GetDeploymentAtproto1 = {
   enabled: false,

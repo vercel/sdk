@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { AtprotoSubscription } from "@vercel/sdk/models/createdeploymentgitsource1.js";
+import { AtprotoSubscription } from "@vercel/sdk/models/createdeploymentgitsource4.js";
 
 let value: AtprotoSubscription = {
   collections: [

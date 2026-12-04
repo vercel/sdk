@@ -5,32 +5,30 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndSixty } from "@vercel/sdk/models/mxoutcome.js";
+import { FiveHundredAndSixty } from "@vercel/sdk/models/fivehundredandtwentyfive.js";
 
 let value: FiveHundredAndSixty = {
-  policy: {
-    claims: [
-      {
-        name: "<value>",
-        values: [],
-      },
+  next: {
+    enabled: false,
+    issuerUrls: [
+      "<value 1>",
+      "<value 2>",
     ],
-    clientId: "<id>",
-    createdAt: 6084.27,
-    issuerUrl: "https://intrepid-spear.biz",
-    name: null,
-    permissions: [],
-    policyId: "<id>",
-    resources: null,
-    teamId: "<id>",
-    updatedAt: 3893.39,
   },
+  previous: {
+    enabled: false,
+    issuerUrls: [
+      "<value 1>",
+    ],
+  },
+  scope: "team",
 };
 ```
 
 ## Fields
 
-| Field                                                                                                                                                                                                                | Type                                                                                                                                                                                                                 | Required                                                                                                                                                                                                             | Description                                                                                                                                                                                                          |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `policy`                                                                                                                                                                                                             | [models.Policy](../models/policy.md)                                                                                                                                                                                 | :heavy_check_mark:                                                                                                                                                                                                   | A full point-in-time snapshot of an OIDC exchange policy, captured on every lifecycle event so the audit trail records exactly what the policy looked like. Mirrors the management endpoints' public response shape. |
-| `appName`                                                                                                                                                                                                            | *string*                                                                                                                                                                                                             | :heavy_minus_sign:                                                                                                                                                                                                   | N/A                                                                                                                                                                                                                  |
+| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `next`                                                                         | [models.UserEventPayload560Next](../models/usereventpayload560next.md)         | :heavy_check_mark:                                                             | N/A                                                                            |
+| `previous`                                                                     | [models.UserEventPayload560Previous](../models/usereventpayload560previous.md) | :heavy_check_mark:                                                             | N/A                                                                            |
+| `scope`                                                                        | [models.UserEventPayload560Scope](../models/usereventpayload560scope.md)       | :heavy_check_mark:                                                             | N/A                                                                            |

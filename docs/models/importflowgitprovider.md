@@ -11,5 +11,5 @@ let value: ImportFlowGitProvider = "gitlab";
 ## Values
 
 ```typescript
-"bitbucket" | "cursor-origin" | "github" | "github-custom-host" | "github-limited" | "gitlab" | "vercel"
+"bitbucket" | "cursor-origin" | "entire" | "github" | "github-custom-host" | "github-limited" | "gitlab" | "vercel"
 ```

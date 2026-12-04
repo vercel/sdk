@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { UploadProjectAvatarProjectsBuildMachineElasticTransition } from "@vercel/sdk/models/uploadprojectavatartoprojectsresponsepreset.js";
+import { UploadProjectAvatarProjectsBuildMachineElasticTransition } from "@vercel/sdk/models/uploadprojectavatartoprojectsresponse200preset.js";
 
 let value: UploadProjectAvatarProjectsBuildMachineElasticTransition = {
   algorithmVersion: "<value>",

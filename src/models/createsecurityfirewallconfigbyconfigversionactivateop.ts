@@ -13,12 +13,52 @@ import { SDKValidationError } from "./sdkvalidationerror.js";
 
 export type CreateSecurityFirewallConfigByConfigVersionActivateRequest = {
   /**
+   * The Team identifier to perform the request on behalf of.
+   */
+  teamId?: string | undefined;
+  /**
+   * The Team slug to perform the request on behalf of.
+   */
+  slug?: string | undefined;
+  /**
    * The deployed configVersion for the firewall configuration
    */
   configVersion: string;
 };
 
-export type CreateSecurityFirewallConfigByConfigVersionActivateChanges = {};
+export const CreateSecurityFirewallConfigByConfigVersionActivateType = {
+  App: "app",
+  Integration: "integration",
+  Project: "project",
+  System: "system",
+  User: "user",
+} as const;
+export type CreateSecurityFirewallConfigByConfigVersionActivateType =
+  ClosedEnum<typeof CreateSecurityFirewallConfigByConfigVersionActivateType>;
+
+/**
+ * Who made the change. Unset on changes recorded without a creator.
+ */
+export type CreateSecurityFirewallConfigByConfigVersionActivateCreator = {
+  /**
+   * The principal's ID; for an integration, its configuration ID.
+   */
+  id: string;
+  type: CreateSecurityFirewallConfigByConfigVersionActivateType;
+  /**
+   * The display name of an app or integration creator, when available.
+   */
+  name?: string | undefined;
+};
+
+export type CreateSecurityFirewallConfigByConfigVersionActivateChanges = {
+  /**
+   * Who made the change. Unset on changes recorded without a creator.
+   */
+  creator?:
+    | CreateSecurityFirewallConfigByConfigVersionActivateCreator
+    | undefined;
+};
 
 export const CreateSecurityFirewallConfigByConfigVersionActivateOp = {
   Eq: "eq",
@@ -41,7 +81,7 @@ export type CreateSecurityFirewallConfigByConfigVersionActivateOp = ClosedEnum<
   typeof CreateSecurityFirewallConfigByConfigVersionActivateOp
 >;
 
-export const CreateSecurityFirewallConfigByConfigVersionActivateType = {
+export const CreateSecurityFirewallConfigByConfigVersionActivateSecurityType = {
   BotCategory: "bot_category",
   BotName: "bot_name",
   BotProtection: "bot_protection",
@@ -78,8 +118,10 @@ export const CreateSecurityFirewallConfigByConfigVersionActivateType = {
   TrustedSource: "trusted_source",
   UserAgent: "user_agent",
 } as const;
-export type CreateSecurityFirewallConfigByConfigVersionActivateType =
-  ClosedEnum<typeof CreateSecurityFirewallConfigByConfigVersionActivateType>;
+export type CreateSecurityFirewallConfigByConfigVersionActivateSecurityType =
+  ClosedEnum<
+    typeof CreateSecurityFirewallConfigByConfigVersionActivateSecurityType
+  >;
 
 export type CreateSecurityFirewallConfigByConfigVersionActivateValue =
   | string
@@ -91,7 +133,7 @@ export type CreateSecurityFirewallConfigByConfigVersionActivateSecurityCondition
     key?: string | undefined;
     neg?: boolean | undefined;
     op: CreateSecurityFirewallConfigByConfigVersionActivateOp;
-    type: CreateSecurityFirewallConfigByConfigVersionActivateType;
+    type: CreateSecurityFirewallConfigByConfigVersionActivateSecurityType;
     value?: string | number | Array<string> | undefined;
   };
 
@@ -1161,6 +1203,8 @@ export type CreateSecurityFirewallConfigByConfigVersionActivateResponseBody = {
 /** @internal */
 export type CreateSecurityFirewallConfigByConfigVersionActivateRequest$Outbound =
   {
+    teamId?: string | undefined;
+    slug?: string | undefined;
     configVersion: string;
   };
 
@@ -1172,6 +1216,8 @@ export const CreateSecurityFirewallConfigByConfigVersionActivateRequest$outbound
     CreateSecurityFirewallConfigByConfigVersionActivateRequest
   > = /* @__PURE__ */ lazySchema$(() =>
     z.object({
+      teamId: z.string().optional(),
+      slug: z.string().optional(),
       configVersion: z.string(),
     })
   );
@@ -1187,12 +1233,56 @@ export function createSecurityFirewallConfigByConfigVersionActivateRequestToJSON
 }
 
 /** @internal */
+export const CreateSecurityFirewallConfigByConfigVersionActivateType$inboundSchema:
+  z.ZodNativeEnum<
+    typeof CreateSecurityFirewallConfigByConfigVersionActivateType
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(CreateSecurityFirewallConfigByConfigVersionActivateType)
+  );
+
+/** @internal */
+export const CreateSecurityFirewallConfigByConfigVersionActivateCreator$inboundSchema:
+  z.ZodType<
+    CreateSecurityFirewallConfigByConfigVersionActivateCreator,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      id: types.string(),
+      type:
+        CreateSecurityFirewallConfigByConfigVersionActivateType$inboundSchema,
+      name: types.optional(types.string()),
+    })
+  );
+
+export function createSecurityFirewallConfigByConfigVersionActivateCreatorFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  CreateSecurityFirewallConfigByConfigVersionActivateCreator,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      CreateSecurityFirewallConfigByConfigVersionActivateCreator$inboundSchema
+        .parse(JSON.parse(x)),
+    `Failed to parse 'CreateSecurityFirewallConfigByConfigVersionActivateCreator' from JSON`,
+  );
+}
+
+/** @internal */
 export const CreateSecurityFirewallConfigByConfigVersionActivateChanges$inboundSchema:
   z.ZodType<
     CreateSecurityFirewallConfigByConfigVersionActivateChanges,
     z.ZodTypeDef,
     unknown
-  > = /* @__PURE__ */ lazySchema$(() => z.object({}));
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      creator: types.optional(z.lazy(() =>
+        CreateSecurityFirewallConfigByConfigVersionActivateCreator$inboundSchema
+      )),
+    })
+  );
 
 export function createSecurityFirewallConfigByConfigVersionActivateChangesFromJSON(
   jsonString: string,
@@ -1218,11 +1308,13 @@ export const CreateSecurityFirewallConfigByConfigVersionActivateOp$inboundSchema
   );
 
 /** @internal */
-export const CreateSecurityFirewallConfigByConfigVersionActivateType$inboundSchema:
+export const CreateSecurityFirewallConfigByConfigVersionActivateSecurityType$inboundSchema:
   z.ZodNativeEnum<
-    typeof CreateSecurityFirewallConfigByConfigVersionActivateType
+    typeof CreateSecurityFirewallConfigByConfigVersionActivateSecurityType
   > = /* @__PURE__ */ lazySchema$(() =>
-    z.nativeEnum(CreateSecurityFirewallConfigByConfigVersionActivateType)
+    z.nativeEnum(
+      CreateSecurityFirewallConfigByConfigVersionActivateSecurityType,
+    )
   );
 
 /** @internal */
@@ -1262,7 +1354,7 @@ export const CreateSecurityFirewallConfigByConfigVersionActivateSecurityConditio
       neg: types.optional(types.boolean()),
       op: CreateSecurityFirewallConfigByConfigVersionActivateOp$inboundSchema,
       type:
-        CreateSecurityFirewallConfigByConfigVersionActivateType$inboundSchema,
+        CreateSecurityFirewallConfigByConfigVersionActivateSecurityType$inboundSchema,
       value: types.optional(
         smartUnion([types.string(), types.number(), z.array(types.string())]),
       ),

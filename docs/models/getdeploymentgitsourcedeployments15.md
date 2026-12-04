@@ -3,13 +3,14 @@
 ## Example Usage
 
 ```typescript
-import { GetDeploymentGitSourceDeployments15 } from "@vercel/sdk/models/getdeploymentgitsourcedeploymentsresponse200applicationjsonresponsebody219type.js";
+import { GetDeploymentGitSourceDeployments15 } from "@vercel/sdk/models/getdeploymentgitrepo3.js";
 
 let value: GetDeploymentGitSourceDeployments15 = {
+  host: "afraid-technician.net",
   ref: "<value>",
-  repoId: 139.24,
+  repoId: 7852.78,
   sha: "<value>",
-  type: "github-limited",
+  type: "github-custom-host",
 };
 ```
 
@@ -17,6 +18,7 @@ let value: GetDeploymentGitSourceDeployments15 = {
 
 | Field                                                                                                                                                                                | Type                                                                                                                                                                                 | Required                                                                                                                                                                             | Description                                                                                                                                                                          |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `host`                                                                                                                                                                               | *string*                                                                                                                                                                             | :heavy_check_mark:                                                                                                                                                                   | N/A                                                                                                                                                                                  |
 | `org`                                                                                                                                                                                | *string*                                                                                                                                                                             | :heavy_minus_sign:                                                                                                                                                                   | N/A                                                                                                                                                                                  |
 | `ref`                                                                                                                                                                                | *string*                                                                                                                                                                             | :heavy_check_mark:                                                                                                                                                                   | N/A                                                                                                                                                                                  |
 | `repo`                                                                                                                                                                               | *string*                                                                                                                                                                             | :heavy_minus_sign:                                                                                                                                                                   | N/A                                                                                                                                                                                  |

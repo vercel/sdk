@@ -3,21 +3,16 @@
 ## Example Usage
 
 ```typescript
-import { UserEventPayload357Project } from "@vercel/sdk/models/usereventpayload332next.js";
+import { UserEventPayload357Project } from "@vercel/sdk/models/threehundredandthirtyfive.js";
 
 let value: UserEventPayload357Project = {
-  invitedUserName: "<value>",
   name: "<value>",
-  role: "PROJECT_GUEST",
 };
 ```
 
 ## Fields
 
-| Field                                                                  | Type                                                                   | Required                                                               | Description                                                            |
-| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `id`                                                                   | *string*                                                               | :heavy_minus_sign:                                                     | N/A                                                                    |
-| `invitedUserId`                                                        | *string*                                                               | :heavy_minus_sign:                                                     | N/A                                                                    |
-| `invitedUserName`                                                      | *string*                                                               | :heavy_check_mark:                                                     | N/A                                                                    |
-| `name`                                                                 | *string*                                                               | :heavy_check_mark:                                                     | N/A                                                                    |
-| `role`                                                                 | [models.UserEventPayload357Role](../models/usereventpayload357role.md) | :heavy_check_mark:                                                     | N/A                                                                    |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `id`               | *string*           | :heavy_minus_sign: | N/A                |
+| `name`             | *string*           | :heavy_check_mark: | N/A                |

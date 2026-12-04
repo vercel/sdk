@@ -5,15 +5,15 @@
 ```typescript
 import {
   CreateDeploymentGitSourceDeploymentsResponse200ApplicationJSONResponseBody219Type,
-} from "@vercel/sdk/models/createdeploymentgitsource1.js";
+} from "@vercel/sdk/models/createdeploymentgitsource4.js";
 
 let value:
   CreateDeploymentGitSourceDeploymentsResponse200ApplicationJSONResponseBody219Type =
-    "cursor-origin";
+    "vercel";
 ```
 
 ## Values
 
 ```typescript
-"cursor-origin"
+"vercel"
 ```

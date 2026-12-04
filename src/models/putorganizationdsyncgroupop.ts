@@ -49,6 +49,9 @@ export type PutOrganizationDsyncGroupTeams = {
   teamRoles: Array<PutOrganizationDsyncGroupOrganizationsTeamRoles>;
 };
 
+/**
+ * The group's configuration. Empty assignments record an explicit decision to grant the group no access.
+ */
 export type PutOrganizationDsyncGroupAssignments = {
   organizationPermissions?:
     | Array<PutOrganizationDsyncGroupOrganizationPermissions>
@@ -58,9 +61,12 @@ export type PutOrganizationDsyncGroupAssignments = {
 };
 
 export type PutOrganizationDsyncGroupRequestBody = {
+  /**
+   * The group's configuration. Empty assignments record an explicit decision to grant the group no access.
+   */
   assignments: PutOrganizationDsyncGroupAssignments;
   /**
-   * Save even if the change would leave the root team without an owner or the acting admin without the Owner role on it.
+   * Save even if the change would leave the root team without an owner or an Organization Admin.
    */
   overrideLockout?: boolean | undefined;
 };

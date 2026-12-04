@@ -5,7 +5,7 @@ Information about the deployment creator
 ## Example Usage
 
 ```typescript
-import { CreateDeploymentResponseBodyCreator } from "@vercel/sdk/models/createdeploymentgitsource1.js";
+import { CreateDeploymentResponseBodyCreator } from "@vercel/sdk/models/createdeploymentgitsource4.js";
 
 let value: CreateDeploymentResponseBodyCreator = {
   name: "Vercel CLI",

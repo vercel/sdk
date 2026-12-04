@@ -136,3 +136,18 @@ const value: models.GetProjectsLink8 = {
 };
 ```
 
+### `models.GetProjectsLink9`
+
+```typescript
+const value: models.GetProjectsLink9 = {
+  deployHooks: [],
+  gitCredentialId: "<id>",
+  owner: "<value>",
+  ownerId: "<id>",
+  productionBranch: "<value>",
+  repo: "<value>",
+  repoId: "<id>",
+  type: "entire",
+};
+```
+

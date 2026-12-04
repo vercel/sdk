@@ -5,17 +5,29 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndFortyTwo } from "@vercel/sdk/models/threehundredandninety.js";
+import { FourHundredAndFortyTwo } from "@vercel/sdk/models/usereventpayloaddeliverymode.js";
 
 let value: FourHundredAndFortyTwo = {
+  action: "update",
+  codeReviewEnabled: true,
+  cumulativeBalance: "<value>",
+  endpoint: "/v1/vade/usage-billing",
+  ledgerId: "<id>",
   next: {
-    enabled: false,
-    projectScope: "all",
+    enabled: true,
+    maximumOverdraft: "<value>",
   },
   previous: {
-    enabled: true,
-    projectScope: "all",
+    enabled: false,
+    maximumOverdraft: "<value>",
   },
+  removedTopupIds: [
+    "<value 1>",
+    "<value 2>",
+    "<value 3>",
+  ],
+  source: "<value>",
+  topupCleanupCompleted: true,
 };
 ```
 
@@ -23,5 +35,14 @@ let value: FourHundredAndFortyTwo = {
 
 | Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
 | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| `next`                                                                         | [models.UserEventPayload442Next](../models/usereventpayload442next.md)         | :heavy_check_mark:                                                             | Mirrors the `security-review` setting value in `@api/api-settings`.            |
-| `previous`                                                                     | [models.UserEventPayload442Previous](../models/usereventpayload442previous.md) | :heavy_check_mark:                                                             | Mirrors the `security-review` setting value in `@api/api-settings`.            |
+| `action`                                                                       | [models.UserEventPayload442Action](../models/usereventpayload442action.md)     | :heavy_check_mark:                                                             | N/A                                                                            |
+| `codeReviewEnabled`                                                            | *boolean*                                                                      | :heavy_check_mark:                                                             | N/A                                                                            |
+| `codeReviewSelection`                                                          | [models.CodeReviewSelection](../models/codereviewselection.md)                 | :heavy_minus_sign:                                                             | N/A                                                                            |
+| `cumulativeBalance`                                                            | *string*                                                                       | :heavy_check_mark:                                                             | N/A                                                                            |
+| `endpoint`                                                                     | [models.UserEventPayloadEndpoint](../models/usereventpayloadendpoint.md)       | :heavy_check_mark:                                                             | N/A                                                                            |
+| `ledgerId`                                                                     | *string*                                                                       | :heavy_check_mark:                                                             | N/A                                                                            |
+| `next`                                                                         | [models.UserEventPayload442Next](../models/usereventpayload442next.md)         | :heavy_check_mark:                                                             | N/A                                                                            |
+| `previous`                                                                     | [models.UserEventPayload442Previous](../models/usereventpayload442previous.md) | :heavy_check_mark:                                                             | N/A                                                                            |
+| `removedTopupIds`                                                              | *string*[]                                                                     | :heavy_check_mark:                                                             | N/A                                                                            |
+| `source`                                                                       | *string*                                                                       | :heavy_check_mark:                                                             | N/A                                                                            |
+| `topupCleanupCompleted`                                                        | *boolean*                                                                      | :heavy_check_mark:                                                             | N/A                                                                            |

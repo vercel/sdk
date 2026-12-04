@@ -5,7 +5,7 @@
 ## Example Usage
 
 ```typescript
-import { CreateProjectProjectsIssuerMode } from "@vercel/sdk/models/createprojectprojectsresponse200applicationjsonresponsebodytargetstype.js";
+import { CreateProjectProjectsIssuerMode } from "@vercel/sdk/models/createprojectprojectsreadystate.js";
 
 let value: CreateProjectProjectsIssuerMode = "global";
 ```

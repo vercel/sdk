@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ResponseBodySpeedInsights } from "@vercel/sdk/models/getprojectsresponsebodyprojectsplan.js";
+import { ResponseBodySpeedInsights } from "@vercel/sdk/models/getprojectsresponsebodybranchmatcher.js";
 
 let value: ResponseBodySpeedInsights = {
   id: "<id>",

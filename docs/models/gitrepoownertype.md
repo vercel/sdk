@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GitRepoOwnerType } from "@vercel/sdk/models/canceldeploymentprojectsettings.js";
+import { GitRepoOwnerType } from "@vercel/sdk/models/canceldeploymentproject.js";
 
 let value: GitRepoOwnerType = "team";
 ```

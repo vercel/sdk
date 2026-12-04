@@ -5,7 +5,7 @@ Requested and authorized operations when `checkPermissions` is used. Legacy `inc
 ## Example Usage
 
 ```typescript
-import { CreateProjectPermissions } from "@vercel/sdk/models/createprojectprojectsresponse200applicationjsonresponsebodytargetstype.js";
+import { CreateProjectPermissions } from "@vercel/sdk/models/createprojectprojectsreadystate.js";
 
 let value: CreateProjectPermissions = {};
 ```

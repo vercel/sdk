@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { CreateProjectPrincipalUser } from "@vercel/sdk/models/createprojectprojectsresponse200applicationjsonresponsebodytargetstype.js";
+import { CreateProjectPrincipalUser } from "@vercel/sdk/models/createprojectprojectsreadystate.js";
 
 let value: CreateProjectPrincipalUser = {
   id: "<id>",

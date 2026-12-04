@@ -5,26 +5,21 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { TwoHundredAndNinetyOne } from "@vercel/sdk/models/siftroute.js";
+import { TwoHundredAndNinetyOne } from "@vercel/sdk/models/twohundredandseventysix.js";
 
 let value: TwoHundredAndNinetyOne = {
-  next: [
-    {
-      envId: "<id>",
-      perimeterId: "<id>",
-    },
-  ],
-  previous: [],
-  projectId: "<id>",
-  projectName: "<value>",
+  perimeter: {
+    id: "<id>",
+    name: "<value>",
+    version: 8974.99,
+  },
+  sourceVersion: 2946.34,
 };
 ```
 
 ## Fields
 
-| Field                                                                            | Type                                                                             | Required                                                                         | Description                                                                      |
-| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `next`                                                                           | [models.UserEventPayload291Next](../models/usereventpayload291next.md)[]         | :heavy_check_mark:                                                               | N/A                                                                              |
-| `previous`                                                                       | [models.UserEventPayload291Previous](../models/usereventpayload291previous.md)[] | :heavy_check_mark:                                                               | N/A                                                                              |
-| `projectId`                                                                      | *string*                                                                         | :heavy_check_mark:                                                               | N/A                                                                              |
-| `projectName`                                                                    | *string*                                                                         | :heavy_check_mark:                                                               | N/A                                                                              |
+| Field                                                    | Type                                                     | Required                                                 | Description                                              |
+| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
+| `perimeter`                                              | [models.PayloadPerimeter](../models/payloadperimeter.md) | :heavy_check_mark:                                       | N/A                                                      |
+| `sourceVersion`                                          | *number*                                                 | :heavy_check_mark:                                       | N/A                                                      |

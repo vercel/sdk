@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { CreateProjectOptionsAllowlist } from "@vercel/sdk/models/createprojectprojectsresponse200applicationjsonresponsebodytargetstype.js";
+import { CreateProjectOptionsAllowlist } from "@vercel/sdk/models/createprojectprojectsreadystate.js";
 
 let value: CreateProjectOptionsAllowlist = {
   paths: [

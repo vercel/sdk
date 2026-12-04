@@ -5,7 +5,7 @@ The principal who rolled back the project. Absent on historical rollbacks where 
 ## Example Usage
 
 ```typescript
-import { CreateProjectPrincipal2 } from "@vercel/sdk/models/createprojectprojectsresponse200applicationjsonresponsebodytargetstype.js";
+import { CreateProjectPrincipal2 } from "@vercel/sdk/models/createprojectprojectsreadystate.js";
 
 let value: CreateProjectPrincipal2 = {
   project: {

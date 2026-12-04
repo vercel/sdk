@@ -27,7 +27,36 @@ export type GetFirewallConfigRequest = {
   configVersion: string;
 };
 
-export type GetFirewallConfigChanges = {};
+export const GetFirewallConfigType = {
+  App: "app",
+  Integration: "integration",
+  Project: "project",
+  System: "system",
+  User: "user",
+} as const;
+export type GetFirewallConfigType = ClosedEnum<typeof GetFirewallConfigType>;
+
+/**
+ * Who made the change. Unset on changes recorded without a creator.
+ */
+export type GetFirewallConfigCreator = {
+  /**
+   * The principal's ID; for an integration, its configuration ID.
+   */
+  id: string;
+  type: GetFirewallConfigType;
+  /**
+   * The display name of an app or integration creator, when available.
+   */
+  name?: string | undefined;
+};
+
+export type GetFirewallConfigChanges = {
+  /**
+   * Who made the change. Unset on changes recorded without a creator.
+   */
+  creator?: GetFirewallConfigCreator | undefined;
+};
 
 export const GetFirewallConfigOp = {
   Eq: "eq",
@@ -48,7 +77,7 @@ export const GetFirewallConfigOp = {
 } as const;
 export type GetFirewallConfigOp = ClosedEnum<typeof GetFirewallConfigOp>;
 
-export const GetFirewallConfigType = {
+export const GetFirewallConfigSecurityType = {
   BotCategory: "bot_category",
   BotName: "bot_name",
   BotProtection: "bot_protection",
@@ -85,7 +114,9 @@ export const GetFirewallConfigType = {
   TrustedSource: "trusted_source",
   UserAgent: "user_agent",
 } as const;
-export type GetFirewallConfigType = ClosedEnum<typeof GetFirewallConfigType>;
+export type GetFirewallConfigSecurityType = ClosedEnum<
+  typeof GetFirewallConfigSecurityType
+>;
 
 export type GetFirewallConfigValue = string | number | Array<string>;
 
@@ -93,7 +124,7 @@ export type GetFirewallConfigSecurityConditions = {
   key?: string | undefined;
   neg?: boolean | undefined;
   op: GetFirewallConfigOp;
-  type: GetFirewallConfigType;
+  type: GetFirewallConfigSecurityType;
   value?: string | number | Array<string> | undefined;
 };
 
@@ -1087,11 +1118,45 @@ export function getFirewallConfigRequestToJSON(
 }
 
 /** @internal */
+export const GetFirewallConfigType$inboundSchema: z.ZodNativeEnum<
+  typeof GetFirewallConfigType
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(GetFirewallConfigType));
+
+/** @internal */
+export const GetFirewallConfigCreator$inboundSchema: z.ZodType<
+  GetFirewallConfigCreator,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: types.string(),
+    type: GetFirewallConfigType$inboundSchema,
+    name: types.optional(types.string()),
+  })
+);
+
+export function getFirewallConfigCreatorFromJSON(
+  jsonString: string,
+): SafeParseResult<GetFirewallConfigCreator, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetFirewallConfigCreator$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetFirewallConfigCreator' from JSON`,
+  );
+}
+
+/** @internal */
 export const GetFirewallConfigChanges$inboundSchema: z.ZodType<
   GetFirewallConfigChanges,
   z.ZodTypeDef,
   unknown
-> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    creator: types.optional(
+      z.lazy(() => GetFirewallConfigCreator$inboundSchema),
+    ),
+  })
+);
 
 export function getFirewallConfigChangesFromJSON(
   jsonString: string,
@@ -1109,9 +1174,11 @@ export const GetFirewallConfigOp$inboundSchema: z.ZodNativeEnum<
 > = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(GetFirewallConfigOp));
 
 /** @internal */
-export const GetFirewallConfigType$inboundSchema: z.ZodNativeEnum<
-  typeof GetFirewallConfigType
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(GetFirewallConfigType));
+export const GetFirewallConfigSecurityType$inboundSchema: z.ZodNativeEnum<
+  typeof GetFirewallConfigSecurityType
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(GetFirewallConfigSecurityType)
+);
 
 /** @internal */
 export const GetFirewallConfigValue$inboundSchema: z.ZodType<
@@ -1142,7 +1209,7 @@ export const GetFirewallConfigSecurityConditions$inboundSchema: z.ZodType<
     key: types.optional(types.string()),
     neg: types.optional(types.boolean()),
     op: GetFirewallConfigOp$inboundSchema,
-    type: GetFirewallConfigType$inboundSchema,
+    type: GetFirewallConfigSecurityType$inboundSchema,
     value: types.optional(
       smartUnion([types.string(), types.number(), z.array(types.string())]),
     ),

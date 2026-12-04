@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ProtectionConfig } from "@vercel/sdk/models/createprojectprojectsresponse200applicationjsonresponsebodytargetstype.js";
+import { ProtectionConfig } from "@vercel/sdk/models/createprojectprojectsreadystate.js";
 
 let value: ProtectionConfig = {};
 ```

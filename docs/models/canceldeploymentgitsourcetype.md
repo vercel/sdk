@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { CancelDeploymentGitSourceType } from "@vercel/sdk/models/canceldeploymentprojectsettings.js";
+import { CancelDeploymentGitSourceType } from "@vercel/sdk/models/canceldeploymentproject.js";
 
 let value: CancelDeploymentGitSourceType = "github";
 ```

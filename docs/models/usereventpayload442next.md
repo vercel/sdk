@@ -1,23 +1,19 @@
 # UserEventPayload442Next
 
-Mirrors the `security-review` setting value in `@api/api-settings`.
-
 ## Example Usage
 
 ```typescript
-import { UserEventPayload442Next } from "@vercel/sdk/models/threehundredandninety.js";
+import { UserEventPayload442Next } from "@vercel/sdk/models/usereventpayloaddeliverymode.js";
 
 let value: UserEventPayload442Next = {
   enabled: true,
-  projectScope: "none",
+  maximumOverdraft: "<value>",
 };
 ```
 
 ## Fields
 
-| Field                                                                            | Type                                                                             | Required                                                                         | Description                                                                      |
-| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `enabled`                                                                        | *boolean*                                                                        | :heavy_check_mark:                                                               | N/A                                                                              |
-| `projectIds`                                                                     | *string*[]                                                                       | :heavy_minus_sign:                                                               | N/A                                                                              |
-| `projectScope`                                                                   | [models.UserEventPayloadProjectScope](../models/usereventpayloadprojectscope.md) | :heavy_check_mark:                                                               | N/A                                                                              |
-| `repositoryScope`                                                                | [models.RepositoryScope](../models/repositoryscope.md)                           | :heavy_minus_sign:                                                               | N/A                                                                              |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `enabled`          | *boolean*          | :heavy_check_mark: | N/A                |
+| `maximumOverdraft` | *string*           | :heavy_check_mark: | N/A                |

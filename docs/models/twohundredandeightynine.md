@@ -5,19 +5,18 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { TwoHundredAndEightyNine } from "@vercel/sdk/models/siftroute.js";
+import { TwoHundredAndEightyNine } from "@vercel/sdk/models/twohundredandseventysix.js";
 
 let value: TwoHundredAndEightyNine = {
-  perimeter: {
-    id: "<id>",
-    name: "<value>",
-    version: 3866.64,
-  },
+  next: {},
+  previous: {},
 };
 ```
 
 ## Fields
 
-| Field                                      | Type                                       | Required                                   | Description                                |
-| ------------------------------------------ | ------------------------------------------ | ------------------------------------------ | ------------------------------------------ |
-| `perimeter`                                | [models.Perimeter](../models/perimeter.md) | :heavy_check_mark:                         | N/A                                        |
+| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `next`                                                                         | [models.UserEventPayload289Next](../models/usereventpayload289next.md)         | :heavy_check_mark:                                                             | N/A                                                                            |
+| `previous`                                                                     | [models.UserEventPayload289Previous](../models/usereventpayload289previous.md) | :heavy_check_mark:                                                             | N/A                                                                            |
+| `scope`                                                                        | [models.UserEventPayload289Scope](../models/usereventpayload289scope.md)       | :heavy_minus_sign:                                                             | N/A                                                                            |

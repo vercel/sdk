@@ -136,3 +136,25 @@ const value: models.GetProjectsLinkProjects8 = {
 };
 ```
 
+### `models.GetProjectsLinkProjects9`
+
+```typescript
+const value: models.GetProjectsLinkProjects9 = {
+  deployHooks: [
+    {
+      id: "<id>",
+      name: "<value>",
+      ref: "<value>",
+      url: "https://steel-vestment.net/",
+    },
+  ],
+  gitCredentialId: "<id>",
+  owner: "<value>",
+  ownerId: "<id>",
+  productionBranch: "<value>",
+  repo: "<value>",
+  repoId: "<id>",
+  type: "entire",
+};
+```
+

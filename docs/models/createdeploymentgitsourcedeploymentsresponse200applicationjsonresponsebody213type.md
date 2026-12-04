@@ -5,15 +5,15 @@
 ```typescript
 import {
   CreateDeploymentGitSourceDeploymentsResponse200ApplicationJSONResponseBody213Type,
-} from "@vercel/sdk/models/createdeploymentgitsource1.js";
+} from "@vercel/sdk/models/createdeploymentgitsource4.js";
 
 let value:
   CreateDeploymentGitSourceDeploymentsResponse200ApplicationJSONResponseBody213Type =
-    "github";
+    "custom";
 ```
 
 ## Values
 
 ```typescript
-"github"
+"custom"
 ```

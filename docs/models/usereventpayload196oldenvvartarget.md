@@ -5,7 +5,7 @@ environments this env variable targets
 ## Example Usage
 
 ```typescript
-import { UserEventPayload196OldEnvVarTarget } from "@vercel/sdk/models/usereventjobpayloadgithashtagvercel.js";
+import { UserEventPayload196OldEnvVarTarget } from "@vercel/sdk/models/usereventjobpayload141nsnbsideeffect.js";
 
 let value: UserEventPayload196OldEnvVarTarget = "production";
 ```

@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { remap as remap$ } from "../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { ClosedEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
@@ -19,11 +20,11 @@ import {
   ResponseBodyAnalytics$inboundSchema,
   ResponseBodyDeploymentExpiration,
   ResponseBodyDeploymentExpiration$inboundSchema,
-} from "./getprojectscontenthint1.js";
+} from "./getprojectscontenthint5.js";
 import {
   GetProjectsResponseBody3,
   GetProjectsResponseBody3$inboundSchema,
-} from "./getprojectsresponsebodybuildmachinetype.js";
+} from "./getprojectselasticbuildmachineprojects2.js";
 import {
   GetProjectsResponseBodyAliasAssigned,
   GetProjectsResponseBodyAliasAssigned$inboundSchema,
@@ -33,18 +34,6 @@ import {
   GetProjectsResponseBodyNodeVersion$inboundSchema,
   GetProjectsResponseBodyProjectsAliasError,
   GetProjectsResponseBodyProjectsAliasError$inboundSchema,
-  GetProjectsResponseBodyProjectsBuilds,
-  GetProjectsResponseBodyProjectsBuilds$inboundSchema,
-  GetProjectsResponseBodyProjectsChecksConclusion,
-  GetProjectsResponseBodyProjectsChecksConclusion$inboundSchema,
-  GetProjectsResponseBodyProjectsChecksState,
-  GetProjectsResponseBodyProjectsChecksState$inboundSchema,
-  GetProjectsResponseBodyProjectsOidcTokenClaims,
-  GetProjectsResponseBodyProjectsOidcTokenClaims$inboundSchema,
-  GetProjectsResponseBodyProjectsPlan,
-  GetProjectsResponseBodyProjectsPlan$inboundSchema,
-  GetProjectsResponseBodyProjectsResponseCreator,
-  GetProjectsResponseBodyProjectsResponseCreator$inboundSchema,
   GetProjectsResponseBodyResourceConfig,
   GetProjectsResponseBodyResourceConfig$inboundSchema,
   ResponseBodyEnv,
@@ -79,8 +68,66 @@ import {
   ResponseBodySpeedInsights$inboundSchema,
   ResponseBodySsoProtection,
   ResponseBodySsoProtection$inboundSchema,
-} from "./getprojectsresponsebodyprojectsplan.js";
+} from "./getprojectsresponsebodybranchmatcher.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
+
+export type GetProjectsResponseBodyProjectsBuilds = {
+  dest?: string | undefined;
+  src?: string | undefined;
+  use: string;
+};
+
+export const GetProjectsResponseBodyProjectsChecksConclusion = {
+  Canceled: "canceled",
+  Failed: "failed",
+  Skipped: "skipped",
+  Succeeded: "succeeded",
+} as const;
+export type GetProjectsResponseBodyProjectsChecksConclusion = ClosedEnum<
+  typeof GetProjectsResponseBodyProjectsChecksConclusion
+>;
+
+export const GetProjectsResponseBodyProjectsChecksState = {
+  Completed: "completed",
+  Registered: "registered",
+  Running: "running",
+} as const;
+export type GetProjectsResponseBodyProjectsChecksState = ClosedEnum<
+  typeof GetProjectsResponseBodyProjectsChecksState
+>;
+
+export type GetProjectsResponseBodyProjectsResponseCreator = {
+  email: string;
+  githubLogin?: string | undefined;
+  gitlabLogin?: string | undefined;
+  uid: string;
+  username: string;
+};
+
+export type GetProjectsResponseBodyProjectsOidcTokenClaims = {
+  aud: string;
+  customEnvironmentId?: string | undefined;
+  deploymentId?: string | undefined;
+  environment: string;
+  iss: string;
+  mfeGroupIds?: Array<string> | undefined;
+  owner: string;
+  ownerId: string;
+  plan?: string | undefined;
+  project: string;
+  projectId: string;
+  scope: string;
+  sub: string;
+};
+
+export const GetProjectsResponseBodyProjectsPlan = {
+  Enterprise: "enterprise",
+  Hobby: "hobby",
+  Pro: "pro",
+} as const;
+export type GetProjectsResponseBodyProjectsPlan = ClosedEnum<
+  typeof GetProjectsResponseBodyProjectsPlan
+>;
 
 export const GetProjectsResponseBodyProjectsReadyState = {
   Blocked: "BLOCKED",
@@ -390,6 +437,131 @@ export type GetProjectsResponseBody =
   | Array<GetProjectsResponseBody1>;
 
 /** @internal */
+export const GetProjectsResponseBodyProjectsBuilds$inboundSchema: z.ZodType<
+  GetProjectsResponseBodyProjectsBuilds,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    dest: types.optional(types.string()),
+    src: types.optional(types.string()),
+    use: types.string(),
+  })
+);
+
+export function getProjectsResponseBodyProjectsBuildsFromJSON(
+  jsonString: string,
+): SafeParseResult<GetProjectsResponseBodyProjectsBuilds, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetProjectsResponseBodyProjectsBuilds$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetProjectsResponseBodyProjectsBuilds' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetProjectsResponseBodyProjectsChecksConclusion$inboundSchema:
+  z.ZodNativeEnum<typeof GetProjectsResponseBodyProjectsChecksConclusion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetProjectsResponseBodyProjectsChecksConclusion)
+    );
+
+/** @internal */
+export const GetProjectsResponseBodyProjectsChecksState$inboundSchema:
+  z.ZodNativeEnum<typeof GetProjectsResponseBodyProjectsChecksState> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetProjectsResponseBodyProjectsChecksState)
+    );
+
+/** @internal */
+export const GetProjectsResponseBodyProjectsResponseCreator$inboundSchema:
+  z.ZodType<
+    GetProjectsResponseBodyProjectsResponseCreator,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      email: types.string(),
+      githubLogin: types.optional(types.string()),
+      gitlabLogin: types.optional(types.string()),
+      uid: types.string(),
+      username: types.string(),
+    })
+  );
+
+export function getProjectsResponseBodyProjectsResponseCreatorFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  GetProjectsResponseBodyProjectsResponseCreator,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetProjectsResponseBodyProjectsResponseCreator$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'GetProjectsResponseBodyProjectsResponseCreator' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetProjectsResponseBodyProjectsOidcTokenClaims$inboundSchema:
+  z.ZodType<
+    GetProjectsResponseBodyProjectsOidcTokenClaims,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      aud: types.string(),
+      custom_environment_id: types.optional(types.string()),
+      deployment_id: types.optional(types.string()),
+      environment: types.string(),
+      iss: types.string(),
+      mfe_group_ids: types.optional(z.array(types.string())),
+      owner: types.string(),
+      owner_id: types.string(),
+      plan: types.optional(types.string()),
+      project: types.string(),
+      project_id: types.string(),
+      scope: types.string(),
+      sub: types.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        "custom_environment_id": "customEnvironmentId",
+        "deployment_id": "deploymentId",
+        "mfe_group_ids": "mfeGroupIds",
+        "owner_id": "ownerId",
+        "project_id": "projectId",
+      });
+    })
+  );
+
+export function getProjectsResponseBodyProjectsOidcTokenClaimsFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  GetProjectsResponseBodyProjectsOidcTokenClaims,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetProjectsResponseBodyProjectsOidcTokenClaims$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'GetProjectsResponseBodyProjectsOidcTokenClaims' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetProjectsResponseBodyProjectsPlan$inboundSchema: z.ZodNativeEnum<
+  typeof GetProjectsResponseBodyProjectsPlan
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(GetProjectsResponseBodyProjectsPlan)
+);
+
+/** @internal */
 export const GetProjectsResponseBodyProjectsReadyState$inboundSchema:
   z.ZodNativeEnum<typeof GetProjectsResponseBodyProjectsReadyState> =
     /* @__PURE__ */ lazySchema$(() =>
@@ -431,7 +603,9 @@ export const ResponseBodyTargets$inboundSchema: z.ZodType<
     ),
     buildingAt: types.optional(types.number()),
     builds: types.optional(
-      z.array(GetProjectsResponseBodyProjectsBuilds$inboundSchema),
+      z.array(
+        z.lazy(() => GetProjectsResponseBodyProjectsBuilds$inboundSchema),
+      ),
     ),
     checksConclusion: types.optional(
       GetProjectsResponseBodyProjectsChecksConclusion$inboundSchema,
@@ -444,7 +618,9 @@ export const ResponseBodyTargets$inboundSchema: z.ZodType<
     createdAt: types.number(),
     createdIn: types.string(),
     creator: types.nullable(
-      GetProjectsResponseBodyProjectsResponseCreator$inboundSchema,
+      z.lazy(() =>
+        GetProjectsResponseBodyProjectsResponseCreator$inboundSchema
+      ),
     ),
     deletedAt: types.optional(types.number()),
     deploymentHostname: types.string(),
@@ -454,7 +630,9 @@ export const ResponseBodyTargets$inboundSchema: z.ZodType<
     monorepoManager: z.nullable(types.string()).optional(),
     name: types.string(),
     oidcTokenClaims: types.optional(
-      GetProjectsResponseBodyProjectsOidcTokenClaims$inboundSchema,
+      z.lazy(() =>
+        GetProjectsResponseBodyProjectsOidcTokenClaims$inboundSchema
+      ),
     ),
     plan: GetProjectsResponseBodyProjectsPlan$inboundSchema,
     previewCommentsEnabled: types.optional(types.boolean()),

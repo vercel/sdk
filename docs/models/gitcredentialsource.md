@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GitCredentialSource } from "@vercel/sdk/models/eightyseven.js";
+import { GitCredentialSource } from "@vercel/sdk/models/usereventpayloadchangedfields.js";
 
 let value: GitCredentialSource = "external-token";
 ```

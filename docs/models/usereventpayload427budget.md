@@ -1,43 +1,31 @@
 # UserEventPayload427Budget
 
-Represents a budget for tracking and notifying teams on their spending.
-
 ## Example Usage
 
 ```typescript
-import { UserEventPayload427Budget } from "@vercel/sdk/models/threehundredandninety.js";
+import { UserEventPayload427Budget } from "@vercel/sdk/models/usereventpayloaddeliverymode.js";
 
 let value: UserEventPayload427Budget = {
-  createdAt: 3817.1,
-  fixedBudget: 8223.07,
-  id: "<id>",
-  isActive: false,
-  notifiedAt: [
-    8649.92,
-    1781.99,
-  ],
-  previousSpend: [
-    4289.9,
-  ],
-  teamId: "<id>",
-  type: "fixed",
+  budgetItem: {
+    createdAt: 3817.1,
+    fixedBudget: 8223.07,
+    id: "<id>",
+    isActive: false,
+    notifiedAt: [
+      8649.92,
+      1781.99,
+    ],
+    previousSpend: [
+      4289.9,
+    ],
+    teamId: "<id>",
+    type: "fixed",
+  },
 };
 ```
 
 ## Fields
 
-| Field                                                                                                                                       | Type                                                                                                                                        | Required                                                                                                                                    | Description                                                                                                                                 |
-| ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `createdAt`                                                                                                                                 | *number*                                                                                                                                    | :heavy_check_mark:                                                                                                                          | Date time when budget is created                                                                                                            |
-| `fixedBudget`                                                                                                                               | *number*                                                                                                                                    | :heavy_check_mark:                                                                                                                          | Budget amount (USD / dollars)                                                                                                               |
-| `id`                                                                                                                                        | *string*                                                                                                                                    | :heavy_check_mark:                                                                                                                          | Sort key that needs to be unique per teamId                                                                                                 |
-| `isActive`                                                                                                                                  | *boolean*                                                                                                                                   | :heavy_check_mark:                                                                                                                          | Is the budget currently active for a customer                                                                                               |
-| `notifiedAt`                                                                                                                                | *number*[]                                                                                                                                  | :heavy_check_mark:                                                                                                                          | N/A                                                                                                                                         |
-| `pauseProjects`                                                                                                                             | *boolean*                                                                                                                                   | :heavy_minus_sign:                                                                                                                          | Should all projects be paused if budget is exceeded                                                                                         |
-| `previousSpend`                                                                                                                             | *number*[]                                                                                                                                  | :heavy_check_mark:                                                                                                                          | N/A                                                                                                                                         |
-| `scope`                                                                                                                                     | [models.UserEventPayload427Scope](../models/usereventpayload427scope.md)                                                                    | :heavy_minus_sign:                                                                                                                          | Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team). |
-| `scopeId`                                                                                                                                   | *string*                                                                                                                                    | :heavy_minus_sign:                                                                                                                          | What the budget caps: team id for `team`, organization id for `organization`, project id for `project`, product id for `product`.           |
-| `teamId`                                                                                                                                    | *string*                                                                                                                                    | :heavy_check_mark:                                                                                                                          | Partition key                                                                                                                               |
-| `type`                                                                                                                                      | [models.UserEventPayload427Type](../models/usereventpayload427type.md)                                                                      | :heavy_check_mark:                                                                                                                          | N/A                                                                                                                                         |
-| `updatedAt`                                                                                                                                 | *number*                                                                                                                                    | :heavy_minus_sign:                                                                                                                          | Date time when budget is updated last                                                                                                       |
-| `webhookId`                                                                                                                                 | *string*                                                                                                                                    | :heavy_minus_sign:                                                                                                                          | Webhook id that corresponds to a webhook in Cosmos webhook collection                                                                       |
+| Field                                                                   | Type                                                                    | Required                                                                | Description                                                             |
+| ----------------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `budgetItem`                                                            | [models.BudgetItem](../models/budgetitem.md)                            | :heavy_check_mark:                                                      | Represents a budget for tracking and notifying teams on their spending. |

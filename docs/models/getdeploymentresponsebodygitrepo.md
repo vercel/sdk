@@ -84,3 +84,19 @@ const value: models.GetDeploymentGitRepo5 = {
 };
 ```
 
+### `models.GetDeploymentGitRepo6`
+
+```typescript
+const value: models.GetDeploymentGitRepo6 = {
+  defaultBranch: "<value>",
+  name: "<value>",
+  owner: "<value>",
+  ownerType: "user",
+  path: "/opt/include",
+  private: true,
+  repo: "<value>",
+  repoId: "<id>",
+  type: "entire",
+};
+```
+

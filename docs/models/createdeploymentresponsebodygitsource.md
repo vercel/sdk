@@ -113,10 +113,8 @@ const value: models.CreateDeploymentGitSource11 = {
 
 ```typescript
 const value: models.CreateDeploymentGitSource12 = {
-  gitUrl: "https://intent-hygienic.biz",
-  ref: "<value>",
-  sha: "<value>",
-  type: "custom",
+  repoId: "<id>",
+  type: "entire",
 };
 ```
 
@@ -124,10 +122,10 @@ const value: models.CreateDeploymentGitSource12 = {
 
 ```typescript
 const value: models.CreateDeploymentGitSource13 = {
+  gitUrl: "https://criminal-cheetah.net/",
   ref: "<value>",
-  repoId: 4560.03,
   sha: "<value>",
-  type: "github",
+  type: "custom",
 };
 ```
 
@@ -135,11 +133,10 @@ const value: models.CreateDeploymentGitSource13 = {
 
 ```typescript
 const value: models.CreateDeploymentGitSource14 = {
-  host: "amused-asset.info",
   ref: "<value>",
-  repoId: 8345.44,
+  repoId: 309.84,
   sha: "<value>",
-  type: "github-custom-host",
+  type: "github",
 };
 ```
 
@@ -147,10 +144,11 @@ const value: models.CreateDeploymentGitSource14 = {
 
 ```typescript
 const value: models.CreateDeploymentGitSource15 = {
+  host: "shimmering-ghost.com",
   ref: "<value>",
-  repoId: 7335.33,
+  repoId: 6763.72,
   sha: "<value>",
-  type: "github-limited",
+  type: "github-custom-host",
 };
 ```
 
@@ -158,10 +156,10 @@ const value: models.CreateDeploymentGitSource15 = {
 
 ```typescript
 const value: models.CreateDeploymentGitSource16 = {
-  projectId: 8555.82,
   ref: "<value>",
+  repoId: 8555.82,
   sha: "<value>",
-  type: "gitlab",
+  type: "github-limited",
 };
 ```
 
@@ -169,6 +167,17 @@ const value: models.CreateDeploymentGitSource16 = {
 
 ```typescript
 const value: models.CreateDeploymentGitSource17 = {
+  projectId: 8398.57,
+  ref: "<value>",
+  sha: "<value>",
+  type: "gitlab",
+};
+```
+
+### `models.CreateDeploymentGitSource18`
+
+```typescript
+const value: models.CreateDeploymentGitSource18 = {
   ref: "<value>",
   repoUuid: "<id>",
   sha: "<value>",
@@ -177,10 +186,10 @@ const value: models.CreateDeploymentGitSource17 = {
 };
 ```
 
-### `models.CreateDeploymentGitSource18`
+### `models.CreateDeploymentGitSource19`
 
 ```typescript
-const value: models.CreateDeploymentGitSource18 = {
+const value: models.CreateDeploymentGitSource19 = {
   org: "<value>",
   ref: "<value>",
   repo: "<value>",
@@ -189,16 +198,29 @@ const value: models.CreateDeploymentGitSource18 = {
 };
 ```
 
-### `models.CreateDeploymentGitSource19`
+### `models.CreateDeploymentGitSource20`
 
 ```typescript
-const value: models.CreateDeploymentGitSource19 = {
+const value: models.CreateDeploymentGitSource20 = {
   owner: "<value>",
   ref: "<value>",
   repo: "<value>",
   repoId: "<id>",
   sha: "<value>",
   type: "cursor-origin",
+};
+```
+
+### `models.CreateDeploymentGitSource21`
+
+```typescript
+const value: models.CreateDeploymentGitSource21 = {
+  owner: "<value>",
+  ref: "<value>",
+  repo: "<value>",
+  repoId: "<id>",
+  sha: "<value>",
+  type: "entire",
 };
 ```
 

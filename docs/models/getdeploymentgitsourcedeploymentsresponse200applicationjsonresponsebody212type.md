@@ -3,15 +3,15 @@
 ## Example Usage
 
 ```typescript
-import { GetDeploymentGitSourceDeploymentsResponse200ApplicationJSONResponseBody212Type } from "@vercel/sdk/models/getdeploymentserviceshttpget.js";
+import { GetDeploymentGitSourceDeploymentsResponse200ApplicationJSONResponseBody212Type } from "@vercel/sdk/models/getdeploymentresponsebodygituserid.js";
 
 let value:
   GetDeploymentGitSourceDeploymentsResponse200ApplicationJSONResponseBody212Type =
-    "custom";
+    "entire";
 ```
 
 ## Values
 
 ```typescript
-"custom"
+"entire"
 ```

@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { CreateProjectRedirect } from "@vercel/sdk/models/createprojectprojectsresponse200applicationjsonresponsebodytargetstype.js";
+import { CreateProjectRedirect } from "@vercel/sdk/models/createprojectprojectsreadystate.js";
 
 let value: CreateProjectRedirect = {
   location: "<value>",

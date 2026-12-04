@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetProjectProjectsResponseDeploymentType } from "@vercel/sdk/models/getprojecttoprojectsresponse200preset.js";
+import { GetProjectProjectsResponseDeploymentType } from "@vercel/sdk/models/getprojectfrom1.js";
 
 let value: GetProjectProjectsResponseDeploymentType = "all";
 ```

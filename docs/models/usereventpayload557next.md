@@ -1,21 +1,38 @@
 # UserEventPayload557Next
 
-## Example Usage
+
+## Supported Types
+
+### `models.UserEventNext1`
 
 ```typescript
-import { UserEventPayload557Next } from "@vercel/sdk/models/mxoutcome.js";
-
-let value: UserEventPayload557Next = {
-  enabled: false,
-  issuerUrls: [
-    "<value 1>",
-  ],
+const value: models.UserEventNext1 = {
+  access: "default",
 };
 ```
 
-## Fields
+### `models.UserEventNext1`
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `enabled`          | *boolean*          | :heavy_check_mark: | N/A                |
-| `issuerUrls`       | *string*[]         | :heavy_check_mark: | N/A                |
+```typescript
+const value: models.UserEventNext1 = {
+  access: "default",
+};
+```
+
+### `models.UserEventNext1`
+
+```typescript
+const value: models.UserEventNext1 = {
+  access: "default",
+};
+```
+
+### `models.UserEventNext2`
+
+```typescript
+const value: models.UserEventNext2 = {
+  access: "limited",
+  limit: "<value>",
+};
+```
+

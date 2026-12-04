@@ -5,7 +5,7 @@ Configuration for matching git branches to this environment
 ## Example Usage
 
 ```typescript
-import { CustomEnvironmentBranchMatcher } from "@vercel/sdk/models/canceldeploymentprojectsettings.js";
+import { CustomEnvironmentBranchMatcher } from "@vercel/sdk/models/canceldeploymentproject.js";
 
 let value: CustomEnvironmentBranchMatcher = {
   pattern: "<value>",

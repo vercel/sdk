@@ -5,10 +5,10 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { TwoHundredAndThirtyFive } from "@vercel/sdk/models/usereventlasteditedbyprincipal2.js";
+import { TwoHundredAndThirtyFive } from "@vercel/sdk/models/twohundred.js";
 
 let value: TwoHundredAndThirtyFive = {
-  logDrainUrl: "https://submissive-nudge.info",
+  logDrainUrl: "https://pink-gym.name",
 };
 ```
 

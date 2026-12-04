@@ -8,6 +8,14 @@ import { ClosedEnum } from "../types/enums.js";
 
 export type DeleteSecurityFirewallConfigByConfigVersionRequest = {
   /**
+   * The Team identifier to perform the request on behalf of.
+   */
+  teamId?: string | undefined;
+  /**
+   * The Team slug to perform the request on behalf of.
+   */
+  slug?: string | undefined;
+  /**
    * The deployed configVersion for the firewall configuration
    */
   configVersion: string;
@@ -21,6 +29,8 @@ export type DeleteSecurityFirewallConfigByConfigVersionResponseBody =
 
 /** @internal */
 export type DeleteSecurityFirewallConfigByConfigVersionRequest$Outbound = {
+  teamId?: string | undefined;
+  slug?: string | undefined;
   configVersion: string;
 };
 
@@ -32,6 +42,8 @@ export const DeleteSecurityFirewallConfigByConfigVersionRequest$outboundSchema:
     DeleteSecurityFirewallConfigByConfigVersionRequest
   > = /* @__PURE__ */ lazySchema$(() =>
     z.object({
+      teamId: z.string().optional(),
+      slug: z.string().optional(),
       configVersion: z.string(),
     })
   );

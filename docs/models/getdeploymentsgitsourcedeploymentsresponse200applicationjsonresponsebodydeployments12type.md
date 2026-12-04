@@ -9,11 +9,11 @@ import {
 
 let value:
   GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments12Type =
-    "custom";
+    "entire";
 ```
 
 ## Values
 
 ```typescript
-"custom"
+"entire"
 ```

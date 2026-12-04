@@ -136,3 +136,25 @@ const value: models.GetMicrofrontendsInGroupLink8 = {
 };
 ```
 
+### `models.GetMicrofrontendsInGroupLink9`
+
+```typescript
+const value: models.GetMicrofrontendsInGroupLink9 = {
+  deployHooks: [
+    {
+      id: "<id>",
+      name: "<value>",
+      ref: "<value>",
+      url: "https://strident-bonfire.name/",
+    },
+  ],
+  gitCredentialId: "<id>",
+  owner: "<value>",
+  ownerId: "<id>",
+  productionBranch: "<value>",
+  repo: "<value>",
+  repoId: "<id>",
+  type: "entire",
+};
+```
+

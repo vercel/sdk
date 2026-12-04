@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { Initiator } from "@vercel/sdk/models/usereventjobpayloadgithashtagvercel.js";
+import { Initiator } from "@vercel/sdk/models/usereventjobpayload141nsnbsideeffect.js";
 
 let value: Initiator = "user";
 ```

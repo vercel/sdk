@@ -32,7 +32,7 @@ import { Result } from "../types/fp.js";
  * Delete Organization Directory Sync Group Configuration
  *
  * @remarks
- * Delete one organization's Directory Sync group configuration. The last group granting OrgAdmin cannot be removed. A deletion that would leave the root team without an owner, or take the Owner role on it from the acting admin, is refused with `organization_lockout` unless `overrideLockout` is set.
+ * Delete one organization's Directory Sync group configuration. The last group granting OrgAdmin cannot be removed. While the Organization's Directory Sync is on, a deletion that would leave the root team without an owner or an Organization Admin is refused with `organization_lockout` unless `overrideLockout` is set.
  *
  * If set, this operation will use {@link Security.bearerToken} from the global security.
  */

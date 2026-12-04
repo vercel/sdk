@@ -150,3 +150,18 @@ const value: models.DeleteProjectAvatarLink8 = {
 };
 ```
 
+### `models.DeleteProjectAvatarLink9`
+
+```typescript
+const value: models.DeleteProjectAvatarLink9 = {
+  deployHooks: [],
+  gitCredentialId: "<id>",
+  owner: "<value>",
+  ownerId: "<id>",
+  productionBranch: "<value>",
+  repo: "<value>",
+  repoId: "<id>",
+  type: "entire",
+};
+```
+

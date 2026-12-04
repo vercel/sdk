@@ -2179,3 +2179,13 @@ Based on:
 - [typescript v1.28.71] .
 ### Releases
 - [NPM v1.28.71] https://www.npmjs.com/package/@vercel/sdk/v/1.28.71 - .
+
+## 2026-12-04 00:09:44
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.813.4 (2.969.7) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [typescript v1.28.72] .
+### Releases
+- [NPM v1.28.72] https://www.npmjs.com/package/@vercel/sdk/v/1.28.72 - .

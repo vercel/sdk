@@ -5,7 +5,7 @@ Since February 2025 the configuration must include snapshot data at the time of 
 ## Example Usage
 
 ```typescript
-import { CreateDeploymentResponseBodyConfig } from "@vercel/sdk/models/createdeploymentgitsource1.js";
+import { CreateDeploymentResponseBodyConfig } from "@vercel/sdk/models/createdeploymentgitsource4.js";
 
 let value: CreateDeploymentResponseBodyConfig = {
   functionMemoryType: "standard_legacy",

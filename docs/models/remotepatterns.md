@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { RemotePatterns } from "@vercel/sdk/models/canceldeploymentprojectsettings.js";
+import { RemotePatterns } from "@vercel/sdk/models/canceldeploymentproject.js";
 
 let value: RemotePatterns = {
   hostname: "indolent-ectoderm.biz",

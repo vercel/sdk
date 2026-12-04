@@ -5,7 +5,7 @@
 ```typescript
 import {
   GetDeploymentValueDeploymentsResponse200ApplicationJSONResponseBody2Services2RewritesMissing2,
-} from "@vercel/sdk/models/getdeploymentservicesdeploymentsresponse200applicationjsontype.js";
+} from "@vercel/sdk/models/getdeploymentkeydeployments2.js";
 
 let value:
   GetDeploymentValueDeploymentsResponse200ApplicationJSONResponseBody2Services2RewritesMissing2 =

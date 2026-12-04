@@ -3,15 +3,15 @@
 ## Example Usage
 
 ```typescript
-import { CancelDeploymentGitSourceDeploymentsResponse200ApplicationJSONResponseBody19Type } from "@vercel/sdk/models/canceldeploymentprojectsettings.js";
+import { CancelDeploymentGitSourceDeploymentsResponse200ApplicationJSONResponseBody19Type } from "@vercel/sdk/models/canceldeploymentproject.js";
 
 let value:
   CancelDeploymentGitSourceDeploymentsResponse200ApplicationJSONResponseBody19Type =
-    "cursor-origin";
+    "vercel";
 ```
 
 ## Values
 
 ```typescript
-"cursor-origin"
+"vercel"
 ```

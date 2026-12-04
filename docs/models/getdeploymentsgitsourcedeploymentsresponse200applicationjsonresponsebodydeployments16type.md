@@ -9,11 +9,11 @@ import {
 
 let value:
   GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments16Type =
-    "gitlab";
+    "github-limited";
 ```
 
 ## Values
 
 ```typescript
-"gitlab"
+"github-limited"
 ```

@@ -3,13 +3,13 @@
 ## Example Usage
 
 ```typescript
-import { UserEventPayload453Previous } from "@vercel/sdk/models/usereventpayload451previous.js";
+import { UserEventPayload453Previous } from "@vercel/sdk/models/usereventpayloaddeliverymode.js";
 
-let value: UserEventPayload453Previous = "standard";
+let value: UserEventPayload453Previous = "block";
 ```
 
 ## Values
 
 ```typescript
-"basic" | "elastic" | "enhanced" | "standard" | "turbo"
+"auto-approval" | "block" | "manual-approval"
 ```

@@ -5,7 +5,7 @@ The categories that group this event with related event types. An event can belo
 ## Example Usage
 
 ```typescript
-import { Categories } from "@vercel/sdk/models/mxoutcome.js";
+import { Categories } from "@vercel/sdk/models/fivehundredandtwentyfive.js";
 
 let value: Categories = "deployment";
 ```

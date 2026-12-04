@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetProjectFailoverRegions } from "@vercel/sdk/models/getprojecttoprojectsresponse200preset.js";
+import { GetProjectFailoverRegions } from "@vercel/sdk/models/getprojectfrom1.js";
 
 let value: GetProjectFailoverRegions = "iad1";
 ```

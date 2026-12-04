@@ -129,3 +129,25 @@ const value: models.UpdateMicrofrontendsLink8 = {
 };
 ```
 
+### `models.UpdateMicrofrontendsLink9`
+
+```typescript
+const value: models.UpdateMicrofrontendsLink9 = {
+  deployHooks: [
+    {
+      id: "<id>",
+      name: "<value>",
+      ref: "<value>",
+      url: "https://coarse-citizen.biz",
+    },
+  ],
+  gitCredentialId: "<id>",
+  owner: "<value>",
+  ownerId: "<id>",
+  productionBranch: "<value>",
+  repo: "<value>",
+  repoId: "<id>",
+  type: "entire",
+};
+```
+

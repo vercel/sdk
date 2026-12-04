@@ -5,7 +5,7 @@ Since February 2025 the configuration must include snapshot data at the time of 
 ## Example Usage
 
 ```typescript
-import { Config } from "@vercel/sdk/models/canceldeploymentprojectsettings.js";
+import { Config } from "@vercel/sdk/models/canceldeploymentproject.js";
 
 let value: Config = {
   functionMemoryType: "standard_legacy",

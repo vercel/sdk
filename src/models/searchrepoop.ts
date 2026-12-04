@@ -17,6 +17,7 @@ export const SearchRepoQueryParamProvider = {
   Gitlab: "gitlab",
   Bitbucket: "bitbucket",
   CursorOrigin: "cursor-origin",
+  Entire: "entire",
 } as const;
 export type SearchRepoQueryParamProvider = ClosedEnum<
   typeof SearchRepoQueryParamProvider
@@ -43,30 +44,92 @@ export type SearchRepoRequest = {
 
 export type NamespaceId = string | number;
 
-export const SearchRepoResponseBodyIntegrationsProvider = {
+export const SearchRepoResponseBodyIntegrationsResponse200Provider = {
   Bitbucket: "bitbucket",
   CursorOrigin: "cursor-origin",
+  Entire: "entire",
   Github: "github",
   GithubCustomHost: "github-custom-host",
   GithubLimited: "github-limited",
   Gitlab: "gitlab",
   Vercel: "vercel",
 } as const;
-export type SearchRepoResponseBodyIntegrationsProvider = ClosedEnum<
-  typeof SearchRepoResponseBodyIntegrationsProvider
+export type SearchRepoResponseBodyIntegrationsResponse200Provider = ClosedEnum<
+  typeof SearchRepoResponseBodyIntegrationsResponse200Provider
 >;
 
-export type ResponseBodyGitAccount = {
+export type SearchRepoResponseBodyGitAccount = {
   namespaceId: string | number | null;
-  provider: SearchRepoResponseBodyIntegrationsProvider;
+  provider: SearchRepoResponseBodyIntegrationsResponse200Provider;
 };
 
 export type ResponseBodyId = string | number;
 
 export type SearchRepoResponseBodyId = string | number;
 
-export type SearchRepoResponseBodyOwner = {
+export type SearchRepoResponseBodyIntegrationsOwner = {
   id: string | number;
+  name: string;
+};
+
+export const SearchRepoResponseBodyIntegrationsOwnerType = {
+  Team: "team",
+  User: "user",
+} as const;
+export type SearchRepoResponseBodyIntegrationsOwnerType = ClosedEnum<
+  typeof SearchRepoResponseBodyIntegrationsOwnerType
+>;
+
+export const SearchRepoResponseBodyIntegrationsResponse200ApplicationJSONProvider =
+  {
+    Bitbucket: "bitbucket",
+    CursorOrigin: "cursor-origin",
+    Entire: "entire",
+    Github: "github",
+    GithubCustomHost: "github-custom-host",
+    GithubLimited: "github-limited",
+    Gitlab: "gitlab",
+    Vercel: "vercel",
+  } as const;
+export type SearchRepoResponseBodyIntegrationsResponse200ApplicationJSONProvider =
+  ClosedEnum<
+    typeof SearchRepoResponseBodyIntegrationsResponse200ApplicationJSONProvider
+  >;
+
+export type SearchRepoResponseBodyRepos = {
+  defaultBranch: string;
+  id: string | number;
+  name: string;
+  namespace: string;
+  owner: SearchRepoResponseBodyIntegrationsOwner;
+  ownerType: SearchRepoResponseBodyIntegrationsOwnerType;
+  private: boolean;
+  provider:
+    SearchRepoResponseBodyIntegrationsResponse200ApplicationJSONProvider;
+  slug: string;
+  updatedAt: number;
+  url: string;
+};
+
+export type ResponseBody6 = {
+  gitAccount: SearchRepoResponseBodyGitAccount;
+  repos: Array<SearchRepoResponseBodyRepos>;
+};
+
+export const SearchRepoResponseBodyIntegrationsProvider = {
+  Entire: "entire",
+} as const;
+export type SearchRepoResponseBodyIntegrationsProvider = ClosedEnum<
+  typeof SearchRepoResponseBodyIntegrationsProvider
+>;
+
+export type ResponseBodyGitAccount = {
+  namespaceId: string | null;
+  provider: SearchRepoResponseBodyIntegrationsProvider;
+};
+
+export type SearchRepoResponseBodyOwner = {
+  id: string;
   name: string;
 };
 
@@ -79,13 +142,7 @@ export type SearchRepoResponseBodyOwnerType = ClosedEnum<
 >;
 
 export const SearchRepoResponseBodyIntegrationsResponseProvider = {
-  Bitbucket: "bitbucket",
-  CursorOrigin: "cursor-origin",
-  Github: "github",
-  GithubCustomHost: "github-custom-host",
-  GithubLimited: "github-limited",
-  Gitlab: "gitlab",
-  Vercel: "vercel",
+  Entire: "entire",
 } as const;
 export type SearchRepoResponseBodyIntegrationsResponseProvider = ClosedEnum<
   typeof SearchRepoResponseBodyIntegrationsResponseProvider
@@ -93,7 +150,7 @@ export type SearchRepoResponseBodyIntegrationsResponseProvider = ClosedEnum<
 
 export type ResponseBodyRepos = {
   defaultBranch: string;
-  id: string | number;
+  id: string;
   name: string;
   namespace: string;
   owner: SearchRepoResponseBodyOwner;
@@ -105,9 +162,26 @@ export type ResponseBodyRepos = {
   url: string;
 };
 
-export type ResponseBody4 = {
+export type ResponseBody5 = {
   gitAccount: ResponseBodyGitAccount;
   repos: Array<ResponseBodyRepos>;
+};
+
+export const SearchRepoResponseBodyCode = {
+  InstallationNotFound: "installation_not_found",
+  InstallationSelectionRequired: "installation_selection_required",
+} as const;
+export type SearchRepoResponseBodyCode = ClosedEnum<
+  typeof SearchRepoResponseBodyCode
+>;
+
+export type SearchRepoResponseBodyIntegrationsError = {
+  code: SearchRepoResponseBodyCode;
+  message: string;
+};
+
+export type ResponseBody4 = {
+  error: SearchRepoResponseBodyIntegrationsError;
 };
 
 export type GitAccount = {
@@ -170,8 +244,10 @@ export type SearchRepoResponseBody1 = {};
 
 export type SearchRepoResponseBody =
   | SearchRepoResponseBody3
-  | ResponseBody4
+  | ResponseBody5
+  | ResponseBody6
   | SearchRepoResponseBody2
+  | ResponseBody4
   | SearchRepoResponseBody1;
 
 /** @internal */
@@ -237,31 +313,33 @@ export function namespaceIdFromJSON(
 }
 
 /** @internal */
-export const SearchRepoResponseBodyIntegrationsProvider$inboundSchema:
-  z.ZodNativeEnum<typeof SearchRepoResponseBodyIntegrationsProvider> =
-    /* @__PURE__ */ lazySchema$(() =>
-      z.nativeEnum(SearchRepoResponseBodyIntegrationsProvider)
-    );
+export const SearchRepoResponseBodyIntegrationsResponse200Provider$inboundSchema:
+  z.ZodNativeEnum<
+    typeof SearchRepoResponseBodyIntegrationsResponse200Provider
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(SearchRepoResponseBodyIntegrationsResponse200Provider)
+  );
 
 /** @internal */
-export const ResponseBodyGitAccount$inboundSchema: z.ZodType<
-  ResponseBodyGitAccount,
+export const SearchRepoResponseBodyGitAccount$inboundSchema: z.ZodType<
+  SearchRepoResponseBodyGitAccount,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     namespaceId: types.nullable(smartUnion([types.string(), types.number()])),
-    provider: SearchRepoResponseBodyIntegrationsProvider$inboundSchema,
+    provider:
+      SearchRepoResponseBodyIntegrationsResponse200Provider$inboundSchema,
   })
 );
 
-export function responseBodyGitAccountFromJSON(
+export function searchRepoResponseBodyGitAccountFromJSON(
   jsonString: string,
-): SafeParseResult<ResponseBodyGitAccount, SDKValidationError> {
+): SafeParseResult<SearchRepoResponseBodyGitAccount, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => ResponseBodyGitAccount$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'ResponseBodyGitAccount' from JSON`,
+    (x) => SearchRepoResponseBodyGitAccount$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'SearchRepoResponseBodyGitAccount' from JSON`,
   );
 }
 
@@ -304,13 +382,141 @@ export function searchRepoResponseBodyIdFromJSON(
 }
 
 /** @internal */
+export const SearchRepoResponseBodyIntegrationsOwner$inboundSchema: z.ZodType<
+  SearchRepoResponseBodyIntegrationsOwner,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: smartUnion([types.string(), types.number()]),
+    name: types.string(),
+  })
+);
+
+export function searchRepoResponseBodyIntegrationsOwnerFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  SearchRepoResponseBodyIntegrationsOwner,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      SearchRepoResponseBodyIntegrationsOwner$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'SearchRepoResponseBodyIntegrationsOwner' from JSON`,
+  );
+}
+
+/** @internal */
+export const SearchRepoResponseBodyIntegrationsOwnerType$inboundSchema:
+  z.ZodNativeEnum<typeof SearchRepoResponseBodyIntegrationsOwnerType> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(SearchRepoResponseBodyIntegrationsOwnerType)
+    );
+
+/** @internal */
+export const SearchRepoResponseBodyIntegrationsResponse200ApplicationJSONProvider$inboundSchema:
+  z.ZodNativeEnum<
+    typeof SearchRepoResponseBodyIntegrationsResponse200ApplicationJSONProvider
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      SearchRepoResponseBodyIntegrationsResponse200ApplicationJSONProvider,
+    )
+  );
+
+/** @internal */
+export const SearchRepoResponseBodyRepos$inboundSchema: z.ZodType<
+  SearchRepoResponseBodyRepos,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    defaultBranch: types.string(),
+    id: smartUnion([types.string(), types.number()]),
+    name: types.string(),
+    namespace: types.string(),
+    owner: z.lazy(() => SearchRepoResponseBodyIntegrationsOwner$inboundSchema),
+    ownerType: SearchRepoResponseBodyIntegrationsOwnerType$inboundSchema,
+    private: types.boolean(),
+    provider:
+      SearchRepoResponseBodyIntegrationsResponse200ApplicationJSONProvider$inboundSchema,
+    slug: types.string(),
+    updatedAt: types.number(),
+    url: types.string(),
+  })
+);
+
+export function searchRepoResponseBodyReposFromJSON(
+  jsonString: string,
+): SafeParseResult<SearchRepoResponseBodyRepos, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => SearchRepoResponseBodyRepos$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'SearchRepoResponseBodyRepos' from JSON`,
+  );
+}
+
+/** @internal */
+export const ResponseBody6$inboundSchema: z.ZodType<
+  ResponseBody6,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    gitAccount: z.lazy(() => SearchRepoResponseBodyGitAccount$inboundSchema),
+    repos: z.array(z.lazy(() => SearchRepoResponseBodyRepos$inboundSchema)),
+  })
+);
+
+export function responseBody6FromJSON(
+  jsonString: string,
+): SafeParseResult<ResponseBody6, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ResponseBody6$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ResponseBody6' from JSON`,
+  );
+}
+
+/** @internal */
+export const SearchRepoResponseBodyIntegrationsProvider$inboundSchema:
+  z.ZodNativeEnum<typeof SearchRepoResponseBodyIntegrationsProvider> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(SearchRepoResponseBodyIntegrationsProvider)
+    );
+
+/** @internal */
+export const ResponseBodyGitAccount$inboundSchema: z.ZodType<
+  ResponseBodyGitAccount,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    namespaceId: types.nullable(types.string()),
+    provider: SearchRepoResponseBodyIntegrationsProvider$inboundSchema,
+  })
+);
+
+export function responseBodyGitAccountFromJSON(
+  jsonString: string,
+): SafeParseResult<ResponseBodyGitAccount, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ResponseBodyGitAccount$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ResponseBodyGitAccount' from JSON`,
+  );
+}
+
+/** @internal */
 export const SearchRepoResponseBodyOwner$inboundSchema: z.ZodType<
   SearchRepoResponseBodyOwner,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    id: smartUnion([types.string(), types.number()]),
+    id: types.string(),
     name: types.string(),
   })
 );
@@ -347,7 +553,7 @@ export const ResponseBodyRepos$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     defaultBranch: types.string(),
-    id: smartUnion([types.string(), types.number()]),
+    id: types.string(),
     name: types.string(),
     namespace: types.string(),
     owner: z.lazy(() => SearchRepoResponseBodyOwner$inboundSchema),
@@ -371,14 +577,68 @@ export function responseBodyReposFromJSON(
 }
 
 /** @internal */
-export const ResponseBody4$inboundSchema: z.ZodType<
-  ResponseBody4,
+export const ResponseBody5$inboundSchema: z.ZodType<
+  ResponseBody5,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     gitAccount: z.lazy(() => ResponseBodyGitAccount$inboundSchema),
     repos: z.array(z.lazy(() => ResponseBodyRepos$inboundSchema)),
+  })
+);
+
+export function responseBody5FromJSON(
+  jsonString: string,
+): SafeParseResult<ResponseBody5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ResponseBody5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ResponseBody5' from JSON`,
+  );
+}
+
+/** @internal */
+export const SearchRepoResponseBodyCode$inboundSchema: z.ZodNativeEnum<
+  typeof SearchRepoResponseBodyCode
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(SearchRepoResponseBodyCode));
+
+/** @internal */
+export const SearchRepoResponseBodyIntegrationsError$inboundSchema: z.ZodType<
+  SearchRepoResponseBodyIntegrationsError,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    code: SearchRepoResponseBodyCode$inboundSchema,
+    message: types.string(),
+  })
+);
+
+export function searchRepoResponseBodyIntegrationsErrorFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  SearchRepoResponseBodyIntegrationsError,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      SearchRepoResponseBodyIntegrationsError$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'SearchRepoResponseBodyIntegrationsError' from JSON`,
+  );
+}
+
+/** @internal */
+export const ResponseBody4$inboundSchema: z.ZodType<
+  ResponseBody4,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    error: z.lazy(() => SearchRepoResponseBodyIntegrationsError$inboundSchema),
   })
 );
 
@@ -571,8 +831,10 @@ export const SearchRepoResponseBody$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   smartUnion([
     z.lazy(() => SearchRepoResponseBody3$inboundSchema),
-    z.lazy(() => ResponseBody4$inboundSchema),
+    z.lazy(() => ResponseBody5$inboundSchema),
+    z.lazy(() => ResponseBody6$inboundSchema),
     z.lazy(() => SearchRepoResponseBody2$inboundSchema),
+    z.lazy(() => ResponseBody4$inboundSchema),
     z.lazy(() => SearchRepoResponseBody1$inboundSchema),
   ])
 );

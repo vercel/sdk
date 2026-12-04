@@ -155,6 +155,7 @@ export type ImportFlowGitNamespaceId = string | number;
 export const ImportFlowGitProvider = {
   Bitbucket: "bitbucket",
   CursorOrigin: "cursor-origin",
+  Entire: "entire",
   Github: "github",
   GithubCustomHost: "github-custom-host",
   GithubLimited: "github-limited",

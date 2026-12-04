@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { CreateProjectOwasp } from "@vercel/sdk/models/createprojectprojectsresponse200applicationjsonresponsebodytargetstype.js";
+import { CreateProjectOwasp } from "@vercel/sdk/models/createprojectprojectsreadystate.js";
 
 let value: CreateProjectOwasp = {
   active: true,

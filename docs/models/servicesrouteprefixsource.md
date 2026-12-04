@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ServicesRoutePrefixSource } from "@vercel/sdk/models/createdeploymentresponsebodyduration.js";
+import { ServicesRoutePrefixSource } from "@vercel/sdk/models/createdeploymentresponsebodysource.js";
 
 let value: ServicesRoutePrefixSource = "configured";
 ```

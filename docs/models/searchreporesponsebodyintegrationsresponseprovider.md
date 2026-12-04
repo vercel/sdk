@@ -5,11 +5,11 @@
 ```typescript
 import { SearchRepoResponseBodyIntegrationsResponseProvider } from "@vercel/sdk/models/searchrepoop.js";
 
-let value: SearchRepoResponseBodyIntegrationsResponseProvider = "vercel";
+let value: SearchRepoResponseBodyIntegrationsResponseProvider = "entire";
 ```
 
 ## Values
 
 ```typescript
-"bitbucket" | "cursor-origin" | "github" | "github-custom-host" | "github-limited" | "gitlab" | "vercel"
+"entire"
 ```

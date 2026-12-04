@@ -14,6 +14,7 @@ import { VercelError } from "./vercelerror.js";
 export const UpdateVercelCiRepositorySettingsQueryParamProvider = {
   Bitbucket: "bitbucket",
   CursorOrigin: "cursor-origin",
+  Entire: "entire",
   Github: "github",
   Gitlab: "gitlab",
   Vercel: "vercel",
@@ -186,6 +187,7 @@ export class UpdateVercelCiRepositorySettingsVercelCiResponseBody
 export const UpdateVercelCiRepositorySettingsProvider = {
   Bitbucket: "bitbucket",
   CursorOrigin: "cursor-origin",
+  Entire: "entire",
   Github: "github",
   Gitlab: "gitlab",
   Vercel: "vercel",

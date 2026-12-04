@@ -5,7 +5,7 @@ The git provider type associated with gitUserId.
 ## Example Usage
 
 ```typescript
-import { ResponseBodyGitProvider } from "@vercel/sdk/models/createdeploymentvaluedeploymentsresponse200applicationjsonresponsebody2serviceseq.js";
+import { ResponseBodyGitProvider } from "@vercel/sdk/models/createdeploymenthasdeployments2.js";
 
 let value: ResponseBodyGitProvider = "github";
 ```

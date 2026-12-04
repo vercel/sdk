@@ -9,11 +9,11 @@ import {
 
 let value:
   GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments19Type =
-    "cursor-origin";
+    "vercel";
 ```
 
 ## Values
 
 ```typescript
-"cursor-origin"
+"vercel"
 ```

@@ -129,3 +129,18 @@ const value: models.UpdateProjectLink8 = {
 };
 ```
 
+### `models.UpdateProjectLink9`
+
+```typescript
+const value: models.UpdateProjectLink9 = {
+  deployHooks: [],
+  gitCredentialId: "<id>",
+  owner: "<value>",
+  ownerId: "<id>",
+  productionBranch: "<value>",
+  repo: "<value>",
+  repoId: "<id>",
+  type: "entire",
+};
+```
+

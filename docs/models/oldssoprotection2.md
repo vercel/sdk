@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { OldSsoProtection2 } from "@vercel/sdk/models/usereventpayload332next.js";
+import { OldSsoProtection2 } from "@vercel/sdk/models/threehundredandthirtyfive.js";
 
 let value: OldSsoProtection2 = "all_except_custom_domains";
 ```

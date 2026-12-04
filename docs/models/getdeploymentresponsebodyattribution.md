@@ -5,7 +5,7 @@ Attribution metadata for the deployment, linking commit author to git and Vercel
 ## Example Usage
 
 ```typescript
-import { GetDeploymentResponseBodyAttribution } from "@vercel/sdk/models/getdeploymentgitsourcedeploymentsresponse200applicationjsonresponsebody219type.js";
+import { GetDeploymentResponseBodyAttribution } from "@vercel/sdk/models/getdeploymentgitrepo3.js";
 
 let value: GetDeploymentResponseBodyAttribution = {};
 ```

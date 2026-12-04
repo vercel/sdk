@@ -52,10 +52,10 @@ const value: models.GetDeploymentGitSource5 = {
 };
 ```
 
-### `models.GetDeploymentGitSourceDeployments6`
+### `models.GetDeploymentGitSource6`
 
 ```typescript
-const value: models.GetDeploymentGitSourceDeployments6 = {
+const value: models.GetDeploymentGitSource6 = {
   org: "<value>",
   repo: "<value>",
   type: "github-limited",
@@ -113,10 +113,8 @@ const value: models.GetDeploymentGitSourceDeployments11 = {
 
 ```typescript
 const value: models.GetDeploymentGitSourceDeployments12 = {
-  gitUrl: "https://bright-heartbeat.biz",
-  ref: "<value>",
-  sha: "<value>",
-  type: "custom",
+  repoId: "<id>",
+  type: "entire",
 };
 ```
 
@@ -124,10 +122,10 @@ const value: models.GetDeploymentGitSourceDeployments12 = {
 
 ```typescript
 const value: models.GetDeploymentGitSourceDeployments13 = {
+  gitUrl: "https://harmful-deployment.com/",
   ref: "<value>",
-  repoId: 4465.75,
   sha: "<value>",
-  type: "github",
+  type: "custom",
 };
 ```
 
@@ -135,11 +133,10 @@ const value: models.GetDeploymentGitSourceDeployments13 = {
 
 ```typescript
 const value: models.GetDeploymentGitSourceDeployments14 = {
-  host: "discrete-cope.com",
   ref: "<value>",
-  repoId: 996.12,
+  repoId: 1976.41,
   sha: "<value>",
-  type: "github-custom-host",
+  type: "github",
 };
 ```
 
@@ -147,10 +144,11 @@ const value: models.GetDeploymentGitSourceDeployments14 = {
 
 ```typescript
 const value: models.GetDeploymentGitSourceDeployments15 = {
+  host: "afraid-technician.net",
   ref: "<value>",
-  repoId: 139.24,
+  repoId: 7852.78,
   sha: "<value>",
-  type: "github-limited",
+  type: "github-custom-host",
 };
 ```
 
@@ -158,10 +156,10 @@ const value: models.GetDeploymentGitSourceDeployments15 = {
 
 ```typescript
 const value: models.GetDeploymentGitSourceDeployments16 = {
-  projectId: 3708.56,
   ref: "<value>",
+  repoId: 3708.56,
   sha: "<value>",
-  type: "gitlab",
+  type: "github-limited",
 };
 ```
 
@@ -169,6 +167,17 @@ const value: models.GetDeploymentGitSourceDeployments16 = {
 
 ```typescript
 const value: models.GetDeploymentGitSourceDeployments17 = {
+  projectId: 4669.59,
+  ref: "<value>",
+  sha: "<value>",
+  type: "gitlab",
+};
+```
+
+### `models.GetDeploymentGitSourceDeployments18`
+
+```typescript
+const value: models.GetDeploymentGitSourceDeployments18 = {
   ref: "<value>",
   repoUuid: "<id>",
   sha: "<value>",
@@ -177,10 +186,10 @@ const value: models.GetDeploymentGitSourceDeployments17 = {
 };
 ```
 
-### `models.GetDeploymentGitSourceDeployments18`
+### `models.GetDeploymentGitSourceDeployments19`
 
 ```typescript
-const value: models.GetDeploymentGitSourceDeployments18 = {
+const value: models.GetDeploymentGitSourceDeployments19 = {
   org: "<value>",
   ref: "<value>",
   repo: "<value>",
@@ -189,16 +198,29 @@ const value: models.GetDeploymentGitSourceDeployments18 = {
 };
 ```
 
-### `models.GetDeploymentGitSourceDeployments19`
+### `models.GetDeploymentGitSourceDeployments20`
 
 ```typescript
-const value: models.GetDeploymentGitSourceDeployments19 = {
+const value: models.GetDeploymentGitSourceDeployments20 = {
   owner: "<value>",
   ref: "<value>",
   repo: "<value>",
   repoId: "<id>",
   sha: "<value>",
   type: "cursor-origin",
+};
+```
+
+### `models.GetDeploymentGitSourceDeployments21`
+
+```typescript
+const value: models.GetDeploymentGitSourceDeployments21 = {
+  owner: "<value>",
+  ref: "<value>",
+  repo: "<value>",
+  repoId: "<id>",
+  sha: "<value>",
+  type: "entire",
 };
 ```
 

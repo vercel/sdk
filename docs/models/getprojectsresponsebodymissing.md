@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetProjectsResponseBodyMissing } from "@vercel/sdk/models/getprojectsresponsebodyprojectsplan.js";
+import { GetProjectsResponseBodyMissing } from "@vercel/sdk/models/getprojectsresponsebodybranchmatcher.js";
 
 let value: GetProjectsResponseBodyMissing = {
   type: "cookie",

@@ -90,10 +90,10 @@ const value: models.CancelDeploymentGitSource9 = {
 };
 ```
 
-### `models.GitSource10`
+### `models.CancelDeploymentGitSource10`
 
 ```typescript
-const value: models.GitSource10 = {
+const value: models.CancelDeploymentGitSource10 = {
   repoId: "<id>",
   sha: "<value>",
   type: "vercel",
@@ -113,10 +113,8 @@ const value: models.GitSource11 = {
 
 ```typescript
 const value: models.GitSource12 = {
-  gitUrl: "https://apprehensive-porter.net/",
-  ref: "<value>",
-  sha: "<value>",
-  type: "custom",
+  repoId: "<id>",
+  type: "entire",
 };
 ```
 
@@ -124,10 +122,10 @@ const value: models.GitSource12 = {
 
 ```typescript
 const value: models.GitSource13 = {
+  gitUrl: "https://ethical-volleyball.info/",
   ref: "<value>",
-  repoId: 3858.32,
   sha: "<value>",
-  type: "github",
+  type: "custom",
 };
 ```
 
@@ -135,11 +133,10 @@ const value: models.GitSource13 = {
 
 ```typescript
 const value: models.GitSource14 = {
-  host: "excitable-coordination.biz",
   ref: "<value>",
-  repoId: 1294.02,
+  repoId: 2422.11,
   sha: "<value>",
-  type: "github-custom-host",
+  type: "github",
 };
 ```
 
@@ -147,10 +144,11 @@ const value: models.GitSource14 = {
 
 ```typescript
 const value: models.GitSource15 = {
+  host: "made-up-paintwork.biz",
   ref: "<value>",
-  repoId: 4925.13,
+  repoId: 5488.3,
   sha: "<value>",
-  type: "github-limited",
+  type: "github-custom-host",
 };
 ```
 
@@ -158,10 +156,10 @@ const value: models.GitSource15 = {
 
 ```typescript
 const value: models.GitSource16 = {
-  projectId: 7985.2,
   ref: "<value>",
+  repoId: 7985.2,
   sha: "<value>",
-  type: "gitlab",
+  type: "github-limited",
 };
 ```
 
@@ -169,6 +167,17 @@ const value: models.GitSource16 = {
 
 ```typescript
 const value: models.GitSource17 = {
+  projectId: 3015.48,
+  ref: "<value>",
+  sha: "<value>",
+  type: "gitlab",
+};
+```
+
+### `models.GitSource18`
+
+```typescript
+const value: models.GitSource18 = {
   ref: "<value>",
   repoUuid: "<id>",
   sha: "<value>",
@@ -177,10 +186,10 @@ const value: models.GitSource17 = {
 };
 ```
 
-### `models.GitSource18`
+### `models.GitSource19`
 
 ```typescript
-const value: models.GitSource18 = {
+const value: models.GitSource19 = {
   org: "<value>",
   ref: "<value>",
   repo: "<value>",
@@ -189,16 +198,29 @@ const value: models.GitSource18 = {
 };
 ```
 
-### `models.GitSource19`
+### `models.GitSource20`
 
 ```typescript
-const value: models.GitSource19 = {
+const value: models.GitSource20 = {
   owner: "<value>",
   ref: "<value>",
   repo: "<value>",
   repoId: "<id>",
   sha: "<value>",
   type: "cursor-origin",
+};
+```
+
+### `models.GitSource21`
+
+```typescript
+const value: models.GitSource21 = {
+  owner: "<value>",
+  ref: "<value>",
+  repo: "<value>",
+  repoId: "<id>",
+  sha: "<value>",
+  type: "entire",
 };
 ```
 

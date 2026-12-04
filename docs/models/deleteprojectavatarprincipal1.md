@@ -5,7 +5,7 @@ The principal who rolled back the project. Absent on historical rollbacks where 
 ## Example Usage
 
 ```typescript
-import { DeleteProjectAvatarPrincipal1 } from "@vercel/sdk/models/deleteprojectavatartoprojectsresponsepreset.js";
+import { DeleteProjectAvatarPrincipal1 } from "@vercel/sdk/models/deleteprojectavatartoprojectsresponse200preset.js";
 
 let value: DeleteProjectAvatarPrincipal1 = {
   type: "user",

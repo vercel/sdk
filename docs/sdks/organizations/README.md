@@ -459,7 +459,7 @@ run();
 
 ## putOrganizationTeamDsync
 
-Select whether one Organization team's memberships are governed by the Organization's Directory Sync or by the team's own directory. The team's own directory connection is kept either way. The root team can follow the Organization's Directory Sync only when no group grants OrgAdmin or at least one OrgAdmin group also grants the Owner role on it. A change of the root team that would leave it without an owner, or take the Owner role on it from the acting admin, is refused with `organization_lockout` unless `overrideLockout` is set.
+Select whether one Organization team's memberships are governed by the Organization's Directory Sync or by the team's own directory. The team's own directory connection is kept either way. Before the Organization's Directory Sync starts syncing, organization mode takes effect once it does. While it is syncing, a change of the root team that would leave it without an owner or an Organization Admin is refused with `organization_lockout` unless `overrideLockout` is set.
 
 ### Example Usage
 
@@ -615,7 +615,7 @@ run();
 
 ## putOrganizationDsyncGroup
 
-Create or replace one organization's Directory Sync group configuration. The directory starts syncing when at least one group grants OrgAdmin. A group that grants OrgAdmin must also grant the Owner role on the organization's root team, as its default role or for that team. A save that would leave the root team without an owner, or take the Owner role on it from the acting admin, is refused with `organization_lockout` unless `overrideLockout` is set.
+Create or replace one organization's Directory Sync group configuration. A save never starts the Organization's Directory Sync; before it starts syncing, saved configurations take effect once it does. While it is syncing, a save that would leave the root team without an owner or an Organization Admin is refused with `organization_lockout` unless `overrideLockout` is set.
 
 ### Example Usage
 
@@ -694,7 +694,7 @@ run();
 
 ## deleteOrganizationDsyncGroup
 
-Delete one organization's Directory Sync group configuration. The last group granting OrgAdmin cannot be removed. A deletion that would leave the root team without an owner, or take the Owner role on it from the acting admin, is refused with `organization_lockout` unless `overrideLockout` is set.
+Delete one organization's Directory Sync group configuration. The last group granting OrgAdmin cannot be removed. While the Organization's Directory Sync is on, a deletion that would leave the root team without an owner or an Organization Admin is refused with `organization_lockout` unless `overrideLockout` is set.
 
 ### Example Usage
 

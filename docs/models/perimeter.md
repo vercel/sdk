@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { Perimeter } from "@vercel/sdk/models/siftroute.js";
+import { Perimeter } from "@vercel/sdk/models/twohundredandseventysix.js";
 
 let value: Perimeter = {
   id: "<id>",

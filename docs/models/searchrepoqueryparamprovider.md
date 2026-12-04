@@ -11,5 +11,5 @@ let value: SearchRepoQueryParamProvider = "bitbucket";
 ## Values
 
 ```typescript
-"github" | "github-limited" | "github-custom-host" | "gitlab" | "bitbucket" | "cursor-origin"
+"github" | "github-limited" | "github-custom-host" | "gitlab" | "bitbucket" | "cursor-origin" | "entire"
 ```

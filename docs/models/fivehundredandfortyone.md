@@ -5,19 +5,23 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndFortyOne } from "@vercel/sdk/models/mxoutcome.js";
+import { FiveHundredAndFortyOne } from "@vercel/sdk/models/fivehundredandtwentyfive.js";
 
 let value: FiveHundredAndFortyOne = {
-  ciEnabled: false,
-  organizationId: "<id>",
-  repository: "<value>",
+  alertType: "<value>",
+  groupId: "<id>",
+  projectId: "<id>",
+  destinations: {},
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `ciEnabled`        | *boolean*          | :heavy_check_mark: | N/A                |
-| `organizationId`   | *string*           | :heavy_check_mark: | N/A                |
-| `repository`       | *string*           | :heavy_check_mark: | N/A                |
+| Field                                                          | Type                                                           | Required                                                       | Description                                                    |
+| -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- |
+| `alertType`                                                    | *string*                                                       | :heavy_check_mark:                                             | N/A                                                            |
+| `groupId`                                                      | *string*                                                       | :heavy_check_mark:                                             | N/A                                                            |
+| `projectId`                                                    | *string*                                                       | :heavy_check_mark:                                             | N/A                                                            |
+| `severity`                                                     | *string*                                                       | :heavy_minus_sign:                                             | N/A                                                            |
+| `destinations`                                                 | [models.PayloadDestinations](../models/payloaddestinations.md) | :heavy_check_mark:                                             | N/A                                                            |
+| `title`                                                        | *string*                                                       | :heavy_minus_sign:                                             | N/A                                                            |

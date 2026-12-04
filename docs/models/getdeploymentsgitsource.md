@@ -113,10 +113,8 @@ const value: models.GetDeploymentsGitSource11 = {
 
 ```typescript
 const value: models.GetDeploymentsGitSource12 = {
-  gitUrl: "https://splendid-labourer.biz/",
-  ref: "<value>",
-  sha: "<value>",
-  type: "custom",
+  repoId: "<id>",
+  type: "entire",
 };
 ```
 
@@ -124,10 +122,10 @@ const value: models.GetDeploymentsGitSource12 = {
 
 ```typescript
 const value: models.GetDeploymentsGitSource13 = {
+  gitUrl: "https://warped-popularity.name",
   ref: "<value>",
-  repoId: 8378.54,
   sha: "<value>",
-  type: "github",
+  type: "custom",
 };
 ```
 
@@ -135,11 +133,10 @@ const value: models.GetDeploymentsGitSource13 = {
 
 ```typescript
 const value: models.GetDeploymentsGitSource14 = {
-  host: "hot-doing.info",
   ref: "<value>",
-  repoId: 5981.51,
+  repoId: 3752.52,
   sha: "<value>",
-  type: "github-custom-host",
+  type: "github",
 };
 ```
 
@@ -147,10 +144,11 @@ const value: models.GetDeploymentsGitSource14 = {
 
 ```typescript
 const value: models.GetDeploymentsGitSource15 = {
+  host: "enchanted-climb.name",
   ref: "<value>",
-  repoId: 2274.38,
+  repoId: 6786.05,
   sha: "<value>",
-  type: "github-limited",
+  type: "github-custom-host",
 };
 ```
 
@@ -158,10 +156,10 @@ const value: models.GetDeploymentsGitSource15 = {
 
 ```typescript
 const value: models.GetDeploymentsGitSource16 = {
-  projectId: 2102.38,
   ref: "<value>",
+  repoId: 2102.38,
   sha: "<value>",
-  type: "gitlab",
+  type: "github-limited",
 };
 ```
 
@@ -169,6 +167,17 @@ const value: models.GetDeploymentsGitSource16 = {
 
 ```typescript
 const value: models.GetDeploymentsGitSource17 = {
+  projectId: 3342.45,
+  ref: "<value>",
+  sha: "<value>",
+  type: "gitlab",
+};
+```
+
+### `models.GetDeploymentsGitSource18`
+
+```typescript
+const value: models.GetDeploymentsGitSource18 = {
   ref: "<value>",
   repoUuid: "<id>",
   sha: "<value>",
@@ -177,10 +186,10 @@ const value: models.GetDeploymentsGitSource17 = {
 };
 ```
 
-### `models.GetDeploymentsGitSource18`
+### `models.GetDeploymentsGitSource19`
 
 ```typescript
-const value: models.GetDeploymentsGitSource18 = {
+const value: models.GetDeploymentsGitSource19 = {
   org: "<value>",
   ref: "<value>",
   repo: "<value>",
@@ -189,16 +198,29 @@ const value: models.GetDeploymentsGitSource18 = {
 };
 ```
 
-### `models.GetDeploymentsGitSource19`
+### `models.GetDeploymentsGitSource20`
 
 ```typescript
-const value: models.GetDeploymentsGitSource19 = {
+const value: models.GetDeploymentsGitSource20 = {
   owner: "<value>",
   ref: "<value>",
   repo: "<value>",
   repoId: "<id>",
   sha: "<value>",
   type: "cursor-origin",
+};
+```
+
+### `models.GetDeploymentsGitSource21`
+
+```typescript
+const value: models.GetDeploymentsGitSource21 = {
+  owner: "<value>",
+  ref: "<value>",
+  repo: "<value>",
+  repoId: "<id>",
+  sha: "<value>",
+  type: "entire",
 };
 ```
 

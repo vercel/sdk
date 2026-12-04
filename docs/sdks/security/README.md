@@ -427,6 +427,8 @@ const vercel = new Vercel();
 
 async function run() {
   const result = await vercel.security.deleteSecurityFirewallConfigByConfigVersion({
+    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+    slug: "my-team-url-slug",
     configVersion: "<value>",
   });
 
@@ -450,6 +452,8 @@ const vercel = new VercelCore();
 
 async function run() {
   const res = await securityDeleteSecurityFirewallConfigByConfigVersion(vercel, {
+    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+    slug: "my-team-url-slug",
     configVersion: "<value>",
   });
   if (res.ok) {
@@ -496,6 +500,8 @@ const vercel = new Vercel();
 
 async function run() {
   const result = await vercel.security.createSecurityFirewallConfigByConfigVersionActivate({
+    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+    slug: "my-team-url-slug",
     configVersion: "<value>",
   });
 
@@ -519,6 +525,8 @@ const vercel = new VercelCore();
 
 async function run() {
   const res = await securityCreateSecurityFirewallConfigByConfigVersionActivate(vercel, {
+    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+    slug: "my-team-url-slug",
     configVersion: "<value>",
   });
   if (res.ok) {

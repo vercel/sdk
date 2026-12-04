@@ -6,7 +6,7 @@
 import { UpdateVercelCiRepositorySettingsRequest } from "@vercel/sdk/models/updatevercelcirepositorysettingsop.js";
 
 let value: UpdateVercelCiRepositorySettingsRequest = {
-  provider: "github",
+  provider: "entire",
   organizationId: "<id>",
   repository: "<value>",
   teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",

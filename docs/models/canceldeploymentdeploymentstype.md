@@ -5,7 +5,7 @@ Principal type of the deployment creator.
 ## Example Usage
 
 ```typescript
-import { CancelDeploymentDeploymentsType } from "@vercel/sdk/models/canceldeploymentprojectsettings.js";
+import { CancelDeploymentDeploymentsType } from "@vercel/sdk/models/canceldeploymentproject.js";
 
 let value: CancelDeploymentDeploymentsType = "system";
 ```

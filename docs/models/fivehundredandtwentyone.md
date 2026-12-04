@@ -5,14 +5,10 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndTwentyOne } from "@vercel/sdk/models/usereventpayload451previous.js";
+import { FiveHundredAndTwentyOne } from "@vercel/sdk/models/fourhundredandfiftyfour.js";
 
 let value: FiveHundredAndTwentyOne = {
-  next: {
-    enabled: true,
-    totpVerified: true,
-  },
-  previous: {
+  mfa: {
     enabled: true,
     totpVerified: true,
   },
@@ -21,7 +17,6 @@ let value: FiveHundredAndTwentyOne = {
 
 ## Fields
 
-| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
-| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| `next`                                                                         | [models.UserEventPayload521Next](../models/usereventpayload521next.md)         | :heavy_check_mark:                                                             | N/A                                                                            |
-| `previous`                                                                     | [models.UserEventPayload521Previous](../models/usereventpayload521previous.md) | :heavy_check_mark:                                                             | N/A                                                                            |
+| Field                          | Type                           | Required                       | Description                    |
+| ------------------------------ | ------------------------------ | ------------------------------ | ------------------------------ |
+| `mfa`                          | [models.Mfa](../models/mfa.md) | :heavy_check_mark:             | N/A                            |

@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GitProvider } from "@vercel/sdk/models/usereventpayload332next.js";
+import { GitProvider } from "@vercel/sdk/models/threehundredandthirtyfive.js";
 
 let value: GitProvider = "v0";
 ```
@@ -11,5 +11,5 @@ let value: GitProvider = "v0";
 ## Values
 
 ```typescript
-"bitbucket" | "cursor-origin" | "github" | "github-custom-host" | "github-limited" | "gitlab" | "v0" | "vercel"
+"bitbucket" | "cursor-origin" | "entire" | "github" | "github-custom-host" | "github-limited" | "gitlab" | "v0" | "vercel"
 ```

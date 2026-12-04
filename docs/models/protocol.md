@@ -5,7 +5,7 @@ Must be `http` or `https`.
 ## Example Usage
 
 ```typescript
-import { Protocol } from "@vercel/sdk/models/canceldeploymentprojectsettings.js";
+import { Protocol } from "@vercel/sdk/models/canceldeploymentproject.js";
 
 let value: Protocol = "http";
 ```

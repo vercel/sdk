@@ -5,7 +5,7 @@ Build timestamps, elapsed durations, and billing measurements. The object is alw
 ## Example Usage
 
 ```typescript
-import { GetDeploymentResponseBodyDuration } from "@vercel/sdk/models/getdeploymentgitsourcedeploymentsresponse200applicationjsonresponsebody219type.js";
+import { GetDeploymentResponseBodyDuration } from "@vercel/sdk/models/getdeploymentgitrepo3.js";
 
 let value: GetDeploymentResponseBodyDuration = {};
 ```

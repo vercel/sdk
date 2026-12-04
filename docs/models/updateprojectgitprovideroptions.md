@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { UpdateProjectGitProviderOptions } from "@vercel/sdk/models/updateprojectprincipalvia.js";
+import { UpdateProjectGitProviderOptions } from "@vercel/sdk/models/updateprojectviaprojectsapp.js";
 
 let value: UpdateProjectGitProviderOptions = {
   createDeployments: "disabled",

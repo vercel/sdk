@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { CreateProjectMfeConfigPresent } from "@vercel/sdk/models/createprojectprojectsresponse200applicationjsonresponsebodytargetstype.js";
+import { CreateProjectMfeConfigPresent } from "@vercel/sdk/models/createprojectprojectsreadystate.js";
 
 let value: CreateProjectMfeConfigPresent = {
   targets: [],

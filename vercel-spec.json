@@ -6499,7 +6499,7 @@
             "description": "You do not have permission to access this resource."
           },
           "404": {
-            "description": "The endpoint is not enabled for this team, or no billing costs exist for it in the requested range."
+            "description": ""
           },
           "410": {
             "description": ""
@@ -23804,6 +23804,69 @@
                                 "type"
                               ],
                               "type": "object"
+                            },
+                            {
+                              "properties": {
+                                "apiBaseUrl": {
+                                  "type": "string"
+                                },
+                                "cloneUrl": {
+                                  "type": "string"
+                                },
+                                "defaultBranch": {
+                                  "type": "string"
+                                },
+                                "entireCloneUrl": {
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "type": "string"
+                                },
+                                "owner": {
+                                  "type": "string"
+                                },
+                                "ownerType": {
+                                  "type": "string",
+                                  "enum": [
+                                    "team",
+                                    "user"
+                                  ]
+                                },
+                                "path": {
+                                  "type": "string"
+                                },
+                                "private": {
+                                  "type": "boolean",
+                                  "enum": [
+                                    false,
+                                    true
+                                  ]
+                                },
+                                "repo": {
+                                  "type": "string"
+                                },
+                                "repoId": {
+                                  "type": "string"
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "enum": [
+                                    "entire"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "defaultBranch",
+                                "name",
+                                "owner",
+                                "ownerType",
+                                "path",
+                                "private",
+                                "repo",
+                                "repoId",
+                                "type"
+                              ],
+                              "type": "object"
                             }
                           ]
                         },
@@ -24254,6 +24317,59 @@
                             },
                             {
                               "properties": {
+                                "apiBaseUrl": {
+                                  "type": "string",
+                                  "description": "Base URL for repository API calls at the processing primary placement."
+                                },
+                                "cloneUrl": {
+                                  "type": "string",
+                                  "description": "HTTPS clone URL for build-container."
+                                },
+                                "entireCloneUrl": {
+                                  "type": "string",
+                                  "description": "Entire remote-helper clone URL."
+                                },
+                                "owner": {
+                                  "type": "string",
+                                  "description": "Entire project/repository slug pieces, hydrated from the linked project."
+                                },
+                                "path": {
+                                  "type": "string",
+                                  "description": "Entire web/repository path such as `/et/acme/api`."
+                                },
+                                "prId": {
+                                  "nullable": true,
+                                  "type": "number"
+                                },
+                                "ref": {
+                                  "nullable": true,
+                                  "type": "string"
+                                },
+                                "repo": {
+                                  "type": "string"
+                                },
+                                "repoId": {
+                                  "type": "string",
+                                  "description": "Stable Entire repository id."
+                                },
+                                "sha": {
+                                  "type": "string"
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "enum": [
+                                    "entire"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "repoId",
+                                "type"
+                              ],
+                              "type": "object"
+                            },
+                            {
+                              "properties": {
                                 "gitUrl": {
                                   "type": "string"
                                 },
@@ -24549,6 +24665,52 @@
                                   "type": "string",
                                   "enum": [
                                     "cursor-origin"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "owner",
+                                "ref",
+                                "repo",
+                                "repoId",
+                                "sha",
+                                "type"
+                              ],
+                              "type": "object"
+                            },
+                            {
+                              "properties": {
+                                "apiBaseUrl": {
+                                  "type": "string"
+                                },
+                                "cloneUrl": {
+                                  "type": "string"
+                                },
+                                "entireCloneUrl": {
+                                  "type": "string"
+                                },
+                                "owner": {
+                                  "type": "string"
+                                },
+                                "path": {
+                                  "type": "string"
+                                },
+                                "ref": {
+                                  "type": "string"
+                                },
+                                "repo": {
+                                  "type": "string"
+                                },
+                                "repoId": {
+                                  "type": "string"
+                                },
+                                "sha": {
+                                  "type": "string"
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "enum": [
+                                    "entire"
                                   ]
                                 }
                               },
@@ -26780,6 +26942,14 @@
                                             },
                                             "type": "object"
                                           },
+                                          "publishContainerImages": {
+                                            "type": "boolean",
+                                            "enum": [
+                                              false,
+                                              true
+                                            ],
+                                            "description": "When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts."
+                                          },
                                           "rust": {
                                             "type": "string"
                                           },
@@ -27565,6 +27735,14 @@
                                               }
                                             },
                                             "type": "object"
+                                          },
+                                          "publishContainerImages": {
+                                            "type": "boolean",
+                                            "enum": [
+                                              false,
+                                              true
+                                            ],
+                                            "description": "When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts."
                                           },
                                           "rust": {
                                             "type": "string"
@@ -30671,6 +30849,59 @@
                             },
                             {
                               "properties": {
+                                "apiBaseUrl": {
+                                  "type": "string",
+                                  "description": "Base URL for repository API calls at the processing primary placement."
+                                },
+                                "cloneUrl": {
+                                  "type": "string",
+                                  "description": "HTTPS clone URL for build-container."
+                                },
+                                "entireCloneUrl": {
+                                  "type": "string",
+                                  "description": "Entire remote-helper clone URL."
+                                },
+                                "owner": {
+                                  "type": "string",
+                                  "description": "Entire project/repository slug pieces, hydrated from the linked project."
+                                },
+                                "path": {
+                                  "type": "string",
+                                  "description": "Entire web/repository path such as `/et/acme/api`."
+                                },
+                                "prId": {
+                                  "nullable": true,
+                                  "type": "number"
+                                },
+                                "ref": {
+                                  "nullable": true,
+                                  "type": "string"
+                                },
+                                "repo": {
+                                  "type": "string"
+                                },
+                                "repoId": {
+                                  "type": "string",
+                                  "description": "Stable Entire repository id."
+                                },
+                                "sha": {
+                                  "type": "string"
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "enum": [
+                                    "entire"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "repoId",
+                                "type"
+                              ],
+                              "type": "object"
+                            },
+                            {
+                              "properties": {
                                 "gitUrl": {
                                   "type": "string"
                                 },
@@ -30966,6 +31197,52 @@
                                   "type": "string",
                                   "enum": [
                                     "cursor-origin"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "owner",
+                                "ref",
+                                "repo",
+                                "repoId",
+                                "sha",
+                                "type"
+                              ],
+                              "type": "object"
+                            },
+                            {
+                              "properties": {
+                                "apiBaseUrl": {
+                                  "type": "string"
+                                },
+                                "cloneUrl": {
+                                  "type": "string"
+                                },
+                                "entireCloneUrl": {
+                                  "type": "string"
+                                },
+                                "owner": {
+                                  "type": "string"
+                                },
+                                "path": {
+                                  "type": "string"
+                                },
+                                "ref": {
+                                  "type": "string"
+                                },
+                                "repo": {
+                                  "type": "string"
+                                },
+                                "repoId": {
+                                  "type": "string"
+                                },
+                                "sha": {
+                                  "type": "string"
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "enum": [
+                                    "entire"
                                   ]
                                 }
                               },
@@ -32915,6 +33192,69 @@
                                 "type"
                               ],
                               "type": "object"
+                            },
+                            {
+                              "properties": {
+                                "apiBaseUrl": {
+                                  "type": "string"
+                                },
+                                "cloneUrl": {
+                                  "type": "string"
+                                },
+                                "defaultBranch": {
+                                  "type": "string"
+                                },
+                                "entireCloneUrl": {
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "type": "string"
+                                },
+                                "owner": {
+                                  "type": "string"
+                                },
+                                "ownerType": {
+                                  "type": "string",
+                                  "enum": [
+                                    "team",
+                                    "user"
+                                  ]
+                                },
+                                "path": {
+                                  "type": "string"
+                                },
+                                "private": {
+                                  "type": "boolean",
+                                  "enum": [
+                                    false,
+                                    true
+                                  ]
+                                },
+                                "repo": {
+                                  "type": "string"
+                                },
+                                "repoId": {
+                                  "type": "string"
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "enum": [
+                                    "entire"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "defaultBranch",
+                                "name",
+                                "owner",
+                                "ownerType",
+                                "path",
+                                "private",
+                                "repo",
+                                "repoId",
+                                "type"
+                              ],
+                              "type": "object"
                             }
                           ]
                         },
@@ -33365,6 +33705,59 @@
                             },
                             {
                               "properties": {
+                                "apiBaseUrl": {
+                                  "type": "string",
+                                  "description": "Base URL for repository API calls at the processing primary placement."
+                                },
+                                "cloneUrl": {
+                                  "type": "string",
+                                  "description": "HTTPS clone URL for build-container."
+                                },
+                                "entireCloneUrl": {
+                                  "type": "string",
+                                  "description": "Entire remote-helper clone URL."
+                                },
+                                "owner": {
+                                  "type": "string",
+                                  "description": "Entire project/repository slug pieces, hydrated from the linked project."
+                                },
+                                "path": {
+                                  "type": "string",
+                                  "description": "Entire web/repository path such as `/et/acme/api`."
+                                },
+                                "prId": {
+                                  "nullable": true,
+                                  "type": "number"
+                                },
+                                "ref": {
+                                  "nullable": true,
+                                  "type": "string"
+                                },
+                                "repo": {
+                                  "type": "string"
+                                },
+                                "repoId": {
+                                  "type": "string",
+                                  "description": "Stable Entire repository id."
+                                },
+                                "sha": {
+                                  "type": "string"
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "enum": [
+                                    "entire"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "repoId",
+                                "type"
+                              ],
+                              "type": "object"
+                            },
+                            {
+                              "properties": {
                                 "gitUrl": {
                                   "type": "string"
                                 },
@@ -33660,6 +34053,52 @@
                                   "type": "string",
                                   "enum": [
                                     "cursor-origin"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "owner",
+                                "ref",
+                                "repo",
+                                "repoId",
+                                "sha",
+                                "type"
+                              ],
+                              "type": "object"
+                            },
+                            {
+                              "properties": {
+                                "apiBaseUrl": {
+                                  "type": "string"
+                                },
+                                "cloneUrl": {
+                                  "type": "string"
+                                },
+                                "entireCloneUrl": {
+                                  "type": "string"
+                                },
+                                "owner": {
+                                  "type": "string"
+                                },
+                                "path": {
+                                  "type": "string"
+                                },
+                                "ref": {
+                                  "type": "string"
+                                },
+                                "repo": {
+                                  "type": "string"
+                                },
+                                "repoId": {
+                                  "type": "string"
+                                },
+                                "sha": {
+                                  "type": "string"
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "enum": [
+                                    "entire"
                                   ]
                                 }
                               },
@@ -35891,6 +36330,14 @@
                                             },
                                             "type": "object"
                                           },
+                                          "publishContainerImages": {
+                                            "type": "boolean",
+                                            "enum": [
+                                              false,
+                                              true
+                                            ],
+                                            "description": "When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts."
+                                          },
                                           "rust": {
                                             "type": "string"
                                           },
@@ -36676,6 +37123,14 @@
                                               }
                                             },
                                             "type": "object"
+                                          },
+                                          "publishContainerImages": {
+                                            "type": "boolean",
+                                            "enum": [
+                                              false,
+                                              true
+                                            ],
+                                            "description": "When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts."
                                           },
                                           "rust": {
                                             "type": "string"
@@ -39490,6 +39945,48 @@
                           "repoId"
                         ],
                         "type": "object"
+                      },
+                      {
+                        "description": "Deploys from the Entire repository linked to the target project. The repository ID must match the linked repository; Vercel resolves routing and repository names from the project link.",
+                        "properties": {
+                          "owner": {
+                            "description": "The Entire project/repository owner slug. Optional because Vercel resolves it from the linked project.",
+                            "type": "string",
+                            "example": "bitbucket_user"
+                          },
+                          "ref": {
+                            "description": "The branch or Git reference to deploy.",
+                            "type": "string",
+                            "example": "main"
+                          },
+                          "repo": {
+                            "description": "The Entire repository name. Optional because Vercel resolves it from the linked project.",
+                            "type": "string",
+                            "example": "next.js"
+                          },
+                          "repoId": {
+                            "description": "The stable Entire repository ID. Read it from the `link.repoId` field returned by the project API.",
+                            "type": "string",
+                            "example": 123456789
+                          },
+                          "sha": {
+                            "description": "The commit SHA to deploy. When omitted, Vercel resolves the latest commit on `ref`.",
+                            "type": "string",
+                            "example": "a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0"
+                          },
+                          "type": {
+                            "enum": [
+                              "entire"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "ref",
+                          "repoId"
+                        ],
+                        "type": "object"
                       }
                     ]
                   },
@@ -41009,6 +41506,69 @@
                             "type"
                           ],
                           "type": "object"
+                        },
+                        {
+                          "properties": {
+                            "apiBaseUrl": {
+                              "type": "string"
+                            },
+                            "cloneUrl": {
+                              "type": "string"
+                            },
+                            "defaultBranch": {
+                              "type": "string"
+                            },
+                            "entireCloneUrl": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "owner": {
+                              "type": "string"
+                            },
+                            "ownerType": {
+                              "type": "string",
+                              "enum": [
+                                "team",
+                                "user"
+                              ]
+                            },
+                            "path": {
+                              "type": "string"
+                            },
+                            "private": {
+                              "type": "boolean",
+                              "enum": [
+                                false,
+                                true
+                              ]
+                            },
+                            "repo": {
+                              "type": "string"
+                            },
+                            "repoId": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "entire"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "defaultBranch",
+                            "name",
+                            "owner",
+                            "ownerType",
+                            "path",
+                            "private",
+                            "repo",
+                            "repoId",
+                            "type"
+                          ],
+                          "type": "object"
                         }
                       ]
                     },
@@ -41459,6 +42019,59 @@
                         },
                         {
                           "properties": {
+                            "apiBaseUrl": {
+                              "type": "string",
+                              "description": "Base URL for repository API calls at the processing primary placement."
+                            },
+                            "cloneUrl": {
+                              "type": "string",
+                              "description": "HTTPS clone URL for build-container."
+                            },
+                            "entireCloneUrl": {
+                              "type": "string",
+                              "description": "Entire remote-helper clone URL."
+                            },
+                            "owner": {
+                              "type": "string",
+                              "description": "Entire project/repository slug pieces, hydrated from the linked project."
+                            },
+                            "path": {
+                              "type": "string",
+                              "description": "Entire web/repository path such as `/et/acme/api`."
+                            },
+                            "prId": {
+                              "nullable": true,
+                              "type": "number"
+                            },
+                            "ref": {
+                              "nullable": true,
+                              "type": "string"
+                            },
+                            "repo": {
+                              "type": "string"
+                            },
+                            "repoId": {
+                              "type": "string",
+                              "description": "Stable Entire repository id."
+                            },
+                            "sha": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "entire"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "repoId",
+                            "type"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "properties": {
                             "gitUrl": {
                               "type": "string"
                             },
@@ -41754,6 +42367,52 @@
                               "type": "string",
                               "enum": [
                                 "cursor-origin"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "owner",
+                            "ref",
+                            "repo",
+                            "repoId",
+                            "sha",
+                            "type"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "properties": {
+                            "apiBaseUrl": {
+                              "type": "string"
+                            },
+                            "cloneUrl": {
+                              "type": "string"
+                            },
+                            "entireCloneUrl": {
+                              "type": "string"
+                            },
+                            "owner": {
+                              "type": "string"
+                            },
+                            "path": {
+                              "type": "string"
+                            },
+                            "ref": {
+                              "type": "string"
+                            },
+                            "repo": {
+                              "type": "string"
+                            },
+                            "repoId": {
+                              "type": "string"
+                            },
+                            "sha": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "entire"
                               ]
                             }
                           },
@@ -43985,6 +44644,14 @@
                                         },
                                         "type": "object"
                                       },
+                                      "publishContainerImages": {
+                                        "type": "boolean",
+                                        "enum": [
+                                          false,
+                                          true
+                                        ],
+                                        "description": "When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts."
+                                      },
                                       "rust": {
                                         "type": "string"
                                       },
@@ -44770,6 +45437,14 @@
                                           }
                                         },
                                         "type": "object"
+                                      },
+                                      "publishContainerImages": {
+                                        "type": "boolean",
+                                        "enum": [
+                                          false,
+                                          true
+                                        ],
+                                        "description": "When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts."
                                       },
                                       "rust": {
                                         "type": "string"
@@ -62337,6 +63012,9 @@
           },
           "429": {
             "description": ""
+          },
+          "503": {
+            "description": ""
           }
         },
         "parameters": [
@@ -77569,6 +78247,138 @@
                     },
                     {
                       "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "type": "string",
+                              "enum": [
+                                "installation_not_found",
+                                "installation_selection_required"
+                              ]
+                            },
+                            "message": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "code",
+                            "message"
+                          ],
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "error"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "properties": {
+                        "gitAccount": {
+                          "properties": {
+                            "namespaceId": {
+                              "nullable": true,
+                              "type": "string"
+                            },
+                            "provider": {
+                              "type": "string",
+                              "enum": [
+                                "entire"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "namespaceId",
+                            "provider"
+                          ],
+                          "type": "object"
+                        },
+                        "repos": {
+                          "items": {
+                            "properties": {
+                              "defaultBranch": {
+                                "type": "string"
+                              },
+                              "id": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "namespace": {
+                                "type": "string"
+                              },
+                              "owner": {
+                                "properties": {
+                                  "id": {
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name"
+                                ],
+                                "type": "object"
+                              },
+                              "ownerType": {
+                                "type": "string",
+                                "enum": [
+                                  "team",
+                                  "user"
+                                ]
+                              },
+                              "private": {
+                                "type": "boolean",
+                                "enum": [
+                                  false,
+                                  true
+                                ]
+                              },
+                              "provider": {
+                                "type": "string",
+                                "enum": [
+                                  "entire"
+                                ]
+                              },
+                              "slug": {
+                                "type": "string"
+                              },
+                              "updatedAt": {
+                                "type": "number"
+                              },
+                              "url": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "defaultBranch",
+                              "id",
+                              "name",
+                              "namespace",
+                              "owner",
+                              "ownerType",
+                              "private",
+                              "provider",
+                              "slug",
+                              "updatedAt",
+                              "url"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "required": [
+                        "gitAccount",
+                        "repos"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "properties": {
                         "gitAccount": {
                           "properties": {
                             "namespaceId": {
@@ -77587,6 +78397,7 @@
                               "enum": [
                                 "bitbucket",
                                 "cursor-origin",
+                                "entire",
                                 "github",
                                 "github-custom-host",
                                 "github-limited",
@@ -77664,6 +78475,7 @@
                                 "enum": [
                                   "bitbucket",
                                   "cursor-origin",
+                                  "entire",
                                   "github",
                                   "github-custom-host",
                                   "github-limited",
@@ -77774,7 +78586,8 @@
                 "github-custom-host",
                 "gitlab",
                 "bitbucket",
-                "cursor-origin"
+                "cursor-origin",
+                "entire"
               ]
             }
           },
@@ -79104,6 +79917,27 @@
                       "type": "string",
                       "description": "The ID of the billing plan the resource is subscribed to, if applicable"
                     },
+                    "credentialTypes": {
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "oidc",
+                          "static"
+                        ],
+                        "description": "The credential types the resource accepts: `static` for long-lived secrets, `oidc` for Vercel resource OIDC tokens"
+                      },
+                      "type": "array",
+                      "description": "The credential types the resource accepts: `static` for long-lived secrets, `oidc` for Vercel resource OIDC tokens"
+                    },
+                    "credentialTypesSource": {
+                      "type": "string",
+                      "enum": [
+                        "global",
+                        "integration",
+                        "resource"
+                      ],
+                      "description": "Where `credentialTypes` come from: `resource` when the resource has its own, `integration` for the integration's default, `global` for Vercel's default. Unless `resource`, the resource follows that default and Update Resource can set its own."
+                    },
                     "customClaims": {
                       "properties": {
                         "claimRules": {
@@ -79312,6 +80146,8 @@
                     }
                   },
                   "required": [
+                    "credentialTypes",
+                    "credentialTypesSource",
                     "id",
                     "internalId",
                     "name",
@@ -94839,6 +95675,104 @@
                                   "type"
                                 ],
                                 "type": "object"
+                              },
+                              {
+                                "properties": {
+                                  "apiBaseUrl": {
+                                    "type": "string",
+                                    "description": "Entire processing-primary repository API base URL."
+                                  },
+                                  "cloneUrl": {
+                                    "type": "string",
+                                    "description": "HTTPS clone URL for Build Container."
+                                  },
+                                  "createdAt": {
+                                    "type": "number"
+                                  },
+                                  "deployHooks": {
+                                    "items": {
+                                      "properties": {
+                                        "createdAt": {
+                                          "type": "number"
+                                        },
+                                        "id": {
+                                          "type": "string"
+                                        },
+                                        "name": {
+                                          "type": "string"
+                                        },
+                                        "ref": {
+                                          "type": "string"
+                                        },
+                                        "url": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "name",
+                                        "ref",
+                                        "url"
+                                      ],
+                                      "type": "object"
+                                    },
+                                    "type": "array"
+                                  },
+                                  "entireCloneUrl": {
+                                    "type": "string",
+                                    "description": "Entire clone URL used by `git-remote-entire`."
+                                  },
+                                  "gitCredentialId": {
+                                    "type": "string"
+                                  },
+                                  "owner": {
+                                    "type": "string"
+                                  },
+                                  "ownerId": {
+                                    "type": "string",
+                                    "description": "Entire project id that owns the installation."
+                                  },
+                                  "path": {
+                                    "type": "string",
+                                    "description": "Entire web/repository path, e.g. `/et/acme/api`."
+                                  },
+                                  "productionBranch": {
+                                    "type": "string"
+                                  },
+                                  "repo": {
+                                    "type": "string"
+                                  },
+                                  "repoId": {
+                                    "type": "string"
+                                  },
+                                  "sourceless": {
+                                    "type": "boolean",
+                                    "enum": [
+                                      false,
+                                      true
+                                    ]
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "entire"
+                                    ]
+                                  },
+                                  "updatedAt": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "deployHooks",
+                                  "gitCredentialId",
+                                  "owner",
+                                  "ownerId",
+                                  "productionBranch",
+                                  "repo",
+                                  "repoId",
+                                  "type"
+                                ],
+                                "type": "object"
                               }
                             ]
                           },
@@ -101218,7 +102152,7 @@
     },
     "/v1/organizations/{organizationId}/teams/{targetTeamId}/dsync": {
       "put": {
-        "description": "Select whether one Organization team's memberships are governed by the Organization's Directory Sync or by the team's own directory. The team's own directory connection is kept either way. The root team can follow the Organization's Directory Sync only when no group grants OrgAdmin or at least one OrgAdmin group also grants the Owner role on it. A change of the root team that would leave it without an owner, or take the Owner role on it from the acting admin, is refused with `organization_lockout` unless `overrideLockout` is set.",
+        "description": "Select whether one Organization team's memberships are governed by the Organization's Directory Sync or by the team's own directory. The team's own directory connection is kept either way. Before the Organization's Directory Sync starts syncing, organization mode takes effect once it does. While it is syncing, a change of the root team that would leave it without an owner or an Organization Admin is refused with `organization_lockout` unless `overrideLockout` is set.",
         "operationId": "putOrganizationTeamDsync",
         "security": [
           {
@@ -101338,7 +102272,7 @@
                   },
                   "overrideLockout": {
                     "type": "boolean",
-                    "description": "Change the root team's mode even if it would leave it without an owner or the acting admin without the Owner role on it."
+                    "description": "Change the root team's mode even if it would leave it without an owner or an Organization Admin."
                   }
                 }
               }
@@ -101457,7 +102391,7 @@
     },
     "/v1/organizations/{organizationId}/dsync/groups/{groupId}": {
       "put": {
-        "description": "Create or replace one organization's Directory Sync group configuration. The directory starts syncing when at least one group grants OrgAdmin. A group that grants OrgAdmin must also grant the Owner role on the organization's root team, as its default role or for that team. A save that would leave the root team without an owner, or take the Owner role on it from the acting admin, is refused with `organization_lockout` unless `overrideLockout` is set.",
+        "description": "Create or replace one organization's Directory Sync group configuration. A save never starts the Organization's Directory Sync; before it starts syncing, saved configurations take effect once it does. While it is syncing, a save that would leave the root team without an owner or an Organization Admin is refused with `organization_lockout` unless `overrideLockout` is set.",
         "operationId": "putOrganizationDsyncGroup",
         "security": [
           {
@@ -101567,6 +102501,7 @@
                 ],
                 "properties": {
                   "assignments": {
+                    "description": "The group's configuration. Empty assignments record an explicit decision to grant the group no access.",
                     "type": "object",
                     "additionalProperties": false,
                     "properties": {
@@ -101631,7 +102566,7 @@
                   },
                   "overrideLockout": {
                     "type": "boolean",
-                    "description": "Save even if the change would leave the root team without an owner or the acting admin without the Owner role on it."
+                    "description": "Save even if the change would leave the root team without an owner or an Organization Admin."
                   }
                 }
               }
@@ -101640,7 +102575,7 @@
         }
       },
       "delete": {
-        "description": "Delete one organization's Directory Sync group configuration. The last group granting OrgAdmin cannot be removed. A deletion that would leave the root team without an owner, or take the Owner role on it from the acting admin, is refused with `organization_lockout` unless `overrideLockout` is set.",
+        "description": "Delete one organization's Directory Sync group configuration. The last group granting OrgAdmin cannot be removed. While the Organization's Directory Sync is on, a deletion that would leave the root team without an owner or an Organization Admin is refused with `organization_lockout` unless `overrideLockout` is set.",
         "operationId": "deleteOrganizationDsyncGroup",
         "security": [
           {
@@ -101707,12 +102642,12 @@
           },
           {
             "name": "overrideLockout",
-            "description": "Delete even if it would leave the root team without an owner or the acting admin without the Owner role on it.",
+            "description": "Delete even if it would leave the root team without an owner or an Organization Admin.",
             "in": "query",
             "required": false,
             "schema": {
               "type": "boolean",
-              "description": "Delete even if it would leave the root team without an owner or the acting admin without the Owner role on it."
+              "description": "Delete even if it would leave the root team without an owner or an Organization Admin."
             }
           },
           {
@@ -110323,6 +111258,104 @@
                                   "type"
                                 ],
                                 "type": "object"
+                              },
+                              {
+                                "properties": {
+                                  "apiBaseUrl": {
+                                    "type": "string",
+                                    "description": "Entire processing-primary repository API base URL."
+                                  },
+                                  "cloneUrl": {
+                                    "type": "string",
+                                    "description": "HTTPS clone URL for Build Container."
+                                  },
+                                  "createdAt": {
+                                    "type": "number"
+                                  },
+                                  "deployHooks": {
+                                    "items": {
+                                      "properties": {
+                                        "createdAt": {
+                                          "type": "number"
+                                        },
+                                        "id": {
+                                          "type": "string"
+                                        },
+                                        "name": {
+                                          "type": "string"
+                                        },
+                                        "ref": {
+                                          "type": "string"
+                                        },
+                                        "url": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "name",
+                                        "ref",
+                                        "url"
+                                      ],
+                                      "type": "object"
+                                    },
+                                    "type": "array"
+                                  },
+                                  "entireCloneUrl": {
+                                    "type": "string",
+                                    "description": "Entire clone URL used by `git-remote-entire`."
+                                  },
+                                  "gitCredentialId": {
+                                    "type": "string"
+                                  },
+                                  "owner": {
+                                    "type": "string"
+                                  },
+                                  "ownerId": {
+                                    "type": "string",
+                                    "description": "Entire project id that owns the installation."
+                                  },
+                                  "path": {
+                                    "type": "string",
+                                    "description": "Entire web/repository path, e.g. `/et/acme/api`."
+                                  },
+                                  "productionBranch": {
+                                    "type": "string"
+                                  },
+                                  "repo": {
+                                    "type": "string"
+                                  },
+                                  "repoId": {
+                                    "type": "string"
+                                  },
+                                  "sourceless": {
+                                    "type": "boolean",
+                                    "enum": [
+                                      false,
+                                      true
+                                    ]
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "entire"
+                                    ]
+                                  },
+                                  "updatedAt": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "deployHooks",
+                                  "gitCredentialId",
+                                  "owner",
+                                  "ownerId",
+                                  "productionBranch",
+                                  "repo",
+                                  "repoId",
+                                  "type"
+                                ],
+                                "type": "object"
                               }
                             ]
                           },
@@ -114860,6 +115893,104 @@
                                         "type": "string",
                                         "enum": [
                                           "cursor-origin"
+                                        ]
+                                      },
+                                      "updatedAt": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "deployHooks",
+                                      "gitCredentialId",
+                                      "owner",
+                                      "ownerId",
+                                      "productionBranch",
+                                      "repo",
+                                      "repoId",
+                                      "type"
+                                    ],
+                                    "type": "object"
+                                  },
+                                  {
+                                    "properties": {
+                                      "apiBaseUrl": {
+                                        "type": "string",
+                                        "description": "Entire processing-primary repository API base URL."
+                                      },
+                                      "cloneUrl": {
+                                        "type": "string",
+                                        "description": "HTTPS clone URL for Build Container."
+                                      },
+                                      "createdAt": {
+                                        "type": "number"
+                                      },
+                                      "deployHooks": {
+                                        "items": {
+                                          "properties": {
+                                            "createdAt": {
+                                              "type": "number"
+                                            },
+                                            "id": {
+                                              "type": "string"
+                                            },
+                                            "name": {
+                                              "type": "string"
+                                            },
+                                            "ref": {
+                                              "type": "string"
+                                            },
+                                            "url": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          "required": [
+                                            "id",
+                                            "name",
+                                            "ref",
+                                            "url"
+                                          ],
+                                          "type": "object"
+                                        },
+                                        "type": "array"
+                                      },
+                                      "entireCloneUrl": {
+                                        "type": "string",
+                                        "description": "Entire clone URL used by `git-remote-entire`."
+                                      },
+                                      "gitCredentialId": {
+                                        "type": "string"
+                                      },
+                                      "owner": {
+                                        "type": "string"
+                                      },
+                                      "ownerId": {
+                                        "type": "string",
+                                        "description": "Entire project id that owns the installation."
+                                      },
+                                      "path": {
+                                        "type": "string",
+                                        "description": "Entire web/repository path, e.g. `/et/acme/api`."
+                                      },
+                                      "productionBranch": {
+                                        "type": "string"
+                                      },
+                                      "repo": {
+                                        "type": "string"
+                                      },
+                                      "repoId": {
+                                        "type": "string"
+                                      },
+                                      "sourceless": {
+                                        "type": "boolean",
+                                        "enum": [
+                                          false,
+                                          true
+                                        ]
+                                      },
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "entire"
                                         ]
                                       },
                                       "updatedAt": {
@@ -120533,6 +121664,104 @@
                                         "type": "string",
                                         "enum": [
                                           "cursor-origin"
+                                        ]
+                                      },
+                                      "updatedAt": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "deployHooks",
+                                      "gitCredentialId",
+                                      "owner",
+                                      "ownerId",
+                                      "productionBranch",
+                                      "repo",
+                                      "repoId",
+                                      "type"
+                                    ],
+                                    "type": "object"
+                                  },
+                                  {
+                                    "properties": {
+                                      "apiBaseUrl": {
+                                        "type": "string",
+                                        "description": "Entire processing-primary repository API base URL."
+                                      },
+                                      "cloneUrl": {
+                                        "type": "string",
+                                        "description": "HTTPS clone URL for Build Container."
+                                      },
+                                      "createdAt": {
+                                        "type": "number"
+                                      },
+                                      "deployHooks": {
+                                        "items": {
+                                          "properties": {
+                                            "createdAt": {
+                                              "type": "number"
+                                            },
+                                            "id": {
+                                              "type": "string"
+                                            },
+                                            "name": {
+                                              "type": "string"
+                                            },
+                                            "ref": {
+                                              "type": "string"
+                                            },
+                                            "url": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          "required": [
+                                            "id",
+                                            "name",
+                                            "ref",
+                                            "url"
+                                          ],
+                                          "type": "object"
+                                        },
+                                        "type": "array"
+                                      },
+                                      "entireCloneUrl": {
+                                        "type": "string",
+                                        "description": "Entire clone URL used by `git-remote-entire`."
+                                      },
+                                      "gitCredentialId": {
+                                        "type": "string"
+                                      },
+                                      "owner": {
+                                        "type": "string"
+                                      },
+                                      "ownerId": {
+                                        "type": "string",
+                                        "description": "Entire project id that owns the installation."
+                                      },
+                                      "path": {
+                                        "type": "string",
+                                        "description": "Entire web/repository path, e.g. `/et/acme/api`."
+                                      },
+                                      "productionBranch": {
+                                        "type": "string"
+                                      },
+                                      "repo": {
+                                        "type": "string"
+                                      },
+                                      "repoId": {
+                                        "type": "string"
+                                      },
+                                      "sourceless": {
+                                        "type": "boolean",
+                                        "enum": [
+                                          false,
+                                          true
+                                        ]
+                                      },
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "entire"
                                         ]
                                       },
                                       "updatedAt": {
@@ -129228,6 +130457,104 @@
                               "type": "string",
                               "enum": [
                                 "cursor-origin"
+                              ]
+                            },
+                            "updatedAt": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "deployHooks",
+                            "gitCredentialId",
+                            "owner",
+                            "ownerId",
+                            "productionBranch",
+                            "repo",
+                            "repoId",
+                            "type"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "properties": {
+                            "apiBaseUrl": {
+                              "type": "string",
+                              "description": "Entire processing-primary repository API base URL."
+                            },
+                            "cloneUrl": {
+                              "type": "string",
+                              "description": "HTTPS clone URL for Build Container."
+                            },
+                            "createdAt": {
+                              "type": "number"
+                            },
+                            "deployHooks": {
+                              "items": {
+                                "properties": {
+                                  "createdAt": {
+                                    "type": "number"
+                                  },
+                                  "id": {
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "ref": {
+                                    "type": "string"
+                                  },
+                                  "url": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name",
+                                  "ref",
+                                  "url"
+                                ],
+                                "type": "object"
+                              },
+                              "type": "array"
+                            },
+                            "entireCloneUrl": {
+                              "type": "string",
+                              "description": "Entire clone URL used by `git-remote-entire`."
+                            },
+                            "gitCredentialId": {
+                              "type": "string"
+                            },
+                            "owner": {
+                              "type": "string"
+                            },
+                            "ownerId": {
+                              "type": "string",
+                              "description": "Entire project id that owns the installation."
+                            },
+                            "path": {
+                              "type": "string",
+                              "description": "Entire web/repository path, e.g. `/et/acme/api`."
+                            },
+                            "productionBranch": {
+                              "type": "string"
+                            },
+                            "repo": {
+                              "type": "string"
+                            },
+                            "repoId": {
+                              "type": "string"
+                            },
+                            "sourceless": {
+                              "type": "boolean",
+                              "enum": [
+                                false,
+                                true
+                              ]
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "entire"
                               ]
                             },
                             "updatedAt": {
@@ -138247,6 +139574,104 @@
                             "type"
                           ],
                           "type": "object"
+                        },
+                        {
+                          "properties": {
+                            "apiBaseUrl": {
+                              "type": "string",
+                              "description": "Entire processing-primary repository API base URL."
+                            },
+                            "cloneUrl": {
+                              "type": "string",
+                              "description": "HTTPS clone URL for Build Container."
+                            },
+                            "createdAt": {
+                              "type": "number"
+                            },
+                            "deployHooks": {
+                              "items": {
+                                "properties": {
+                                  "createdAt": {
+                                    "type": "number"
+                                  },
+                                  "id": {
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "ref": {
+                                    "type": "string"
+                                  },
+                                  "url": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name",
+                                  "ref",
+                                  "url"
+                                ],
+                                "type": "object"
+                              },
+                              "type": "array"
+                            },
+                            "entireCloneUrl": {
+                              "type": "string",
+                              "description": "Entire clone URL used by `git-remote-entire`."
+                            },
+                            "gitCredentialId": {
+                              "type": "string"
+                            },
+                            "owner": {
+                              "type": "string"
+                            },
+                            "ownerId": {
+                              "type": "string",
+                              "description": "Entire project id that owns the installation."
+                            },
+                            "path": {
+                              "type": "string",
+                              "description": "Entire web/repository path, e.g. `/et/acme/api`."
+                            },
+                            "productionBranch": {
+                              "type": "string"
+                            },
+                            "repo": {
+                              "type": "string"
+                            },
+                            "repoId": {
+                              "type": "string"
+                            },
+                            "sourceless": {
+                              "type": "boolean",
+                              "enum": [
+                                false,
+                                true
+                              ]
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "entire"
+                              ]
+                            },
+                            "updatedAt": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "deployHooks",
+                            "gitCredentialId",
+                            "owner",
+                            "ownerId",
+                            "productionBranch",
+                            "repo",
+                            "repoId",
+                            "type"
+                          ],
+                          "type": "object"
                         }
                       ]
                     },
@@ -146506,6 +147931,104 @@
                             "type"
                           ],
                           "type": "object"
+                        },
+                        {
+                          "properties": {
+                            "apiBaseUrl": {
+                              "type": "string",
+                              "description": "Entire processing-primary repository API base URL."
+                            },
+                            "cloneUrl": {
+                              "type": "string",
+                              "description": "HTTPS clone URL for Build Container."
+                            },
+                            "createdAt": {
+                              "type": "number"
+                            },
+                            "deployHooks": {
+                              "items": {
+                                "properties": {
+                                  "createdAt": {
+                                    "type": "number"
+                                  },
+                                  "id": {
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "ref": {
+                                    "type": "string"
+                                  },
+                                  "url": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name",
+                                  "ref",
+                                  "url"
+                                ],
+                                "type": "object"
+                              },
+                              "type": "array"
+                            },
+                            "entireCloneUrl": {
+                              "type": "string",
+                              "description": "Entire clone URL used by `git-remote-entire`."
+                            },
+                            "gitCredentialId": {
+                              "type": "string"
+                            },
+                            "owner": {
+                              "type": "string"
+                            },
+                            "ownerId": {
+                              "type": "string",
+                              "description": "Entire project id that owns the installation."
+                            },
+                            "path": {
+                              "type": "string",
+                              "description": "Entire web/repository path, e.g. `/et/acme/api`."
+                            },
+                            "productionBranch": {
+                              "type": "string"
+                            },
+                            "repo": {
+                              "type": "string"
+                            },
+                            "repoId": {
+                              "type": "string"
+                            },
+                            "sourceless": {
+                              "type": "boolean",
+                              "enum": [
+                                false,
+                                true
+                              ]
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "entire"
+                              ]
+                            },
+                            "updatedAt": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "deployHooks",
+                            "gitCredentialId",
+                            "owner",
+                            "ownerId",
+                            "productionBranch",
+                            "repo",
+                            "repoId",
+                            "type"
+                          ],
+                          "type": "object"
                         }
                       ]
                     },
@@ -152457,7 +153980,7 @@
     },
     "/v1/projects/{idOrName}/avatar": {
       "post": {
-        "description": "Upload an image as the avatar of the project identified by `idOrName`. The request body is the raw bytes of a JPG, PNG, or SVG image; the `Content-Type` header must declare which. SVG payloads are sanitized and optimized server-side before storage. The final SHA-1 of the stored bytes becomes the project's `avatar` value. The actual upload pipeline (validation, sanitization, S3 write, conditional `updateProject`, and event emission) lives in the shared `@api/project-avatar-upload` helper so it can be reused by background workers.",
+        "description": "Upload an image as the avatar of the project identified by `idOrName`. The request body is the raw bytes of a JPG, PNG, or SVG image; the `Content-Type` header must declare which. SVG payloads are sanitized and optimized server-side before storage. The final SHA-1 of the stored bytes becomes the project's `avatar` value. By default, also clears `avatarDarkMode` so the uploaded image is used in both themes until a later deployment detects a dark icon. An explicit colorScheme updates only that variant. The actual upload pipeline (validation, sanitization, S3 write, conditional `updateProject`, and event emission) lives in the shared `@api/project-avatar-upload` helper so it can be reused by background workers.",
         "operationId": "uploadProjectAvatar",
         "security": [
           {
@@ -156116,6 +157639,104 @@
                               "type": "string",
                               "enum": [
                                 "cursor-origin"
+                              ]
+                            },
+                            "updatedAt": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "deployHooks",
+                            "gitCredentialId",
+                            "owner",
+                            "ownerId",
+                            "productionBranch",
+                            "repo",
+                            "repoId",
+                            "type"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "properties": {
+                            "apiBaseUrl": {
+                              "type": "string",
+                              "description": "Entire processing-primary repository API base URL."
+                            },
+                            "cloneUrl": {
+                              "type": "string",
+                              "description": "HTTPS clone URL for Build Container."
+                            },
+                            "createdAt": {
+                              "type": "number"
+                            },
+                            "deployHooks": {
+                              "items": {
+                                "properties": {
+                                  "createdAt": {
+                                    "type": "number"
+                                  },
+                                  "id": {
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "ref": {
+                                    "type": "string"
+                                  },
+                                  "url": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name",
+                                  "ref",
+                                  "url"
+                                ],
+                                "type": "object"
+                              },
+                              "type": "array"
+                            },
+                            "entireCloneUrl": {
+                              "type": "string",
+                              "description": "Entire clone URL used by `git-remote-entire`."
+                            },
+                            "gitCredentialId": {
+                              "type": "string"
+                            },
+                            "owner": {
+                              "type": "string"
+                            },
+                            "ownerId": {
+                              "type": "string",
+                              "description": "Entire project id that owns the installation."
+                            },
+                            "path": {
+                              "type": "string",
+                              "description": "Entire web/repository path, e.g. `/et/acme/api`."
+                            },
+                            "productionBranch": {
+                              "type": "string"
+                            },
+                            "repo": {
+                              "type": "string"
+                            },
+                            "repoId": {
+                              "type": "string"
+                            },
+                            "sourceless": {
+                              "type": "boolean",
+                              "enum": [
+                                false,
+                                true
+                              ]
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "entire"
                               ]
                             },
                             "updatedAt": {
@@ -160719,7 +162340,7 @@
         }
       },
       "delete": {
-        "description": "Remove the avatar of the project identified by `idOrName`. Deletes the chosen avatar field so the next production deploy can run auto-detection again. Does not delete the stored image.",
+        "description": "Remove the avatar of the project identified by `idOrName`. By default, removes both light and dark variants. An explicit colorScheme removes only that variant. The next production deploy can run auto-detection again. Does not delete the stored image.",
         "operationId": "deleteProjectAvatar",
         "security": [
           {
@@ -164378,6 +165999,104 @@
                               "type": "string",
                               "enum": [
                                 "cursor-origin"
+                              ]
+                            },
+                            "updatedAt": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "deployHooks",
+                            "gitCredentialId",
+                            "owner",
+                            "ownerId",
+                            "productionBranch",
+                            "repo",
+                            "repoId",
+                            "type"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "properties": {
+                            "apiBaseUrl": {
+                              "type": "string",
+                              "description": "Entire processing-primary repository API base URL."
+                            },
+                            "cloneUrl": {
+                              "type": "string",
+                              "description": "HTTPS clone URL for Build Container."
+                            },
+                            "createdAt": {
+                              "type": "number"
+                            },
+                            "deployHooks": {
+                              "items": {
+                                "properties": {
+                                  "createdAt": {
+                                    "type": "number"
+                                  },
+                                  "id": {
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "ref": {
+                                    "type": "string"
+                                  },
+                                  "url": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name",
+                                  "ref",
+                                  "url"
+                                ],
+                                "type": "object"
+                              },
+                              "type": "array"
+                            },
+                            "entireCloneUrl": {
+                              "type": "string",
+                              "description": "Entire clone URL used by `git-remote-entire`."
+                            },
+                            "gitCredentialId": {
+                              "type": "string"
+                            },
+                            "owner": {
+                              "type": "string"
+                            },
+                            "ownerId": {
+                              "type": "string",
+                              "description": "Entire project id that owns the installation."
+                            },
+                            "path": {
+                              "type": "string",
+                              "description": "Entire web/repository path, e.g. `/et/acme/api`."
+                            },
+                            "productionBranch": {
+                              "type": "string"
+                            },
+                            "repo": {
+                              "type": "string"
+                            },
+                            "repoId": {
+                              "type": "string"
+                            },
+                            "sourceless": {
+                              "type": "boolean",
+                              "enum": [
+                                false,
+                                true
+                              ]
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "entire"
                               ]
                             },
                             "updatedAt": {
@@ -185722,6 +187441,104 @@
                             "type"
                           ],
                           "type": "object"
+                        },
+                        {
+                          "properties": {
+                            "apiBaseUrl": {
+                              "type": "string",
+                              "description": "Entire processing-primary repository API base URL."
+                            },
+                            "cloneUrl": {
+                              "type": "string",
+                              "description": "HTTPS clone URL for Build Container."
+                            },
+                            "createdAt": {
+                              "type": "number"
+                            },
+                            "deployHooks": {
+                              "items": {
+                                "properties": {
+                                  "createdAt": {
+                                    "type": "number"
+                                  },
+                                  "id": {
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "ref": {
+                                    "type": "string"
+                                  },
+                                  "url": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name",
+                                  "ref",
+                                  "url"
+                                ],
+                                "type": "object"
+                              },
+                              "type": "array"
+                            },
+                            "entireCloneUrl": {
+                              "type": "string",
+                              "description": "Entire clone URL used by `git-remote-entire`."
+                            },
+                            "gitCredentialId": {
+                              "type": "string"
+                            },
+                            "owner": {
+                              "type": "string"
+                            },
+                            "ownerId": {
+                              "type": "string",
+                              "description": "Entire project id that owns the installation."
+                            },
+                            "path": {
+                              "type": "string",
+                              "description": "Entire web/repository path, e.g. `/et/acme/api`."
+                            },
+                            "productionBranch": {
+                              "type": "string"
+                            },
+                            "repo": {
+                              "type": "string"
+                            },
+                            "repoId": {
+                              "type": "string"
+                            },
+                            "sourceless": {
+                              "type": "boolean",
+                              "enum": [
+                                false,
+                                true
+                              ]
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "entire"
+                              ]
+                            },
+                            "updatedAt": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "deployHooks",
+                            "gitCredentialId",
+                            "owner",
+                            "ownerId",
+                            "productionBranch",
+                            "repo",
+                            "repoId",
+                            "type"
+                          ],
+                          "type": "object"
                         }
                       ]
                     },
@@ -191868,6 +193685,9 @@
             "description": ""
           },
           "429": {
+            "description": ""
+          },
+          "503": {
             "description": ""
           }
         },
@@ -199707,7 +201527,37 @@
                         },
                         "changes": {
                           "items": {
-                            "type": "object"
+                            "type": "object",
+                            "properties": {
+                              "creator": {
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "description": "The principal's ID; for an integration, its configuration ID."
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "app",
+                                      "integration",
+                                      "project",
+                                      "system",
+                                      "user"
+                                    ]
+                                  },
+                                  "name": {
+                                    "type": "string",
+                                    "description": "The display name of an app or integration creator, when available."
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "Who made the change. Unset on changes recorded without a creator."
+                              }
+                            }
                           },
                           "type": "array"
                         },
@@ -201296,7 +203146,37 @@
                         },
                         "changes": {
                           "items": {
-                            "type": "object"
+                            "type": "object",
+                            "properties": {
+                              "creator": {
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "description": "The principal's ID; for an integration, its configuration ID."
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "app",
+                                      "integration",
+                                      "project",
+                                      "system",
+                                      "user"
+                                    ]
+                                  },
+                                  "name": {
+                                    "type": "string",
+                                    "description": "The display name of an app or integration creator, when available."
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "Who made the change. Unset on changes recorded without a creator."
+                              }
+                            }
                           },
                           "type": "array"
                         },
@@ -202885,7 +204765,37 @@
                           },
                           "changes": {
                             "items": {
-                              "type": "object"
+                              "type": "object",
+                              "properties": {
+                                "creator": {
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "description": "The principal's ID; for an integration, its configuration ID."
+                                    },
+                                    "type": {
+                                      "type": "string",
+                                      "enum": [
+                                        "app",
+                                        "integration",
+                                        "project",
+                                        "system",
+                                        "user"
+                                      ]
+                                    },
+                                    "name": {
+                                      "type": "string",
+                                      "description": "The display name of an app or integration creator, when available."
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "type"
+                                  ],
+                                  "type": "object",
+                                  "description": "Who made the change. Unset on changes recorded without a creator."
+                                }
+                              }
                             },
                             "type": "array"
                           },
@@ -204523,7 +206433,37 @@
                         },
                         "changes": {
                           "items": {
-                            "type": "object"
+                            "type": "object",
+                            "properties": {
+                              "creator": {
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "description": "The principal's ID; for an integration, its configuration ID."
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "app",
+                                      "integration",
+                                      "project",
+                                      "system",
+                                      "user"
+                                    ]
+                                  },
+                                  "name": {
+                                    "type": "string",
+                                    "description": "The display name of an app or integration creator, when available."
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "Who made the change. Unset on changes recorded without a creator."
+                              }
+                            }
                           },
                           "type": "array"
                         },
@@ -208903,7 +210843,37 @@
                     },
                     "changes": {
                       "items": {
-                        "type": "object"
+                        "type": "object",
+                        "properties": {
+                          "creator": {
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "description": "The principal's ID; for an integration, its configuration ID."
+                              },
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "app",
+                                  "integration",
+                                  "project",
+                                  "system",
+                                  "user"
+                                ]
+                              },
+                              "name": {
+                                "type": "string",
+                                "description": "The display name of an app or integration creator, when available."
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "type"
+                            ],
+                            "type": "object",
+                            "description": "Who made the change. Unset on changes recorded without a creator."
+                          }
+                        }
                       },
                       "type": "array"
                     },
@@ -210592,6 +212562,24 @@
         },
         "parameters": [
           {
+            "description": "The Team identifier to perform the request on behalf of.",
+            "in": "query",
+            "name": "teamId",
+            "schema": {
+              "type": "string",
+              "example": "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+            }
+          },
+          {
+            "description": "The Team slug to perform the request on behalf of.",
+            "in": "query",
+            "name": "slug",
+            "schema": {
+              "type": "string",
+              "example": "my-team-url-slug"
+            }
+          },
+          {
             "description": "The deployed configVersion for the firewall configuration",
             "in": "path",
             "name": "configVersion",
@@ -210628,7 +212616,37 @@
                     },
                     "changes": {
                       "items": {
-                        "type": "object"
+                        "type": "object",
+                        "properties": {
+                          "creator": {
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "description": "The principal's ID; for an integration, its configuration ID."
+                              },
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "app",
+                                  "integration",
+                                  "project",
+                                  "system",
+                                  "user"
+                                ]
+                              },
+                              "name": {
+                                "type": "string",
+                                "description": "The display name of an app or integration creator, when available."
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "type"
+                            ],
+                            "type": "object",
+                            "description": "Who made the change. Unset on changes recorded without a creator."
+                          }
+                        }
                       },
                       "type": "array"
                     },
@@ -212231,6 +214249,24 @@
           }
         },
         "parameters": [
+          {
+            "description": "The Team identifier to perform the request on behalf of.",
+            "in": "query",
+            "name": "teamId",
+            "schema": {
+              "type": "string",
+              "example": "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+            }
+          },
+          {
+            "description": "The Team slug to perform the request on behalf of.",
+            "in": "query",
+            "name": "slug",
+            "schema": {
+              "type": "string",
+              "example": "my-team-url-slug"
+            }
+          },
           {
             "description": "The deployed configVersion for the firewall configuration",
             "in": "path",
@@ -218570,6 +220606,12 @@
                                   "title"
                                 ],
                                 "type": "object"
+                              },
+                              "type": "array"
+                            },
+                            "aliases": {
+                              "items": {
+                                "type": "string"
                               },
                               "type": "array"
                             },
@@ -225762,6 +227804,10 @@
                           "type": "string"
                         },
                         {
+                          "const": "entire",
+                          "type": "string"
+                        },
+                        {
                           "const": "github",
                           "type": "string"
                         },
@@ -225952,6 +227998,7 @@
               "enum": [
                 "bitbucket",
                 "cursor-origin",
+                "entire",
                 "github",
                 "gitlab",
                 "vercel"
@@ -226022,6 +228069,10 @@
                         },
                         {
                           "const": "cursor-origin",
+                          "type": "string"
+                        },
+                        {
+                          "const": "entire",
                           "type": "string"
                         },
                         {
@@ -226215,6 +228266,7 @@
               "enum": [
                 "bitbucket",
                 "cursor-origin",
+                "entire",
                 "github",
                 "gitlab",
                 "vercel"
@@ -240263,6 +242315,60 @@
                               },
                               {
                                 "properties": {
+                                  "apiBaseUrl": {
+                                    "type": "string",
+                                    "description": "Base URL for repository API calls at the processing primary placement."
+                                  },
+                                  "cloneUrl": {
+                                    "type": "string",
+                                    "description": "HTTPS clone URL for build-container."
+                                  },
+                                  "entireCloneUrl": {
+                                    "type": "string",
+                                    "description": "Entire remote-helper clone URL."
+                                  },
+                                  "owner": {
+                                    "type": "string",
+                                    "description": "Entire project/repository slug pieces, hydrated from the linked project."
+                                  },
+                                  "path": {
+                                    "type": "string",
+                                    "description": "Entire web/repository path such as `/et/acme/api`."
+                                  },
+                                  "prId": {
+                                    "nullable": true,
+                                    "type": "number"
+                                  },
+                                  "ref": {
+                                    "nullable": true,
+                                    "type": "string"
+                                  },
+                                  "repo": {
+                                    "type": "string"
+                                  },
+                                  "repoId": {
+                                    "type": "string",
+                                    "description": "Stable Entire repository id."
+                                  },
+                                  "sha": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "entire"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "repoId",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "The Git source the deployment was created from, if any."
+                              },
+                              {
+                                "properties": {
                                   "gitUrl": {
                                     "type": "string"
                                   },
@@ -240564,6 +242670,53 @@
                                     "type": "string",
                                     "enum": [
                                       "cursor-origin"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "owner",
+                                  "ref",
+                                  "repo",
+                                  "repoId",
+                                  "sha",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "The Git source the deployment was created from, if any."
+                              },
+                              {
+                                "properties": {
+                                  "apiBaseUrl": {
+                                    "type": "string"
+                                  },
+                                  "cloneUrl": {
+                                    "type": "string"
+                                  },
+                                  "entireCloneUrl": {
+                                    "type": "string"
+                                  },
+                                  "owner": {
+                                    "type": "string"
+                                  },
+                                  "path": {
+                                    "type": "string"
+                                  },
+                                  "ref": {
+                                    "type": "string"
+                                  },
+                                  "repo": {
+                                    "type": "string"
+                                  },
+                                  "repoId": {
+                                    "type": "string"
+                                  },
+                                  "sha": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "entire"
                                     ]
                                   }
                                 },
@@ -251157,6 +253310,7 @@
                         "read-write:integration-resource",
                         "read-write:kms",
                         "read-write:messageboard",
+                        "read-write:page-integrity",
                         "read-write:project",
                         "read-write:project-env-vars",
                         "read-write:project-env-vars-non-production",
@@ -251169,6 +253323,7 @@
                         "read-write:remote-cache",
                         "read-write:sandbox",
                         "read-write:schedule",
+                        "read-write:team-firewall",
                         "read-write:team-members",
                         "read-write:vcr",
                         "read-write:vercel-ci",
@@ -251196,6 +253351,7 @@
                         "read:kms",
                         "read:messageboard",
                         "read:monitoring",
+                        "read:page-integrity",
                         "read:project",
                         "read:project-env-vars-non-production",
                         "read:project-env-vars-production",
@@ -251207,6 +253363,7 @@
                         "read:schedule",
                         "read:speed-insights",
                         "read:team",
+                        "read:team-firewall",
                         "read:user",
                         "read:vcr",
                         "read:vercel-ci",
@@ -251299,6 +253456,7 @@
                         "read-write:integration-resource",
                         "read-write:kms",
                         "read-write:messageboard",
+                        "read-write:page-integrity",
                         "read-write:project",
                         "read-write:project-env-vars",
                         "read-write:project-env-vars-non-production",
@@ -251311,6 +253469,7 @@
                         "read-write:remote-cache",
                         "read-write:sandbox",
                         "read-write:schedule",
+                        "read-write:team-firewall",
                         "read-write:team-members",
                         "read-write:vcr",
                         "read-write:vercel-ci",
@@ -251338,6 +253497,7 @@
                         "read:kms",
                         "read:messageboard",
                         "read:monitoring",
+                        "read:page-integrity",
                         "read:project",
                         "read:project-env-vars-non-production",
                         "read:project-env-vars-production",
@@ -251349,6 +253509,7 @@
                         "read:schedule",
                         "read:speed-insights",
                         "read:team",
+                        "read:team-firewall",
                         "read:user",
                         "read:vcr",
                         "read:vercel-ci",
@@ -251420,6 +253581,7 @@
                             "read-write:integration-resource",
                             "read-write:kms",
                             "read-write:messageboard",
+                            "read-write:page-integrity",
                             "read-write:project",
                             "read-write:project-env-vars",
                             "read-write:project-env-vars-non-production",
@@ -251432,6 +253594,7 @@
                             "read-write:remote-cache",
                             "read-write:sandbox",
                             "read-write:schedule",
+                            "read-write:team-firewall",
                             "read-write:team-members",
                             "read-write:vcr",
                             "read-write:vercel-ci",
@@ -251459,6 +253622,7 @@
                             "read:kms",
                             "read:messageboard",
                             "read:monitoring",
+                            "read:page-integrity",
                             "read:project",
                             "read:project-env-vars-non-production",
                             "read:project-env-vars-production",
@@ -251470,6 +253634,7 @@
                             "read:schedule",
                             "read:speed-insights",
                             "read:team",
+                            "read:team-firewall",
                             "read:vcr",
                             "read:vercel-ci",
                             "read:web-analytics",
@@ -251571,6 +253736,7 @@
                             "read-write:integration-resource",
                             "read-write:kms",
                             "read-write:messageboard",
+                            "read-write:page-integrity",
                             "read-write:project",
                             "read-write:project-env-vars",
                             "read-write:project-env-vars-non-production",
@@ -251583,6 +253749,7 @@
                             "read-write:remote-cache",
                             "read-write:sandbox",
                             "read-write:schedule",
+                            "read-write:team-firewall",
                             "read-write:team-members",
                             "read-write:vcr",
                             "read-write:vercel-ci",
@@ -251610,6 +253777,7 @@
                             "read:kms",
                             "read:messageboard",
                             "read:monitoring",
+                            "read:page-integrity",
                             "read:project",
                             "read:project-env-vars-non-production",
                             "read:project-env-vars-production",
@@ -251621,6 +253789,7 @@
                             "read:schedule",
                             "read:speed-insights",
                             "read:team",
+                            "read:team-firewall",
                             "read:vcr",
                             "read:vercel-ci",
                             "read:web-analytics",
@@ -251738,6 +253907,7 @@
                         "read-write:integration-resource",
                         "read-write:kms",
                         "read-write:messageboard",
+                        "read-write:page-integrity",
                         "read-write:project",
                         "read-write:project-env-vars",
                         "read-write:project-env-vars-non-production",
@@ -251750,6 +253920,7 @@
                         "read-write:remote-cache",
                         "read-write:sandbox",
                         "read-write:schedule",
+                        "read-write:team-firewall",
                         "read-write:team-members",
                         "read-write:vcr",
                         "read-write:vercel-ci",
@@ -251777,6 +253948,7 @@
                         "read:kms",
                         "read:messageboard",
                         "read:monitoring",
+                        "read:page-integrity",
                         "read:project",
                         "read:project-env-vars-non-production",
                         "read:project-env-vars-production",
@@ -251788,6 +253960,7 @@
                         "read:schedule",
                         "read:speed-insights",
                         "read:team",
+                        "read:team-firewall",
                         "read:vcr",
                         "read:vercel-ci",
                         "read:web-analytics",
@@ -255981,6 +258154,262 @@
                           "type"
                         ],
                         "type": "object"
+                      },
+                      {
+                        "properties": {
+                          "authorized": {
+                            "type": "boolean",
+                            "enum": [
+                              false,
+                              true
+                            ]
+                          },
+                          "authorizedBy": {
+                            "type": "string"
+                          },
+                          "commitVerification": {
+                            "type": "string",
+                            "enum": [
+                              "unknown",
+                              "unverified",
+                              "verified"
+                            ],
+                            "description": "Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported"
+                          },
+                          "connectedProjectCount": {
+                            "type": "number",
+                            "description": "Since April 2023 Cached count of how many projects are connected to the repo. Saves a few Cosmos queries down the road in the main flow."
+                          },
+                          "createdAt": {
+                            "type": "number"
+                          },
+                          "customEnvId": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "defaultBranch": {
+                            "type": "string"
+                          },
+                          "deploymentId": {
+                            "type": "string"
+                          },
+                          "eventful": {
+                            "type": "boolean",
+                            "enum": [
+                              false,
+                              true
+                            ]
+                          },
+                          "forceNew": {
+                            "type": "boolean",
+                            "enum": [
+                              false,
+                              true
+                            ]
+                          },
+                          "gitComments": {
+                            "properties": {
+                              "onCommit": {
+                                "type": "boolean",
+                                "enum": [
+                                  false,
+                                  true
+                                ]
+                              },
+                              "onPullRequest": {
+                                "type": "boolean",
+                                "enum": [
+                                  false,
+                                  true
+                                ]
+                              }
+                            },
+                            "required": [
+                              "onCommit",
+                              "onPullRequest"
+                            ],
+                            "type": "object",
+                            "description": "Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json."
+                          },
+                          "gitHashtagVercel": {
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "#VERCEL_BUILD_MACHINE=TURBO",
+                                "#VERCEL_BUILD_PRIO_1",
+                                "#VERCEL_BUILD_PRIO_10",
+                                "#VERCEL_BUILD_PRIO_2",
+                                "#VERCEL_BUILD_PRIO_3",
+                                "#VERCEL_BUILD_PRIO_4",
+                                "#VERCEL_BUILD_PRIO_5",
+                                "#VERCEL_BUILD_PRIO_6",
+                                "#VERCEL_BUILD_PRIO_7",
+                                "#VERCEL_BUILD_PRIO_8",
+                                "#VERCEL_BUILD_PRIO_9",
+                                "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL",
+                                "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR",
+                                "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL",
+                                "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR",
+                                "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR",
+                                "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR",
+                                "#VERCEL_SKIP",
+                                "#VERCEL_V0_MESSAGE"
+                              ],
+                              "description": "Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING"
+                            },
+                            "type": "array",
+                            "description": "Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING"
+                          },
+                          "headInfo": {
+                            "properties": {
+                              "owner": {
+                                "type": "string"
+                              },
+                              "ref": {
+                                "type": "string"
+                              },
+                              "repo": {
+                                "type": "string"
+                              },
+                              "repoId": {
+                                "type": "string"
+                              },
+                              "sha": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "owner",
+                              "ref",
+                              "repo",
+                              "repoId",
+                              "sha"
+                            ],
+                            "type": "object"
+                          },
+                          "installationId": {
+                            "type": "string",
+                            "description": "Entire plugin installation id (`ins_…`) used to resolve the credential."
+                          },
+                          "isManualGitDeploy": {
+                            "type": "boolean",
+                            "enum": [
+                              false,
+                              true
+                            ],
+                            "description": "Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment"
+                          },
+                          "jobPairs": {
+                            "items": {
+                              "items": {
+                                "type": "string"
+                              },
+                              "maxItems": 2,
+                              "minItems": 2,
+                              "type": "array",
+                              "description": "Since December 2022 Pairs of projects and owner ids to build for this build request."
+                            },
+                            "type": "array",
+                            "description": "Since December 2022 Pairs of projects and owner ids to build for this build request."
+                          },
+                          "jobProjectIds": {
+                            "items": {
+                              "type": "string"
+                            },
+                            "type": "array",
+                            "description": "Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these project."
+                          },
+                          "linkedProjectId": {
+                            "type": "string"
+                          },
+                          "nsnbSideEffect": {
+                            "properties": {
+                              "action": {
+                                "type": "string",
+                                "enum": [
+                                  "auto-approved-member",
+                                  "auto-approved-pending-invite"
+                                ]
+                              },
+                              "gitUserLogin": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "action",
+                              "gitUserLogin"
+                            ],
+                            "type": "object",
+                            "description": "Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy."
+                          },
+                          "owner": {
+                            "type": "string"
+                          },
+                          "prIdOrZero": {
+                            "type": "number",
+                            "description": "Since April 2023 If set then it is a cached result of asking the remote for the PR ID the commit that triggered this Job. Or zero if it was not a PR. This prevents a few git round trips by the git updater."
+                          },
+                          "projectId": {
+                            "type": "string"
+                          },
+                          "provider": {
+                            "type": "string",
+                            "enum": [
+                              "entire"
+                            ]
+                          },
+                          "ref": {
+                            "type": "string"
+                          },
+                          "repo": {
+                            "type": "string"
+                          },
+                          "repoId": {
+                            "type": "string"
+                          },
+                          "repoPushedAt": {
+                            "nullable": true,
+                            "type": "number"
+                          },
+                          "sha": {
+                            "type": "string"
+                          },
+                          "skippedJobPairs": {
+                            "items": {
+                              "items": {
+                                "type": "string"
+                              },
+                              "maxItems": 2,
+                              "minItems": 2,
+                              "type": "array",
+                              "description": "Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state."
+                            },
+                            "type": "array",
+                            "description": "Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state."
+                          },
+                          "target": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "entire-push"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "headInfo",
+                          "installationId",
+                          "owner",
+                          "provider",
+                          "ref",
+                          "repo",
+                          "repoId",
+                          "sha",
+                          "type"
+                        ],
+                        "type": "object"
                       }
                     ]
                   }
@@ -259463,6 +261892,43 @@
                   "key",
                   "requestKind",
                   "resourceId"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "configurationId": {
+                    "type": "string"
+                  },
+                  "integrationId": {
+                    "type": "string"
+                  },
+                  "integrationName": {
+                    "type": "string"
+                  },
+                  "integrationSlug": {
+                    "type": "string"
+                  },
+                  "resourceId": {
+                    "type": "string"
+                  },
+                  "resourceName": {
+                    "type": "string"
+                  },
+                  "role": {
+                    "nullable": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "configurationId",
+                  "integrationId",
+                  "integrationName",
+                  "integrationSlug",
+                  "resourceId",
+                  "resourceName",
+                  "role"
                 ],
                 "type": "object",
                 "description": "The payload of the event, if requested."
@@ -264211,6 +266677,7 @@
                         "enum": [
                           "bitbucket",
                           "cursor-origin",
+                          "entire",
                           "github",
                           "github-custom-host",
                           "github-limited",
@@ -264240,6 +266707,7 @@
                         "enum": [
                           "bitbucket",
                           "cursor-origin",
+                          "entire",
                           "github",
                           "github-custom-host",
                           "github-limited",
@@ -264284,6 +266752,7 @@
                     "enum": [
                       "bitbucket",
                       "cursor-origin",
+                      "entire",
                       "github",
                       "github-custom-host",
                       "github-limited",
@@ -266911,9 +269380,28 @@
                       "type": "string"
                     },
                     "type": "array"
-                  },
-                  "actorName": {
+                  }
+                },
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "connectionId": {
                     "type": "string"
+                  },
+                  "to": {
+                    "type": "string",
+                    "enum": [
+                      "previous",
+                      "vercel"
+                    ]
+                  },
+                  "certificateFingerprints": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
                   },
                   "actorType": {
                     "type": "string",
@@ -266922,6 +269410,9 @@
                     ]
                   }
                 },
+                "required": [
+                  "actorType"
+                ],
                 "type": "object",
                 "description": "The payload of the event, if requested."
               },
@@ -266944,6 +269435,8 @@
                   }
                 },
                 "required": [
+                  "actorType",
+                  "connectionId",
                   "keyId"
                 ],
                 "type": "object",
@@ -266979,6 +269472,8 @@
                   }
                 },
                 "required": [
+                  "actorType",
+                  "connectionId",
                   "keyId",
                   "signingEnabled",
                   "signingKeyId"
@@ -267717,7 +270212,7 @@
                           },
                           "scopeId": {
                             "type": "string",
-                            "description": "What the budget caps: team id for `team`, organization id for `organization`, project id for `project`, product id for `product`."
+                            "description": "What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`."
                           },
                           "teamId": {
                             "type": "string",
@@ -267827,7 +270322,7 @@
                       },
                       "scopeId": {
                         "type": "string",
-                        "description": "What the budget caps: team id for `team`, organization id for `organization`, project id for `project`, product id for `product`."
+                        "description": "What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`."
                       },
                       "teamId": {
                         "type": "string",
@@ -267938,7 +270433,7 @@
                       },
                       "scopeId": {
                         "type": "string",
-                        "description": "What the budget caps: team id for `team`, organization id for `organization`, project id for `project`, product id for `product`."
+                        "description": "What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`."
                       },
                       "teamId": {
                         "type": "string",
@@ -268046,7 +270541,7 @@
                       },
                       "scopeId": {
                         "type": "string",
-                        "description": "What the budget caps: team id for `team`, organization id for `organization`, project id for `project`, product id for `product`."
+                        "description": "What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`."
                       },
                       "teamId": {
                         "type": "string",
@@ -268134,7 +270629,7 @@
                       },
                       "scopeId": {
                         "type": "string",
-                        "description": "What the budget caps: team id for `team`, organization id for `organization`, project id for `project`, product id for `product`."
+                        "description": "What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`."
                       },
                       "teamId": {
                         "type": "string",
@@ -271288,7 +273783,14 @@
                   "method": {
                     "type": "string",
                     "enum": [
+                      "apple",
+                      "bitbucket",
+                      "chatgpt",
+                      "claude",
                       "email-otp",
+                      "github",
+                      "gitlab",
+                      "google",
                       "recovery-code",
                       "totp",
                       "webauthn"
@@ -271905,6 +274407,58 @@
                   "projectName",
                   "removedTeamIds",
                   "repositoryName"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "actionId": {
+                    "type": "string"
+                  },
+                  "detectionId": {
+                    "type": "string"
+                  },
+                  "expiresAt": {
+                    "nullable": true,
+                    "type": "number"
+                  },
+                  "groupId": {
+                    "type": "string"
+                  },
+                  "occurredAt": {
+                    "type": "number"
+                  },
+                  "projectId": {
+                    "type": "string"
+                  },
+                  "rules": {
+                    "items": {
+                      "properties": {
+                        "detectionKey": {
+                          "type": "string"
+                        },
+                        "previousExpiresAt": {
+                          "nullable": true,
+                          "type": "number"
+                        },
+                        "ruleId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "ruleId"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "actionId",
+                  "groupId",
+                  "occurredAt",
+                  "projectId"
                 ],
                 "type": "object",
                 "description": "The payload of the event, if requested."
@@ -274237,6 +276791,7 @@
               "admin-project-transfer-request-canceled",
               "admin-saml-idp-material-deleted",
               "admin-saml-idp-material-set",
+              "admin-saml-login-provider-changed",
               "admin-saml-sp-signing-key-created",
               "admin-saml-sp-signing-key-updated",
               "admin-secondary-email-added",
@@ -274317,9 +276872,14 @@
               "ai-omniagent",
               "ai-security-review",
               "ai-verification",
+              "alert-group-acknowledged",
               "alert-group-detected",
               "alert-group-investigation-completed",
+              "alert-group-mute-updated",
+              "alert-group-muted",
               "alert-group-published",
+              "alert-group-unacknowledged",
+              "alert-group-unmuted",
               "alert-investigation-project-allowlist-updated",
               "alert-resolved",
               "alert-rule-created",
@@ -274569,6 +277129,7 @@
               "integration-previous-secret-revoked",
               "integration-resource-redis-command-executed",
               "integration-resource-sql-query-executed",
+              "integration-resource-token-minted",
               "integration-scope-changed",
               "integration-secret-rotated",
               "invoice-modified",
@@ -274598,12 +277159,14 @@
               "messageboard-channel-created",
               "messageboard-channel-updated",
               "messageboard-created",
+              "messageboard-deleted",
               "messageboard-grant-created",
               "messageboard-grant-revoked",
               "messageboard-grant-updated",
               "messageboard-private-channel-created",
               "messageboard-private-channel-updated",
               "messageboard-private-created",
+              "messageboard-private-deleted",
               "messageboard-private-grant-created",
               "messageboard-private-grant-revoked",
               "messageboard-private-grant-updated",
@@ -274655,6 +277218,7 @@
               "organization-domain-verification-created",
               "organization-domain-verification-deleted",
               "organization-domain-verification-verified",
+              "organization-dsync-activate",
               "organization-dsync-delete",
               "organization-dsync-group-delete",
               "organization-dsync-group-upsert",
@@ -275338,6 +277902,7 @@
               "admin-project-transfer-request-canceled",
               "admin-saml-idp-material-deleted",
               "admin-saml-idp-material-set",
+              "admin-saml-login-provider-changed",
               "admin-saml-sp-signing-key-created",
               "admin-saml-sp-signing-key-updated",
               "admin-secondary-email-added",
@@ -275418,9 +277983,14 @@
               "ai-omniagent",
               "ai-security-review",
               "ai-verification",
+              "alert-group-acknowledged",
               "alert-group-detected",
               "alert-group-investigation-completed",
+              "alert-group-mute-updated",
+              "alert-group-muted",
               "alert-group-published",
+              "alert-group-unacknowledged",
+              "alert-group-unmuted",
               "alert-investigation-project-allowlist-updated",
               "alert-resolved",
               "alert-rule-created",
@@ -275670,6 +278240,7 @@
               "integration-previous-secret-revoked",
               "integration-resource-redis-command-executed",
               "integration-resource-sql-query-executed",
+              "integration-resource-token-minted",
               "integration-scope-changed",
               "integration-secret-rotated",
               "invoice-modified",
@@ -275699,12 +278270,14 @@
               "messageboard-channel-created",
               "messageboard-channel-updated",
               "messageboard-created",
+              "messageboard-deleted",
               "messageboard-grant-created",
               "messageboard-grant-revoked",
               "messageboard-grant-updated",
               "messageboard-private-channel-created",
               "messageboard-private-channel-updated",
               "messageboard-private-created",
+              "messageboard-private-deleted",
               "messageboard-private-grant-created",
               "messageboard-private-grant-revoked",
               "messageboard-private-grant-updated",
@@ -275756,6 +278329,7 @@
               "organization-domain-verification-created",
               "organization-domain-verification-deleted",
               "organization-domain-verification-verified",
+              "organization-dsync-activate",
               "organization-dsync-delete",
               "organization-dsync-group-delete",
               "organization-dsync-group-upsert",
@@ -276197,6 +278771,7 @@
                 "admin-project-transfer-request-canceled",
                 "admin-saml-idp-material-deleted",
                 "admin-saml-idp-material-set",
+                "admin-saml-login-provider-changed",
                 "admin-saml-sp-signing-key-created",
                 "admin-saml-sp-signing-key-updated",
                 "admin-secondary-email-added",
@@ -276277,9 +278852,14 @@
                 "ai-omniagent",
                 "ai-security-review",
                 "ai-verification",
+                "alert-group-acknowledged",
                 "alert-group-detected",
                 "alert-group-investigation-completed",
+                "alert-group-mute-updated",
+                "alert-group-muted",
                 "alert-group-published",
+                "alert-group-unacknowledged",
+                "alert-group-unmuted",
                 "alert-investigation-project-allowlist-updated",
                 "alert-resolved",
                 "alert-rule-created",
@@ -276529,6 +279109,7 @@
                 "integration-previous-secret-revoked",
                 "integration-resource-redis-command-executed",
                 "integration-resource-sql-query-executed",
+                "integration-resource-token-minted",
                 "integration-scope-changed",
                 "integration-secret-rotated",
                 "invoice-modified",
@@ -276558,12 +279139,14 @@
                 "messageboard-channel-created",
                 "messageboard-channel-updated",
                 "messageboard-created",
+                "messageboard-deleted",
                 "messageboard-grant-created",
                 "messageboard-grant-revoked",
                 "messageboard-grant-updated",
                 "messageboard-private-channel-created",
                 "messageboard-private-channel-updated",
                 "messageboard-private-created",
+                "messageboard-private-deleted",
                 "messageboard-private-grant-created",
                 "messageboard-private-grant-revoked",
                 "messageboard-private-grant-updated",
@@ -276615,6 +279198,7 @@
                 "organization-domain-verification-created",
                 "organization-domain-verification-deleted",
                 "organization-domain-verification-verified",
+                "organization-dsync-activate",
                 "organization-dsync-delete",
                 "organization-dsync-group-delete",
                 "organization-dsync-group-upsert",
@@ -282071,6 +284655,7 @@
             "enum": [
               "bitbucket",
               "cursor-origin",
+              "entire",
               "github",
               "github-custom-host",
               "github-limited",

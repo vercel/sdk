@@ -5,22 +5,21 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndNinetyThree } from "@vercel/sdk/models/usereventpayload451previous.js";
+import { FourHundredAndNinetyThree } from "@vercel/sdk/models/fourhundredandfiftyfour.js";
 
 let value: FourHundredAndNinetyThree = {
-  exportId: "<id>",
-  format: "<value>",
-  from: 8288.01,
-  to: 5109.25,
+  domain: "surprised-larva.org",
+  ips: [
+    "<value 1>",
+    "<value 2>",
+    "<value 3>",
+  ],
 };
 ```
 
 ## Fields
 
-| Field                                  | Type                                   | Required                               | Description                            |
-| -------------------------------------- | -------------------------------------- | -------------------------------------- | -------------------------------------- |
-| `exportId`                             | *string*                               | :heavy_check_mark:                     | N/A                                    |
-| `filters`                              | [models.Filters](../models/filters.md) | :heavy_minus_sign:                     | N/A                                    |
-| `format`                               | *string*                               | :heavy_check_mark:                     | N/A                                    |
-| `from`                                 | *number*                               | :heavy_check_mark:                     | N/A                                    |
-| `to`                                   | *number*                               | :heavy_check_mark:                     | N/A                                    |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `domain`           | *string*           | :heavy_check_mark: | N/A                |
+| `ips`              | *string*[]         | :heavy_check_mark: | N/A                |

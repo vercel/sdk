@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { Active } from "@vercel/sdk/models/getsecurityfirewallconfigrulessecurityresponse200applicationjsonresponsebodydraft2actionaction.js";
+import { Active } from "@vercel/sdk/models/getsecurityfirewallconfigsecuritymanagedrules.js";
 
 let value: Active = {
   changes: [

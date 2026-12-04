@@ -106,13 +106,29 @@ import {
   UpdateMicrofrontendsTargets$inboundSchema,
   UpdateMicrofrontendsTier,
   UpdateMicrofrontendsTier$inboundSchema,
-  UpdateMicrofrontendsToProjects2,
-  UpdateMicrofrontendsToProjects2$inboundSchema,
   UpdateMicrofrontendsTracing,
   UpdateMicrofrontendsTracing$inboundSchema,
   UpdateMicrofrontendsTrustedIps,
   UpdateMicrofrontendsTrustedIps$inboundSchema,
-} from "./updatemicrofrontendstoprojects2.js";
+} from "./updatemicrofrontendsfrom.js";
+
+export const UpdateMicrofrontendsToProjectsResponse200Preset = {
+  AllCustom: "all-custom",
+} as const;
+export type UpdateMicrofrontendsToProjectsResponse200Preset = ClosedEnum<
+  typeof UpdateMicrofrontendsToProjectsResponse200Preset
+>;
+
+/**
+ * The target envs on the current project that may be accessed.
+ */
+export type UpdateMicrofrontendsToProjects2 = {
+  preset: UpdateMicrofrontendsToProjectsResponse200Preset;
+  /**
+   * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+   */
+  slugs?: Array<string> | undefined;
+};
 
 export const UpdateMicrofrontendsToProjectsResponsePreset = {
   AllCustom: "all-custom",
@@ -359,6 +375,35 @@ export type UpdateMicrofrontendsResponseBody = {
 };
 
 /** @internal */
+export const UpdateMicrofrontendsToProjectsResponse200Preset$inboundSchema:
+  z.ZodNativeEnum<typeof UpdateMicrofrontendsToProjectsResponse200Preset> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(UpdateMicrofrontendsToProjectsResponse200Preset)
+    );
+
+/** @internal */
+export const UpdateMicrofrontendsToProjects2$inboundSchema: z.ZodType<
+  UpdateMicrofrontendsToProjects2,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    preset: UpdateMicrofrontendsToProjectsResponse200Preset$inboundSchema,
+    slugs: types.optional(z.array(types.string())),
+  })
+);
+
+export function updateMicrofrontendsToProjects2FromJSON(
+  jsonString: string,
+): SafeParseResult<UpdateMicrofrontendsToProjects2, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UpdateMicrofrontendsToProjects2$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UpdateMicrofrontendsToProjects2' from JSON`,
+  );
+}
+
+/** @internal */
 export const UpdateMicrofrontendsToProjectsResponsePreset$inboundSchema:
   z.ZodNativeEnum<typeof UpdateMicrofrontendsToProjectsResponsePreset> =
     /* @__PURE__ */ lazySchema$(() =>
@@ -397,7 +442,7 @@ export const UpdateMicrofrontendsProjectsTo$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   smartUnion([
     z.lazy(() => UpdateMicrofrontendsToProjects1$inboundSchema),
-    UpdateMicrofrontendsToProjects2$inboundSchema,
+    z.lazy(() => UpdateMicrofrontendsToProjects2$inboundSchema),
   ])
 );
 
@@ -421,7 +466,7 @@ export const UpdateMicrofrontendsCustomAllow$inboundSchema: z.ZodType<
     from: UpdateMicrofrontendsFrom$inboundSchema,
     to: smartUnion([
       z.lazy(() => UpdateMicrofrontendsToProjects1$inboundSchema),
-      UpdateMicrofrontendsToProjects2$inboundSchema,
+      z.lazy(() => UpdateMicrofrontendsToProjects2$inboundSchema),
     ]),
   })
 );

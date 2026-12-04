@@ -5,7 +5,7 @@ The state of the deployment. `READY` shows that the build is ready. `READY` does
 ## Example Usage
 
 ```typescript
-import { ResponseBodyReadyState } from "@vercel/sdk/models/getdeploymentserviceshttpget.js";
+import { ResponseBodyReadyState } from "@vercel/sdk/models/getdeploymentresponsebodygituserid.js";
 
 let value: ResponseBodyReadyState = "READY";
 ```

@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { Draft } from "@vercel/sdk/models/getsecurityfirewallconfigrulesetssecurityresponse200action.js";
+import { Draft } from "@vercel/sdk/models/getsecurityfirewallconfigrulesetssecurityresponse200logheaders.js";
 
 let value: Draft = {
   changes: [

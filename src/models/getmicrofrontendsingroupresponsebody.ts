@@ -105,16 +105,32 @@ import {
   GetMicrofrontendsInGroupTargets$inboundSchema,
   GetMicrofrontendsInGroupTier,
   GetMicrofrontendsInGroupTier$inboundSchema,
-  GetMicrofrontendsInGroupToMicrofrontends2,
-  GetMicrofrontendsInGroupToMicrofrontends2$inboundSchema,
-  GetMicrofrontendsInGroupToMicrofrontendsResponsePreset,
-  GetMicrofrontendsInGroupToMicrofrontendsResponsePreset$inboundSchema,
+  GetMicrofrontendsInGroupToMicrofrontendsResponse200Preset,
+  GetMicrofrontendsInGroupToMicrofrontendsResponse200Preset$inboundSchema,
   GetMicrofrontendsInGroupTracing,
   GetMicrofrontendsInGroupTracing$inboundSchema,
   GetMicrofrontendsInGroupTrustedIps,
   GetMicrofrontendsInGroupTrustedIps$inboundSchema,
-} from "./getmicrofrontendsingrouptomicrofrontendsresponsepreset.js";
+} from "./getmicrofrontendsingrouptomicrofrontendsresponse200preset.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
+
+/**
+ * The target envs on the current project that may be accessed.
+ */
+export type GetMicrofrontendsInGroupToMicrofrontends2 = {
+  preset: GetMicrofrontendsInGroupToMicrofrontendsResponse200Preset;
+  /**
+   * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+   */
+  slugs?: Array<string> | undefined;
+};
+
+export const GetMicrofrontendsInGroupToMicrofrontendsResponsePreset = {
+  AllCustom: "all-custom",
+} as const;
+export type GetMicrofrontendsInGroupToMicrofrontendsResponsePreset = ClosedEnum<
+  typeof GetMicrofrontendsInGroupToMicrofrontendsResponsePreset
+>;
 
 /**
  * The target envs on the current project that may be accessed.
@@ -373,6 +389,43 @@ export type GetMicrofrontendsInGroupResponseBody = {
 };
 
 /** @internal */
+export const GetMicrofrontendsInGroupToMicrofrontends2$inboundSchema: z.ZodType<
+  GetMicrofrontendsInGroupToMicrofrontends2,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    preset:
+      GetMicrofrontendsInGroupToMicrofrontendsResponse200Preset$inboundSchema,
+    slugs: types.optional(z.array(types.string())),
+  })
+);
+
+export function getMicrofrontendsInGroupToMicrofrontends2FromJSON(
+  jsonString: string,
+): SafeParseResult<
+  GetMicrofrontendsInGroupToMicrofrontends2,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetMicrofrontendsInGroupToMicrofrontends2$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'GetMicrofrontendsInGroupToMicrofrontends2' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetMicrofrontendsInGroupToMicrofrontendsResponsePreset$inboundSchema:
+  z.ZodNativeEnum<
+    typeof GetMicrofrontendsInGroupToMicrofrontendsResponsePreset
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(GetMicrofrontendsInGroupToMicrofrontendsResponsePreset)
+  );
+
+/** @internal */
 export const GetMicrofrontendsInGroupToMicrofrontends1$inboundSchema: z.ZodType<
   GetMicrofrontendsInGroupToMicrofrontends1,
   z.ZodTypeDef,
@@ -410,7 +463,7 @@ export const GetMicrofrontendsInGroupMicrofrontendsTo$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   smartUnion([
     z.lazy(() => GetMicrofrontendsInGroupToMicrofrontends1$inboundSchema),
-    GetMicrofrontendsInGroupToMicrofrontends2$inboundSchema,
+    z.lazy(() => GetMicrofrontendsInGroupToMicrofrontends2$inboundSchema),
   ])
 );
 
@@ -440,7 +493,7 @@ export const GetMicrofrontendsInGroupCustomAllow$inboundSchema: z.ZodType<
     from: GetMicrofrontendsInGroupFrom$inboundSchema,
     to: smartUnion([
       z.lazy(() => GetMicrofrontendsInGroupToMicrofrontends1$inboundSchema),
-      GetMicrofrontendsInGroupToMicrofrontends2$inboundSchema,
+      z.lazy(() => GetMicrofrontendsInGroupToMicrofrontends2$inboundSchema),
     ]),
   })
 );

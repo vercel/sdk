@@ -5,7 +5,7 @@ Build resource configuration snapshot for this deployment.
 ## Example Usage
 
 ```typescript
-import { CancelDeploymentBuildQueue } from "@vercel/sdk/models/canceldeploymentprojectsettings.js";
+import { CancelDeploymentBuildQueue } from "@vercel/sdk/models/canceldeploymentproject.js";
 
 let value: CancelDeploymentBuildQueue = {};
 ```

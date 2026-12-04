@@ -162,6 +162,7 @@ export type Product = {
   tags?: Array<CreateIntegrationStoreDirectTags> | undefined;
   repl?: Repl | undefined;
   guides?: Array<Guides> | undefined;
+  aliases?: Array<string> | undefined;
   integration: CreateIntegrationStoreDirectIntegration;
   integrationConfigurationId: string;
   logDrainStatus?: LogDrainStatus | undefined;
@@ -478,6 +479,7 @@ export const Product$inboundSchema: z.ZodType<Product, z.ZodTypeDef, unknown> =
       ),
       repl: types.optional(Repl$inboundSchema),
       guides: types.optional(z.array(Guides$inboundSchema)),
+      aliases: types.optional(z.array(types.string())),
       integration: z.lazy(() =>
         CreateIntegrationStoreDirectIntegration$inboundSchema
       ),

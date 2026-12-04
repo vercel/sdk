@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { CreateDeploymentGitSourceDeploymentsCommitMetadata } from "@vercel/sdk/models/createdeploymentgitsource1.js";
+import { CreateDeploymentGitSourceDeploymentsCommitMetadata } from "@vercel/sdk/models/createdeploymentgitsource4.js";
 
 let value: CreateDeploymentGitSourceDeploymentsCommitMetadata = {
   author: {

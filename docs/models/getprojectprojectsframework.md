@@ -5,7 +5,7 @@ Framework slug, when the service has one (omitted otherwise).
 ## Example Usage
 
 ```typescript
-import { GetProjectProjectsFramework } from "@vercel/sdk/models/getprojecttoprojectsresponse200preset.js";
+import { GetProjectProjectsFramework } from "@vercel/sdk/models/getprojectfrom1.js";
 
 let value: GetProjectProjectsFramework = "polymer";
 ```

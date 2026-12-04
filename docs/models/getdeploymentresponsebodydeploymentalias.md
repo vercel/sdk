@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetDeploymentResponseBodyDeploymentAlias } from "@vercel/sdk/models/getdeploymentgitsourcedeploymentsresponse200applicationjsonresponsebody219type.js";
+import { GetDeploymentResponseBodyDeploymentAlias } from "@vercel/sdk/models/getdeploymentgitrepo3.js";
 
 let value: GetDeploymentResponseBodyDeploymentAlias = {
   startedAt: 119.46,

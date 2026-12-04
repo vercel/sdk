@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { CreateDeploymentRequest } from "@vercel/sdk/models/createdeploymentgitsource1.js";
+import { CreateDeploymentRequest } from "@vercel/sdk/models/createdeploymentgitsource4.js";
 
 let value: CreateDeploymentRequest = {
   forceNew: "1",
@@ -36,9 +36,10 @@ let value: CreateDeploymentRequest = {
     gitSource: {
       owner: "bitbucket_user",
       ref: "main",
+      repo: "next.js",
+      repoId: "123456789",
       sha: "a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0",
-      slug: "my-awesome-project",
-      type: "bitbucket",
+      type: "cursor-origin",
     },
     meta: {
       "foo": "bar",

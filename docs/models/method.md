@@ -3,13 +3,13 @@
 ## Example Usage
 
 ```typescript
-import { Method } from "@vercel/sdk/models/usereventpayload451previous.js";
+import { Method } from "@vercel/sdk/models/fourhundredandfiftyfour.js";
 
-let value: Method = "recovery-code";
+let value: Method = "claude";
 ```
 
 ## Values
 
 ```typescript
-"email-otp" | "recovery-code" | "totp" | "webauthn"
+"apple" | "bitbucket" | "chatgpt" | "claude" | "email-otp" | "github" | "gitlab" | "google" | "recovery-code" | "totp" | "webauthn"
 ```

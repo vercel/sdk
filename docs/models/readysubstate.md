@@ -5,7 +5,7 @@ The substate of a deployment when `readyState` is `READY`: - `STAGED`: productio
 ## Example Usage
 
 ```typescript
-import { ReadySubstate } from "@vercel/sdk/models/canceldeploymentdestination2.js";
+import { ReadySubstate } from "@vercel/sdk/models/canceldeploymentvaluedeploymentsresponse200applicationjsonresponsebodyservices2redirectsmissing2.js";
 
 let value: ReadySubstate = "PROMOTED";
 ```

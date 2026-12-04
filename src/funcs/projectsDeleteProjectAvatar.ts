@@ -35,7 +35,7 @@ import { Result } from "../types/fp.js";
  * Delete a project avatar
  *
  * @remarks
- * Remove the avatar of the project identified by `idOrName`. Deletes the chosen avatar field so the next production deploy can run auto-detection again. Does not delete the stored image.
+ * Remove the avatar of the project identified by `idOrName`. By default, removes both light and dark variants. An explicit colorScheme removes only that variant. The next production deploy can run auto-detection again. Does not delete the stored image.
  *
  * If set, this operation will use {@link Security.bearerToken} from the global security.
  */

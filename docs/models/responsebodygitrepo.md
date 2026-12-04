@@ -84,3 +84,19 @@ const value: models.CreateDeploymentGitRepo5 = {
 };
 ```
 
+### `models.CreateDeploymentGitRepo6`
+
+```typescript
+const value: models.CreateDeploymentGitRepo6 = {
+  defaultBranch: "<value>",
+  name: "<value>",
+  owner: "<value>",
+  ownerType: "user",
+  path: "/var/spool",
+  private: true,
+  repo: "<value>",
+  repoId: "<id>",
+  type: "entire",
+};
+```
+

@@ -5,17 +5,23 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndTwentyThree } from "@vercel/sdk/models/mxoutcome.js";
+import { FiveHundredAndTwentyThree } from "@vercel/sdk/models/fourhundredandfiftyfour.js";
 
 let value: FiveHundredAndTwentyThree = {
-  email: "Beaulah.Fahey90@gmail.com",
-  prevEmail: "<value>",
+  next: {
+    enabled: true,
+    totpVerified: true,
+  },
+  previous: {
+    enabled: false,
+    totpVerified: true,
+  },
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `email`            | *string*           | :heavy_check_mark: | N/A                |
-| `prevEmail`        | *string*           | :heavy_check_mark: | N/A                |
+| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `next`                                                                         | [models.UserEventPayload523Next](../models/usereventpayload523next.md)         | :heavy_check_mark:                                                             | N/A                                                                            |
+| `previous`                                                                     | [models.UserEventPayload523Previous](../models/usereventpayload523previous.md) | :heavy_check_mark:                                                             | N/A                                                                            |

@@ -5,20 +5,17 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { TwoHundredAndFortyEight } from "@vercel/sdk/models/usereventlasteditedbyprincipal2.js";
+import { TwoHundredAndFortyEight } from "@vercel/sdk/models/twohundred.js";
 
 let value: TwoHundredAndFortyEight = {
-  reason: "<value>",
-  actorId: "<id>",
-  actorType: "admin",
+  alertId: "<id>",
+  alertName: "<value>",
 };
 ```
 
 ## Fields
 
-| Field                                                    | Type                                                     | Required                                                 | Description                                              |
-| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
-| `reason`                                                 | *string*                                                 | :heavy_check_mark:                                       | N/A                                                      |
-| `actorId`                                                | *string*                                                 | :heavy_check_mark:                                       | Okta user id.                                            |
-| `actorName`                                              | *string*                                                 | :heavy_minus_sign:                                       | N/A                                                      |
-| `actorType`                                              | [models.PayloadActorType](../models/payloadactortype.md) | :heavy_check_mark:                                       | N/A                                                      |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `alertId`          | *string*           | :heavy_check_mark: | N/A                |
+| `alertName`        | *string*           | :heavy_check_mark: | N/A                |

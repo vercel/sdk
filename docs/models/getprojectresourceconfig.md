@@ -5,7 +5,7 @@ Project resource config returned by the API. `buildMachineType` is a fixed machi
 ## Example Usage
 
 ```typescript
-import { GetProjectResourceConfig } from "@vercel/sdk/models/getprojecttoprojectsresponse200preset.js";
+import { GetProjectResourceConfig } from "@vercel/sdk/models/getprojectfrom1.js";
 
 let value: GetProjectResourceConfig = {
   functionDefaultRegions: [],

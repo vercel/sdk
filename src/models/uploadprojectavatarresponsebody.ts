@@ -106,15 +106,31 @@ import {
   UploadProjectAvatarTargets$inboundSchema,
   UploadProjectAvatarTier,
   UploadProjectAvatarTier$inboundSchema,
-  UploadProjectAvatarToProjects2,
-  UploadProjectAvatarToProjects2$inboundSchema,
-  UploadProjectAvatarToProjectsResponsePreset,
-  UploadProjectAvatarToProjectsResponsePreset$inboundSchema,
+  UploadProjectAvatarToProjectsResponse200Preset,
+  UploadProjectAvatarToProjectsResponse200Preset$inboundSchema,
   UploadProjectAvatarTracing,
   UploadProjectAvatarTracing$inboundSchema,
   UploadProjectAvatarTrustedIps,
   UploadProjectAvatarTrustedIps$inboundSchema,
-} from "./uploadprojectavatartoprojectsresponsepreset.js";
+} from "./uploadprojectavatartoprojectsresponse200preset.js";
+
+/**
+ * The target envs on the current project that may be accessed.
+ */
+export type UploadProjectAvatarToProjects2 = {
+  preset: UploadProjectAvatarToProjectsResponse200Preset;
+  /**
+   * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+   */
+  slugs?: Array<string> | undefined;
+};
+
+export const UploadProjectAvatarToProjectsResponsePreset = {
+  AllCustom: "all-custom",
+} as const;
+export type UploadProjectAvatarToProjectsResponsePreset = ClosedEnum<
+  typeof UploadProjectAvatarToProjectsResponsePreset
+>;
 
 /**
  * The target envs on the current project that may be accessed.
@@ -346,6 +362,35 @@ export type UploadProjectAvatarResponseBody = {
 };
 
 /** @internal */
+export const UploadProjectAvatarToProjects2$inboundSchema: z.ZodType<
+  UploadProjectAvatarToProjects2,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    preset: UploadProjectAvatarToProjectsResponse200Preset$inboundSchema,
+    slugs: types.optional(z.array(types.string())),
+  })
+);
+
+export function uploadProjectAvatarToProjects2FromJSON(
+  jsonString: string,
+): SafeParseResult<UploadProjectAvatarToProjects2, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UploadProjectAvatarToProjects2$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UploadProjectAvatarToProjects2' from JSON`,
+  );
+}
+
+/** @internal */
+export const UploadProjectAvatarToProjectsResponsePreset$inboundSchema:
+  z.ZodNativeEnum<typeof UploadProjectAvatarToProjectsResponsePreset> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(UploadProjectAvatarToProjectsResponsePreset)
+    );
+
+/** @internal */
 export const UploadProjectAvatarToProjects1$inboundSchema: z.ZodType<
   UploadProjectAvatarToProjects1,
   z.ZodTypeDef,
@@ -377,7 +422,7 @@ export const UploadProjectAvatarProjectsTo$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   smartUnion([
     z.lazy(() => UploadProjectAvatarToProjects1$inboundSchema),
-    UploadProjectAvatarToProjects2$inboundSchema,
+    z.lazy(() => UploadProjectAvatarToProjects2$inboundSchema),
   ])
 );
 
@@ -401,7 +446,7 @@ export const UploadProjectAvatarCustomAllow$inboundSchema: z.ZodType<
     from: UploadProjectAvatarFrom$inboundSchema,
     to: smartUnion([
       z.lazy(() => UploadProjectAvatarToProjects1$inboundSchema),
-      UploadProjectAvatarToProjects2$inboundSchema,
+      z.lazy(() => UploadProjectAvatarToProjects2$inboundSchema),
     ]),
   })
 );

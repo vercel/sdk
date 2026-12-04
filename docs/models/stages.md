@@ -5,7 +5,7 @@ An array of all the stages required during a deployment release. Each stage defi
 ## Example Usage
 
 ```typescript
-import { Stages } from "@vercel/sdk/models/createprojectprojectsresponse200applicationjsonresponsebodytargetstype.js";
+import { Stages } from "@vercel/sdk/models/createprojectprojectsreadystate.js";
 
 let value: Stages = {
   duration: 600,

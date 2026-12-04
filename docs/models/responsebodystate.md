@@ -5,7 +5,7 @@ Current provisioning state
 ## Example Usage
 
 ```typescript
-import { ResponseBodyState } from "@vercel/sdk/models/getdeploymentgitsourcedeploymentsresponse200applicationjsonresponsebody219type.js";
+import { ResponseBodyState } from "@vercel/sdk/models/getdeploymentgitrepo3.js";
 
 let value: ResponseBodyState = "TIMEOUT";
 ```

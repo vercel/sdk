@@ -5,7 +5,7 @@ This object contains information related to the pagination of the current reques
 ## Example Usage
 
 ```typescript
-import { Pagination1 } from "@vercel/sdk/models/getprojectsresponsebodybuildmachinetype.js";
+import { Pagination1 } from "@vercel/sdk/models/getprojectselasticbuildmachineprojects2.js";
 
 let value: Pagination1 = {
   count: 20,

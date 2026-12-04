@@ -11,5 +11,5 @@ let value: GetVercelCiRepositorySettingsQueryParamProvider = "cursor-origin";
 ## Values
 
 ```typescript
-"bitbucket" | "cursor-origin" | "github" | "gitlab" | "vercel"
+"bitbucket" | "cursor-origin" | "entire" | "github" | "gitlab" | "vercel"
 ```

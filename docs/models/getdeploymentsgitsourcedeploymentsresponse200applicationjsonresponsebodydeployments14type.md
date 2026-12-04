@@ -9,11 +9,11 @@ import {
 
 let value:
   GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments14Type =
-    "github-custom-host";
+    "github";
 ```
 
 ## Values
 
 ```typescript
-"github-custom-host"
+"github"
 ```

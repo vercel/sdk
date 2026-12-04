@@ -9,16 +9,393 @@ import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { smartUnion } from "../types/smartUnion.js";
 import {
-  CreateDeploymentResponseBody2,
-  CreateDeploymentResponseBody2$inboundSchema,
-  CreateDeploymentResponseBodyAliasError,
-  CreateDeploymentResponseBodyAliasError$inboundSchema,
-  CreateDeploymentResponseBodyAliasWarning,
-  CreateDeploymentResponseBodyAliasWarning$inboundSchema,
-  CreateDeploymentResponseBodyDuration,
-  CreateDeploymentResponseBodyDuration$inboundSchema,
-} from "./createdeploymentresponsebodyduration.js";
+  CreateDeploymentResponseBodyChecks,
+  CreateDeploymentResponseBodyChecks$inboundSchema,
+  CreateDeploymentResponseBodyChecksConclusion,
+  CreateDeploymentResponseBodyChecksConclusion$inboundSchema,
+  CreateDeploymentResponseBodyChecksState,
+  CreateDeploymentResponseBodyChecksState$inboundSchema,
+  CreateDeploymentResponseBodyConfig,
+  CreateDeploymentResponseBodyConfig$inboundSchema,
+  CreateDeploymentResponseBodyCreator,
+  CreateDeploymentResponseBodyCreator$inboundSchema,
+  CreateDeploymentResponseBodyCustomEnvironment,
+  CreateDeploymentResponseBodyCustomEnvironment$inboundSchema,
+  CreateDeploymentResponseBodyDeploymentsAliasError,
+  CreateDeploymentResponseBodyDeploymentsAliasError$inboundSchema,
+  CreateDeploymentResponseBodyDeploymentsAliasWarning,
+  CreateDeploymentResponseBodyDeploymentsAliasWarning$inboundSchema,
+  CreateDeploymentResponseBodyDeploymentsDuration,
+  CreateDeploymentResponseBodyDeploymentsDuration$inboundSchema,
+  ResponseBodyAliasAssignedAt,
+  ResponseBodyAliasAssignedAt$inboundSchema,
+  ResponseBodyAtproto,
+  ResponseBodyAtproto$inboundSchema,
+  ResponseBodyAttribution,
+  ResponseBodyAttribution$inboundSchema,
+  ResponseBodyBuild,
+  ResponseBodyBuild$inboundSchema,
+  ResponseBodyBuilds,
+  ResponseBodyBuilds$inboundSchema,
+  ResponseBodyCrons,
+  ResponseBodyCrons$inboundSchema,
+  ResponseBodyFlags,
+  ResponseBodyFlags$inboundSchema,
+  ResponseBodyFunctions,
+  ResponseBodyFunctions$inboundSchema,
+  ResponseBodyGitRepo,
+  ResponseBodyGitRepo$inboundSchema,
+} from "./createdeploymentgitsource4.js";
+import {
+  CreateDeploymentResponseBodyDeploymentsReadyState,
+  CreateDeploymentResponseBodyDeploymentsReadyState$inboundSchema,
+  CreateDeploymentResponseBodyGitSource,
+  CreateDeploymentResponseBodyGitSource$inboundSchema,
+  CreateDeploymentResponseBodyLambdas,
+  CreateDeploymentResponseBodyLambdas$inboundSchema,
+  CreateDeploymentResponseBodyManualProvisioning,
+  CreateDeploymentResponseBodyManualProvisioning$inboundSchema,
+  CreateDeploymentResponseBodyNodeVersion,
+  CreateDeploymentResponseBodyNodeVersion$inboundSchema,
+  CreateDeploymentResponseBodyOidcTokenClaims,
+  CreateDeploymentResponseBodyOidcTokenClaims$inboundSchema,
+  CreateDeploymentResponseBodyOomReport,
+  CreateDeploymentResponseBodyOomReport$inboundSchema,
+  CreateDeploymentResponseBodyProject,
+  CreateDeploymentResponseBodyProject$inboundSchema,
+  CreateDeploymentResponseBodyProjectSettings,
+  CreateDeploymentResponseBodyProjectSettings$inboundSchema,
+  CreateDeploymentResponseBodyReadySubstate,
+  CreateDeploymentResponseBodyReadySubstate$inboundSchema,
+  ResponseBodyImages,
+  ResponseBodyImages$inboundSchema,
+  ResponseBodyIntegrations,
+  ResponseBodyIntegrations$inboundSchema,
+  ResponseBodyMicrofrontends,
+  ResponseBodyMicrofrontends$inboundSchema,
+  ResponseBodyPlan,
+  ResponseBodyPlan$inboundSchema,
+  ResponseBodyPlatform,
+  ResponseBodyPlatform$inboundSchema,
+  ResponseBodyResourceConfig,
+  ResponseBodyResourceConfig$inboundSchema,
+  ResponseBodyRoutes,
+  ResponseBodyRoutes$inboundSchema,
+  ResponseBodySeatBlock,
+  ResponseBodySeatBlock$inboundSchema,
+} from "./createdeploymenthasdeployments2.js";
+import {
+  CreateDeploymentResponseBodySource,
+  CreateDeploymentResponseBodySource$inboundSchema,
+  ResponseBodyServices,
+  ResponseBodyServices$inboundSchema,
+} from "./createdeploymentresponsebodysource.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
+
+export const CreateDeploymentResponseBodyStatus = {
+  Blocked: "BLOCKED",
+  Building: "BUILDING",
+  Canceled: "CANCELED",
+  Error: "ERROR",
+  Initializing: "INITIALIZING",
+  Queued: "QUEUED",
+  Ready: "READY",
+} as const;
+export type CreateDeploymentResponseBodyStatus = ClosedEnum<
+  typeof CreateDeploymentResponseBodyStatus
+>;
+
+/**
+ * If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
+ */
+export const CreateDeploymentResponseBodyDeploymentsTarget = {
+  Production: "production",
+  Staging: "staging",
+} as const;
+/**
+ * If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
+ */
+export type CreateDeploymentResponseBodyDeploymentsTarget = ClosedEnum<
+  typeof CreateDeploymentResponseBodyDeploymentsTarget
+>;
+
+/**
+ * The team that owns the deployment if any
+ */
+export type CreateDeploymentResponseBodyTeam = {
+  avatar?: string | undefined;
+  id: string;
+  name: string;
+  slug: string;
+};
+
+export const CreateDeploymentResponseBodyType = {
+  Lambdas: "LAMBDAS",
+} as const;
+export type CreateDeploymentResponseBodyType = ClosedEnum<
+  typeof CreateDeploymentResponseBodyType
+>;
+
+/**
+ * Returns the newly created deployment object. Poll `readyState` to track build progress. See https://vercel.com/docs/deployments/deployment-states for possible states.
+ */
+export type CreateDeploymentResponseBody2 = {
+  /**
+   * A list of all the aliases (default aliases, staging aliases and production aliases) that were assigned upon deployment creation
+   */
+  alias?: Array<string> | undefined;
+  /**
+   * A boolean that will be true when the aliases from the alias property were assigned successfully
+   */
+  aliasAssigned: boolean;
+  aliasAssignedAt?: ResponseBodyAliasAssignedAt | null | undefined;
+  /**
+   * An object that will contain a `code` and a `message` when the aliasing fails, otherwise the value will be `null`
+   */
+  aliasError?:
+    | CreateDeploymentResponseBodyDeploymentsAliasError
+    | null
+    | undefined;
+  aliasFinal?: string | null | undefined;
+  aliasWarning?:
+    | CreateDeploymentResponseBodyDeploymentsAliasWarning
+    | null
+    | undefined;
+  alwaysRefuseToBuild?: boolean | undefined;
+  atproto?: ResponseBodyAtproto | undefined;
+  /**
+   * Attribution metadata for the deployment, linking commit author to git and Vercel users. Only populated when the `enable-deployment-attribution` flag is enabled.
+   */
+  attribution?: ResponseBodyAttribution | undefined;
+  /**
+   * applies to custom domains only, defaults to `true`
+   */
+  autoAssignCustomDomains?: boolean | undefined;
+  automaticAliases?: Array<string> | undefined;
+  bootedAt: number;
+  build: ResponseBodyBuild;
+  buildArtifactUrls?: Array<string> | undefined;
+  /**
+   * Since April 2025 it necessary for On-Demand Concurrency Minutes calculation
+   */
+  buildContainerFinishedAt?: number | undefined;
+  buildErrorAt?: number | undefined;
+  buildingAt: number;
+  builds?: Array<ResponseBodyBuilds> | undefined;
+  buildSkipped: boolean;
+  canceledAt?: number | undefined;
+  checks?: CreateDeploymentResponseBodyChecks | undefined;
+  checksConclusion?: CreateDeploymentResponseBodyChecksConclusion | undefined;
+  checksState?: CreateDeploymentResponseBodyChecksState | undefined;
+  /**
+   * Since February 2025 the configuration must include snapshot data at the time of deployment creation to capture properties for the /deployments/:id/config endpoint utilized for displaying Deployment Configuration on the frontend This is optional because older deployments may not have this data captured
+   */
+  config?: CreateDeploymentResponseBodyConfig | undefined;
+  connectBuildsEnabled?: boolean | undefined;
+  connectConfigurationId?: string | undefined;
+  /**
+   * A number containing the date when the deployment was created in milliseconds
+   */
+  createdAt: number;
+  createdIn: string;
+  /**
+   * Information about the deployment creator
+   */
+  creator: CreateDeploymentResponseBodyCreator;
+  crons?: Array<ResponseBodyCrons> | undefined;
+  customEnvironment?: CreateDeploymentResponseBodyCustomEnvironment | undefined;
+  /**
+   * Computed field that is only available for deployments with a microfrontend configuration.
+   */
+  defaultRoute?: string | undefined;
+  /**
+   * A number containing the date when the deployment was deleted at milliseconds
+   */
+  deletedAt?: number | null | undefined;
+  duration: CreateDeploymentResponseBodyDeploymentsDuration;
+  env: Array<string>;
+  errorCode?: string | undefined;
+  errorLink?: string | undefined;
+  errorMessage?: string | null | undefined;
+  errorStep?: string | undefined;
+  flags?: ResponseBodyFlags | undefined;
+  functions?: { [k: string]: ResponseBodyFunctions } | null | undefined;
+  gitRepo?: ResponseBodyGitRepo | null | undefined;
+  gitSource?: CreateDeploymentResponseBodyGitSource | undefined;
+  /**
+   * A string holding the unique ID of the deployment
+   */
+  id: string;
+  images?: ResponseBodyImages | undefined;
+  initReadyAt?: number | undefined;
+  inspectorUrl: string | null;
+  integrations?: ResponseBodyIntegrations | undefined;
+  isFirstBranchDeployment?: boolean | undefined;
+  isInConcurrentBuildsQueue: boolean;
+  /**
+   * Whether this deployment completed through the instant static fast path.
+   */
+  isInstantStatic?: boolean | undefined;
+  isInSystemBuildsQueue: boolean;
+  lambdas?: Array<CreateDeploymentResponseBodyLambdas> | undefined;
+  /**
+   * Present when deployment was created with manual provisioning enabled, either explicitly or via the experimental BYOC git flow. The deployment stays in INITIALIZING until /continue is called.
+   */
+  manualProvisioning?:
+    | CreateDeploymentResponseBodyManualProvisioning
+    | undefined;
+  meta: { [k: string]: string };
+  microfrontends?: ResponseBodyMicrofrontends | undefined;
+  monorepoManager?: string | null | undefined;
+  /**
+   * The name of the project associated with the deployment at the time that the deployment was created
+   */
+  name: string;
+  /**
+   * If set it overrides the `projectSettings.nodeVersion` for this deployment.
+   */
+  nodeVersion?: CreateDeploymentResponseBodyNodeVersion | undefined;
+  oidcTokenClaims?: CreateDeploymentResponseBodyOidcTokenClaims | undefined;
+  oomReport?: CreateDeploymentResponseBodyOomReport | undefined;
+  originCacheRegion?: string | undefined;
+  ownerId: string;
+  /**
+   * Since November 2023 this field defines a Secure Compute network that will only be used to deploy passive lambdas to (as in passiveRegions)
+   */
+  passiveConnectConfigurationId?: string | undefined;
+  /**
+   * Since November 2023 this field defines a set of regions that we will deploy the lambda to passively Lambdas will be deployed to these regions but only invoked if all of the primary `regions` are marked as out of service
+   */
+  passiveRegions?: Array<string> | undefined;
+  plan: ResponseBodyPlan;
+  /**
+   * Metadata about the source platform that triggered the deployment. Allows us to map a deployment back to a platform (e.g. the chat that created it)
+   */
+  platform?: ResponseBodyPlatform | undefined;
+  prebuilt?: boolean | undefined;
+  /**
+   * Whether or not preview comments are enabled for the deployment
+   */
+  previewCommentsEnabled?: boolean | undefined;
+  /**
+   * The public project information associated with the deployment.
+   */
+  project?: CreateDeploymentResponseBodyProject | undefined;
+  projectId: string;
+  projectSettings: CreateDeploymentResponseBodyProjectSettings;
+  /**
+   * A boolean representing if the deployment is public or not. By default this is `false`
+   */
+  public: boolean;
+  ready?: number | undefined;
+  /**
+   * The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
+   */
+  readyState: CreateDeploymentResponseBodyDeploymentsReadyState;
+  readyStateReason?: string | undefined;
+  /**
+   * The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production.
+   */
+  readySubstate?: CreateDeploymentResponseBodyReadySubstate | undefined;
+  /**
+   * The regions the deployment exists in
+   */
+  regions: Array<string>;
+  resourceConfig?: ResponseBodyResourceConfig | undefined;
+  routes: Array<ResponseBodyRoutes> | null;
+  /**
+   * NSNB Blocked metadata
+   */
+  seatBlock?: ResponseBodySeatBlock | undefined;
+  /**
+   * Services detected during build from vercel.json experimentalServices or auto-detected from project structure. Used to inject service URLs as environment variables at runtime.
+   */
+  services?: Array<ResponseBodyServices> | undefined;
+  /**
+   * flag to indicate if the deployment was deleted by retention policy
+   */
+  softDeletedByRetention?: boolean | undefined;
+  /**
+   * Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior on it.
+   */
+  source?: CreateDeploymentResponseBodySource | undefined;
+  status: CreateDeploymentResponseBodyStatus;
+  /**
+   * If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
+   */
+  target?: CreateDeploymentResponseBodyDeploymentsTarget | null | undefined;
+  /**
+   * The team that owns the deployment if any
+   */
+  team?: CreateDeploymentResponseBodyTeam | undefined;
+  type: CreateDeploymentResponseBodyType;
+  /**
+   * A number containing the date when the deployment was undeleted at milliseconds
+   */
+  undeletedAt?: number | undefined;
+  /**
+   * A string with the unique URL of the deployment
+   */
+  url: string;
+  /**
+   * An array of domains that were provided by the user when creating the Deployment.
+   */
+  userAliases?: Array<string> | undefined;
+  /**
+   * Since January 2025 User-configured deployment ID for skew protection with pre-built deployments. This is set when users configure a custom deploymentId in their next.config.js file. This allows Next.js to use skew protection even when deployments are pre-built outside of Vercel's build system.
+   */
+  userConfiguredDeploymentId?: string | undefined;
+  /**
+   * The platform version that was used to create the deployment.
+   */
+  version: number;
+};
+
+/**
+ * An object that will contain a `code` and a `message` when the aliasing fails, otherwise the value will be `null`
+ */
+export type CreateDeploymentResponseBodyAliasError = {
+  code: string;
+  message: string;
+};
+
+export type CreateDeploymentResponseBodyAliasWarning = {
+  action?: string | undefined;
+  code: string;
+  link?: string | undefined;
+  message: string;
+};
+
+export type CreateDeploymentResponseBodyDuration = {
+  /**
+   * Unix timestamp in milliseconds when the build container exited.
+   */
+  endTime?: number | undefined;
+  /**
+   * Build-container exit Unix timestamp in milliseconds, capped at 45 minutes after `startTime`.
+   */
+  endTimeCapped?: number | undefined;
+  /**
+   * Unix timestamp in milliseconds when the deployment entered BUILDING.
+   */
+  startTime?: number | undefined;
+  /**
+   * Billable build-container duration in milliseconds, capped at 45 minutes, rounded up to a whole minute, with a one-minute minimum.
+   */
+  timeForBilling?: number | undefined;
+  /**
+   * Milliseconds from entering BUILDING until the build container exited, without the billing cap.
+   */
+  timeToContainerExit?: number | undefined;
+  /**
+   * Build-container duration in milliseconds, capped at 45 minutes and without billing rounding.
+   */
+  timeToContainerExitCapped?: number | undefined;
+  /**
+   * Milliseconds from entering BUILDING until the deployment reached its current ready state.
+   */
+  timeToReady?: number | undefined;
+};
 
 /**
  * The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
@@ -92,6 +469,275 @@ export type CreateDeploymentResponseBody =
   | CreateDeploymentResponseBody1;
 
 /** @internal */
+export const CreateDeploymentResponseBodyStatus$inboundSchema: z.ZodNativeEnum<
+  typeof CreateDeploymentResponseBodyStatus
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(CreateDeploymentResponseBodyStatus)
+);
+
+/** @internal */
+export const CreateDeploymentResponseBodyDeploymentsTarget$inboundSchema:
+  z.ZodNativeEnum<typeof CreateDeploymentResponseBodyDeploymentsTarget> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(CreateDeploymentResponseBodyDeploymentsTarget)
+    );
+
+/** @internal */
+export const CreateDeploymentResponseBodyTeam$inboundSchema: z.ZodType<
+  CreateDeploymentResponseBodyTeam,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    avatar: types.optional(types.string()),
+    id: types.string(),
+    name: types.string(),
+    slug: types.string(),
+  })
+);
+
+export function createDeploymentResponseBodyTeamFromJSON(
+  jsonString: string,
+): SafeParseResult<CreateDeploymentResponseBodyTeam, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CreateDeploymentResponseBodyTeam$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CreateDeploymentResponseBodyTeam' from JSON`,
+  );
+}
+
+/** @internal */
+export const CreateDeploymentResponseBodyType$inboundSchema: z.ZodNativeEnum<
+  typeof CreateDeploymentResponseBodyType
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(CreateDeploymentResponseBodyType)
+);
+
+/** @internal */
+export const CreateDeploymentResponseBody2$inboundSchema: z.ZodType<
+  CreateDeploymentResponseBody2,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    alias: types.optional(z.array(types.string())),
+    aliasAssigned: types.boolean(),
+    aliasAssignedAt: z.nullable(ResponseBodyAliasAssignedAt$inboundSchema)
+      .optional(),
+    aliasError: z.nullable(
+      CreateDeploymentResponseBodyDeploymentsAliasError$inboundSchema,
+    ).optional(),
+    aliasFinal: z.nullable(types.string()).optional(),
+    aliasWarning: z.nullable(
+      CreateDeploymentResponseBodyDeploymentsAliasWarning$inboundSchema,
+    ).optional(),
+    alwaysRefuseToBuild: types.optional(types.boolean()),
+    atproto: types.optional(ResponseBodyAtproto$inboundSchema),
+    attribution: types.optional(ResponseBodyAttribution$inboundSchema),
+    autoAssignCustomDomains: types.optional(types.boolean()),
+    automaticAliases: types.optional(z.array(types.string())),
+    bootedAt: types.number(),
+    build: ResponseBodyBuild$inboundSchema,
+    buildArtifactUrls: types.optional(z.array(types.string())),
+    buildContainerFinishedAt: types.optional(types.number()),
+    buildErrorAt: types.optional(types.number()),
+    buildingAt: types.number(),
+    builds: types.optional(z.array(ResponseBodyBuilds$inboundSchema)),
+    buildSkipped: types.boolean(),
+    canceledAt: types.optional(types.number()),
+    checks: types.optional(CreateDeploymentResponseBodyChecks$inboundSchema),
+    checksConclusion: types.optional(
+      CreateDeploymentResponseBodyChecksConclusion$inboundSchema,
+    ),
+    checksState: types.optional(
+      CreateDeploymentResponseBodyChecksState$inboundSchema,
+    ),
+    config: types.optional(CreateDeploymentResponseBodyConfig$inboundSchema),
+    connectBuildsEnabled: types.optional(types.boolean()),
+    connectConfigurationId: types.optional(types.string()),
+    createdAt: types.number(),
+    createdIn: types.string(),
+    creator: CreateDeploymentResponseBodyCreator$inboundSchema,
+    crons: types.optional(z.array(ResponseBodyCrons$inboundSchema)),
+    customEnvironment: types.optional(
+      CreateDeploymentResponseBodyCustomEnvironment$inboundSchema,
+    ),
+    defaultRoute: types.optional(types.string()),
+    deletedAt: z.nullable(types.number()).optional(),
+    duration: CreateDeploymentResponseBodyDeploymentsDuration$inboundSchema,
+    env: z.array(types.string()),
+    errorCode: types.optional(types.string()),
+    errorLink: types.optional(types.string()),
+    errorMessage: z.nullable(types.string()).optional(),
+    errorStep: types.optional(types.string()),
+    flags: types.optional(ResponseBodyFlags$inboundSchema),
+    functions: z.nullable(z.record(ResponseBodyFunctions$inboundSchema))
+      .optional(),
+    gitRepo: z.nullable(ResponseBodyGitRepo$inboundSchema).optional(),
+    gitSource: types.optional(
+      CreateDeploymentResponseBodyGitSource$inboundSchema,
+    ),
+    id: types.string(),
+    images: types.optional(ResponseBodyImages$inboundSchema),
+    initReadyAt: types.optional(types.number()),
+    inspectorUrl: types.nullable(types.string()),
+    integrations: types.optional(ResponseBodyIntegrations$inboundSchema),
+    isFirstBranchDeployment: types.optional(types.boolean()),
+    isInConcurrentBuildsQueue: types.boolean(),
+    isInstantStatic: types.optional(types.boolean()),
+    isInSystemBuildsQueue: types.boolean(),
+    lambdas: types.optional(
+      z.array(CreateDeploymentResponseBodyLambdas$inboundSchema),
+    ),
+    manualProvisioning: types.optional(
+      CreateDeploymentResponseBodyManualProvisioning$inboundSchema,
+    ),
+    meta: z.record(types.string()),
+    microfrontends: types.optional(ResponseBodyMicrofrontends$inboundSchema),
+    monorepoManager: z.nullable(types.string()).optional(),
+    name: types.string(),
+    nodeVersion: types.optional(
+      CreateDeploymentResponseBodyNodeVersion$inboundSchema,
+    ),
+    oidcTokenClaims: types.optional(
+      CreateDeploymentResponseBodyOidcTokenClaims$inboundSchema,
+    ),
+    oomReport: types.optional(
+      CreateDeploymentResponseBodyOomReport$inboundSchema,
+    ),
+    originCacheRegion: types.optional(types.string()),
+    ownerId: types.string(),
+    passiveConnectConfigurationId: types.optional(types.string()),
+    passiveRegions: types.optional(z.array(types.string())),
+    plan: ResponseBodyPlan$inboundSchema,
+    platform: types.optional(ResponseBodyPlatform$inboundSchema),
+    prebuilt: types.optional(types.boolean()),
+    previewCommentsEnabled: types.optional(types.boolean()),
+    project: types.optional(CreateDeploymentResponseBodyProject$inboundSchema),
+    projectId: types.string(),
+    projectSettings: CreateDeploymentResponseBodyProjectSettings$inboundSchema,
+    public: types.boolean(),
+    ready: types.optional(types.number()),
+    readyState: CreateDeploymentResponseBodyDeploymentsReadyState$inboundSchema,
+    readyStateReason: types.optional(types.string()),
+    readySubstate: types.optional(
+      CreateDeploymentResponseBodyReadySubstate$inboundSchema,
+    ),
+    regions: z.array(types.string()),
+    resourceConfig: types.optional(ResponseBodyResourceConfig$inboundSchema),
+    routes: types.nullable(z.array(ResponseBodyRoutes$inboundSchema)),
+    seatBlock: types.optional(ResponseBodySeatBlock$inboundSchema),
+    services: types.optional(z.array(ResponseBodyServices$inboundSchema)),
+    softDeletedByRetention: types.optional(types.boolean()),
+    source: types.optional(CreateDeploymentResponseBodySource$inboundSchema),
+    status: CreateDeploymentResponseBodyStatus$inboundSchema,
+    target: z.nullable(
+      CreateDeploymentResponseBodyDeploymentsTarget$inboundSchema,
+    ).optional(),
+    team: types.optional(
+      z.lazy(() => CreateDeploymentResponseBodyTeam$inboundSchema),
+    ),
+    type: CreateDeploymentResponseBodyType$inboundSchema,
+    undeletedAt: types.optional(types.number()),
+    url: types.string(),
+    userAliases: types.optional(z.array(types.string())),
+    userConfiguredDeploymentId: types.optional(types.string()),
+    version: types.number(),
+  })
+);
+
+export function createDeploymentResponseBody2FromJSON(
+  jsonString: string,
+): SafeParseResult<CreateDeploymentResponseBody2, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CreateDeploymentResponseBody2$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CreateDeploymentResponseBody2' from JSON`,
+  );
+}
+
+/** @internal */
+export const CreateDeploymentResponseBodyAliasError$inboundSchema: z.ZodType<
+  CreateDeploymentResponseBodyAliasError,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    code: types.string(),
+    message: types.string(),
+  })
+);
+
+export function createDeploymentResponseBodyAliasErrorFromJSON(
+  jsonString: string,
+): SafeParseResult<CreateDeploymentResponseBodyAliasError, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      CreateDeploymentResponseBodyAliasError$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CreateDeploymentResponseBodyAliasError' from JSON`,
+  );
+}
+
+/** @internal */
+export const CreateDeploymentResponseBodyAliasWarning$inboundSchema: z.ZodType<
+  CreateDeploymentResponseBodyAliasWarning,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    action: types.optional(types.string()),
+    code: types.string(),
+    link: types.optional(types.string()),
+    message: types.string(),
+  })
+);
+
+export function createDeploymentResponseBodyAliasWarningFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  CreateDeploymentResponseBodyAliasWarning,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      CreateDeploymentResponseBodyAliasWarning$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'CreateDeploymentResponseBodyAliasWarning' from JSON`,
+  );
+}
+
+/** @internal */
+export const CreateDeploymentResponseBodyDuration$inboundSchema: z.ZodType<
+  CreateDeploymentResponseBodyDuration,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    endTime: types.optional(types.number()),
+    endTimeCapped: types.optional(types.number()),
+    startTime: types.optional(types.number()),
+    timeForBilling: types.optional(types.number()),
+    timeToContainerExit: types.optional(types.number()),
+    timeToContainerExitCapped: types.optional(types.number()),
+    timeToReady: types.optional(types.number()),
+  })
+);
+
+export function createDeploymentResponseBodyDurationFromJSON(
+  jsonString: string,
+): SafeParseResult<CreateDeploymentResponseBodyDuration, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      CreateDeploymentResponseBodyDuration$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CreateDeploymentResponseBodyDuration' from JSON`,
+  );
+}
+
+/** @internal */
 export const CreateDeploymentResponseBodyReadyState$inboundSchema:
   z.ZodNativeEnum<typeof CreateDeploymentResponseBodyReadyState> =
     /* @__PURE__ */ lazySchema$(() =>
@@ -114,12 +760,13 @@ export const CreateDeploymentResponseBody1$inboundSchema: z.ZodType<
   z.object({
     alias: types.optional(z.array(types.string())),
     aliasAssigned: types.boolean(),
-    aliasError: z.nullable(CreateDeploymentResponseBodyAliasError$inboundSchema)
-      .optional(),
-    aliasWarning: z.nullable(
-      CreateDeploymentResponseBodyAliasWarning$inboundSchema,
+    aliasError: z.nullable(
+      z.lazy(() => CreateDeploymentResponseBodyAliasError$inboundSchema),
     ).optional(),
-    duration: CreateDeploymentResponseBodyDuration$inboundSchema,
+    aliasWarning: z.nullable(
+      z.lazy(() => CreateDeploymentResponseBodyAliasWarning$inboundSchema),
+    ).optional(),
+    duration: z.lazy(() => CreateDeploymentResponseBodyDuration$inboundSchema),
     errorCode: types.optional(types.string()),
     errorMessage: z.nullable(types.string()).optional(),
     id: types.string(),
@@ -146,7 +793,7 @@ export const CreateDeploymentResponseBody$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   smartUnion([
-    CreateDeploymentResponseBody2$inboundSchema,
+    z.lazy(() => CreateDeploymentResponseBody2$inboundSchema),
     z.lazy(() => CreateDeploymentResponseBody1$inboundSchema),
   ])
 );

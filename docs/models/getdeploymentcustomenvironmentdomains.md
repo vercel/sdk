@@ -5,7 +5,7 @@ List of domains associated with this environment
 ## Example Usage
 
 ```typescript
-import { GetDeploymentCustomEnvironmentDomains } from "@vercel/sdk/models/getdeploymentgitsourcedeploymentsresponse200applicationjsonresponsebody219type.js";
+import { GetDeploymentCustomEnvironmentDomains } from "@vercel/sdk/models/getdeploymentgitrepo3.js";
 
 let value: GetDeploymentCustomEnvironmentDomains = {
   apexName: "<value>",

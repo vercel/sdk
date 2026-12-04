@@ -21,6 +21,33 @@ export type GetIntegrationResourceRequest = {
   resourceId: string;
 };
 
+/**
+ * The credential types the resource accepts: `static` for long-lived secrets, `oidc` for Vercel resource OIDC tokens
+ */
+export const GetIntegrationResourceCredentialTypes = {
+  Oidc: "oidc",
+  Static: "static",
+} as const;
+/**
+ * The credential types the resource accepts: `static` for long-lived secrets, `oidc` for Vercel resource OIDC tokens
+ */
+export type GetIntegrationResourceCredentialTypes = ClosedEnum<
+  typeof GetIntegrationResourceCredentialTypes
+>;
+
+/**
+ * Where `credentialTypes` come from: `resource` when the resource has its own, `integration` for the integration's default, `global` for Vercel's default. Unless `resource`, the resource follows that default and Update Resource can set its own.
+ */
+export const CredentialTypesSource = {
+  Global: "global",
+  Integration: "integration",
+  Resource: "resource",
+} as const;
+/**
+ * Where `credentialTypes` come from: `resource` when the resource has its own, `integration` for the integration's default, `global` for Vercel's default. Unless `resource`, the resource follows that default and Update Resource can set its own.
+ */
+export type CredentialTypesSource = ClosedEnum<typeof CredentialTypesSource>;
+
 export type GetIntegrationResourceClaims =
   | string
   | number
@@ -128,6 +155,14 @@ export type GetIntegrationResourceResponseBody = {
    */
   billingPlanId?: string | undefined;
   /**
+   * The credential types the resource accepts: `static` for long-lived secrets, `oidc` for Vercel resource OIDC tokens
+   */
+  credentialTypes: Array<GetIntegrationResourceCredentialTypes>;
+  /**
+   * Where `credentialTypes` come from: `resource` when the resource has its own, `integration` for the integration's default, `global` for Vercel's default. Unless `resource`, the resource follows that default and Update Resource can set its own.
+   */
+  credentialTypesSource: CredentialTypesSource;
+  /**
    * The roles and claim rules Vercel resolves into the resource tokens it mints for this resource
    */
   customClaims?: GetIntegrationResourceCustomClaims | undefined;
@@ -194,6 +229,18 @@ export function getIntegrationResourceRequestToJSON(
     ),
   );
 }
+
+/** @internal */
+export const GetIntegrationResourceCredentialTypes$inboundSchema:
+  z.ZodNativeEnum<typeof GetIntegrationResourceCredentialTypes> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetIntegrationResourceCredentialTypes)
+    );
+
+/** @internal */
+export const CredentialTypesSource$inboundSchema: z.ZodNativeEnum<
+  typeof CredentialTypesSource
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(CredentialTypesSource));
 
 /** @internal */
 export const GetIntegrationResourceClaims$inboundSchema: z.ZodType<
@@ -465,6 +512,10 @@ export const GetIntegrationResourceResponseBody$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     billingPlanId: types.optional(types.string()),
+    credentialTypes: z.array(
+      GetIntegrationResourceCredentialTypes$inboundSchema,
+    ),
+    credentialTypesSource: CredentialTypesSource$inboundSchema,
     customClaims: types.optional(
       z.lazy(() => GetIntegrationResourceCustomClaims$inboundSchema),
     ),

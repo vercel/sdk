@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetProjectProjectsBuildMachineElasticTransition } from "@vercel/sdk/models/getprojecttoprojectsresponse200preset.js";
+import { GetProjectProjectsBuildMachineElasticTransition } from "@vercel/sdk/models/getprojectfrom1.js";
 
 let value: GetProjectProjectsBuildMachineElasticTransition = {
   algorithmVersion: "<value>",

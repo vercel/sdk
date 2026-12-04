@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { UpdateProjectHasKey } from "@vercel/sdk/models/updateprojectprincipalvia.js";
+import { UpdateProjectHasKey } from "@vercel/sdk/models/updateprojectviaprojectsapp.js";
 
 let value: UpdateProjectHasKey = "x-vercel-ip-country";
 ```

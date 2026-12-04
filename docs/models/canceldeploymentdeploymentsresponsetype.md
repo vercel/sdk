@@ -5,7 +5,7 @@ Whether the value is an opaque identifier or a URL.
 ## Example Usage
 
 ```typescript
-import { CancelDeploymentDeploymentsResponseType } from "@vercel/sdk/models/canceldeploymentprojectsettings.js";
+import { CancelDeploymentDeploymentsResponseType } from "@vercel/sdk/models/canceldeploymentproject.js";
 
 let value: CancelDeploymentDeploymentsResponseType = "url";
 ```

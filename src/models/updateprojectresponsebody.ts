@@ -65,8 +65,6 @@ import {
   UpdateProjectPrincipal4$inboundSchema,
   UpdateProjectPrincipal5,
   UpdateProjectPrincipal5$inboundSchema,
-  UpdateProjectPrincipalVia,
-  UpdateProjectPrincipalVia$inboundSchema,
   UpdateProjectProjectsDeploymentPolicy,
   UpdateProjectProjectsDeploymentPolicy$inboundSchema,
   UpdateProjectProjectsDismissedToasts,
@@ -93,7 +91,23 @@ import {
   UpdateProjectProtectionBypass$inboundSchema,
   UpdateProjectProtectionConfig,
   UpdateProjectProtectionConfig$inboundSchema,
-} from "./updateprojectprincipalvia.js";
+  UpdateProjectViaProjects2,
+  UpdateProjectViaProjects2$inboundSchema,
+  UpdateProjectViaProjectsApp,
+  UpdateProjectViaProjectsApp$inboundSchema,
+} from "./updateprojectviaprojectsapp.js";
+
+/**
+ * Set when a Vercel App or Integration acts on behalf of a {@link User}. Captures user-consented OAuth delegation that the ACL layer may inspect to evaluate scope restrictions. This is NOT for impersonation or token-exchange provenance — those live on `auth.token`, not on the principal.
+ */
+export type UpdateProjectViaProjects1 = {
+  app: UpdateProjectViaProjectsApp;
+  type: "app";
+};
+
+export type UpdateProjectPrincipalVia =
+  | UpdateProjectViaProjects1
+  | UpdateProjectViaProjects2;
 
 export type UpdateProjectPrincipalUser = {
   id: string;
@@ -104,7 +118,7 @@ export type UpdateProjectPrincipalUser = {
  */
 export type UpdateProjectPrincipal1 = {
   type: "user";
-  via: UpdateProjectPrincipalVia | null;
+  via: UpdateProjectViaProjects1 | UpdateProjectViaProjects2 | null;
   user: UpdateProjectPrincipalUser;
 };
 
@@ -1214,6 +1228,50 @@ export type UpdateProjectResponseBody = {
 };
 
 /** @internal */
+export const UpdateProjectViaProjects1$inboundSchema: z.ZodType<
+  UpdateProjectViaProjects1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    app: UpdateProjectViaProjectsApp$inboundSchema,
+    type: types.literal("app"),
+  })
+);
+
+export function updateProjectViaProjects1FromJSON(
+  jsonString: string,
+): SafeParseResult<UpdateProjectViaProjects1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UpdateProjectViaProjects1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UpdateProjectViaProjects1' from JSON`,
+  );
+}
+
+/** @internal */
+export const UpdateProjectPrincipalVia$inboundSchema: z.ZodType<
+  UpdateProjectPrincipalVia,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => UpdateProjectViaProjects1$inboundSchema),
+    UpdateProjectViaProjects2$inboundSchema,
+  ])
+);
+
+export function updateProjectPrincipalViaFromJSON(
+  jsonString: string,
+): SafeParseResult<UpdateProjectPrincipalVia, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UpdateProjectPrincipalVia$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UpdateProjectPrincipalVia' from JSON`,
+  );
+}
+
+/** @internal */
 export const UpdateProjectPrincipalUser$inboundSchema: z.ZodType<
   UpdateProjectPrincipalUser,
   z.ZodTypeDef,
@@ -1242,8 +1300,13 @@ export const UpdateProjectPrincipal1$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     type: types.literal("user"),
-    via: types.nullable(UpdateProjectPrincipalVia$inboundSchema),
-    user: z.lazy(() => UpdateProjectPrincipalUser$inboundSchema),
+    via: types.nullable(z.union([
+      z.lazy(() => UpdateProjectViaProjects1$inboundSchema),
+      UpdateProjectViaProjects2$inboundSchema,
+    ])),
+    user: z.lazy(() =>
+      UpdateProjectPrincipalUser$inboundSchema
+    ),
   })
 );
 

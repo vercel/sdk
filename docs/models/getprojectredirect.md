@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetProjectRedirect } from "@vercel/sdk/models/getprojecttoprojectsresponse200preset.js";
+import { GetProjectRedirect } from "@vercel/sdk/models/getprojectfrom1.js";
 
 let value: GetProjectRedirect = {
   location: "<value>",

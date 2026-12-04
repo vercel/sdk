@@ -6,7 +6,7 @@
 import { GetVercelCiRepositorySettingsRequest } from "@vercel/sdk/models/getvercelcirepositorysettingsop.js";
 
 let value: GetVercelCiRepositorySettingsRequest = {
-  provider: "vercel",
+  provider: "gitlab",
   organizationId: "<id>",
   repository: "<value>",
   teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",

@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetProjectRateLimit } from "@vercel/sdk/models/getprojecttoprojectsresponse200preset.js";
+import { GetProjectRateLimit } from "@vercel/sdk/models/getprojectfrom1.js";
 
 let value: GetProjectRateLimit = {
   algo: "token_bucket",

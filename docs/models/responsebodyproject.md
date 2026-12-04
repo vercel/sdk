@@ -5,7 +5,7 @@ The public project information associated with the deployment.
 ## Example Usage
 
 ```typescript
-import { ResponseBodyProject } from "@vercel/sdk/models/getdeploymentserviceshttpget.js";
+import { ResponseBodyProject } from "@vercel/sdk/models/getdeploymentresponsebodygituserid.js";
 
 let value: ResponseBodyProject = {
   id: "<id>",

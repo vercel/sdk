@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { Commit } from "@vercel/sdk/models/usereventjobpayloadgithashtagvercel.js";
+import { Commit } from "@vercel/sdk/models/usereventpayloadchangedfields.js";
 
 let value: Commit = {
   id: "<id>",

@@ -143,3 +143,25 @@ const value: models.GetProjectLink8 = {
 };
 ```
 
+### `models.GetProjectLink9`
+
+```typescript
+const value: models.GetProjectLink9 = {
+  deployHooks: [
+    {
+      id: "<id>",
+      name: "<value>",
+      ref: "<value>",
+      url: "https://strong-mozzarella.name/",
+    },
+  ],
+  gitCredentialId: "<id>",
+  owner: "<value>",
+  ownerId: "<id>",
+  productionBranch: "<value>",
+  repo: "<value>",
+  repoId: "<id>",
+  type: "entire",
+};
+```
+

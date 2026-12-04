@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { LocalPatterns } from "@vercel/sdk/models/canceldeploymentprojectsettings.js";
+import { LocalPatterns } from "@vercel/sdk/models/canceldeploymentproject.js";
 
 let value: LocalPatterns = {};
 ```

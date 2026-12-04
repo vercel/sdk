@@ -109,3 +109,16 @@ const value: models.GitSource9 = {
 };
 ```
 
+### `models.GitSource10`
+
+```typescript
+const value: models.GitSource10 = {
+  owner: "bitbucket_user",
+  ref: "main",
+  repo: "next.js",
+  repoId: "123456789",
+  sha: "a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0",
+  type: "entire",
+};
+```
+

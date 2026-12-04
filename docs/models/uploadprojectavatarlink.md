@@ -143,3 +143,25 @@ const value: models.UploadProjectAvatarLink8 = {
 };
 ```
 
+### `models.UploadProjectAvatarLink9`
+
+```typescript
+const value: models.UploadProjectAvatarLink9 = {
+  deployHooks: [
+    {
+      id: "<id>",
+      name: "<value>",
+      ref: "<value>",
+      url: "https://polite-resolve.com",
+    },
+  ],
+  gitCredentialId: "<id>",
+  owner: "<value>",
+  ownerId: "<id>",
+  productionBranch: "<value>",
+  repo: "<value>",
+  repoId: "<id>",
+  type: "entire",
+};
+```
+

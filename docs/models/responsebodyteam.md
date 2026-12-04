@@ -5,7 +5,7 @@ The team that owns the deployment if any
 ## Example Usage
 
 ```typescript
-import { ResponseBodyTeam } from "@vercel/sdk/models/getdeploymentgitsourcedeploymentsresponse200applicationjsonresponsebody219type.js";
+import { ResponseBodyTeam } from "@vercel/sdk/models/getdeploymentgitrepo3.js";
 
 let value: ResponseBodyTeam = {
   id: "<id>",

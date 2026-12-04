@@ -227,3 +227,25 @@ const value: models.Job10 = {
 };
 ```
 
+### `models.Job11`
+
+```typescript
+const value: models.Job11 = {
+  headInfo: {
+    owner: "<value>",
+    ref: "<value>",
+    repo: "<value>",
+    repoId: "<id>",
+    sha: "<value>",
+  },
+  installationId: "<id>",
+  owner: "<value>",
+  provider: "entire",
+  ref: "<value>",
+  repo: "<value>",
+  repoId: "<id>",
+  sha: "<value>",
+  type: "entire-push",
+};
+```
+

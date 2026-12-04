@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ResponseBodyAliasWarning } from "@vercel/sdk/models/getdeploymentgitsourcedeploymentsresponse200applicationjsonresponsebody219type.js";
+import { ResponseBodyAliasWarning } from "@vercel/sdk/models/getdeploymentgitrepo3.js";
 
 let value: ResponseBodyAliasWarning = {
   code: "<value>",

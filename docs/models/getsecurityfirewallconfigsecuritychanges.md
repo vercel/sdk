@@ -3,12 +3,13 @@
 ## Example Usage
 
 ```typescript
-import { GetSecurityFirewallConfigSecurityChanges } from "@vercel/sdk/models/getsecurityfirewallconfigrulessecurityresponse200applicationjsonresponsebodydraft2actionaction.js";
+import { GetSecurityFirewallConfigSecurityChanges } from "@vercel/sdk/models/getsecurityfirewallconfigsecuritymanagedrules.js";
 
 let value: GetSecurityFirewallConfigSecurityChanges = {};
 ```
 
 ## Fields
 
-| Field       | Type        | Required    | Description |
-| ----------- | ----------- | ----------- | ----------- |
+| Field                                                                                                    | Type                                                                                                     | Required                                                                                                 | Description                                                                                              |
+| -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `creator`                                                                                                | [models.GetSecurityFirewallConfigSecurityCreator](../models/getsecurityfirewallconfigsecuritycreator.md) | :heavy_minus_sign:                                                                                       | Who made the change. Unset on changes recorded without a creator.                                        |

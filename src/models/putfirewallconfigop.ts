@@ -552,7 +552,38 @@ export type PutFirewallConfigRequest = {
   requestBody: PutFirewallConfigRequestBody;
 };
 
-export type PutFirewallConfigChanges = {};
+export const PutFirewallConfigSecurityType = {
+  App: "app",
+  Integration: "integration",
+  Project: "project",
+  System: "system",
+  User: "user",
+} as const;
+export type PutFirewallConfigSecurityType = ClosedEnum<
+  typeof PutFirewallConfigSecurityType
+>;
+
+/**
+ * Who made the change. Unset on changes recorded without a creator.
+ */
+export type PutFirewallConfigCreator = {
+  /**
+   * The principal's ID; for an integration, its configuration ID.
+   */
+  id: string;
+  type: PutFirewallConfigSecurityType;
+  /**
+   * The display name of an app or integration creator, when available.
+   */
+  name?: string | undefined;
+};
+
+export type PutFirewallConfigChanges = {
+  /**
+   * Who made the change. Unset on changes recorded without a creator.
+   */
+  creator?: PutFirewallConfigCreator | undefined;
+};
 
 export const PutFirewallConfigSecurityOp = {
   Eq: "eq",
@@ -575,7 +606,7 @@ export type PutFirewallConfigSecurityOp = ClosedEnum<
   typeof PutFirewallConfigSecurityOp
 >;
 
-export const PutFirewallConfigSecurityType = {
+export const PutFirewallConfigSecurityResponseType = {
   BotCategory: "bot_category",
   BotName: "bot_name",
   BotProtection: "bot_protection",
@@ -612,8 +643,8 @@ export const PutFirewallConfigSecurityType = {
   TrustedSource: "trusted_source",
   UserAgent: "user_agent",
 } as const;
-export type PutFirewallConfigSecurityType = ClosedEnum<
-  typeof PutFirewallConfigSecurityType
+export type PutFirewallConfigSecurityResponseType = ClosedEnum<
+  typeof PutFirewallConfigSecurityResponseType
 >;
 
 export type PutFirewallConfigSecurityValue = string | number | Array<string>;
@@ -622,7 +653,7 @@ export type PutFirewallConfigSecurityResponseConditions = {
   key?: string | undefined;
   neg?: boolean | undefined;
   op: PutFirewallConfigSecurityOp;
-  type: PutFirewallConfigSecurityType;
+  type: PutFirewallConfigSecurityResponseType;
   value?: string | number | Array<string> | undefined;
 };
 
@@ -2694,11 +2725,47 @@ export function putFirewallConfigRequestToJSON(
 }
 
 /** @internal */
+export const PutFirewallConfigSecurityType$inboundSchema: z.ZodNativeEnum<
+  typeof PutFirewallConfigSecurityType
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(PutFirewallConfigSecurityType)
+);
+
+/** @internal */
+export const PutFirewallConfigCreator$inboundSchema: z.ZodType<
+  PutFirewallConfigCreator,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: types.string(),
+    type: PutFirewallConfigSecurityType$inboundSchema,
+    name: types.optional(types.string()),
+  })
+);
+
+export function putFirewallConfigCreatorFromJSON(
+  jsonString: string,
+): SafeParseResult<PutFirewallConfigCreator, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PutFirewallConfigCreator$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PutFirewallConfigCreator' from JSON`,
+  );
+}
+
+/** @internal */
 export const PutFirewallConfigChanges$inboundSchema: z.ZodType<
   PutFirewallConfigChanges,
   z.ZodTypeDef,
   unknown
-> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    creator: types.optional(
+      z.lazy(() => PutFirewallConfigCreator$inboundSchema),
+    ),
+  })
+);
 
 export function putFirewallConfigChangesFromJSON(
   jsonString: string,
@@ -2718,11 +2785,11 @@ export const PutFirewallConfigSecurityOp$inboundSchema: z.ZodNativeEnum<
 );
 
 /** @internal */
-export const PutFirewallConfigSecurityType$inboundSchema: z.ZodNativeEnum<
-  typeof PutFirewallConfigSecurityType
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.nativeEnum(PutFirewallConfigSecurityType)
-);
+export const PutFirewallConfigSecurityResponseType$inboundSchema:
+  z.ZodNativeEnum<typeof PutFirewallConfigSecurityResponseType> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PutFirewallConfigSecurityResponseType)
+    );
 
 /** @internal */
 export const PutFirewallConfigSecurityValue$inboundSchema: z.ZodType<
@@ -2754,7 +2821,7 @@ export const PutFirewallConfigSecurityResponseConditions$inboundSchema:
       key: types.optional(types.string()),
       neg: types.optional(types.boolean()),
       op: PutFirewallConfigSecurityOp$inboundSchema,
-      type: PutFirewallConfigSecurityType$inboundSchema,
+      type: PutFirewallConfigSecurityResponseType$inboundSchema,
       value: types.optional(
         smartUnion([types.string(), types.number(), z.array(types.string())]),
       ),

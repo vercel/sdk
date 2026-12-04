@@ -30,7 +30,7 @@ export type PutOrganizationTeamDsyncRequestBody = {
    */
   dsyncMode: PutOrganizationTeamDsyncDsyncMode;
   /**
-   * Change the root team's mode even if it would leave it without an owner or the acting admin without the Owner role on it.
+   * Change the root team's mode even if it would leave it without an owner or an Organization Admin.
    */
   overrideLockout?: boolean | undefined;
 };

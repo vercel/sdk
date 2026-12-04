@@ -5,7 +5,7 @@
 ## Example Usage
 
 ```typescript
-import { PayloadPreviousBudget } from "@vercel/sdk/models/thirtytwo.js";
+import { PayloadPreviousBudget } from "@vercel/sdk/models/previousbudget.js";
 
 let value: PayloadPreviousBudget = {
   limitAmount: 4633.42,

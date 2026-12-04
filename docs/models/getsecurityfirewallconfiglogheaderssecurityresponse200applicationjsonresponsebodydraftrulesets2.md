@@ -5,7 +5,7 @@
 ```typescript
 import {
   GetSecurityFirewallConfigLogHeadersSecurityResponse200ApplicationJSONResponseBodyDraftRulesets2,
-} from "@vercel/sdk/models/getsecurityfirewallconfigrulesetssecurityresponse200action.js";
+} from "@vercel/sdk/models/getsecurityfirewallconfigrulesetssecurityresponse200logheaders.js";
 
 let value:
   GetSecurityFirewallConfigLogHeadersSecurityResponse200ApplicationJSONResponseBodyDraftRulesets2 =

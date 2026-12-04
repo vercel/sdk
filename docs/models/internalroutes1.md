@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { InternalRoutes1 } from "@vercel/sdk/models/createprojectprojectsresponse200applicationjsonresponsebodytargetstype.js";
+import { InternalRoutes1 } from "@vercel/sdk/models/createprojectprojectsreadystate.js";
 
 let value: InternalRoutes1 = {
   src: "<value>",

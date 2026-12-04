@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { CancelDeploymentGitSource9 } from "@vercel/sdk/models/canceldeploymentprojectsettings.js";
+import { CancelDeploymentGitSource9 } from "@vercel/sdk/models/canceldeploymentproject.js";
 
 let value: CancelDeploymentGitSource9 = {
   owner: "<value>",

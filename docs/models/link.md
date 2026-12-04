@@ -143,3 +143,25 @@ const value: models.Link8 = {
 };
 ```
 
+### `models.Link9`
+
+```typescript
+const value: models.Link9 = {
+  deployHooks: [
+    {
+      id: "<id>",
+      name: "<value>",
+      ref: "<value>",
+      url: "https://vengeful-stitcher.biz",
+    },
+  ],
+  gitCredentialId: "<id>",
+  owner: "<value>",
+  ownerId: "<id>",
+  productionBranch: "<value>",
+  repo: "<value>",
+  repoId: "<id>",
+  type: "entire",
+};
+```
+

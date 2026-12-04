@@ -105,16 +105,32 @@ import {
   DeleteProjectAvatarTargets$inboundSchema,
   DeleteProjectAvatarTier,
   DeleteProjectAvatarTier$inboundSchema,
-  DeleteProjectAvatarToProjects2,
-  DeleteProjectAvatarToProjects2$inboundSchema,
-  DeleteProjectAvatarToProjectsResponsePreset,
-  DeleteProjectAvatarToProjectsResponsePreset$inboundSchema,
+  DeleteProjectAvatarToProjectsResponse200Preset,
+  DeleteProjectAvatarToProjectsResponse200Preset$inboundSchema,
   DeleteProjectAvatarTracing,
   DeleteProjectAvatarTracing$inboundSchema,
   DeleteProjectAvatarTrustedIps,
   DeleteProjectAvatarTrustedIps$inboundSchema,
-} from "./deleteprojectavatartoprojectsresponsepreset.js";
+} from "./deleteprojectavatartoprojectsresponse200preset.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
+
+/**
+ * The target envs on the current project that may be accessed.
+ */
+export type DeleteProjectAvatarToProjects2 = {
+  preset: DeleteProjectAvatarToProjectsResponse200Preset;
+  /**
+   * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+   */
+  slugs?: Array<string> | undefined;
+};
+
+export const DeleteProjectAvatarToProjectsResponsePreset = {
+  AllCustom: "all-custom",
+} as const;
+export type DeleteProjectAvatarToProjectsResponsePreset = ClosedEnum<
+  typeof DeleteProjectAvatarToProjectsResponsePreset
+>;
 
 /**
  * The target envs on the current project that may be accessed.
@@ -346,6 +362,35 @@ export type DeleteProjectAvatarResponseBody = {
 };
 
 /** @internal */
+export const DeleteProjectAvatarToProjects2$inboundSchema: z.ZodType<
+  DeleteProjectAvatarToProjects2,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    preset: DeleteProjectAvatarToProjectsResponse200Preset$inboundSchema,
+    slugs: types.optional(z.array(types.string())),
+  })
+);
+
+export function deleteProjectAvatarToProjects2FromJSON(
+  jsonString: string,
+): SafeParseResult<DeleteProjectAvatarToProjects2, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => DeleteProjectAvatarToProjects2$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'DeleteProjectAvatarToProjects2' from JSON`,
+  );
+}
+
+/** @internal */
+export const DeleteProjectAvatarToProjectsResponsePreset$inboundSchema:
+  z.ZodNativeEnum<typeof DeleteProjectAvatarToProjectsResponsePreset> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(DeleteProjectAvatarToProjectsResponsePreset)
+    );
+
+/** @internal */
 export const DeleteProjectAvatarToProjects1$inboundSchema: z.ZodType<
   DeleteProjectAvatarToProjects1,
   z.ZodTypeDef,
@@ -377,7 +422,7 @@ export const DeleteProjectAvatarProjectsTo$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   smartUnion([
     z.lazy(() => DeleteProjectAvatarToProjects1$inboundSchema),
-    DeleteProjectAvatarToProjects2$inboundSchema,
+    z.lazy(() => DeleteProjectAvatarToProjects2$inboundSchema),
   ])
 );
 
@@ -401,7 +446,7 @@ export const DeleteProjectAvatarCustomAllow$inboundSchema: z.ZodType<
     from: DeleteProjectAvatarFrom$inboundSchema,
     to: smartUnion([
       z.lazy(() => DeleteProjectAvatarToProjects1$inboundSchema),
-      DeleteProjectAvatarToProjects2$inboundSchema,
+      z.lazy(() => DeleteProjectAvatarToProjects2$inboundSchema),
     ]),
   })
 );

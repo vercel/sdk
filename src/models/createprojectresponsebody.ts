@@ -79,12 +79,8 @@ import {
   CreateProjectProjectsPlan$inboundSchema,
   CreateProjectProjectsReadyState,
   CreateProjectProjectsReadyState$inboundSchema,
-  CreateProjectProjectsReadySubstate,
-  CreateProjectProjectsReadySubstate$inboundSchema,
   CreateProjectProjectsResourceConfig,
   CreateProjectProjectsResourceConfig$inboundSchema,
-  CreateProjectProjectsResponse200ApplicationJSONResponseBodyTargetsType,
-  CreateProjectProjectsResponse200ApplicationJSONResponseBodyTargetsType$inboundSchema,
   CreateProjectProjectsResponseBranchMatcher,
   CreateProjectProjectsResponseBranchMatcher$inboundSchema,
   CreateProjectProjectsResponseCreator,
@@ -121,8 +117,26 @@ import {
   RollingRelease$inboundSchema,
   SpeedInsights,
   SpeedInsights$inboundSchema,
-} from "./createprojectprojectsresponse200applicationjsonresponsebodytargetstype.js";
+} from "./createprojectprojectsreadystate.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
+
+export const CreateProjectProjectsReadySubstate = {
+  Promoted: "PROMOTED",
+  Rolling: "ROLLING",
+  Staged: "STAGED",
+} as const;
+export type CreateProjectProjectsReadySubstate = ClosedEnum<
+  typeof CreateProjectProjectsReadySubstate
+>;
+
+export const CreateProjectProjectsResponse200ApplicationJSONResponseBodyTargetsType =
+  {
+    Lambdas: "LAMBDAS",
+  } as const;
+export type CreateProjectProjectsResponse200ApplicationJSONResponseBodyTargetsType =
+  ClosedEnum<
+    typeof CreateProjectProjectsResponse200ApplicationJSONResponseBodyTargetsType
+  >;
 
 export type CreateProjectTargets = {
   alias?: Array<string> | undefined;
@@ -590,6 +604,23 @@ export type CreateProjectResponseBody = {
   vercelFlags?: VercelFlags | undefined;
   webAnalytics?: CreateProjectWebAnalytics | undefined;
 };
+
+/** @internal */
+export const CreateProjectProjectsReadySubstate$inboundSchema: z.ZodNativeEnum<
+  typeof CreateProjectProjectsReadySubstate
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(CreateProjectProjectsReadySubstate)
+);
+
+/** @internal */
+export const CreateProjectProjectsResponse200ApplicationJSONResponseBodyTargetsType$inboundSchema:
+  z.ZodNativeEnum<
+    typeof CreateProjectProjectsResponse200ApplicationJSONResponseBodyTargetsType
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      CreateProjectProjectsResponse200ApplicationJSONResponseBodyTargetsType,
+    )
+  );
 
 /** @internal */
 export const CreateProjectTargets$inboundSchema: z.ZodType<

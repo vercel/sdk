@@ -84,3 +84,19 @@ const value: models.GitRepo5 = {
 };
 ```
 
+### `models.GitRepo6`
+
+```typescript
+const value: models.GitRepo6 = {
+  defaultBranch: "<value>",
+  name: "<value>",
+  owner: "<value>",
+  ownerType: "user",
+  path: "/var/yp",
+  private: true,
+  repo: "<value>",
+  repoId: "<id>",
+  type: "entire",
+};
+```
+

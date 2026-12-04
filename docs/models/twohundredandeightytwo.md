@@ -5,12 +5,12 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { TwoHundredAndEightyTwo } from "@vercel/sdk/models/siftroute.js";
+import { TwoHundredAndEightyTwo } from "@vercel/sdk/models/twohundredandseventysix.js";
 
 let value: TwoHundredAndEightyTwo = {
+  headerName: "<value>",
   projectId: "<id>",
-  resourceUrl: "https://damp-equal.com",
-  type: "connectSrc",
+  type: "header",
 };
 ```
 
@@ -18,6 +18,6 @@ let value: TwoHundredAndEightyTwo = {
 
 | Field                                                                  | Type                                                                   | Required                                                               | Description                                                            |
 | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `headerName`                                                           | *string*                                                               | :heavy_check_mark:                                                     | N/A                                                                    |
 | `projectId`                                                            | *string*                                                               | :heavy_check_mark:                                                     | N/A                                                                    |
-| `resourceUrl`                                                          | *string*                                                               | :heavy_check_mark:                                                     | N/A                                                                    |
 | `type`                                                                 | [models.UserEventPayload282Type](../models/usereventpayload282type.md) | :heavy_check_mark:                                                     | N/A                                                                    |

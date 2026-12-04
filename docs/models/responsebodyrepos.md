@@ -7,19 +7,19 @@ import { ResponseBodyRepos } from "@vercel/sdk/models/searchrepoop.js";
 
 let value: ResponseBodyRepos = {
   defaultBranch: "<value>",
-  id: 7206.61,
+  id: "<id>",
   name: "<value>",
   namespace: "<value>",
   owner: {
-    id: 6230.27,
+    id: "<id>",
     name: "<value>",
   },
   ownerType: "user",
   private: false,
-  provider: "bitbucket",
+  provider: "entire",
   slug: "<value>",
-  updatedAt: 1915.89,
-  url: "https://tepid-submitter.name/",
+  updatedAt: 9776.29,
+  url: "https://multicolored-mechanic.com",
 };
 ```
 
@@ -28,7 +28,7 @@ let value: ResponseBodyRepos = {
 | Field                                                                                                                        | Type                                                                                                                         | Required                                                                                                                     | Description                                                                                                                  |
 | ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | `defaultBranch`                                                                                                              | *string*                                                                                                                     | :heavy_check_mark:                                                                                                           | N/A                                                                                                                          |
-| `id`                                                                                                                         | *models.ResponseBodyId*                                                                                                      | :heavy_check_mark:                                                                                                           | N/A                                                                                                                          |
+| `id`                                                                                                                         | *string*                                                                                                                     | :heavy_check_mark:                                                                                                           | N/A                                                                                                                          |
 | `name`                                                                                                                       | *string*                                                                                                                     | :heavy_check_mark:                                                                                                           | N/A                                                                                                                          |
 | `namespace`                                                                                                                  | *string*                                                                                                                     | :heavy_check_mark:                                                                                                           | N/A                                                                                                                          |
 | `owner`                                                                                                                      | [models.SearchRepoResponseBodyOwner](../models/searchreporesponsebodyowner.md)                                               | :heavy_check_mark:                                                                                                           | N/A                                                                                                                          |

@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { Crons } from "@vercel/sdk/models/canceldeploymentprojectsettings.js";
+import { Crons } from "@vercel/sdk/models/canceldeploymentproject.js";
 
 let value: Crons = {
   path: "/var/yp",

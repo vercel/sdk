@@ -9,32 +9,6 @@ import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { smartUnion } from "../types/smartUnion.js";
 import {
-  Bindings,
-  Bindings$inboundSchema,
-  CancelDeploymentDestination2,
-  CancelDeploymentDestination2$inboundSchema,
-  CancelDeploymentResourceConfig,
-  CancelDeploymentResourceConfig$inboundSchema,
-  CancelDeploymentRoutes,
-  CancelDeploymentRoutes$inboundSchema,
-  ReadyState,
-  ReadyState$inboundSchema,
-  ReadySubstate,
-  ReadySubstate$inboundSchema,
-  SeatBlock,
-  SeatBlock$inboundSchema,
-  ServicesBuilder,
-  ServicesBuilder$inboundSchema,
-  ServicesFunctions,
-  ServicesFunctions$inboundSchema,
-  ServicesHeaders,
-  ServicesHeaders$inboundSchema,
-  ServicesProxy,
-  ServicesProxy$inboundSchema,
-  ServicesRedirects,
-  ServicesRedirects$inboundSchema,
-} from "./canceldeploymentdestination2.js";
-import {
   AliasAssignedAt,
   AliasAssignedAt$inboundSchema,
   AliasError,
@@ -65,8 +39,6 @@ import {
   CancelDeploymentPlan$inboundSchema,
   CancelDeploymentProject,
   CancelDeploymentProject$inboundSchema,
-  CancelDeploymentProjectSettings,
-  CancelDeploymentProjectSettings$inboundSchema,
   ChecksConclusion,
   ChecksConclusion$inboundSchema,
   ChecksState,
@@ -97,8 +69,97 @@ import {
   OomReport$inboundSchema,
   Platform,
   Platform$inboundSchema,
-} from "./canceldeploymentprojectsettings.js";
+} from "./canceldeploymentproject.js";
+import {
+  Bindings,
+  Bindings$inboundSchema,
+  CancelDeploymentMissingDeployments2,
+  CancelDeploymentMissingDeployments2$inboundSchema,
+  CancelDeploymentProjectSettings,
+  CancelDeploymentProjectSettings$inboundSchema,
+  CancelDeploymentResourceConfig,
+  CancelDeploymentResourceConfig$inboundSchema,
+  CancelDeploymentRoutes,
+  CancelDeploymentRoutes$inboundSchema,
+  CancelDeploymentServicesHas,
+  CancelDeploymentServicesHas$inboundSchema,
+  CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsMissing2,
+  CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsMissing2$inboundSchema,
+  ReadyState,
+  ReadyState$inboundSchema,
+  ReadySubstate,
+  ReadySubstate$inboundSchema,
+  SeatBlock,
+  SeatBlock$inboundSchema,
+  ServicesBuilder,
+  ServicesBuilder$inboundSchema,
+  ServicesFunctions,
+  ServicesFunctions$inboundSchema,
+  ServicesHeaders,
+  ServicesHeaders$inboundSchema,
+  ServicesProxy,
+  ServicesProxy$inboundSchema,
+} from "./canceldeploymentvaluedeploymentsresponse200applicationjsonresponsebodyservices2redirectsmissing2.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
+
+export type CancelDeploymentMissingDeploymentsResponse200Value =
+  | string
+  | CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsMissing2;
+
+export type CancelDeploymentMissingDeployments1 = {
+  type: "host";
+  value:
+    | string
+    | CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsMissing2;
+};
+
+export type CancelDeploymentServicesMissing =
+  | CancelDeploymentMissingDeployments1
+  | (CancelDeploymentMissingDeployments2 & { type: "cookie" })
+  | (CancelDeploymentMissingDeployments2 & { type: "header" })
+  | (CancelDeploymentMissingDeployments2 & { type: "query" });
+
+export type ServicesRedirects = {
+  destination: string;
+  env?: Array<string> | undefined;
+  has?: Array<CancelDeploymentServicesHas> | undefined;
+  missing?:
+    | Array<
+      | CancelDeploymentMissingDeployments1
+      | (CancelDeploymentMissingDeployments2 & { type: "cookie" })
+      | (CancelDeploymentMissingDeployments2 & { type: "header" })
+      | (CancelDeploymentMissingDeployments2 & { type: "query" })
+    >
+    | undefined;
+  permanent?: boolean | undefined;
+  source: string;
+  statusCode?: number | undefined;
+};
+
+/**
+ * Optional explicit format marker. The destination is identified by the presence of `service`, so `type` is no longer required.
+ */
+export const CancelDeploymentDestinationType = {
+  Service: "service",
+} as const;
+/**
+ * Optional explicit format marker. The destination is identified by the presence of `service`, so `type` is no longer required.
+ */
+export type CancelDeploymentDestinationType = ClosedEnum<
+  typeof CancelDeploymentDestinationType
+>;
+
+export type CancelDeploymentDestination2 = {
+  /**
+   * Routing-only path used to select a route inside the target service.
+   */
+  path?: string | undefined;
+  service: string;
+  /**
+   * Optional explicit format marker. The destination is identified by the presence of `service`, so `type` is no longer required.
+   */
+  type?: CancelDeploymentDestinationType | undefined;
+};
 
 export type ServicesDestination = CancelDeploymentDestination2 | string;
 
@@ -1072,6 +1133,10 @@ export type ServicesConfig = {
   nodeVersion?: string | undefined;
   outputDirectory?: string | undefined;
   projectSettings?: ServicesProjectSettings | undefined;
+  /**
+   * When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.
+   */
+  publishContainerImages?: boolean | undefined;
   rust?: string | undefined;
   /**
    * Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule.
@@ -1431,12 +1496,168 @@ export type CancelDeploymentResponseBody = {
 };
 
 /** @internal */
+export const CancelDeploymentMissingDeploymentsResponse200Value$inboundSchema:
+  z.ZodType<
+    CancelDeploymentMissingDeploymentsResponse200Value,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    smartUnion([
+      types.string(),
+      CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsMissing2$inboundSchema,
+    ])
+  );
+
+export function cancelDeploymentMissingDeploymentsResponse200ValueFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  CancelDeploymentMissingDeploymentsResponse200Value,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      CancelDeploymentMissingDeploymentsResponse200Value$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'CancelDeploymentMissingDeploymentsResponse200Value' from JSON`,
+  );
+}
+
+/** @internal */
+export const CancelDeploymentMissingDeployments1$inboundSchema: z.ZodType<
+  CancelDeploymentMissingDeployments1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: types.literal("host"),
+    value: smartUnion([
+      types.string(),
+      CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsMissing2$inboundSchema,
+    ]),
+  })
+);
+
+export function cancelDeploymentMissingDeployments1FromJSON(
+  jsonString: string,
+): SafeParseResult<CancelDeploymentMissingDeployments1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      CancelDeploymentMissingDeployments1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CancelDeploymentMissingDeployments1' from JSON`,
+  );
+}
+
+/** @internal */
+export const CancelDeploymentServicesMissing$inboundSchema: z.ZodType<
+  CancelDeploymentServicesMissing,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CancelDeploymentMissingDeployments1$inboundSchema),
+    CancelDeploymentMissingDeployments2$inboundSchema.and(
+      z.object({ type: z.literal("cookie") }),
+    ),
+    CancelDeploymentMissingDeployments2$inboundSchema.and(
+      z.object({ type: z.literal("header") }),
+    ),
+    CancelDeploymentMissingDeployments2$inboundSchema.and(
+      z.object({ type: z.literal("query") }),
+    ),
+  ])
+);
+
+export function cancelDeploymentServicesMissingFromJSON(
+  jsonString: string,
+): SafeParseResult<CancelDeploymentServicesMissing, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CancelDeploymentServicesMissing$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CancelDeploymentServicesMissing' from JSON`,
+  );
+}
+
+/** @internal */
+export const ServicesRedirects$inboundSchema: z.ZodType<
+  ServicesRedirects,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    destination: types.string(),
+    env: types.optional(z.array(types.string())),
+    has: types.optional(z.array(CancelDeploymentServicesHas$inboundSchema)),
+    missing: types.optional(z.array(z.union([
+      z.lazy(() => CancelDeploymentMissingDeployments1$inboundSchema),
+      CancelDeploymentMissingDeployments2$inboundSchema.and(
+        z.object({ type: z.literal("cookie") }),
+      ),
+      CancelDeploymentMissingDeployments2$inboundSchema.and(
+        z.object({ type: z.literal("header") }),
+      ),
+      CancelDeploymentMissingDeployments2$inboundSchema.and(
+        z.object({ type: z.literal("query") }),
+      ),
+    ]))),
+    permanent: types.optional(types.boolean()),
+    source: types.string(),
+    statusCode: types.optional(types.number()),
+  })
+);
+
+export function servicesRedirectsFromJSON(
+  jsonString: string,
+): SafeParseResult<ServicesRedirects, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ServicesRedirects$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ServicesRedirects' from JSON`,
+  );
+}
+
+/** @internal */
+export const CancelDeploymentDestinationType$inboundSchema: z.ZodNativeEnum<
+  typeof CancelDeploymentDestinationType
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(CancelDeploymentDestinationType)
+);
+
+/** @internal */
+export const CancelDeploymentDestination2$inboundSchema: z.ZodType<
+  CancelDeploymentDestination2,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    path: types.optional(types.string()),
+    service: types.string(),
+    type: types.optional(CancelDeploymentDestinationType$inboundSchema),
+  })
+);
+
+export function cancelDeploymentDestination2FromJSON(
+  jsonString: string,
+): SafeParseResult<CancelDeploymentDestination2, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CancelDeploymentDestination2$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CancelDeploymentDestination2' from JSON`,
+  );
+}
+
+/** @internal */
 export const ServicesDestination$inboundSchema: z.ZodType<
   ServicesDestination,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
-  smartUnion([CancelDeploymentDestination2$inboundSchema, types.string()])
+  smartUnion([
+    z.lazy(() => CancelDeploymentDestination2$inboundSchema),
+    types.string(),
+  ])
 );
 
 export function servicesDestinationFromJSON(
@@ -2081,7 +2302,7 @@ export const Rewrites$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     destination: smartUnion([
-      CancelDeploymentDestination2$inboundSchema,
+      z.lazy(() => CancelDeploymentDestination2$inboundSchema),
       types.string(),
     ]),
     env: types.optional(z.array(types.string())),
@@ -3189,7 +3410,9 @@ export const Services2$inboundSchema: z.ZodType<
     name: types.string(),
     outputDirectory: types.optional(types.string()),
     proxy: types.optional(ServicesProxy$inboundSchema),
-    redirects: types.optional(z.array(ServicesRedirects$inboundSchema)),
+    redirects: types.optional(
+      z.array(z.lazy(() => ServicesRedirects$inboundSchema)),
+    ),
     rewrites: types.optional(z.array(z.lazy(() => Rewrites$inboundSchema))),
     root: types.string(),
     routes: types.optional(z.array(smartUnion([
@@ -3842,6 +4065,7 @@ export const ServicesConfig$inboundSchema: z.ZodType<
     projectSettings: types.optional(
       z.lazy(() => ServicesProjectSettings$inboundSchema),
     ),
+    publishContainerImages: types.optional(types.boolean()),
     rust: types.optional(types.string()),
     schedulesEntrypoint: types.optional(types.boolean()),
     schedulesModule: types.optional(

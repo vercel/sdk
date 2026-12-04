@@ -13,7 +13,7 @@ import { extractSecurity, resolveGlobalSecurity } from "../lib/security.js";
 import {
   CancelDeploymentRequest,
   CancelDeploymentRequest$outboundSchema,
-} from "../models/canceldeploymentprojectsettings.js";
+} from "../models/canceldeploymentproject.js";
 import {
   CancelDeploymentResponseBody,
   CancelDeploymentResponseBody$inboundSchema,

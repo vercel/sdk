@@ -5,7 +5,7 @@ The framework that is being used for this project. When `null` is used no framew
 ## Example Usage
 
 ```typescript
-import { Framework } from "@vercel/sdk/models/createdeploymentgitsource1.js";
+import { Framework } from "@vercel/sdk/models/createdeploymentgitsource4.js";
 
 let value: Framework = "services";
 ```

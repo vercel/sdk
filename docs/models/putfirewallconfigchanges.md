@@ -10,5 +10,6 @@ let value: PutFirewallConfigChanges = {};
 
 ## Fields
 
-| Field       | Type        | Required    | Description |
-| ----------- | ----------- | ----------- | ----------- |
+| Field                                                                    | Type                                                                     | Required                                                                 | Description                                                              |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| `creator`                                                                | [models.PutFirewallConfigCreator](../models/putfirewallconfigcreator.md) | :heavy_minus_sign:                                                       | Who made the change. Unset on changes recorded without a creator.        |

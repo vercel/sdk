@@ -9,11 +9,11 @@ import {
 
 let value:
   GetDeploymentsGitSourceDeploymentsResponse200ApplicationJSONResponseBodyDeployments18Type =
-    "vercel";
+    "bitbucket";
 ```
 
 ## Values
 
 ```typescript
-"vercel"
+"bitbucket"
 ```

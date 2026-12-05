@@ -5,19 +5,19 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndSixtySeven } from "@vercel/sdk/models/threehundredandthirtyfive.js";
+import { ThreeHundredAndSixtySeven } from "@vercel/sdk/models/usereventpayload332next.js";
 
 let value: ThreeHundredAndSixtySeven = {
-  projectId: "<id>",
-  projectName: "<value>",
-  removeVercelRequestHeaders: false,
+  domain: "timely-hammock.biz",
+  ips: [
+    "<value 1>",
+  ],
 };
 ```
 
 ## Fields
 
-| Field                        | Type                         | Required                     | Description                  |
-| ---------------------------- | ---------------------------- | ---------------------------- | ---------------------------- |
-| `projectId`                  | *string*                     | :heavy_check_mark:           | N/A                          |
-| `projectName`                | *string*                     | :heavy_check_mark:           | N/A                          |
-| `removeVercelRequestHeaders` | *boolean*                    | :heavy_check_mark:           | N/A                          |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `domain`           | *string*           | :heavy_check_mark: | N/A                |
+| `ips`              | *string*[]         | :heavy_check_mark: | N/A                |

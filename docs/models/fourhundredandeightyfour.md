@@ -5,19 +5,32 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndEightyFour } from "@vercel/sdk/models/fourhundredandfiftyfour.js";
+import { FourHundredAndEightyFour } from "@vercel/sdk/models/fourhundredandseventyfour.js";
 
 let value: FourHundredAndEightyFour = {
-  actorId: "<id>",
-  actorType: "admin",
+  copiedDomains: [
+    "<value 1>",
+    "<value 2>",
+    "<value 3>",
+  ],
+  enabledOrganizationEmu: false,
+  enabledTeamIds: [
+    "<value 1>",
+    "<value 2>",
+  ],
+  organizationId: "<id>",
+  teamId: "<id>",
+  teamSlug: "<value>",
 };
 ```
 
 ## Fields
 
-| Field                                                                            | Type                                                                             | Required                                                                         | Description                                                                      |
-| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `name`                                                                           | *string*                                                                         | :heavy_minus_sign:                                                               | N/A                                                                              |
-| `actorId`                                                                        | *string*                                                                         | :heavy_check_mark:                                                               | Okta user id.                                                                    |
-| `actorName`                                                                      | *string*                                                                         | :heavy_minus_sign:                                                               | N/A                                                                              |
-| `actorType`                                                                      | [models.UserEventPayload484ActorType](../models/usereventpayload484actortype.md) | :heavy_check_mark:                                                               | N/A                                                                              |
+| Field                    | Type                     | Required                 | Description              |
+| ------------------------ | ------------------------ | ------------------------ | ------------------------ |
+| `copiedDomains`          | *string*[]               | :heavy_check_mark:       | N/A                      |
+| `enabledOrganizationEmu` | *boolean*                | :heavy_check_mark:       | N/A                      |
+| `enabledTeamIds`         | *string*[]               | :heavy_check_mark:       | N/A                      |
+| `organizationId`         | *string*                 | :heavy_check_mark:       | N/A                      |
+| `teamId`                 | *string*                 | :heavy_check_mark:       | N/A                      |
+| `teamSlug`               | *string*                 | :heavy_check_mark:       | N/A                      |

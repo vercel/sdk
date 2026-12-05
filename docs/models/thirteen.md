@@ -7,17 +7,12 @@ The payload of the event, if requested.
 ```typescript
 import { Thirteen } from "@vercel/sdk/models/userevent.js";
 
-let value: Thirteen = {
-  boardId: "<id>",
-  grantId: "<id>",
-  operationId: "<id>",
-};
+let value: Thirteen = {};
 ```
 
 ## Fields
 
 | Field              | Type               | Required           | Description        |
 | ------------------ | ------------------ | ------------------ | ------------------ |
-| `boardId`          | *string*           | :heavy_check_mark: | N/A                |
-| `grantId`          | *string*           | :heavy_check_mark: | N/A                |
-| `operationId`      | *string*           | :heavy_check_mark: | N/A                |
+| `currency`         | *string*           | :heavy_minus_sign: | N/A                |
+| `price`            | *number*           | :heavy_minus_sign: | N/A                |

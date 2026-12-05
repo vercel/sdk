@@ -5,32 +5,22 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { OneHundredAndFortyOne } from "@vercel/sdk/models/usereventpayloadchangedfields.js";
+import { OneHundredAndFortyOne } from "@vercel/sdk/models/onehundredandthirtynine.js";
 
 let value: OneHundredAndFortyOne = {
-  job: {
-    headInfo: {
-      owner: "<value>",
-      ref: "<value>",
-      repoUuid: "<id>",
-      sha: "<value>",
-      slug: "<value>",
-    },
-    name: "<value>",
-    owner: "<value>",
-    provider: "bitbucket",
-    ref: "<value>",
-    repoUuid: "<id>",
-    sha: "<value>",
-    slug: "<value>",
-    type: "bitbucket-push",
-    workspaceUuid: "<id>",
-  },
+  accessTokenRotation: true,
+  integrationId: "<id>",
+  integrationName: "<value>",
+  integrationSlug: "<value>",
 };
 ```
 
 ## Fields
 
-| Field               | Type                | Required            | Description         |
-| ------------------- | ------------------- | ------------------- | ------------------- |
-| `job`               | *models.PayloadJob* | :heavy_check_mark:  | N/A                 |
+| Field                     | Type                      | Required                  | Description               |
+| ------------------------- | ------------------------- | ------------------------- | ------------------------- |
+| `accessTokenRotation`     | *boolean*                 | :heavy_check_mark:        | N/A                       |
+| `integrationId`           | *string*                  | :heavy_check_mark:        | N/A                       |
+| `integrationName`         | *string*                  | :heavy_check_mark:        | N/A                       |
+| `integrationSlug`         | *string*                  | :heavy_check_mark:        | N/A                       |
+| `permanentTokensExpireAt` | *number*                  | :heavy_minus_sign:        | N/A                       |

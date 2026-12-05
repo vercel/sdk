@@ -5,16 +5,14 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiftyFour } from "@vercel/sdk/models/previousbudget.js";
+import { FiftyFour } from "@vercel/sdk/models/resources.js";
 
 let value: FiftyFour = {};
 ```
 
 ## Fields
 
-| Field                                          | Type                                           | Required                                       | Description                                    |
-| ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- |
-| `failureMode`                                  | [models.FailureMode](../models/failuremode.md) | :heavy_minus_sign:                             | N/A                                            |
-| `mode`                                         | [models.PayloadMode](../models/payloadmode.md) | :heavy_minus_sign:                             | N/A                                            |
-| `rolloutPercent`                               | *number*                                       | :heavy_minus_sign:                             | N/A                                            |
-| `timeoutMs`                                    | *number*                                       | :heavy_minus_sign:                             | N/A                                            |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `cn`               | *string*           | :heavy_minus_sign: | N/A                |
+| `cns`              | *string*[]         | :heavy_minus_sign: | N/A                |

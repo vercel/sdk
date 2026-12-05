@@ -5,15 +5,19 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndEightyNine } from "@vercel/sdk/models/fourhundredandfiftyfour.js";
+import { FourHundredAndEightyNine } from "@vercel/sdk/models/fourhundredandseventyfour.js";
 
 let value: FourHundredAndEightyNine = {
-  deletedCount: 9982.08,
+  billingPlan: "platform",
+  organizationId: "<id>",
+  teamId: "<id>",
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `deletedCount`     | *number*           | :heavy_check_mark: | N/A                |
+| Field                                                        | Type                                                         | Required                                                     | Description                                                  |
+| ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| `billingPlan`                                                | [models.PayloadBillingPlan](../models/payloadbillingplan.md) | :heavy_check_mark:                                           | N/A                                                          |
+| `organizationId`                                             | *string*                                                     | :heavy_check_mark:                                           | N/A                                                          |
+| `teamId`                                                     | *string*                                                     | :heavy_check_mark:                                           | N/A                                                          |

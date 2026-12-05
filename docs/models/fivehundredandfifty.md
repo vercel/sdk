@@ -5,27 +5,24 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndFifty } from "@vercel/sdk/models/fivehundredandtwentyfive.js";
+import { FiveHundredAndFifty } from "@vercel/sdk/models/webhooks.js";
 
 let value: FiveHundredAndFifty = {
-  configuration: {
-    id: "<id>",
+  next: {
+    access: "unlimited",
   },
-  peering: {
-    id: "<id>",
+  previous: {
+    access: "none",
   },
-  team: {
-    id: "<id>",
-    name: "<value>",
-  },
+  userId: "<id>",
 };
 ```
 
 ## Fields
 
-| Field                                                                                    | Type                                                                                     | Required                                                                                 | Description                                                                              |
-| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `configuration`                                                                          | [models.UserEventPayload550Configuration](../models/usereventpayload550configuration.md) | :heavy_check_mark:                                                                       | N/A                                                                                      |
-| `newName`                                                                                | *string*                                                                                 | :heavy_minus_sign:                                                                       | N/A                                                                                      |
-| `peering`                                                                                | [models.UserEventPayloadPeering](../models/usereventpayloadpeering.md)                   | :heavy_check_mark:                                                                       | N/A                                                                                      |
-| `team`                                                                                   | [models.UserEventPayload550Team](../models/usereventpayload550team.md)                   | :heavy_check_mark:                                                                       | N/A                                                                                      |
+| Field                                | Type                                 | Required                             | Description                          |
+| ------------------------------------ | ------------------------------------ | ------------------------------------ | ------------------------------------ |
+| `next`                               | *models.UserEventPayload550Next*     | :heavy_check_mark:                   | N/A                                  |
+| `previous`                           | *models.UserEventPayload550Previous* | :heavy_check_mark:                   | N/A                                  |
+| `userId`                             | *string*                             | :heavy_check_mark:                   | N/A                                  |
+| `userName`                           | *string*                             | :heavy_minus_sign:                   | N/A                                  |

@@ -5,20 +5,17 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { EightyNine } from "@vercel/sdk/models/previousbudget.js";
+import { EightyNine } from "@vercel/sdk/models/usereventjobpayload818headinfo.js";
 
 let value: EightyNine = {
-  expiresAt: 3127.76,
-  originSessionId: "<id>",
-  sessionId: "<id>",
+  mode: "all",
+  previousMode: "all",
 };
 ```
 
 ## Fields
 
-| Field                            | Type                             | Required                         | Description                      |
-| -------------------------------- | -------------------------------- | -------------------------------- | -------------------------------- |
-| `expiresAt`                      | *number*                         | :heavy_check_mark:               | UNIX timestamp in milliseconds.  |
-| `name`                           | *string*                         | :heavy_minus_sign:               | N/A                              |
-| `originSessionId`                | *string*                         | :heavy_check_mark:               | The session it was started from. |
-| `sessionId`                      | *string*                         | :heavy_check_mark:               | N/A                              |
+| Field                                                          | Type                                                           | Required                                                       | Description                                                    |
+| -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- |
+| `mode`                                                         | [models.PayloadMode](../models/payloadmode.md)                 | :heavy_check_mark:                                             | N/A                                                            |
+| `previousMode`                                                 | [models.PayloadPreviousMode](../models/payloadpreviousmode.md) | :heavy_check_mark:                                             | N/A                                                            |

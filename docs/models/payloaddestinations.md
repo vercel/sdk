@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { PayloadDestinations } from "@vercel/sdk/models/fivehundredandtwentyfive.js";
+import { PayloadDestinations } from "@vercel/sdk/models/webhooks.js";
 
 let value: PayloadDestinations = {};
 ```
@@ -13,6 +13,7 @@ let value: PayloadDestinations = {};
 | Field                                                          | Type                                                           | Required                                                       | Description                                                    |
 | -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- |
 | `email`                                                        | *true*                                                         | :heavy_minus_sign:                                             | N/A                                                            |
+| `emailRecipients`                                              | *models.PayloadEmailRecipients*[]                              | :heavy_minus_sign:                                             | N/A                                                            |
 | `inApp`                                                        | *true*                                                         | :heavy_minus_sign:                                             | N/A                                                            |
 | `push`                                                         | *true*                                                         | :heavy_minus_sign:                                             | N/A                                                            |
 | `slack`                                                        | [models.PayloadSlack](../models/payloadslack.md)[]             | :heavy_minus_sign:                                             | N/A                                                            |

@@ -5,7 +5,7 @@ Spend budget on an AI Gateway API key, scope, or budget default, as surfaced in 
 ## Example Usage
 
 ```typescript
-import { PreviousBudget } from "@vercel/sdk/models/previousbudget.js";
+import { PreviousBudget } from "@vercel/sdk/models/fourhundredandeight.js";
 
 let value: PreviousBudget = {
   limitAmount: 8723.59,
@@ -15,9 +15,9 @@ let value: PreviousBudget = {
 
 ## Fields
 
-| Field                                                                                  | Type                                                                                   | Required                                                                               | Description                                                                            |
-| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| `alertThresholds`                                                                      | *number*[]                                                                             | :heavy_minus_sign:                                                                     | N/A                                                                                    |
-| `expiresAt`                                                                            | *number*                                                                               | :heavy_minus_sign:                                                                     | When the budget lapses to the scope's default, in ms since the epoch.                  |
-| `limitAmount`                                                                          | *number*                                                                               | :heavy_check_mark:                                                                     | Spend cap, in dollars.                                                                 |
-| `refreshPeriod`                                                                        | [models.UserEventPayload36RefreshPeriod](../models/usereventpayload36refreshperiod.md) | :heavy_check_mark:                                                                     | N/A                                                                                    |
+| Field                                                                                    | Type                                                                                     | Required                                                                                 | Description                                                                              |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `alertThresholds`                                                                        | *number*[]                                                                               | :heavy_minus_sign:                                                                       | N/A                                                                                      |
+| `expiresAt`                                                                              | *number*                                                                                 | :heavy_minus_sign:                                                                       | When the budget lapses to the scope's default, in ms since the epoch.                    |
+| `limitAmount`                                                                            | *number*                                                                                 | :heavy_check_mark:                                                                       | Spend cap, in dollars.                                                                   |
+| `refreshPeriod`                                                                          | [models.UserEventPayload433RefreshPeriod](../models/usereventpayload433refreshperiod.md) | :heavy_check_mark:                                                                       | N/A                                                                                      |

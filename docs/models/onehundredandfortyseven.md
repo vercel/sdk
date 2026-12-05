@@ -5,17 +5,23 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { OneHundredAndFortySeven } from "@vercel/sdk/models/usereventjobpayload141nsnbsideeffect.js";
+import { OneHundredAndFortySeven } from "@vercel/sdk/models/onehundredandthirtynine.js";
 
 let value: OneHundredAndFortySeven = {
-  mode: "none",
-  previousMode: "none",
+  configurations: [
+    {
+      configurationId: "<id>",
+      integrationId: "<id>",
+      integrationSlug: "<value>",
+    },
+  ],
+  ownerId: "<id>",
 };
 ```
 
 ## Fields
 
-| Field                                                                  | Type                                                                   | Required                                                               | Description                                                            |
-| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `mode`                                                                 | [models.UserEventPayload147Mode](../models/usereventpayload147mode.md) | :heavy_check_mark:                                                     | N/A                                                                    |
-| `previousMode`                                                         | [models.PayloadPreviousMode](../models/payloadpreviousmode.md)         | :heavy_check_mark:                                                     | N/A                                                                    |
+| Field                                                  | Type                                                   | Required                                               | Description                                            |
+| ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------ |
+| `configurations`                                       | [models.Configurations](../models/configurations.md)[] | :heavy_check_mark:                                     | N/A                                                    |
+| `ownerId`                                              | *string*                                               | :heavy_check_mark:                                     | N/A                                                    |

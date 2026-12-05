@@ -8,8 +8,7 @@ The payload of the event, if requested.
 import { TwoHundredAndEightyFive } from "@vercel/sdk/models/twohundredandseventysix.js";
 
 let value: TwoHundredAndEightyFive = {
-  justification: "<value>",
-  pattern: "<value>",
+  gitForkProtection: false,
   projectId: "<id>",
   projectName: "<value>",
 };
@@ -17,10 +16,8 @@ let value: TwoHundredAndEightyFive = {
 
 ## Fields
 
-| Field                  | Type                   | Required               | Description            |
-| ---------------------- | ---------------------- | ---------------------- | ---------------------- |
-| `justification`        | *string*               | :heavy_check_mark:     | N/A                    |
-| `pattern`              | *string*               | :heavy_check_mark:     | N/A                    |
-| `projectId`            | *string*               | :heavy_check_mark:     | N/A                    |
-| `projectName`          | *string*               | :heavy_check_mark:     | N/A                    |
-| `additionalProperties` | Record<string, *any*>  | :heavy_minus_sign:     | N/A                    |
+| Field               | Type                | Required            | Description         |
+| ------------------- | ------------------- | ------------------- | ------------------- |
+| `gitForkProtection` | *boolean*           | :heavy_check_mark:  | N/A                 |
+| `projectId`         | *string*            | :heavy_check_mark:  | N/A                 |
+| `projectName`       | *string*            | :heavy_check_mark:  | N/A                 |

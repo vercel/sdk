@@ -8,22 +8,18 @@ The payload of the event, if requested.
 import { Seventeen } from "@vercel/sdk/models/userevent.js";
 
 let value: Seventeen = {
-  boardId: "<id>",
-  channelId: "<id>",
-  environment: "<value>",
-  operationId: "<id>",
-  projectId: "<id>",
+  blockCode: "<value>",
+  reason: "<value>",
 };
 ```
 
 ## Fields
 
-| Field                                                                                     | Type                                                                                      | Required                                                                                  | Description                                                                               |
-| ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `boardId`                                                                                 | *string*                                                                                  | :heavy_check_mark:                                                                        | N/A                                                                                       |
-| `channelId`                                                                               | *string*                                                                                  | :heavy_check_mark:                                                                        | N/A                                                                                       |
-| `environment`                                                                             | *string*                                                                                  | :heavy_check_mark:                                                                        | N/A                                                                                       |
-| `name`                                                                                    | *string*                                                                                  | :heavy_minus_sign:                                                                        | Left out when the board no longer lets the team in, though its log still shows the board. |
-| `operationId`                                                                             | *string*                                                                                  | :heavy_check_mark:                                                                        | N/A                                                                                       |
-| `projectId`                                                                               | *string*                                                                                  | :heavy_check_mark:                                                                        | N/A                                                                                       |
-| `userId`                                                                                  | *string*                                                                                  | :heavy_minus_sign:                                                                        | N/A                                                                                       |
+| Field                                                                        | Type                                                                         | Required                                                                     | Description                                                                  |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `provider`                                                                   | [models.UserEventPayload17Provider](../models/usereventpayload17provider.md) | :heavy_minus_sign:                                                           | Present on new events only. Equivalent to "stripe" when absent.              |
+| `providerAccount`                                                            | *string*                                                                     | :heavy_minus_sign:                                                           | Present on new events only. Equivalent to `stripeAccount` when absent.       |
+| `stripeAccount`                                                              | *string*                                                                     | :heavy_minus_sign:                                                           | Present when `provider` is "stripe". Equivalent to `providerAccount`.        |
+| `stripeOrganisation`                                                         | *string*                                                                     | :heavy_minus_sign:                                                           | Present when `provider` is "stripe".                                         |
+| `blockCode`                                                                  | *string*                                                                     | :heavy_check_mark:                                                           | N/A                                                                          |
+| `reason`                                                                     | *string*                                                                     | :heavy_check_mark:                                                           | N/A                                                                          |

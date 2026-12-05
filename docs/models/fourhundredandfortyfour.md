@@ -5,23 +5,16 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndFortyFour } from "@vercel/sdk/models/usereventpayloaddeliverymode.js";
+import { FourHundredAndFortyFour } from "@vercel/sdk/models/fourhundredandeight.js";
 
-let value: FourHundredAndFortyFour = {
-  next: {
-    enabled: true,
-    projectScope: "all",
-  },
-  previous: {
-    enabled: false,
-    projectScope: "selected",
-  },
-};
+let value: FourHundredAndFortyFour = {};
 ```
 
 ## Fields
 
-| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
-| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| `next`                                                                         | [models.UserEventPayload444Next](../models/usereventpayload444next.md)         | :heavy_check_mark:                                                             | Mirrors the `security-review` setting value in `@api/api-settings`.            |
-| `previous`                                                                     | [models.UserEventPayload444Previous](../models/usereventpayload444previous.md) | :heavy_check_mark:                                                             | Mirrors the `security-review` setting value in `@api/api-settings`.            |
+| Field                                                                  | Type                                                                   | Required                                                               | Description                                                            |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `failureMode`                                                          | [models.FailureMode](../models/failuremode.md)                         | :heavy_minus_sign:                                                     | N/A                                                                    |
+| `mode`                                                                 | [models.UserEventPayload444Mode](../models/usereventpayload444mode.md) | :heavy_minus_sign:                                                     | N/A                                                                    |
+| `rolloutPercent`                                                       | *number*                                                               | :heavy_minus_sign:                                                     | N/A                                                                    |
+| `timeoutMs`                                                            | *number*                                                               | :heavy_minus_sign:                                                     | N/A                                                                    |

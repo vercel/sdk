@@ -5,21 +5,30 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { NinetyThree } from "@vercel/sdk/models/previousbudget.js";
+import { NinetyThree } from "@vercel/sdk/models/usereventjobpayload818headinfo.js";
 
 let value: NinetyThree = {
-  amount: 2397.72,
-  invoiceId: "<id>",
-  lineItemCount: 9297.42,
-  refundReason: "<value>",
+  action: "add",
+  domain: "vengeful-lift.org",
+  id: "<id>",
+  initiator: "system",
+  name: "<value>",
+  type: "<value>",
+  value: "<value>",
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `amount`           | *number*           | :heavy_check_mark: | N/A                |
-| `invoiceId`        | *string*           | :heavy_check_mark: | N/A                |
-| `lineItemCount`    | *number*           | :heavy_check_mark: | N/A                |
-| `refundReason`     | *string*           | :heavy_check_mark: | N/A                |
+| Field                                                                    | Type                                                                     | Required                                                                 | Description                                                              |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| `action`                                                                 | [models.UserEventPayload93Action](../models/usereventpayload93action.md) | :heavy_check_mark:                                                       | N/A                                                                      |
+| `domain`                                                                 | *string*                                                                 | :heavy_check_mark:                                                       | N/A                                                                      |
+| `id`                                                                     | *string*                                                                 | :heavy_check_mark:                                                       | N/A                                                                      |
+| `initiator`                                                              | [models.Initiator](../models/initiator.md)                               | :heavy_check_mark:                                                       | N/A                                                                      |
+| `mxPriority`                                                             | *number*                                                                 | :heavy_minus_sign:                                                       | N/A                                                                      |
+| `name`                                                                   | *string*                                                                 | :heavy_check_mark:                                                       | N/A                                                                      |
+| `previousValue`                                                          | *string*                                                                 | :heavy_minus_sign:                                                       | N/A                                                                      |
+| `source`                                                                 | *string*                                                                 | :heavy_minus_sign:                                                       | N/A                                                                      |
+| `type`                                                                   | *string*                                                                 | :heavy_check_mark:                                                       | N/A                                                                      |
+| `value`                                                                  | *string*                                                                 | :heavy_check_mark:                                                       | N/A                                                                      |

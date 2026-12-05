@@ -5,24 +5,22 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { OneHundredAndSixteen } from "@vercel/sdk/models/usereventpayloadchangedfields.js";
+import { OneHundredAndSixteen } from "@vercel/sdk/models/usereventjobpayload818headinfo.js";
 
 let value: OneHundredAndSixteen = {
-  count: 3966.63,
-  documents: [
-    {
-      documentId: "<id>",
-      fingerprint: "<value>",
-      slug: "<value>",
-      title: "<value>",
-    },
+  projectId: "<id>",
+  projectName: "<value>",
+  tags: [
+    "<value 1>",
   ],
 };
 ```
 
 ## Fields
 
-| Field                                        | Type                                         | Required                                     | Description                                  |
-| -------------------------------------------- | -------------------------------------------- | -------------------------------------------- | -------------------------------------------- |
-| `count`                                      | *number*                                     | :heavy_check_mark:                           | N/A                                          |
-| `documents`                                  | [models.Documents](../models/documents.md)[] | :heavy_check_mark:                           | N/A                                          |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `projectId`        | *string*           | :heavy_check_mark: | N/A                |
+| `projectName`      | *string*           | :heavy_check_mark: | N/A                |
+| `tags`             | *string*[]         | :heavy_check_mark: | N/A                |
+| `target`           | *string*           | :heavy_minus_sign: | N/A                |

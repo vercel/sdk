@@ -5,31 +5,23 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { TwoHundredAndSixty } from "@vercel/sdk/models/twohundred.js";
+import { TwoHundredAndSixty } from "@vercel/sdk/models/twohundredandsix.js";
 
 let value: TwoHundredAndSixty = {
-  copiedDomains: [
-    "<value 1>",
-    "<value 2>",
-  ],
-  enabledOrganizationEmu: true,
-  enabledTeamIds: [
-    "<value 1>",
-    "<value 2>",
-  ],
-  organizationId: "<id>",
-  teamId: "<id>",
-  teamSlug: "<value>",
+  domain: "serpentine-godfather.name",
+  projectId: "<id>",
+  projectName: "<value>",
+  target: "<value>",
 };
 ```
 
 ## Fields
 
-| Field                    | Type                     | Required                 | Description              |
-| ------------------------ | ------------------------ | ------------------------ | ------------------------ |
-| `copiedDomains`          | *string*[]               | :heavy_check_mark:       | N/A                      |
-| `enabledOrganizationEmu` | *boolean*                | :heavy_check_mark:       | N/A                      |
-| `enabledTeamIds`         | *string*[]               | :heavy_check_mark:       | N/A                      |
-| `organizationId`         | *string*                 | :heavy_check_mark:       | N/A                      |
-| `teamId`                 | *string*                 | :heavy_check_mark:       | N/A                      |
-| `teamSlug`               | *string*                 | :heavy_check_mark:       | N/A                      |
+| Field                | Type                 | Required             | Description          |
+| -------------------- | -------------------- | -------------------- | -------------------- |
+| `domain`             | *string*             | :heavy_check_mark:   | N/A                  |
+| `projectId`          | *string*             | :heavy_check_mark:   | N/A                  |
+| `projectName`        | *string*             | :heavy_check_mark:   | N/A                  |
+| `redirect`           | *string*             | :heavy_minus_sign:   | N/A                  |
+| `redirectStatusCode` | *number*             | :heavy_minus_sign:   | N/A                  |
+| `target`             | *string*             | :heavy_check_mark:   | N/A                  |

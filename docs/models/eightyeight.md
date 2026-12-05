@@ -5,20 +5,19 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { EightyEight } from "@vercel/sdk/models/previousbudget.js";
+import { EightyEight } from "@vercel/sdk/models/usereventjobpayload818headinfo.js";
 
 let value: EightyEight = {
-  attackModeEnabled: false,
-  projectId: "<id>",
+  mode: "none",
+  previousMode: "none",
+  scope: "organization",
 };
 ```
 
 ## Fields
 
-| Field                       | Type                        | Required                    | Description                 |
-| --------------------------- | --------------------------- | --------------------------- | --------------------------- |
-| `attackModeActiveUntil`     | *number*                    | :heavy_minus_sign:          | N/A                         |
-| `attackModeEnabled`         | *boolean*                   | :heavy_check_mark:          | N/A                         |
-| `prevAttackModeActiveUntil` | *number*                    | :heavy_minus_sign:          | N/A                         |
-| `prevAttackModeEnabled`     | *boolean*                   | :heavy_minus_sign:          | N/A                         |
-| `projectId`                 | *string*                    | :heavy_check_mark:          | N/A                         |
+| Field                                                                  | Type                                                                   | Required                                                               | Description                                                            |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `mode`                                                                 | [models.UserEventPayload88Mode](../models/usereventpayload88mode.md)   | :heavy_check_mark:                                                     | N/A                                                                    |
+| `previousMode`                                                         | [models.PreviousMode](../models/previousmode.md)                       | :heavy_check_mark:                                                     | N/A                                                                    |
+| `scope`                                                                | [models.UserEventPayload88Scope](../models/usereventpayload88scope.md) | :heavy_check_mark:                                                     | N/A                                                                    |

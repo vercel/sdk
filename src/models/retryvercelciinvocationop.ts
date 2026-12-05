@@ -10,6 +10,9 @@ import { SDKValidationError } from "./sdkvalidationerror.js";
 import { VercelError } from "./vercelerror.js";
 
 export type RetryVercelCiInvocationRequest = {
+  /**
+   * Invocation ID, with or without the `invo1_` prefix (for example, the ID from a `vercel.com/<team>/~/ci/<id>` URL).
+   */
   invocationId: string;
   attempt: string;
   /**

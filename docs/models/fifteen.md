@@ -8,21 +8,16 @@ The payload of the event, if requested.
 import { Fifteen } from "@vercel/sdk/models/userevent.js";
 
 let value: Fifteen = {
-  boardId: "<id>",
-  environment: "<value>",
-  name: "<value>",
-  operationId: "<id>",
-  projectId: "<id>",
+  teamId: "<id>",
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `boardId`          | *string*           | :heavy_check_mark: | N/A                |
-| `environment`      | *string*           | :heavy_check_mark: | N/A                |
-| `name`             | *string*           | :heavy_check_mark: | N/A                |
-| `operationId`      | *string*           | :heavy_check_mark: | N/A                |
-| `projectId`        | *string*           | :heavy_check_mark: | N/A                |
-| `userId`           | *string*           | :heavy_minus_sign: | N/A                |
+| Field                                                                  | Type                                                                   | Required                                                               | Description                                                            |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `provider`                                                             | [models.PayloadProvider](../models/payloadprovider.md)                 | :heavy_minus_sign:                                                     | Present on new events only. Equivalent to "stripe" when absent.        |
+| `providerAccount`                                                      | *string*                                                               | :heavy_minus_sign:                                                     | Present on new events only. Equivalent to `stripeAccount` when absent. |
+| `stripeAccount`                                                        | *string*                                                               | :heavy_minus_sign:                                                     | Present when `provider` is "stripe". Equivalent to `providerAccount`.  |
+| `stripeOrganisation`                                                   | *string*                                                               | :heavy_minus_sign:                                                     | Present when `provider` is "stripe".                                   |
+| `teamId`                                                               | *string*                                                               | :heavy_check_mark:                                                     | N/A                                                                    |

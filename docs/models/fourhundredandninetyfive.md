@@ -5,22 +5,23 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndNinetyFive } from "@vercel/sdk/models/fourhundredandfiftyfour.js";
+import { FourHundredAndNinetyFive } from "@vercel/sdk/models/fourhundredandseventyfour.js";
 
 let value: FourHundredAndNinetyFive = {
-  exportId: "<id>",
-  format: "<value>",
-  from: 5432.9,
-  to: 131.37,
+  mode: "team",
+  organizationId: "<id>",
+  previousMode: "organization",
+  teamId: "<id>",
+  teamName: "<value>",
 };
 ```
 
 ## Fields
 
-| Field                                  | Type                                   | Required                               | Description                            |
-| -------------------------------------- | -------------------------------------- | -------------------------------------- | -------------------------------------- |
-| `exportId`                             | *string*                               | :heavy_check_mark:                     | N/A                                    |
-| `filters`                              | [models.Filters](../models/filters.md) | :heavy_minus_sign:                     | N/A                                    |
-| `format`                               | *string*                               | :heavy_check_mark:                     | N/A                                    |
-| `from`                                 | *number*                               | :heavy_check_mark:                     | N/A                                    |
-| `to`                                   | *number*                               | :heavy_check_mark:                     | N/A                                    |
+| Field                                                                            | Type                                                                             | Required                                                                         | Description                                                                      |
+| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `mode`                                                                           | [models.UserEventPayload495Mode](../models/usereventpayload495mode.md)           | :heavy_check_mark:                                                               | N/A                                                                              |
+| `organizationId`                                                                 | *string*                                                                         | :heavy_check_mark:                                                               | N/A                                                                              |
+| `previousMode`                                                                   | [models.UserEventPayloadPreviousMode](../models/usereventpayloadpreviousmode.md) | :heavy_check_mark:                                                               | N/A                                                                              |
+| `teamId`                                                                         | *string*                                                                         | :heavy_check_mark:                                                               | N/A                                                                              |
+| `teamName`                                                                       | *string*                                                                         | :heavy_check_mark:                                                               | N/A                                                                              |

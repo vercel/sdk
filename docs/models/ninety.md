@@ -5,10 +5,14 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { Ninety } from "@vercel/sdk/models/previousbudget.js";
+import { Ninety } from "@vercel/sdk/models/usereventjobpayload818headinfo.js";
 
 let value: Ninety = {
-  sessionId: "<id>",
+  deploymentId: "<id>",
+  deploymentName: null,
+  deploymentUrl: "https://silent-language.name",
+  projectId: "<id>",
+  projectName: "<value>",
 };
 ```
 
@@ -16,5 +20,8 @@ let value: Ninety = {
 
 | Field              | Type               | Required           | Description        |
 | ------------------ | ------------------ | ------------------ | ------------------ |
-| `name`             | *string*           | :heavy_minus_sign: | N/A                |
-| `sessionId`        | *string*           | :heavy_check_mark: | N/A                |
+| `deploymentId`     | *string*           | :heavy_check_mark: | N/A                |
+| `deploymentName`   | *string*           | :heavy_check_mark: | N/A                |
+| `deploymentUrl`    | *string*           | :heavy_check_mark: | N/A                |
+| `projectId`        | *string*           | :heavy_check_mark: | N/A                |
+| `projectName`      | *string*           | :heavy_check_mark: | N/A                |

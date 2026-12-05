@@ -4,13 +4,29 @@
 
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import {
+  CreateDriveSnapshotRequest,
+  CreateDriveSnapshotResponseBody,
+} from "../models/createdrivesnapshotop.js";
+import {
+  DeleteDriveSnapshotRequest,
+  DeleteDriveSnapshotResponseBody,
+} from "../models/deletedrivesnapshotop.js";
+import {
   DeleteDriveV1Request,
   DeleteDriveV1ResponseBody,
 } from "../models/deletedrivev1op.js";
 import {
+  ForkDriveSnapshotV1Request,
+  ForkDriveSnapshotV1ResponseBody,
+} from "../models/forkdrivesnapshotv1op.js";
+import {
   ForkDriveV1Request,
   ForkDriveV1ResponseBody,
 } from "../models/forkdrivev1op.js";
+import {
+  GetDriveSnapshotRequest,
+  GetDriveSnapshotResponseBody,
+} from "../models/getdrivesnapshotop.js";
 import {
   GetDriveV1Request,
   GetDriveV1ResponseBody,
@@ -19,6 +35,10 @@ import {
   GetOrCreateDriveV1Request,
   GetOrCreateDriveV1Response,
 } from "../models/getorcreatedrivev1op.js";
+import {
+  ListDriveSnapshotsRequest,
+  ListDriveSnapshotsResponseBody,
+} from "../models/listdrivesnapshotsop.js";
 import {
   ListDrivesV1Request,
   ListDrivesV1ResponseBody,
@@ -113,6 +133,102 @@ const drivesForkDriveV1 =
         })).then((module) => module.drivesForkDriveV1(...args).$inspect()),
     )) as typeof import("../funcs/drivesForkDriveV1.js").drivesForkDriveV1;
 
+let drivesCreateDriveSnapshot$module:
+  | Promise<typeof import("../funcs/drivesCreateDriveSnapshot.js")>
+  | undefined;
+const drivesCreateDriveSnapshot =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/drivesCreateDriveSnapshot.js").drivesCreateDriveSnapshot
+    >
+  ) =>
+    new APIPromise(
+      (drivesCreateDriveSnapshot$module ??= import(
+        "../funcs/drivesCreateDriveSnapshot.js"
+      ).catch((error: unknown) => {
+        drivesCreateDriveSnapshot$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.drivesCreateDriveSnapshot(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/drivesCreateDriveSnapshot.js").drivesCreateDriveSnapshot;
+
+let drivesListDriveSnapshots$module:
+  | Promise<typeof import("../funcs/drivesListDriveSnapshots.js")>
+  | undefined;
+const drivesListDriveSnapshots =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/drivesListDriveSnapshots.js").drivesListDriveSnapshots
+    >
+  ) =>
+    new APIPromise(
+      (drivesListDriveSnapshots$module ??= import(
+        "../funcs/drivesListDriveSnapshots.js"
+      ).catch((error: unknown) => {
+        drivesListDriveSnapshots$module = undefined;
+        throw error;
+      })).then((module) => module.drivesListDriveSnapshots(...args).$inspect()),
+    )) as typeof import("../funcs/drivesListDriveSnapshots.js").drivesListDriveSnapshots;
+
+let drivesGetDriveSnapshot$module:
+  | Promise<typeof import("../funcs/drivesGetDriveSnapshot.js")>
+  | undefined;
+const drivesGetDriveSnapshot =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/drivesGetDriveSnapshot.js").drivesGetDriveSnapshot
+    >
+  ) =>
+    new APIPromise(
+      (drivesGetDriveSnapshot$module ??= import(
+        "../funcs/drivesGetDriveSnapshot.js"
+      ).catch((error: unknown) => {
+        drivesGetDriveSnapshot$module = undefined;
+        throw error;
+      })).then((module) => module.drivesGetDriveSnapshot(...args).$inspect()),
+    )) as typeof import("../funcs/drivesGetDriveSnapshot.js").drivesGetDriveSnapshot;
+
+let drivesForkDriveSnapshotV1$module:
+  | Promise<typeof import("../funcs/drivesForkDriveSnapshotV1.js")>
+  | undefined;
+const drivesForkDriveSnapshotV1 =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/drivesForkDriveSnapshotV1.js").drivesForkDriveSnapshotV1
+    >
+  ) =>
+    new APIPromise(
+      (drivesForkDriveSnapshotV1$module ??= import(
+        "../funcs/drivesForkDriveSnapshotV1.js"
+      ).catch((error: unknown) => {
+        drivesForkDriveSnapshotV1$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.drivesForkDriveSnapshotV1(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/drivesForkDriveSnapshotV1.js").drivesForkDriveSnapshotV1;
+
+let drivesDeleteDriveSnapshot$module:
+  | Promise<typeof import("../funcs/drivesDeleteDriveSnapshot.js")>
+  | undefined;
+const drivesDeleteDriveSnapshot =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/drivesDeleteDriveSnapshot.js").drivesDeleteDriveSnapshot
+    >
+  ) =>
+    new APIPromise(
+      (drivesDeleteDriveSnapshot$module ??= import(
+        "../funcs/drivesDeleteDriveSnapshot.js"
+      ).catch((error: unknown) => {
+        drivesDeleteDriveSnapshot$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.drivesDeleteDriveSnapshot(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/drivesDeleteDriveSnapshot.js").drivesDeleteDriveSnapshot;
+
 export class Drives extends ClientSDK {
   /**
    * List drives
@@ -193,6 +309,91 @@ export class Drives extends ClientSDK {
     options?: RequestOptions,
   ): Promise<ForkDriveV1ResponseBody> {
     return unwrapAsync(drivesForkDriveV1(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Create a drive snapshot
+   *
+   * @remarks
+   * Creates a read-only snapshot of a drive. The snapshot name must be unique within the drive.
+   */
+  async createDriveSnapshot(
+    request: CreateDriveSnapshotRequest,
+    options?: RequestOptions,
+  ): Promise<CreateDriveSnapshotResponseBody> {
+    return unwrapAsync(drivesCreateDriveSnapshot(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List drive snapshots
+   *
+   * @remarks
+   * Retrieves a paginated list of snapshots from the given drive.
+   */
+  async listDriveSnapshots(
+    request: ListDriveSnapshotsRequest,
+    options?: RequestOptions,
+  ): Promise<ListDriveSnapshotsResponseBody> {
+    return unwrapAsync(drivesListDriveSnapshots(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Get a drive snapshot
+   *
+   * @remarks
+   * Retrieves a drive snapshot by its name.
+   */
+  async getDriveSnapshot(
+    request: GetDriveSnapshotRequest,
+    options?: RequestOptions,
+  ): Promise<GetDriveSnapshotResponseBody> {
+    return unwrapAsync(drivesGetDriveSnapshot(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Fork a drive snapshot
+   *
+   * @remarks
+   * Create a writable drive from a named snapshot of the source drive.
+   */
+  async forkDriveSnapshotV1(
+    request: ForkDriveSnapshotV1Request,
+    options?: RequestOptions,
+  ): Promise<ForkDriveSnapshotV1ResponseBody> {
+    return unwrapAsync(drivesForkDriveSnapshotV1(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Delete a drive snapshot
+   *
+   * @remarks
+   * Deletes a drive snapshot by name or ID from a drive identified by name or ID.
+   */
+  async deleteDriveSnapshot(
+    request: DeleteDriveSnapshotRequest,
+    options?: RequestOptions,
+  ): Promise<DeleteDriveSnapshotResponseBody> {
+    return unwrapAsync(drivesDeleteDriveSnapshot(
       this,
       request,
       options,

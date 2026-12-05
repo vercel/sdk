@@ -5,15 +5,23 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndThree } from "@vercel/sdk/models/usereventpayloaddeliverymode.js";
+import { FourHundredAndThree } from "@vercel/sdk/models/usereventpayload332next.js";
 
-let value: FourHundredAndThree = {};
+let value: FourHundredAndThree = {
+  commitSha: "<value>",
+  invocationId: "<id>",
+  organizationId: "<id>",
+  pullRequestNumber: 1988.51,
+  repository: "<value>",
+};
 ```
 
 ## Fields
 
-| Field                        | Type                         | Required                     | Description                  |
-| ---------------------------- | ---------------------------- | ---------------------------- | ---------------------------- |
-| `connectionId`               | *string*                     | :heavy_minus_sign:           | N/A                          |
-| `to`                         | [models.To](../models/to.md) | :heavy_minus_sign:           | N/A                          |
-| `certificateFingerprints`    | *string*[]                   | :heavy_minus_sign:           | N/A                          |
+| Field               | Type                | Required            | Description         |
+| ------------------- | ------------------- | ------------------- | ------------------- |
+| `commitSha`         | *string*            | :heavy_check_mark:  | N/A                 |
+| `invocationId`      | *string*            | :heavy_check_mark:  | N/A                 |
+| `organizationId`    | *string*            | :heavy_check_mark:  | N/A                 |
+| `pullRequestNumber` | *number*            | :heavy_check_mark:  | N/A                 |
+| `repository`        | *string*            | :heavy_check_mark:  | N/A                 |

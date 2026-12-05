@@ -23,7 +23,14 @@ let value: ListUserEventsResponseBody = {
       ],
       id: "uev_bfmMjiMnXfnPbT97dGdpJbCN",
       payload: {
-        appName: "<value>",
+        deployment: {
+          id: "<id>",
+          meta: {},
+          name: "<value>",
+          url: "https://remarkable-cork.net/",
+        },
+        deploymentId: "<id>",
+        url: "https://chilly-scholarship.info",
       },
       principalId: "<id>",
       text: "You logged in via GitHub",

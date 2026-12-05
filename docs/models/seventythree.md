@@ -5,13 +5,16 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { SeventyThree } from "@vercel/sdk/models/previousbudget.js";
+import { SeventyThree } from "@vercel/sdk/models/resources.js";
 
-let value: SeventyThree = {};
+let value: SeventyThree = {
+  suffix: "<value>",
+};
 ```
 
 ## Fields
 
 | Field              | Type               | Required           | Description        |
 | ------------------ | ------------------ | ------------------ | ------------------ |
-| `alias`            | *string*           | :heavy_minus_sign: | N/A                |
+| `reason`           | *string*           | :heavy_minus_sign: | N/A                |
+| `suffix`           | *string*           | :heavy_check_mark: | N/A                |

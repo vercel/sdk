@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { OldPasswordProtection } from "@vercel/sdk/models/usereventpayloadchangedfields.js";
+import { OldPasswordProtection } from "@vercel/sdk/models/resources.js";
 
 let value: OldPasswordProtection = {
   deploymentType: "all",
@@ -12,6 +12,6 @@ let value: OldPasswordProtection = {
 
 ## Fields
 
-| Field                                                                                      | Type                                                                                       | Required                                                                                   | Description                                                                                |
-| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| `deploymentType`                                                                           | [models.UserEventPayload134DeploymentType](../models/usereventpayload134deploymenttype.md) | :heavy_check_mark:                                                                         | N/A                                                                                        |
+| Field                                                                                    | Type                                                                                     | Required                                                                                 | Description                                                                              |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `deploymentType`                                                                         | [models.UserEventPayload76DeploymentType](../models/usereventpayload76deploymenttype.md) | :heavy_check_mark:                                                                       | N/A                                                                                      |

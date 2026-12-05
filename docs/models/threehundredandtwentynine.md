@@ -8,19 +8,15 @@ The payload of the event, if requested.
 import { ThreeHundredAndTwentyNine } from "@vercel/sdk/models/twohundredandseventysix.js";
 
 let value: ThreeHundredAndTwentyNine = {
-  customEnvironmentId: "<id>",
-  customEnvironmentSlug: "<value>",
-  projectId: "<id>",
-  projectName: "<value>",
+  next: "auto-approval",
+  previous: "auto-approval",
 };
 ```
 
 ## Fields
 
-| Field                      | Type                       | Required                   | Description                |
-| -------------------------- | -------------------------- | -------------------------- | -------------------------- |
-| `customEnvironmentId`      | *string*                   | :heavy_check_mark:         | N/A                        |
-| `customEnvironmentSlug`    | *string*                   | :heavy_check_mark:         | N/A                        |
-| `enableSchedulesByDefault` | *boolean*                  | :heavy_minus_sign:         | N/A                        |
-| `projectId`                | *string*                   | :heavy_check_mark:         | N/A                        |
-| `projectName`              | *string*                   | :heavy_check_mark:         | N/A                        |
+| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `next`                                                                         | [models.UserEventPayload329Next](../models/usereventpayload329next.md)         | :heavy_check_mark:                                                             | N/A                                                                            |
+| `previous`                                                                     | [models.UserEventPayload329Previous](../models/usereventpayload329previous.md) | :heavy_check_mark:                                                             | N/A                                                                            |
+| `teamSlug`                                                                     | *string*                                                                       | :heavy_minus_sign:                                                             | N/A                                                                            |

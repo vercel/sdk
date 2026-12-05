@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { Destinations } from "@vercel/sdk/models/fivehundredandtwentyfive.js";
+import { Destinations } from "@vercel/sdk/models/fourhundredandseventyfour.js";
 
 let value: Destinations = {};
 ```
@@ -13,6 +13,7 @@ let value: Destinations = {};
 | Field                                            | Type                                             | Required                                         | Description                                      |
 | ------------------------------------------------ | ------------------------------------------------ | ------------------------------------------------ | ------------------------------------------------ |
 | `email`                                          | *true*                                           | :heavy_minus_sign:                               | N/A                                              |
+| `emailRecipients`                                | *models.EmailRecipients*[]                       | :heavy_minus_sign:                               | N/A                                              |
 | `inApp`                                          | *true*                                           | :heavy_minus_sign:                               | N/A                                              |
 | `push`                                           | *true*                                           | :heavy_minus_sign:                               | N/A                                              |
 | `slack`                                          | [models.Slack](../models/slack.md)[]             | :heavy_minus_sign:                               | N/A                                              |

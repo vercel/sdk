@@ -5,19 +5,20 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndFortySeven } from "@vercel/sdk/models/threehundredandthirtyfive.js";
+import { ThreeHundredAndFortySeven } from "@vercel/sdk/models/usereventpayload332next.js";
 
 let value: ThreeHundredAndFortySeven = {
-  gitCommitStatus: false,
-  projectId: "<id>",
-  projectName: "<value>",
+  entitlement: "<value>",
+  user: {
+    id: "<id>",
+    username: "Shawn2",
+  },
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `gitCommitStatus`  | *boolean*          | :heavy_check_mark: | N/A                |
-| `projectId`        | *string*           | :heavy_check_mark: | N/A                |
-| `projectName`      | *string*           | :heavy_check_mark: | N/A                |
+| Field                                                                  | Type                                                                   | Required                                                               | Description                                                            |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `entitlement`                                                          | *string*                                                               | :heavy_check_mark:                                                     | N/A                                                                    |
+| `user`                                                                 | [models.UserEventPayload347User](../models/usereventpayload347user.md) | :heavy_check_mark:                                                     | N/A                                                                    |

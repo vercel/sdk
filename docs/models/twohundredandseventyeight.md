@@ -8,18 +8,16 @@ The payload of the event, if requested.
 import { TwoHundredAndSeventyEight } from "@vercel/sdk/models/twohundredandseventysix.js";
 
 let value: TwoHundredAndSeventyEight = {
-  headerName: "<value>",
-  justification: "<value>",
-  previousStatus: "<value>",
   projectId: "<id>",
+  projectName: "<value>",
+  removeVercelRequestHeaders: false,
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `headerName`       | *string*           | :heavy_check_mark: | N/A                |
-| `justification`    | *string*           | :heavy_check_mark: | N/A                |
-| `previousStatus`   | *string*           | :heavy_check_mark: | N/A                |
-| `projectId`        | *string*           | :heavy_check_mark: | N/A                |
+| Field                        | Type                         | Required                     | Description                  |
+| ---------------------------- | ---------------------------- | ---------------------------- | ---------------------------- |
+| `projectId`                  | *string*                     | :heavy_check_mark:           | N/A                          |
+| `projectName`                | *string*                     | :heavy_check_mark:           | N/A                          |
+| `removeVercelRequestHeaders` | *boolean*                    | :heavy_check_mark:           | N/A                          |

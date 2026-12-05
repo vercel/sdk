@@ -15,7 +15,10 @@ let value: UserEvent = {
   entities: [],
   id: "uev_bfmMjiMnXfnPbT97dGdpJbCN",
   payload: {
-    deletedCount: 3458,
+    enforced: true,
+    organizationId: "<id>",
+    organizationSlug: "<value>",
+    previousEnforced: false,
   },
   principalId: "<id>",
   text: "You logged in via GitHub",

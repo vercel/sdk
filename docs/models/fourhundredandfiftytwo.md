@@ -5,20 +5,18 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndFiftyTwo } from "@vercel/sdk/models/usereventpayloaddeliverymode.js";
+import { FourHundredAndFiftyTwo } from "@vercel/sdk/models/fourhundredandeight.js";
 
 let value: FourHundredAndFiftyTwo = {
-  eventId: "<id>",
-  occurredAt: 7342.39,
-  projectId: "<id>",
+  rule: {
+    id: "<id>",
+    type: "<value>",
+  },
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `eventId`          | *string*           | :heavy_check_mark: | N/A                |
-| `occurredAt`       | *number*           | :heavy_check_mark: | N/A                |
-| `projectId`        | *string*           | :heavy_check_mark: | N/A                |
-| `projectName`      | *string*           | :heavy_minus_sign: | N/A                |
+| Field                            | Type                             | Required                         | Description                      |
+| -------------------------------- | -------------------------------- | -------------------------------- | -------------------------------- |
+| `rule`                           | [models.Rule](../models/rule.md) | :heavy_check_mark:               | N/A                              |

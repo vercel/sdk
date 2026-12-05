@@ -3,13 +3,13 @@
 ## Example Usage
 
 ```typescript
-import { PayloadMode } from "@vercel/sdk/models/previousbudget.js";
+import { PayloadMode } from "@vercel/sdk/models/usereventjobpayload818headinfo.js";
 
-let value: PayloadMode = "enforce";
+let value: PayloadMode = "all";
 ```
 
 ## Values
 
 ```typescript
-"enforce" | "shadow"
+"all" | "email-domain" | "none"
 ```

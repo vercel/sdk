@@ -1,38 +1,19 @@
 # UserEventPayload557Next
 
-
-## Supported Types
-
-### `models.UserEventNext1`
+## Example Usage
 
 ```typescript
-const value: models.UserEventNext1 = {
-  access: "default",
+import { UserEventPayload557Next } from "@vercel/sdk/models/webhooks.js";
+
+let value: UserEventPayload557Next = {
+  enabled: false,
 };
 ```
 
-### `models.UserEventNext1`
+## Fields
 
-```typescript
-const value: models.UserEventNext1 = {
-  access: "default",
-};
-```
-
-### `models.UserEventNext1`
-
-```typescript
-const value: models.UserEventNext1 = {
-  access: "default",
-};
-```
-
-### `models.UserEventNext2`
-
-```typescript
-const value: models.UserEventNext2 = {
-  access: "limited",
-  limit: "<value>",
-};
-```
-
+| Field                                                                                  | Type                                                                                   | Required                                                                               | Description                                                                            |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `enabled`                                                                              | *boolean*                                                                              | :heavy_check_mark:                                                                     | N/A                                                                                    |
+| `repositoryScope`                                                                      | [models.UserEventPayloadRepositoryScope](../models/usereventpayloadrepositoryscope.md) | :heavy_minus_sign:                                                                     | N/A                                                                                    |
+| `attachScreenshots`                                                                    | *boolean*                                                                              | :heavy_minus_sign:                                                                     | N/A                                                                                    |

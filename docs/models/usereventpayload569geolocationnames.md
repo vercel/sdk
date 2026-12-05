@@ -1,0 +1,17 @@
+# UserEventPayload569GeolocationNames
+
+## Example Usage
+
+```typescript
+import { UserEventPayload569GeolocationNames } from "@vercel/sdk/models/webhooks.js";
+
+let value: UserEventPayload569GeolocationNames = {
+  en: "<value>",
+};
+```
+
+## Fields
+
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `en`               | *string*           | :heavy_check_mark: | N/A                |

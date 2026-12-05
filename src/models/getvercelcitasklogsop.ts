@@ -35,6 +35,9 @@ export type GetVercelCiTaskLogsQueryParamLevel = ClosedEnum<
 >;
 
 export type GetVercelCiTaskLogsRequest = {
+  /**
+   * Invocation ID, with or without the `invo1_` prefix (for example, the ID from a `vercel.com/<team>/~/ci/<id>` URL).
+   */
   invocationId: string;
   attempt: string;
   /**

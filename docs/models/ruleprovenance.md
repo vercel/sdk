@@ -5,7 +5,7 @@ Team-level or project-level rule.
 ## Example Usage
 
 ```typescript
-import { RuleProvenance } from "@vercel/sdk/models/usereventjobpayload141nsnbsideeffect.js";
+import { RuleProvenance } from "@vercel/sdk/models/usereventjobpayload818headinfo.js";
 
 let value: RuleProvenance = "default";
 ```

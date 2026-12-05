@@ -5,16 +5,18 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndFourteen } from "@vercel/sdk/models/fourhundredandfiftyfour.js";
+import { FiveHundredAndFourteen } from "@vercel/sdk/models/fourhundredandseventyfour.js";
 
 let value: FiveHundredAndFourteen = {
-  scope: "default",
+  mfa: {
+    enabled: true,
+    totpVerified: false,
+  },
 };
 ```
 
 ## Fields
 
-| Field                                                                    | Type                                                                     | Required                                                                 | Description                                                              |
-| ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
-| `scope`                                                                  | [models.UserEventPayload514Scope](../models/usereventpayload514scope.md) | :heavy_check_mark:                                                       | N/A                                                                      |
-| `scopeId`                                                                | *string*                                                                 | :heavy_minus_sign:                                                       | N/A                                                                      |
+| Field                          | Type                           | Required                       | Description                    |
+| ------------------------------ | ------------------------------ | ------------------------------ | ------------------------------ |
+| `mfa`                          | [models.Mfa](../models/mfa.md) | :heavy_check_mark:             | N/A                            |

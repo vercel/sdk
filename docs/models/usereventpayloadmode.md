@@ -3,13 +3,13 @@
 ## Example Usage
 
 ```typescript
-import { UserEventPayloadMode } from "@vercel/sdk/models/usereventjobpayload141nsnbsideeffect.js";
+import { UserEventPayloadMode } from "@vercel/sdk/models/fourhundredandeight.js";
 
-let value: UserEventPayloadMode = "none";
+let value: UserEventPayloadMode = "enforce";
 ```
 
 ## Values
 
 ```typescript
-"none"
+"enforce" | "shadow"
 ```

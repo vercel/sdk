@@ -7,17 +7,14 @@ The payload of the event, if requested.
 ```typescript
 import { ThirtyTwo } from "@vercel/sdk/models/userevent.js";
 
-let value: ThirtyTwo = {
-  accessPolicy: {
-    id: "<id>",
-    name: "<value>",
-  },
-};
+let value: ThirtyTwo = {};
 ```
 
 ## Fields
 
-| Field                                                          | Type                                                           | Required                                                       | Description                                                    |
-| -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- |
-| `accessPolicy`                                                 | [models.PayloadAccessPolicy](../models/payloadaccesspolicy.md) | :heavy_check_mark:                                             | N/A                                                            |
-| `previousName`                                                 | *string*                                                       | :heavy_minus_sign:                                             | N/A                                                            |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `alias`            | *string*           | :heavy_minus_sign: | N/A                |
+| `aliasId`          | *string*           | :heavy_minus_sign: | N/A                |
+| `userId`           | *string*           | :heavy_minus_sign: | N/A                |
+| `username`         | *string*           | :heavy_minus_sign: | N/A                |

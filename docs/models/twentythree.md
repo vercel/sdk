@@ -8,14 +8,15 @@ The payload of the event, if requested.
 import { TwentyThree } from "@vercel/sdk/models/userevent.js";
 
 let value: TwentyThree = {
-  operationId: "<id>",
-  schemaId: "<id>",
+  alias: "<value>",
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `operationId`      | *string*           | :heavy_check_mark: | N/A                |
-| `schemaId`         | *string*           | :heavy_check_mark: | N/A                |
+| Field                                  | Type                                   | Required                               | Description                            |
+| -------------------------------------- | -------------------------------------- | -------------------------------------- | -------------------------------------- |
+| `alias`                                | *string*                               | :heavy_check_mark:                     | N/A                                    |
+| `name`                                 | *string*                               | :heavy_minus_sign:                     | N/A                                    |
+| `newTeam`                              | [models.NewTeam](../models/newteam.md) | :heavy_minus_sign:                     | N/A                                    |
+| `oldTeam`                              | [models.OldTeam](../models/oldteam.md) | :heavy_minus_sign:                     | N/A                                    |

@@ -5,22 +5,21 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { OneHundredAndThirtyFour } from "@vercel/sdk/models/usereventpayloadchangedfields.js";
+import { OneHundredAndThirtyFour } from "@vercel/sdk/models/usereventjobpayload818headinfo.js";
 
 let value: OneHundredAndThirtyFour = {
-  oldPasswordProtection: null,
-  passwordProtection: {
-    deploymentType: "prod_deployment_urls_and_all_previews",
-  },
-  scope: "team",
+  edgeConfigDigest: "<value>",
+  edgeConfigId: "<id>",
+  edgeConfigSlug: "<value>",
+  edgeConfigBackupVersionId: "<id>",
 };
 ```
 
 ## Fields
 
-| Field                                                                                        | Type                                                                                         | Required                                                                                     | Description                                                                                  |
-| -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `oldPasswordProtection`                                                                      | [models.OldPasswordProtection](../models/oldpasswordprotection.md)                           | :heavy_check_mark:                                                                           | N/A                                                                                          |
-| `passwordChanged`                                                                            | *boolean*                                                                                    | :heavy_minus_sign:                                                                           | N/A                                                                                          |
-| `passwordProtection`                                                                         | [models.UserEventPayloadPasswordProtection](../models/usereventpayloadpasswordprotection.md) | :heavy_check_mark:                                                                           | N/A                                                                                          |
-| `scope`                                                                                      | [models.PayloadScope](../models/payloadscope.md)                                             | :heavy_check_mark:                                                                           | N/A                                                                                          |
+| Field                       | Type                        | Required                    | Description                 |
+| --------------------------- | --------------------------- | --------------------------- | --------------------------- |
+| `edgeConfigDigest`          | *string*                    | :heavy_check_mark:          | N/A                         |
+| `edgeConfigId`              | *string*                    | :heavy_check_mark:          | N/A                         |
+| `edgeConfigSlug`            | *string*                    | :heavy_check_mark:          | N/A                         |
+| `edgeConfigBackupVersionId` | *string*                    | :heavy_check_mark:          | N/A                         |

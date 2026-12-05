@@ -5,23 +5,28 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { OneHundredAndFiftyTwo } from "@vercel/sdk/models/usereventjobpayload141nsnbsideeffect.js";
+import { OneHundredAndFiftyTwo } from "@vercel/sdk/models/onehundredandthirtynine.js";
 
 let value: OneHundredAndFiftyTwo = {
-  domain: "sad-swine.name",
-  id: "<id>",
-  name: "<value>",
-  type: "<value>",
-  value: "<value>",
+  configurationId: "<id>",
+  integrationId: "<id>",
+  integrationProductSlug: "<value>",
+  integrationSlug: "<value>",
+  resourceId: "<id>",
+  requestKind: "list_keys",
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `domain`           | *string*           | :heavy_check_mark: | N/A                |
-| `id`               | *string*           | :heavy_check_mark: | N/A                |
-| `name`             | *string*           | :heavy_check_mark: | N/A                |
-| `type`             | *string*           | :heavy_check_mark: | N/A                |
-| `value`            | *string*           | :heavy_check_mark: | N/A                |
+| Field                                                        | Type                                                         | Required                                                     | Description                                                  |
+| ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| `configurationId`                                            | *string*                                                     | :heavy_check_mark:                                           | N/A                                                          |
+| `errorCode`                                                  | *string*                                                     | :heavy_minus_sign:                                           | N/A                                                          |
+| `integrationId`                                              | *string*                                                     | :heavy_check_mark:                                           | N/A                                                          |
+| `integrationProductSlug`                                     | *string*                                                     | :heavy_check_mark:                                           | N/A                                                          |
+| `integrationSlug`                                            | *string*                                                     | :heavy_check_mark:                                           | N/A                                                          |
+| `resourceId`                                                 | *string*                                                     | :heavy_check_mark:                                           | N/A                                                          |
+| `pattern`                                                    | *string*                                                     | :heavy_minus_sign:                                           | N/A                                                          |
+| `requestKind`                                                | [models.PayloadRequestKind](../models/payloadrequestkind.md) | :heavy_check_mark:                                           | N/A                                                          |
+| `type`                                                       | *string*                                                     | :heavy_minus_sign:                                           | N/A                                                          |

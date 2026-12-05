@@ -5,27 +5,34 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { OneHundredAndNinetyFive } from "@vercel/sdk/models/usereventjobpayload141nsnbsideeffect.js";
+import { OneHundredAndNinetyFive } from "@vercel/sdk/models/onehundredandthirtynine.js";
 
 let value: OneHundredAndNinetyFive = {
-  envId: "<id>",
-  envKey: "<value>",
-  organizationId: "<id>",
-  provider: "<value>",
-  repository: "<value>",
-  target: [
-    "production",
-  ],
+  connectorId: "<id>",
+  connectorService: "<value>",
+  connectorType: "<value>",
+  environment: "<value>",
+  externalIssuer: "<value>",
+  externalSubject: "<value>",
+  host: "unaware-polarisation.org",
+  projectId: "<id>",
+  sessionId: "<id>",
 };
 ```
 
 ## Fields
 
-| Field                                                                        | Type                                                                         | Required                                                                     | Description                                                                  |
-| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| `envId`                                                                      | *string*                                                                     | :heavy_check_mark:                                                           | N/A                                                                          |
-| `envKey`                                                                     | *string*                                                                     | :heavy_check_mark:                                                           | N/A                                                                          |
-| `organizationId`                                                             | *string*                                                                     | :heavy_check_mark:                                                           | N/A                                                                          |
-| `provider`                                                                   | *string*                                                                     | :heavy_check_mark:                                                           | N/A                                                                          |
-| `repository`                                                                 | *string*                                                                     | :heavy_check_mark:                                                           | N/A                                                                          |
-| `target`                                                                     | [models.UserEventPayload195Target](../models/usereventpayload195target.md)[] | :heavy_check_mark:                                                           | N/A                                                                          |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `connectorId`      | *string*           | :heavy_check_mark: | N/A                |
+| `connectorService` | *string*           | :heavy_check_mark: | N/A                |
+| `connectorType`    | *string*           | :heavy_check_mark: | N/A                |
+| `emailVerified`    | *boolean*          | :heavy_minus_sign: | N/A                |
+| `environment`      | *string*           | :heavy_check_mark: | N/A                |
+| `externalIssuer`   | *string*           | :heavy_check_mark: | N/A                |
+| `externalSubject`  | *string*           | :heavy_check_mark: | N/A                |
+| `host`             | *string*           | :heavy_check_mark: | N/A                |
+| `installationId`   | *string*           | :heavy_minus_sign: | N/A                |
+| `projectId`        | *string*           | :heavy_check_mark: | N/A                |
+| `sessionId`        | *string*           | :heavy_check_mark: | N/A                |
+| `tenantId`         | *string*           | :heavy_minus_sign: | N/A                |

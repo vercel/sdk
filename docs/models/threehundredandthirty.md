@@ -8,18 +8,14 @@ The payload of the event, if requested.
 import { ThreeHundredAndThirty } from "@vercel/sdk/models/twohundredandseventysix.js";
 
 let value: ThreeHundredAndThirty = {
-  customEnvironmentId: "<id>",
-  customEnvironmentSlug: "<value>",
-  projectId: "<id>",
-  projectName: "<value>",
+  action: "reset",
+  targetId: "<id>",
 };
 ```
 
 ## Fields
 
-| Field                   | Type                    | Required                | Description             |
-| ----------------------- | ----------------------- | ----------------------- | ----------------------- |
-| `customEnvironmentId`   | *string*                | :heavy_check_mark:      | N/A                     |
-| `customEnvironmentSlug` | *string*                | :heavy_check_mark:      | N/A                     |
-| `projectId`             | *string*                | :heavy_check_mark:      | N/A                     |
-| `projectName`           | *string*                | :heavy_check_mark:      | N/A                     |
+| Field                                                                      | Type                                                                       | Required                                                                   | Description                                                                |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `action`                                                                   | [models.UserEventPayload330Action](../models/usereventpayload330action.md) | :heavy_check_mark:                                                         | N/A                                                                        |
+| `targetId`                                                                 | *string*                                                                   | :heavy_check_mark:                                                         | N/A                                                                        |

@@ -7,7 +7,9 @@ import { GetDeploymentFeatureFlagsResponseBody } from "@vercel/sdk/models/getdep
 
 let value: GetDeploymentFeatureFlagsResponseBody = {
   flags: [
-    {},
+    {
+      slug: "<value>",
+    },
   ],
   status: {
     createdAt: 809.53,

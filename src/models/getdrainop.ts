@@ -210,6 +210,8 @@ export type GetDrainAnalytics = {};
 
 export type AuditLog = {};
 
+export type CdnRequest = {};
+
 export type GetDrainConnect = {};
 
 export type GetDrainLog = {};
@@ -222,6 +224,7 @@ export type GetDrainSchemas = {
   aiGateway?: AiGateway | undefined;
   analytics?: GetDrainAnalytics | undefined;
   auditLog?: AuditLog | undefined;
+  cdnRequest?: CdnRequest | undefined;
   connect?: GetDrainConnect | undefined;
   log?: GetDrainLog | undefined;
   speedInsights?: GetDrainSpeedInsights | undefined;
@@ -831,6 +834,23 @@ export function auditLogFromJSON(
 }
 
 /** @internal */
+export const CdnRequest$inboundSchema: z.ZodType<
+  CdnRequest,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function cdnRequestFromJSON(
+  jsonString: string,
+): SafeParseResult<CdnRequest, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CdnRequest$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CdnRequest' from JSON`,
+  );
+}
+
+/** @internal */
 export const GetDrainConnect$inboundSchema: z.ZodType<
   GetDrainConnect,
   z.ZodTypeDef,
@@ -908,6 +928,7 @@ export const GetDrainSchemas$inboundSchema: z.ZodType<
     ai_gateway: types.optional(z.lazy(() => AiGateway$inboundSchema)),
     analytics: types.optional(z.lazy(() => GetDrainAnalytics$inboundSchema)),
     audit_log: types.optional(z.lazy(() => AuditLog$inboundSchema)),
+    cdn_request: types.optional(z.lazy(() => CdnRequest$inboundSchema)),
     connect: types.optional(z.lazy(() => GetDrainConnect$inboundSchema)),
     log: types.optional(z.lazy(() => GetDrainLog$inboundSchema)),
     speed_insights: types.optional(
@@ -918,6 +939,7 @@ export const GetDrainSchemas$inboundSchema: z.ZodType<
     return remap$(v, {
       "ai_gateway": "aiGateway",
       "audit_log": "auditLog",
+      "cdn_request": "cdnRequest",
       "speed_insights": "speedInsights",
     });
   })

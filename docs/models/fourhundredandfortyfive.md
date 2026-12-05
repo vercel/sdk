@@ -5,21 +5,13 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndFortyFive } from "@vercel/sdk/models/usereventpayloaddeliverymode.js";
+import { FourHundredAndFortyFive } from "@vercel/sdk/models/fourhundredandeight.js";
 
-let value: FourHundredAndFortyFive = {
-  next: {
-    enabled: true,
-  },
-  previous: {
-    enabled: true,
-  },
-};
+let value: FourHundredAndFortyFive = {};
 ```
 
 ## Fields
 
-| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
-| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| `next`                                                                         | [models.UserEventPayload445Next](../models/usereventpayload445next.md)         | :heavy_check_mark:                                                             | N/A                                                                            |
-| `previous`                                                                     | [models.UserEventPayload445Previous](../models/usereventpayload445previous.md) | :heavy_check_mark:                                                             | N/A                                                                            |
+| Field                            | Type                             | Required                         | Description                      |
+| -------------------------------- | -------------------------------- | -------------------------------- | -------------------------------- |
+| `previousSecretGracePeriodHours` | *number*                         | :heavy_minus_sign:               | N/A                              |

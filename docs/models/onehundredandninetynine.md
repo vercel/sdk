@@ -5,19 +5,21 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { OneHundredAndNinetyNine } from "@vercel/sdk/models/usereventjobpayload141nsnbsideeffect.js";
+import { OneHundredAndNinetyNine } from "@vercel/sdk/models/onehundredandthirtynine.js";
 
 let value: OneHundredAndNinetyNine = {
-  configVersion: "<value>",
-  projectId: "<id>",
-  projectName: "<value>",
+  perimeter: {
+    id: "<id>",
+    name: "<value>",
+    version: 50.97,
+  },
+  sourceVersion: 2768.73,
 };
 ```
 
 ## Fields
 
-| Field                  | Type                   | Required               | Description            |
-| ---------------------- | ---------------------- | ---------------------- | ---------------------- |
-| `configVersion`        | *models.ConfigVersion* | :heavy_check_mark:     | N/A                    |
-| `projectId`            | *string*               | :heavy_check_mark:     | N/A                    |
-| `projectName`          | *string*               | :heavy_check_mark:     | N/A                    |
+| Field                                                    | Type                                                     | Required                                                 | Description                                              |
+| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
+| `perimeter`                                              | [models.PayloadPerimeter](../models/payloadperimeter.md) | :heavy_check_mark:                                       | N/A                                                      |
+| `sourceVersion`                                          | *number*                                                 | :heavy_check_mark:                                       | N/A                                                      |

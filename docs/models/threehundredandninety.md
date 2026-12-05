@@ -5,26 +5,22 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndNinety } from "@vercel/sdk/models/threehundredandthirtyfive.js";
+import { ThreeHundredAndNinety } from "@vercel/sdk/models/usereventpayload332next.js";
 
 let value: ThreeHundredAndNinety = {
-  deliveryMode: "link",
-  originAccountId: "<id>",
-  originAccountName: "<value>",
-  projectId: "<id>",
-  projectName: "<value>",
+  email: "Zion39@yahoo.com",
+  prevEmail: "<value>",
+  actorId: "<id>",
+  actorType: "admin",
 };
 ```
 
 ## Fields
 
-| Field                                            | Type                                             | Required                                         | Description                                      |
-| ------------------------------------------------ | ------------------------------------------------ | ------------------------------------------------ | ------------------------------------------------ |
-| `deliveryMode`                                   | [models.DeliveryMode](../models/deliverymode.md) | :heavy_check_mark:                               | N/A                                              |
-| `destinationAccountId`                           | *string*                                         | :heavy_minus_sign:                               | N/A                                              |
-| `destinationAccountName`                         | *string*                                         | :heavy_minus_sign:                               | N/A                                              |
-| `originAccountId`                                | *string*                                         | :heavy_check_mark:                               | N/A                                              |
-| `originAccountName`                              | *string*                                         | :heavy_check_mark:                               | N/A                                              |
-| `projectId`                                      | *string*                                         | :heavy_check_mark:                               | N/A                                              |
-| `projectName`                                    | *string*                                         | :heavy_check_mark:                               | N/A                                              |
-| `requestedByUserId`                              | *string*                                         | :heavy_minus_sign:                               | N/A                                              |
+| Field                                                                            | Type                                                                             | Required                                                                         | Description                                                                      |
+| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `email`                                                                          | *string*                                                                         | :heavy_check_mark:                                                               | N/A                                                                              |
+| `prevEmail`                                                                      | *string*                                                                         | :heavy_check_mark:                                                               | N/A                                                                              |
+| `actorId`                                                                        | *string*                                                                         | :heavy_check_mark:                                                               | Okta user id.                                                                    |
+| `actorName`                                                                      | *string*                                                                         | :heavy_minus_sign:                                                               | N/A                                                                              |
+| `actorType`                                                                      | [models.UserEventPayload390ActorType](../models/usereventpayload390actortype.md) | :heavy_check_mark:                                                               | N/A                                                                              |

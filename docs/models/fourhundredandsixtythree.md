@@ -5,17 +5,26 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndSixtyThree } from "@vercel/sdk/models/fourhundredandfiftyfour.js";
+import { FourHundredAndSixtyThree } from "@vercel/sdk/models/fourhundredandeight.js";
 
 let value: FourHundredAndSixtyThree = {
-  enabled: "default",
-  environment: "production",
+  configChangeCount: 5.65,
+  configChanges: [
+    {},
+  ],
+  configVersion: 9659.86,
+  projectId: "<id>",
+  restore: false,
 };
 ```
 
 ## Fields
 
-| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
-| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| `enabled`                                                                      | [models.Enabled](../models/enabled.md)                                         | :heavy_check_mark:                                                             | N/A                                                                            |
-| `environment`                                                                  | [models.UserEventPayloadEnvironment](../models/usereventpayloadenvironment.md) | :heavy_check_mark:                                                             | N/A                                                                            |
+| Field                                                              | Type                                                               | Required                                                           | Description                                                        |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| `configChangeCount`                                                | *number*                                                           | :heavy_check_mark:                                                 | N/A                                                                |
+| `configChanges`                                                    | [models.PayloadConfigChanges](../models/payloadconfigchanges.md)[] | :heavy_check_mark:                                                 | N/A                                                                |
+| `configVersion`                                                    | *number*                                                           | :heavy_check_mark:                                                 | N/A                                                                |
+| `projectId`                                                        | *string*                                                           | :heavy_check_mark:                                                 | N/A                                                                |
+| `projectName`                                                      | *string*                                                           | :heavy_minus_sign:                                                 | N/A                                                                |
+| `restore`                                                          | *boolean*                                                          | :heavy_check_mark:                                                 | N/A                                                                |

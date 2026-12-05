@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { Retention } from "@vercel/sdk/models/previousbudget.js";
+import { Retention } from "@vercel/sdk/models/fourhundredandeight.js";
 
 let value: Retention = {
   ceilingMode: "days",

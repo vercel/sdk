@@ -5,7 +5,7 @@ Absent on events predating the field; those were all logins.
 ## Example Usage
 
 ```typescript
-import { Context } from "@vercel/sdk/models/fourhundredandfiftyfour.js";
+import { Context } from "@vercel/sdk/models/fourhundredandseventyfour.js";
 
 let value: Context = "sudo";
 ```

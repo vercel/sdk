@@ -3,15 +3,14 @@
 ## Example Usage
 
 ```typescript
-import { UserEventPayload334Next } from "@vercel/sdk/models/twohundredandseventysix.js";
+import { UserEventPayload334Next } from "@vercel/sdk/models/usereventpayload332next.js";
 
-let value: UserEventPayload334Next = {
-  functionDefaultRegions: [],
-};
+let value: UserEventPayload334Next = {};
 ```
 
 ## Fields
 
-| Field                    | Type                     | Required                 | Description              |
-| ------------------------ | ------------------------ | ------------------------ | ------------------------ |
-| `functionDefaultRegions` | *string*[]               | :heavy_check_mark:       | N/A                      |
+| Field               | Type                | Required            | Description         |
+| ------------------- | ------------------- | ------------------- | ------------------- |
+| `deploymentSources` | *any*[]             | :heavy_minus_sign:  | N/A                 |
+| `gitSources`        | *any*[]             | :heavy_minus_sign:  | N/A                 |

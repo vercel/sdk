@@ -5,26 +5,24 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { TwoHundredAndTwo } from "@vercel/sdk/models/twohundred.js";
+import { TwoHundredAndTwo } from "@vercel/sdk/models/onehundredandthirtynine.js";
 
 let value: TwoHundredAndTwo = {
-  configChangeCount: 4099.76,
-  configChanges: [
-    {},
-  ],
-  configVersion: 4682.77,
-  projectId: "<id>",
-  restore: false,
+  previousTeamSuffix: "<value>",
+  projectCount: 5155.66,
+  reason: "<value>",
+  actorId: "<id>",
+  actorType: "admin",
 };
 ```
 
 ## Fields
 
-| Field                                                              | Type                                                               | Required                                                           | Description                                                        |
-| ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ |
-| `configChangeCount`                                                | *number*                                                           | :heavy_check_mark:                                                 | N/A                                                                |
-| `configChanges`                                                    | [models.PayloadConfigChanges](../models/payloadconfigchanges.md)[] | :heavy_check_mark:                                                 | N/A                                                                |
-| `configVersion`                                                    | *number*                                                           | :heavy_check_mark:                                                 | N/A                                                                |
-| `projectId`                                                        | *string*                                                           | :heavy_check_mark:                                                 | N/A                                                                |
-| `projectName`                                                      | *string*                                                           | :heavy_minus_sign:                                                 | N/A                                                                |
-| `restore`                                                          | *boolean*                                                          | :heavy_check_mark:                                                 | N/A                                                                |
+| Field                                                                      | Type                                                                       | Required                                                                   | Description                                                                |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `previousTeamSuffix`                                                       | *string*                                                                   | :heavy_check_mark:                                                         | N/A                                                                        |
+| `projectCount`                                                             | *number*                                                                   | :heavy_check_mark:                                                         | N/A                                                                        |
+| `reason`                                                                   | *string*                                                                   | :heavy_check_mark:                                                         | N/A                                                                        |
+| `actorId`                                                                  | *string*                                                                   | :heavy_check_mark:                                                         | Okta user id.                                                              |
+| `actorName`                                                                | *string*                                                                   | :heavy_minus_sign:                                                         | N/A                                                                        |
+| `actorType`                                                                | [models.UserEventPayloadActorType](../models/usereventpayloadactortype.md) | :heavy_check_mark:                                                         | N/A                                                                        |

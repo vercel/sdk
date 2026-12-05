@@ -8,21 +8,14 @@ The payload of the event, if requested.
 import { Six } from "@vercel/sdk/models/userevent.js";
 
 let value: Six = {
-  action: "updated",
-  id: "<id>",
-  name: "<value>",
-  projectId: "<id>",
-  slug: "<value>",
+  enabled: false,
+  slackConfigured: true,
 };
 ```
 
 ## Fields
 
-| Field                                                                  | Type                                                                   | Required                                                               | Description                                                            |
-| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `action`                                                               | [models.UserEventPayload6Action](../models/usereventpayload6action.md) | :heavy_check_mark:                                                     | N/A                                                                    |
-| `id`                                                                   | *string*                                                               | :heavy_check_mark:                                                     | N/A                                                                    |
-| `name`                                                                 | *string*                                                               | :heavy_check_mark:                                                     | N/A                                                                    |
-| `projectId`                                                            | *string*                                                               | :heavy_check_mark:                                                     | N/A                                                                    |
-| `projectName`                                                          | *string*                                                               | :heavy_minus_sign:                                                     | N/A                                                                    |
-| `slug`                                                                 | *string*                                                               | :heavy_check_mark:                                                     | N/A                                                                    |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `enabled`          | *boolean*          | :heavy_check_mark: | N/A                |
+| `slackConfigured`  | *boolean*          | :heavy_check_mark: | N/A                |

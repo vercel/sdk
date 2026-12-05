@@ -5,25 +5,24 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndThirtyThree } from "@vercel/sdk/models/twohundredandseventysix.js";
+import { ThreeHundredAndThirtyThree } from "@vercel/sdk/models/usereventpayload332next.js";
 
 let value: ThreeHundredAndThirtyThree = {
-  next: {
-    functionDefaultMemoryType: "<value>",
-  },
-  previous: {
-    functionDefaultMemoryType: "<value>",
-  },
-  projectId: "<id>",
-  projectName: "<value>",
+  by: "<value>",
+  slug: "<value>",
+  teamId: "<id>",
 };
 ```
 
 ## Fields
 
-| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
-| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| `next`                                                                         | [models.UserEventPayload333Next](../models/usereventpayload333next.md)         | :heavy_check_mark:                                                             | N/A                                                                            |
-| `previous`                                                                     | [models.UserEventPayload333Previous](../models/usereventpayload333previous.md) | :heavy_check_mark:                                                             | N/A                                                                            |
-| `projectId`                                                                    | *string*                                                                       | :heavy_check_mark:                                                             | N/A                                                                            |
-| `projectName`                                                                  | *string*                                                                       | :heavy_check_mark:                                                             | N/A                                                                            |
+| Field                                                            | Type                                                             | Required                                                         | Description                                                      |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
+| `by`                                                             | *string*                                                         | :heavy_check_mark:                                               | N/A                                                              |
+| `byUid`                                                          | *string*                                                         | :heavy_minus_sign:                                               | N/A                                                              |
+| `reasons`                                                        | [models.Reasons](../models/reasons.md)[]                         | :heavy_minus_sign:                                               | N/A                                                              |
+| `removedMemberCount`                                             | *number*                                                         | :heavy_minus_sign:                                               | N/A                                                              |
+| `removedUsers`                                                   | Record<string, [models.RemovedUsers](../models/removedusers.md)> | :heavy_minus_sign:                                               | N/A                                                              |
+| `slug`                                                           | *string*                                                         | :heavy_check_mark:                                               | N/A                                                              |
+| `teamId`                                                         | *string*                                                         | :heavy_check_mark:                                               | N/A                                                              |
+| `timestamp`                                                      | *number*                                                         | :heavy_minus_sign:                                               | N/A                                                              |

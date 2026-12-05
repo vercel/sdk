@@ -5,19 +5,23 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { TwoHundredAndSixtyFive } from "@vercel/sdk/models/twohundred.js";
+import { TwoHundredAndSixtyFive } from "@vercel/sdk/models/twohundredandsix.js";
 
 let value: TwoHundredAndSixtyFive = {
-  billingPlan: "enterprise",
-  organizationId: "<id>",
-  teamId: "<id>",
+  project: {
+    name: "<value>",
+  },
+  projectMembership: {
+    createdAt: 9957.5,
+    role: "ADMIN",
+    uid: "<id>",
+  },
 };
 ```
 
 ## Fields
 
-| Field                                                        | Type                                                         | Required                                                     | Description                                                  |
-| ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| `billingPlan`                                                | [models.PayloadBillingPlan](../models/payloadbillingplan.md) | :heavy_check_mark:                                           | N/A                                                          |
-| `organizationId`                                             | *string*                                                     | :heavy_check_mark:                                           | N/A                                                          |
-| `teamId`                                                     | *string*                                                     | :heavy_check_mark:                                           | N/A                                                          |
+| Field                                                                        | Type                                                                         | Required                                                                     | Description                                                                  |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `project`                                                                    | [models.UserEventPayload265Project](../models/usereventpayload265project.md) | :heavy_check_mark:                                                           | N/A                                                                          |
+| `projectMembership`                                                          | [models.ProjectMembership](../models/projectmembership.md)                   | :heavy_check_mark:                                                           | N/A                                                                          |

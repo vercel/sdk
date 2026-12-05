@@ -5,11 +5,10 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { OneHundredAndTen } from "@vercel/sdk/models/usereventpayloadchangedfields.js";
+import { OneHundredAndTen } from "@vercel/sdk/models/usereventjobpayload818headinfo.js";
 
 let value: OneHundredAndTen = {
-  dst: "<value>",
-  src: "<value>",
+  domain: "coarse-steak.org",
 };
 ```
 
@@ -17,5 +16,5 @@ let value: OneHundredAndTen = {
 
 | Field              | Type               | Required           | Description        |
 | ------------------ | ------------------ | ------------------ | ------------------ |
-| `dst`              | *string*           | :heavy_check_mark: | N/A                |
-| `src`              | *string*           | :heavy_check_mark: | N/A                |
+| `domain`           | *string*           | :heavy_check_mark: | N/A                |
+| `renew`            | *boolean*          | :heavy_minus_sign: | N/A                |

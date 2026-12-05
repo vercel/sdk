@@ -8,19 +8,20 @@ The payload of the event, if requested.
 import { Four } from "@vercel/sdk/models/userevent.js";
 
 let value: Four = {
-  action: "created",
-  id: "<id>",
+  namespace: "<value>",
   projectId: "<id>",
-  slug: "<value>",
+  projectName: "<value>",
+  scheduleId: "<id>",
+  scheduleName: "<value>",
 };
 ```
 
 ## Fields
 
-| Field                                              | Type                                               | Required                                           | Description                                        |
-| -------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- |
-| `action`                                           | [models.PayloadAction](../models/payloadaction.md) | :heavy_check_mark:                                 | N/A                                                |
-| `id`                                               | *string*                                           | :heavy_check_mark:                                 | N/A                                                |
-| `projectId`                                        | *string*                                           | :heavy_check_mark:                                 | N/A                                                |
-| `projectName`                                      | *string*                                           | :heavy_minus_sign:                                 | N/A                                                |
-| `slug`                                             | *string*                                           | :heavy_check_mark:                                 | N/A                                                |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `namespace`        | *string*           | :heavy_check_mark: | N/A                |
+| `projectId`        | *string*           | :heavy_check_mark: | N/A                |
+| `projectName`      | *string*           | :heavy_check_mark: | N/A                |
+| `scheduleId`       | *string*           | :heavy_check_mark: | N/A                |
+| `scheduleName`     | *string*           | :heavy_check_mark: | N/A                |

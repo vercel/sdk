@@ -5,17 +5,25 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { EightyFive } from "@vercel/sdk/models/previousbudget.js";
+import { EightyFive } from "@vercel/sdk/models/usereventjobpayload818headinfo.js";
 
 let value: EightyFive = {
-  appName: "<value>",
+  gitCommitterName: "<value>",
+  gitUserPlatform: "<value>",
+  projectName: "<value>",
+  sha: "<value>",
+  source: "<value>",
 };
 ```
 
 ## Fields
 
-| Field                 | Type                  | Required              | Description           |
-| --------------------- | --------------------- | --------------------- | --------------------- |
-| `appId`               | *string*              | :heavy_minus_sign:    | N/A                   |
-| `appName`             | *string*              | :heavy_check_mark:    | N/A                   |
-| `secretLastFourChars` | *string*              | :heavy_minus_sign:    | N/A                   |
+| Field                                                                    | Type                                                                     | Required                                                                 | Description                                                              |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| `gitCommitterName`                                                       | *string*                                                                 | :heavy_check_mark:                                                       | N/A                                                                      |
+| `gitUserPlatform`                                                        | *string*                                                                 | :heavy_check_mark:                                                       | N/A                                                                      |
+| `projectId`                                                              | *string*                                                                 | :heavy_minus_sign:                                                       | N/A                                                                      |
+| `projectName`                                                            | *string*                                                                 | :heavy_check_mark:                                                       | N/A                                                                      |
+| `reason`                                                                 | [models.UserEventPayload85Reason](../models/usereventpayload85reason.md) | :heavy_minus_sign:                                                       | N/A                                                                      |
+| `sha`                                                                    | *string*                                                                 | :heavy_check_mark:                                                       | N/A                                                                      |
+| `source`                                                                 | *string*                                                                 | :heavy_check_mark:                                                       | N/A                                                                      |

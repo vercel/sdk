@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { AccessGroup } from "@vercel/sdk/models/previousbudget.js";
+import { AccessGroup } from "@vercel/sdk/models/fourhundredandeight.js";
 
 let value: AccessGroup = {
   id: "<id>",

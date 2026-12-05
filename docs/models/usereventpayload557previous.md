@@ -1,38 +1,19 @@
 # UserEventPayload557Previous
 
-
-## Supported Types
-
-### `models.UserEventPreviousPayload1`
+## Example Usage
 
 ```typescript
-const value: models.UserEventPreviousPayload1 = {
-  access: "default",
+import { UserEventPayload557Previous } from "@vercel/sdk/models/webhooks.js";
+
+let value: UserEventPayload557Previous = {
+  enabled: false,
 };
 ```
 
-### `models.UserEventPreviousPayload1`
+## Fields
 
-```typescript
-const value: models.UserEventPreviousPayload1 = {
-  access: "default",
-};
-```
-
-### `models.UserEventPreviousPayload1`
-
-```typescript
-const value: models.UserEventPreviousPayload1 = {
-  access: "default",
-};
-```
-
-### `models.UserEventPreviousPayload2`
-
-```typescript
-const value: models.UserEventPreviousPayload2 = {
-  access: "limited",
-  limit: "<value>",
-};
-```
-
+| Field                                                                                        | Type                                                                                         | Required                                                                                     | Description                                                                                  |
+| -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `enabled`                                                                                    | *boolean*                                                                                    | :heavy_check_mark:                                                                           | N/A                                                                                          |
+| `repositoryScope`                                                                            | [models.UserEventPayload557RepositoryScope](../models/usereventpayload557repositoryscope.md) | :heavy_minus_sign:                                                                           | N/A                                                                                          |
+| `attachScreenshots`                                                                          | *boolean*                                                                                    | :heavy_minus_sign:                                                                           | N/A                                                                                          |

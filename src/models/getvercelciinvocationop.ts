@@ -11,6 +11,9 @@ import { SDKValidationError } from "./sdkvalidationerror.js";
 import { VercelError } from "./vercelerror.js";
 
 export type GetVercelCiInvocationRequest = {
+  /**
+   * Invocation ID, with or without the `invo1_` prefix (for example, the ID from a `vercel.com/<team>/~/ci/<id>` URL).
+   */
   invocationId: string;
   attempt: string;
   /**
@@ -238,7 +241,7 @@ export type GetVercelCiInvocationResult = ClosedEnum<
 >;
 
 /**
- * The terminal setup result. Omitted while invocation setup is still running.
+ * The terminal setup result. Omitted while invocation setup is still running, and when the invocation was canceled before setup finished.
  */
 export type GetVercelCiInvocationSetupConclusion = {
   result: GetVercelCiInvocationResult;
@@ -259,6 +262,52 @@ export type GetVercelCiInvocationVercelCiResult = ClosedEnum<
  */
 export type GetVercelCiInvocationRunConclusion = {
   result: GetVercelCiInvocationVercelCiResult;
+};
+
+/**
+ * "cancel" starts no new work and lets work that is already running finish. "stop" also interrupts the work that is running.
+ */
+export const GetVercelCiInvocationMode = {
+  Cancel: "cancel",
+  Stop: "stop",
+} as const;
+/**
+ * "cancel" starts no new work and lets work that is already running finish. "stop" also interrupts the work that is running.
+ */
+export type GetVercelCiInvocationMode = ClosedEnum<
+  typeof GetVercelCiInvocationMode
+>;
+
+export type GetVercelCiInvocationRequestedBy = {
+  userId: string;
+};
+
+export type GetVercelCiInvocationRaisedBy = {
+  userId: string;
+};
+
+/**
+ * Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.
+ */
+export type GetVercelCiInvocationRaisedToStop = {
+  raisedAt: number;
+  raisedBy: GetVercelCiInvocationRaisedBy;
+};
+
+/**
+ * Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped.
+ */
+export type GetVercelCiInvocationCancellation = {
+  /**
+   * "cancel" starts no new work and lets work that is already running finish. "stop" also interrupts the work that is running.
+   */
+  mode: GetVercelCiInvocationMode;
+  requestedAt: number;
+  requestedBy: GetVercelCiInvocationRequestedBy;
+  /**
+   * Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.
+   */
+  raisedToStop?: GetVercelCiInvocationRaisedToStop | undefined;
 };
 
 export const GetVercelCiInvocationStatus = {
@@ -300,13 +349,17 @@ export type GetVercelCiInvocationInvocation = {
     | undefined;
   completed?: GetVercelCiInvocationCompleted | undefined;
   /**
-   * The terminal setup result. Omitted while invocation setup is still running.
+   * The terminal setup result. Omitted while invocation setup is still running, and when the invocation was canceled before setup finished.
    */
   setupConclusion?: GetVercelCiInvocationSetupConclusion | undefined;
   /**
    * The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job → "canceled"; else any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows.
    */
   runConclusion?: GetVercelCiInvocationRunConclusion | undefined;
+  /**
+   * Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped.
+   */
+  cancellation?: GetVercelCiInvocationCancellation | undefined;
   status: GetVercelCiInvocationStatus;
 };
 
@@ -871,6 +924,101 @@ export function getVercelCiInvocationRunConclusionFromJSON(
 }
 
 /** @internal */
+export const GetVercelCiInvocationMode$inboundSchema: z.ZodNativeEnum<
+  typeof GetVercelCiInvocationMode
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(GetVercelCiInvocationMode));
+
+/** @internal */
+export const GetVercelCiInvocationRequestedBy$inboundSchema: z.ZodType<
+  GetVercelCiInvocationRequestedBy,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    userId: types.string(),
+  })
+);
+
+export function getVercelCiInvocationRequestedByFromJSON(
+  jsonString: string,
+): SafeParseResult<GetVercelCiInvocationRequestedBy, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetVercelCiInvocationRequestedBy$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetVercelCiInvocationRequestedBy' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetVercelCiInvocationRaisedBy$inboundSchema: z.ZodType<
+  GetVercelCiInvocationRaisedBy,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    userId: types.string(),
+  })
+);
+
+export function getVercelCiInvocationRaisedByFromJSON(
+  jsonString: string,
+): SafeParseResult<GetVercelCiInvocationRaisedBy, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetVercelCiInvocationRaisedBy$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetVercelCiInvocationRaisedBy' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetVercelCiInvocationRaisedToStop$inboundSchema: z.ZodType<
+  GetVercelCiInvocationRaisedToStop,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    raisedAt: types.number(),
+    raisedBy: z.lazy(() => GetVercelCiInvocationRaisedBy$inboundSchema),
+  })
+);
+
+export function getVercelCiInvocationRaisedToStopFromJSON(
+  jsonString: string,
+): SafeParseResult<GetVercelCiInvocationRaisedToStop, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetVercelCiInvocationRaisedToStop$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetVercelCiInvocationRaisedToStop' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetVercelCiInvocationCancellation$inboundSchema: z.ZodType<
+  GetVercelCiInvocationCancellation,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    mode: GetVercelCiInvocationMode$inboundSchema,
+    requestedAt: types.number(),
+    requestedBy: z.lazy(() => GetVercelCiInvocationRequestedBy$inboundSchema),
+    raisedToStop: types.optional(
+      z.lazy(() => GetVercelCiInvocationRaisedToStop$inboundSchema),
+    ),
+  })
+);
+
+export function getVercelCiInvocationCancellationFromJSON(
+  jsonString: string,
+): SafeParseResult<GetVercelCiInvocationCancellation, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetVercelCiInvocationCancellation$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetVercelCiInvocationCancellation' from JSON`,
+  );
+}
+
+/** @internal */
 export const GetVercelCiInvocationStatus$inboundSchema: z.ZodNativeEnum<
   typeof GetVercelCiInvocationStatus
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -921,6 +1069,9 @@ export const GetVercelCiInvocationInvocation$inboundSchema: z.ZodType<
     ),
     runConclusion: types.optional(
       z.lazy(() => GetVercelCiInvocationRunConclusion$inboundSchema),
+    ),
+    cancellation: types.optional(
+      z.lazy(() => GetVercelCiInvocationCancellation$inboundSchema),
     ),
     status: GetVercelCiInvocationStatus$inboundSchema,
   })

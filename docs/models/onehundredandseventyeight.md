@@ -5,17 +5,20 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { OneHundredAndSeventyEight } from "@vercel/sdk/models/usereventjobpayload141nsnbsideeffect.js";
+import { OneHundredAndSeventyEight } from "@vercel/sdk/models/onehundredandthirtynine.js";
 
 let value: OneHundredAndSeventyEight = {
-  projectId: "<id>",
-  projectName: "<value>",
+  reason: "<value>",
+  actorId: "<id>",
+  actorType: "admin",
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `projectId`        | *string*           | :heavy_check_mark: | N/A                |
-| `projectName`      | *string*           | :heavy_check_mark: | N/A                |
+| Field                                                    | Type                                                     | Required                                                 | Description                                              |
+| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
+| `reason`                                                 | *string*                                                 | :heavy_check_mark:                                       | N/A                                                      |
+| `actorId`                                                | *string*                                                 | :heavy_check_mark:                                       | Okta user id.                                            |
+| `actorName`                                              | *string*                                                 | :heavy_minus_sign:                                       | N/A                                                      |
+| `actorType`                                              | [models.PayloadActorType](../models/payloadactortype.md) | :heavy_check_mark:                                       | N/A                                                      |

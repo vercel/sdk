@@ -1,0 +1,17 @@
+# UserEventPayload570GeolocationMostSpecificSubdivisionNames
+
+## Example Usage
+
+```typescript
+import { UserEventPayload570GeolocationMostSpecificSubdivisionNames } from "@vercel/sdk/models/webhooks.js";
+
+let value: UserEventPayload570GeolocationMostSpecificSubdivisionNames = {
+  en: "<value>",
+};
+```
+
+## Fields
+
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `en`               | *string*           | :heavy_check_mark: | N/A                |

@@ -240,6 +240,7 @@ const value: models.Job11 = {
   },
   installationId: "<id>",
   owner: "<value>",
+  ownerId: "<id>",
   provider: "entire",
   ref: "<value>",
   repo: "<value>",

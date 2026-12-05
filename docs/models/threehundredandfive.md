@@ -8,9 +8,8 @@ The payload of the event, if requested.
 import { ThreeHundredAndFive } from "@vercel/sdk/models/twohundredandseventysix.js";
 
 let value: ThreeHundredAndFive = {
-  directoryListing: true,
-  projectId: "<id>",
-  projectName: "<value>",
+  instances: 3024.44,
+  url: "https://smooth-airmail.org/",
 };
 ```
 
@@ -18,6 +17,5 @@ let value: ThreeHundredAndFive = {
 
 | Field              | Type               | Required           | Description        |
 | ------------------ | ------------------ | ------------------ | ------------------ |
-| `directoryListing` | *boolean*          | :heavy_check_mark: | N/A                |
-| `projectId`        | *string*           | :heavy_check_mark: | N/A                |
-| `projectName`      | *string*           | :heavy_check_mark: | N/A                |
+| `instances`        | *number*           | :heavy_check_mark: | N/A                |
+| `url`              | *string*           | :heavy_check_mark: | N/A                |

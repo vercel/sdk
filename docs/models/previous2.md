@@ -3,17 +3,16 @@
 ## Example Usage
 
 ```typescript
-import { Previous2 } from "@vercel/sdk/models/previousbudget.js";
+import { Previous2 } from "@vercel/sdk/models/usereventpayload332next.js";
 
 let value: Previous2 = {
-  deferredInvoiceTargetBalance: "<value>",
-  maximumMonthlySpend: "<value>",
+  teamRoles: [],
 };
 ```
 
 ## Fields
 
-| Field                          | Type                           | Required                       | Description                    |
-| ------------------------------ | ------------------------------ | ------------------------------ | ------------------------------ |
-| `deferredInvoiceTargetBalance` | *string*                       | :heavy_check_mark:             | N/A                            |
-| `maximumMonthlySpend`          | *string*                       | :heavy_check_mark:             | N/A                            |
+| Field                                                                                      | Type                                                                                       | Required                                                                                   | Description                                                                                |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `teamPermissions`                                                                          | [models.UserEventPreviousTeamPermissions](../models/usereventpreviousteampermissions.md)[] | :heavy_minus_sign:                                                                         | N/A                                                                                        |
+| `teamRoles`                                                                                | [models.UserEventPreviousTeamRoles](../models/usereventpreviousteamroles.md)[]             | :heavy_check_mark:                                                                         | N/A                                                                                        |

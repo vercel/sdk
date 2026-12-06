@@ -8,25 +8,20 @@ The payload of the event, if requested.
 import { ThreeHundredAndSix } from "@vercel/sdk/models/twohundredandseventysix.js";
 
 let value: ThreeHundredAndSix = {
-  prevProjectAnalytics: {
-    disabledAt: 9059.16,
-    enabledAt: 8093.24,
+  accessPolicy: {
     id: "<id>",
+    name: "<value>",
   },
-  projectAnalytics: {
-    disabledAt: 2733.71,
-    enabledAt: 2282.51,
+  member: {
     id: "<id>",
+    kind: "project",
   },
-  projectId: "<id>",
 };
 ```
 
 ## Fields
 
-| Field                                                            | Type                                                             | Required                                                         | Description                                                      |
-| ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
-| `prevProjectAnalytics`                                           | [models.PrevProjectAnalytics](../models/prevprojectanalytics.md) | :heavy_check_mark:                                               | N/A                                                              |
-| `projectAnalytics`                                               | [models.ProjectAnalytics](../models/projectanalytics.md)         | :heavy_check_mark:                                               | N/A                                                              |
-| `projectId`                                                      | *string*                                                         | :heavy_check_mark:                                               | N/A                                                              |
-| `projectName`                                                    | *string*                                                         | :heavy_minus_sign:                                               | N/A                                                              |
+| Field                                                                                  | Type                                                                                   | Required                                                                               | Description                                                                            |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `accessPolicy`                                                                         | [models.UserEventPayload306AccessPolicy](../models/usereventpayload306accesspolicy.md) | :heavy_check_mark:                                                                     | N/A                                                                                    |
+| `member`                                                                               | [models.Member](../models/member.md)                                                   | :heavy_check_mark:                                                                     | N/A                                                                                    |

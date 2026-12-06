@@ -495,6 +495,8 @@ export type UpdateDrainResponseBodyDrainsAnalytics = {};
 
 export type UpdateDrainResponseBodyDrainsAuditLog = {};
 
+export type UpdateDrainResponseBodyDrainsCdnRequest = {};
+
 export type UpdateDrainResponseBodyDrainsConnect = {};
 
 export type UpdateDrainResponseBodyDrainsLog = {};
@@ -507,6 +509,7 @@ export type UpdateDrainResponseBodyDrainsSchemas = {
   aiGateway?: UpdateDrainResponseBodyDrainsAiGateway | undefined;
   analytics?: UpdateDrainResponseBodyDrainsAnalytics | undefined;
   auditLog?: UpdateDrainResponseBodyDrainsAuditLog | undefined;
+  cdnRequest?: UpdateDrainResponseBodyDrainsCdnRequest | undefined;
   connect?: UpdateDrainResponseBodyDrainsConnect | undefined;
   log?: UpdateDrainResponseBodyDrainsLog | undefined;
   speedInsights?: UpdateDrainResponseBodyDrainsSpeedInsights | undefined;
@@ -928,6 +931,8 @@ export type UpdateDrainResponseBodyAnalytics = {};
 
 export type UpdateDrainResponseBodyAuditLog = {};
 
+export type UpdateDrainResponseBodyCdnRequest = {};
+
 export type UpdateDrainResponseBodyConnect = {};
 
 export type UpdateDrainResponseBodyLog = {};
@@ -940,6 +945,7 @@ export type UpdateDrainResponseBodySchemas = {
   aiGateway?: UpdateDrainResponseBodyAiGateway | undefined;
   analytics?: UpdateDrainResponseBodyAnalytics | undefined;
   auditLog?: UpdateDrainResponseBodyAuditLog | undefined;
+  cdnRequest?: UpdateDrainResponseBodyCdnRequest | undefined;
   connect?: UpdateDrainResponseBodyConnect | undefined;
   log?: UpdateDrainResponseBodyLog | undefined;
   speedInsights?: UpdateDrainResponseBodySpeedInsights | undefined;
@@ -2395,6 +2401,29 @@ export function updateDrainResponseBodyDrainsAuditLogFromJSON(
 }
 
 /** @internal */
+export const UpdateDrainResponseBodyDrainsCdnRequest$inboundSchema: z.ZodType<
+  UpdateDrainResponseBodyDrainsCdnRequest,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function updateDrainResponseBodyDrainsCdnRequestFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  UpdateDrainResponseBodyDrainsCdnRequest,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      UpdateDrainResponseBodyDrainsCdnRequest$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'UpdateDrainResponseBodyDrainsCdnRequest' from JSON`,
+  );
+}
+
+/** @internal */
 export const UpdateDrainResponseBodyDrainsConnect$inboundSchema: z.ZodType<
   UpdateDrainResponseBodyDrainsConnect,
   z.ZodTypeDef,
@@ -2484,6 +2513,9 @@ export const UpdateDrainResponseBodyDrainsSchemas$inboundSchema: z.ZodType<
     audit_log: types.optional(
       z.lazy(() => UpdateDrainResponseBodyDrainsAuditLog$inboundSchema),
     ),
+    cdn_request: types.optional(
+      z.lazy(() => UpdateDrainResponseBodyDrainsCdnRequest$inboundSchema),
+    ),
     connect: types.optional(
       z.lazy(() => UpdateDrainResponseBodyDrainsConnect$inboundSchema),
     ),
@@ -2500,6 +2532,7 @@ export const UpdateDrainResponseBodyDrainsSchemas$inboundSchema: z.ZodType<
     return remap$(v, {
       "ai_gateway": "aiGateway",
       "audit_log": "auditLog",
+      "cdn_request": "cdnRequest",
       "speed_insights": "speedInsights",
     });
   })
@@ -3423,6 +3456,23 @@ export function updateDrainResponseBodyAuditLogFromJSON(
 }
 
 /** @internal */
+export const UpdateDrainResponseBodyCdnRequest$inboundSchema: z.ZodType<
+  UpdateDrainResponseBodyCdnRequest,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function updateDrainResponseBodyCdnRequestFromJSON(
+  jsonString: string,
+): SafeParseResult<UpdateDrainResponseBodyCdnRequest, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UpdateDrainResponseBodyCdnRequest$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UpdateDrainResponseBodyCdnRequest' from JSON`,
+  );
+}
+
+/** @internal */
 export const UpdateDrainResponseBodyConnect$inboundSchema: z.ZodType<
   UpdateDrainResponseBodyConnect,
   z.ZodTypeDef,
@@ -3507,6 +3557,9 @@ export const UpdateDrainResponseBodySchemas$inboundSchema: z.ZodType<
     audit_log: types.optional(
       z.lazy(() => UpdateDrainResponseBodyAuditLog$inboundSchema),
     ),
+    cdn_request: types.optional(
+      z.lazy(() => UpdateDrainResponseBodyCdnRequest$inboundSchema),
+    ),
     connect: types.optional(
       z.lazy(() => UpdateDrainResponseBodyConnect$inboundSchema),
     ),
@@ -3521,6 +3574,7 @@ export const UpdateDrainResponseBodySchemas$inboundSchema: z.ZodType<
     return remap$(v, {
       "ai_gateway": "aiGateway",
       "audit_log": "auditLog",
+      "cdn_request": "cdnRequest",
       "speed_insights": "speedInsights",
     });
   })

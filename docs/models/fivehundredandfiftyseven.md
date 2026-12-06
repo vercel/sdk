@@ -5,24 +5,21 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndFiftySeven } from "@vercel/sdk/models/fivehundredandtwentyfive.js";
+import { FiveHundredAndFiftySeven } from "@vercel/sdk/models/fivehundredandthirtyone.js";
 
 let value: FiveHundredAndFiftySeven = {
-  next: {
-    access: "none",
-  },
-  previous: {
-    access: "default",
-  },
-  userId: "<id>",
+  amount: "359.78",
+  currency: "Congolese Franc",
+  expiresAt: "1741958919926",
+  trialCreditsIssuedAt: 529.86,
 };
 ```
 
 ## Fields
 
-| Field                                | Type                                 | Required                             | Description                          |
-| ------------------------------------ | ------------------------------------ | ------------------------------------ | ------------------------------------ |
-| `next`                               | *models.UserEventPayload557Next*     | :heavy_check_mark:                   | N/A                                  |
-| `previous`                           | *models.UserEventPayload557Previous* | :heavy_check_mark:                   | N/A                                  |
-| `userId`                             | *string*                             | :heavy_check_mark:                   | N/A                                  |
-| `userName`                           | *string*                             | :heavy_minus_sign:                   | N/A                                  |
+| Field                  | Type                   | Required               | Description            |
+| ---------------------- | ---------------------- | ---------------------- | ---------------------- |
+| `amount`               | *string*               | :heavy_check_mark:     | N/A                    |
+| `currency`             | *string*               | :heavy_check_mark:     | N/A                    |
+| `expiresAt`            | *string*               | :heavy_check_mark:     | N/A                    |
+| `trialCreditsIssuedAt` | *number*               | :heavy_check_mark:     | N/A                    |

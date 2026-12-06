@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { UserEventPayload566GeolocationMostSpecificSubdivisionNames } from "@vercel/sdk/models/fivehundredandtwentyfive.js";
+import { UserEventPayload566GeolocationMostSpecificSubdivisionNames } from "@vercel/sdk/models/fivehundredandthirtyone.js";
 
 let value: UserEventPayload566GeolocationMostSpecificSubdivisionNames = {
   en: "<value>",

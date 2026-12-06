@@ -3,13 +3,13 @@
 ## Example Usage
 
 ```typescript
-import { Outcome } from "@vercel/sdk/models/twohundred.js";
+import { Outcome } from "@vercel/sdk/models/oldssoprotectiondeploymenttype.js";
 
-let value: Outcome = "failure";
+let value: Outcome = "account-matched";
 ```
 
 ## Values
 
 ```typescript
-"failure" | "success"
+"account-matched" | "linking-required"
 ```

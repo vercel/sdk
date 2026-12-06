@@ -5,15 +5,16 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndSeventyEight } from "@vercel/sdk/models/threehundredandthirtyfive.js";
+import { ThreeHundredAndSeventyEight } from "@vercel/sdk/models/usereventpayload346action.js";
 
 let value: ThreeHundredAndSeventyEight = {
-  next: {
-    issuerMode: "team",
+  accessGroup: {
+    id: "<id>",
+    name: "<value>",
   },
-  previous: {},
-  projectId: "<id>",
-  projectName: "<value>",
+  project: {
+    id: "<id>",
+  },
 };
 ```
 
@@ -21,7 +22,7 @@ let value: ThreeHundredAndSeventyEight = {
 
 | Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
 | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| `next`                                                                         | [models.UserEventPayload378Next](../models/usereventpayload378next.md)         | :heavy_check_mark:                                                             | N/A                                                                            |
-| `previous`                                                                     | [models.UserEventPayload378Previous](../models/usereventpayload378previous.md) | :heavy_check_mark:                                                             | N/A                                                                            |
-| `projectId`                                                                    | *string*                                                                       | :heavy_check_mark:                                                             | N/A                                                                            |
-| `projectName`                                                                  | *string*                                                                       | :heavy_check_mark:                                                             | N/A                                                                            |
+| `accessGroup`                                                                  | [models.UserEventPayloadAccessGroup](../models/usereventpayloadaccessgroup.md) | :heavy_check_mark:                                                             | N/A                                                                            |
+| `nextRole`                                                                     | [models.NextRole](../models/nextrole.md)                                       | :heavy_minus_sign:                                                             | N/A                                                                            |
+| `previousRole`                                                                 | [models.PreviousRole](../models/previousrole.md)                               | :heavy_minus_sign:                                                             | N/A                                                                            |
+| `project`                                                                      | [models.UserEventPayload378Project](../models/usereventpayload378project.md)   | :heavy_check_mark:                                                             | N/A                                                                            |

@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { PayloadItems } from "@vercel/sdk/models/previousbudget.js";
+import { PayloadItems } from "@vercel/sdk/models/usereventpayload346action.js";
 
 let value: PayloadItems = {
   type: "string",
@@ -12,6 +12,6 @@ let value: PayloadItems = {
 
 ## Fields
 
-| Field                                                                                              | Type                                                                                               | Required                                                                                           | Description                                                                                        |
-| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `type`                                                                                             | [models.UserEventPayload83BeforeResourcesType](../models/usereventpayload83beforeresourcestype.md) | :heavy_check_mark:                                                                                 | N/A                                                                                                |
+| Field                                                                                                | Type                                                                                                 | Required                                                                                             | Description                                                                                          |
+| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `type`                                                                                               | [models.UserEventPayload384BeforeResourcesType](../models/usereventpayload384beforeresourcestype.md) | :heavy_check_mark:                                                                                   | N/A                                                                                                  |

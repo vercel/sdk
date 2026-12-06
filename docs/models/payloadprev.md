@@ -3,15 +3,24 @@
 ## Example Usage
 
 ```typescript
-import { PayloadPrev } from "@vercel/sdk/models/twohundred.js";
+import { PayloadPrev } from "@vercel/sdk/models/usereventpayload346action.js";
 
 let value: PayloadPrev = {
-  project: {},
+  awsServiceName: "<value>",
+  configurationId: "<id>",
+  id: "<id>",
+  name: "<value>",
+  vercelRegion: "<value>",
 };
 ```
 
 ## Fields
 
-| Field                                                                                | Type                                                                                 | Required                                                                             | Description                                                                          |
-| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
-| `project`                                                                            | [models.UserEventPayload247PrevProject](../models/usereventpayload247prevproject.md) | :heavy_check_mark:                                                                   | N/A                                                                                  |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `awsServiceName`   | *string*           | :heavy_check_mark: | N/A                |
+| `configurationId`  | *string*           | :heavy_check_mark: | N/A                |
+| `id`               | *string*           | :heavy_check_mark: | N/A                |
+| `name`             | *string*           | :heavy_check_mark: | N/A                |
+| `privateDnsNames`  | *string*[]         | :heavy_minus_sign: | N/A                |
+| `vercelRegion`     | *string*           | :heavy_check_mark: | N/A                |

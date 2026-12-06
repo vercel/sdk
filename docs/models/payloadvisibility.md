@@ -3,13 +3,13 @@
 ## Example Usage
 
 ```typescript
-import { PayloadVisibility } from "@vercel/sdk/models/usereventjobpayload141nsnbsideeffect.js";
+import { PayloadVisibility } from "@vercel/sdk/models/twohundredandseventysix.js";
 
-let value: PayloadVisibility = "config";
+let value: PayloadVisibility = "private";
 ```
 
 ## Values
 
 ```typescript
-"config" | "secret"
+"private" | "team"
 ```

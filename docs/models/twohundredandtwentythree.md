@@ -5,31 +5,15 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { TwoHundredAndTwentyThree } from "@vercel/sdk/models/twohundred.js";
+import { TwoHundredAndTwentyThree } from "@vercel/sdk/models/oldssoprotectiondeploymenttype.js";
 
 let value: TwoHundredAndTwentyThree = {
-  configurationId: "<id>",
-  integrationId: "<id>",
-  integrationProductSlug: "<value>",
-  integrationSlug: "<value>",
-  resourceId: "<id>",
-  commands: [],
-  readonly: true,
-  requestKind: "raw_commands",
+  storeType: "postgres",
 };
 ```
 
 ## Fields
 
-| Field                                          | Type                                           | Required                                       | Description                                    |
-| ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- |
-| `configurationId`                              | *string*                                       | :heavy_check_mark:                             | N/A                                            |
-| `errorCode`                                    | *string*                                       | :heavy_minus_sign:                             | N/A                                            |
-| `integrationId`                                | *string*                                       | :heavy_check_mark:                             | N/A                                            |
-| `integrationProductSlug`                       | *string*                                       | :heavy_check_mark:                             | N/A                                            |
-| `integrationSlug`                              | *string*                                       | :heavy_check_mark:                             | N/A                                            |
-| `resourceId`                                   | *string*                                       | :heavy_check_mark:                             | N/A                                            |
-| `commands`                                     | [models.Commands](../models/commands.md)[]     | :heavy_check_mark:                             | N/A                                            |
-| `errorIndex`                                   | *number*                                       | :heavy_minus_sign:                             | N/A                                            |
-| `readonly`                                     | *boolean*                                      | :heavy_check_mark:                             | N/A                                            |
-| `requestKind`                                  | [models.RequestKind](../models/requestkind.md) | :heavy_check_mark:                             | N/A                                            |
+| Field                                      | Type                                       | Required                                   | Description                                |
+| ------------------------------------------ | ------------------------------------------ | ------------------------------------------ | ------------------------------------------ |
+| `storeType`                                | [models.StoreType](../models/storetype.md) | :heavy_check_mark:                         | N/A                                        |

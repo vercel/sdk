@@ -6,6 +6,7 @@ import * as z from "zod/v3";
 import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
+import { smartUnion } from "../types/smartUnion.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
 
 export type GetDeploymentFeatureFlagsRequest = {
@@ -20,7 +21,43 @@ export type GetDeploymentFeatureFlagsRequest = {
   slug?: string | undefined;
 };
 
-export type GetDeploymentFeatureFlagsFlags = {};
+export type DefaultValue =
+  | string
+  | number
+  | Array<any>
+  | { [k: string]: any }
+  | boolean;
+
+export type GetDeploymentFeatureFlagsValue = string | number | Array<any> | {
+  [k: string]: any;
+} | boolean;
+
+export type Options = {
+  label?: string | undefined;
+  value: string | number | Array<any> | { [k: string]: any } | boolean | null;
+};
+
+export type Origin2 = {
+  provider: string;
+};
+
+export type GetDeploymentFeatureFlagsOrigin = Origin2 | string;
+
+export type GetDeploymentFeatureFlagsFlags = {
+  defaultValue?:
+    | string
+    | number
+    | Array<any>
+    | { [k: string]: any }
+    | boolean
+    | null
+    | undefined;
+  description?: string | undefined;
+  options?: Array<Options> | undefined;
+  origin?: Origin2 | string | undefined;
+  projectMismatch?: boolean | undefined;
+  slug: string;
+};
 
 export type GetDeploymentFeatureFlagsStatus = {
   createdAt: number;
@@ -72,11 +109,144 @@ export function getDeploymentFeatureFlagsRequestToJSON(
 }
 
 /** @internal */
+export const DefaultValue$inboundSchema: z.ZodType<
+  DefaultValue,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([
+    types.string(),
+    types.number(),
+    z.array(z.any()),
+    z.record(z.any()),
+    types.boolean(),
+  ])
+);
+
+export function defaultValueFromJSON(
+  jsonString: string,
+): SafeParseResult<DefaultValue, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => DefaultValue$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'DefaultValue' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentFeatureFlagsValue$inboundSchema: z.ZodType<
+  GetDeploymentFeatureFlagsValue,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([
+    types.string(),
+    types.number(),
+    z.array(z.any()),
+    z.record(z.any()),
+    types.boolean(),
+  ])
+);
+
+export function getDeploymentFeatureFlagsValueFromJSON(
+  jsonString: string,
+): SafeParseResult<GetDeploymentFeatureFlagsValue, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetDeploymentFeatureFlagsValue$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDeploymentFeatureFlagsValue' from JSON`,
+  );
+}
+
+/** @internal */
+export const Options$inboundSchema: z.ZodType<Options, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      label: types.optional(types.string()),
+      value: types.nullable(
+        smartUnion([
+          types.string(),
+          types.number(),
+          z.array(z.any()),
+          z.record(z.any()),
+          types.boolean(),
+        ]),
+      ),
+    })
+  );
+
+export function optionsFromJSON(
+  jsonString: string,
+): SafeParseResult<Options, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => Options$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'Options' from JSON`,
+  );
+}
+
+/** @internal */
+export const Origin2$inboundSchema: z.ZodType<Origin2, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      provider: types.string(),
+    })
+  );
+
+export function origin2FromJSON(
+  jsonString: string,
+): SafeParseResult<Origin2, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => Origin2$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'Origin2' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentFeatureFlagsOrigin$inboundSchema: z.ZodType<
+  GetDeploymentFeatureFlagsOrigin,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([z.lazy(() => Origin2$inboundSchema), types.string()])
+);
+
+export function getDeploymentFeatureFlagsOriginFromJSON(
+  jsonString: string,
+): SafeParseResult<GetDeploymentFeatureFlagsOrigin, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetDeploymentFeatureFlagsOrigin$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDeploymentFeatureFlagsOrigin' from JSON`,
+  );
+}
+
+/** @internal */
 export const GetDeploymentFeatureFlagsFlags$inboundSchema: z.ZodType<
   GetDeploymentFeatureFlagsFlags,
   z.ZodTypeDef,
   unknown
-> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    defaultValue: z.nullable(
+      smartUnion([
+        types.string(),
+        types.number(),
+        z.array(z.any()),
+        z.record(z.any()),
+        types.boolean(),
+      ]),
+    ).optional(),
+    description: types.optional(types.string()),
+    options: types.optional(z.array(z.lazy(() => Options$inboundSchema))),
+    origin: types.optional(
+      smartUnion([z.lazy(() => Origin2$inboundSchema), types.string()]),
+    ),
+    projectMismatch: types.optional(types.boolean()),
+    slug: types.string(),
+  })
+);
 
 export function getDeploymentFeatureFlagsFlagsFromJSON(
   jsonString: string,

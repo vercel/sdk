@@ -115,7 +115,7 @@ export type Applications = Applications1 | Applications2;
 /**
  * Optional configuration options for the microfrontend.
  */
-export type Options = {
+export type GetMicrofrontendsConfigOptions = {
   /**
    * If you want to disable the overrides for the site. For example, if you are managing rewrites between applications externally, you may wish to disable the overrides on the toolbar as they will have no effect. See https://vercel.com/docs/microfrontends/managing-microfrontends/vercel-toolbar#routing-overrides.
    */
@@ -151,7 +151,7 @@ export type GetMicrofrontendsConfigConfig = {
   /**
    * Optional configuration options for the microfrontend.
    */
-  options?: Options | undefined;
+  options?: GetMicrofrontendsConfigOptions | undefined;
   /**
    * The version of the microfrontends config schema.
    */
@@ -378,21 +378,24 @@ export function applicationsFromJSON(
 }
 
 /** @internal */
-export const Options$inboundSchema: z.ZodType<Options, z.ZodTypeDef, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.object({
-      disableOverrides: types.optional(types.boolean()),
-      localProxyPort: types.optional(types.number()),
-    })
-  );
+export const GetMicrofrontendsConfigOptions$inboundSchema: z.ZodType<
+  GetMicrofrontendsConfigOptions,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    disableOverrides: types.optional(types.boolean()),
+    localProxyPort: types.optional(types.number()),
+  })
+);
 
-export function optionsFromJSON(
+export function getMicrofrontendsConfigOptionsFromJSON(
   jsonString: string,
-): SafeParseResult<Options, SDKValidationError> {
+): SafeParseResult<GetMicrofrontendsConfigOptions, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => Options$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'Options' from JSON`,
+    (x) => GetMicrofrontendsConfigOptions$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetMicrofrontendsConfigOptions' from JSON`,
   );
 }
 
@@ -416,7 +419,7 @@ export const GetMicrofrontendsConfigConfig$inboundSchema: z.ZodType<
       z.lazy(() => Applications2$inboundSchema),
     ])),
     options: types.optional(z.lazy(() =>
-      Options$inboundSchema
+      GetMicrofrontendsConfigOptions$inboundSchema
     )),
     version: types.optional(GetMicrofrontendsConfigVersion$inboundSchema),
   }).transform((v) => {

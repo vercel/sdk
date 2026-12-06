@@ -1,19 +1,19 @@
 # UserEventPayloadSsoProtection
 
-## Example Usage
+
+## Supported Types
+
+### `models.SsoProtection1`
 
 ```typescript
-import { UserEventPayloadSsoProtection } from "@vercel/sdk/models/usereventpayloadchangedfields.js";
-
-let value: UserEventPayloadSsoProtection = {
-  deploymentType: "prod_deployment_urls_and_all_previews",
+const value: models.SsoProtection1 = {
+  deploymentType: "all",
 };
 ```
 
-## Fields
+### `models.SsoProtection2`
 
-| Field                                                                                                                            | Type                                                                                                                             | Required                                                                                                                         | Description                                                                                                                      |
-| -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `april2026SecurityIncidentMigrationAppliedFrom`                                                                                  | [models.PayloadApril2026SecurityIncidentMigrationAppliedFrom](../models/payloadapril2026securityincidentmigrationappliedfrom.md) | :heavy_minus_sign:                                                                                                               | N/A                                                                                                                              |
-| `cve55182MigrationAppliedFrom`                                                                                                   | [models.PayloadCve55182MigrationAppliedFrom](../models/payloadcve55182migrationappliedfrom.md)                                   | :heavy_minus_sign:                                                                                                               | N/A                                                                                                                              |
-| `deploymentType`                                                                                                                 | [models.UserEventPayload135DeploymentType](../models/usereventpayload135deploymenttype.md)                                       | :heavy_check_mark:                                                                                                               | N/A                                                                                                                              |
+```typescript
+const value: models.SsoProtection2 = "preview";
+```
+

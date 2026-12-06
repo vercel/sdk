@@ -3,13 +3,25 @@
 ## Example Usage
 
 ```typescript
-import { Decision } from "@vercel/sdk/models/fourhundredandfiftyfour.js";
+import { Decision } from "@vercel/sdk/models/oldssoprotectiondeploymenttype.js";
 
-let value: Decision = "keep_on";
+let value: Decision = {
+  authoritative: true,
+  basis: "none",
+  emailDomain: "<value>",
+  emailVerified: true,
+  hostedDomainMatch: true,
+  mxOutcome: "non-google",
+};
 ```
 
-## Values
+## Fields
 
-```typescript
-"keep_on" | "turn_off"
-```
+| Field                                      | Type                                       | Required                                   | Description                                |
+| ------------------------------------------ | ------------------------------------------ | ------------------------------------------ | ------------------------------------------ |
+| `authoritative`                            | *boolean*                                  | :heavy_check_mark:                         | N/A                                        |
+| `basis`                                    | [models.Basis](../models/basis.md)         | :heavy_check_mark:                         | N/A                                        |
+| `emailDomain`                              | *string*                                   | :heavy_check_mark:                         | N/A                                        |
+| `emailVerified`                            | *boolean*                                  | :heavy_check_mark:                         | N/A                                        |
+| `hostedDomainMatch`                        | *boolean*                                  | :heavy_check_mark:                         | N/A                                        |
+| `mxOutcome`                                | [models.MxOutcome](../models/mxoutcome.md) | :heavy_check_mark:                         | N/A                                        |

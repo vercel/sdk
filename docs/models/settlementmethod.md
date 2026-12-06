@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { SettlementMethod } from "@vercel/sdk/models/previousbudget.js";
+import { SettlementMethod } from "@vercel/sdk/models/usereventpayload468action.js";
 
 let value: SettlementMethod = "refunded-paid";
 ```

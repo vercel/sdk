@@ -8,16 +8,22 @@ The payload of the event, if requested.
 import { TwoHundredAndEightyThree } from "@vercel/sdk/models/twohundredandseventysix.js";
 
 let value: TwoHundredAndEightyThree = {
-  projectId: "<id>",
-  resourceUrl: "https://wealthy-councilman.org/",
-  type: "connectSrc",
+  deployment: {
+    id: "<id>",
+    meta: {},
+    name: "<value>",
+    url: "https://dismal-vista.biz",
+  },
+  deploymentId: "<id>",
+  url: "https://skeletal-swordfish.com",
 };
 ```
 
 ## Fields
 
-| Field                                                                  | Type                                                                   | Required                                                               | Description                                                            |
-| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `projectId`                                                            | *string*                                                               | :heavy_check_mark:                                                     | N/A                                                                    |
-| `resourceUrl`                                                          | *string*                                                               | :heavy_check_mark:                                                     | N/A                                                                    |
-| `type`                                                                 | [models.UserEventPayload283Type](../models/usereventpayload283type.md) | :heavy_check_mark:                                                     | N/A                                                                    |
+| Field                                                                              | Type                                                                               | Required                                                                           | Description                                                                        |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `deployment`                                                                       | [models.UserEventPayload283Deployment](../models/usereventpayload283deployment.md) | :heavy_check_mark:                                                                 | N/A                                                                                |
+| `deploymentId`                                                                     | *string*                                                                           | :heavy_check_mark:                                                                 | N/A                                                                                |
+| `projectId`                                                                        | *string*                                                                           | :heavy_minus_sign:                                                                 | N/A                                                                                |
+| `url`                                                                              | *string*                                                                           | :heavy_check_mark:                                                                 | N/A                                                                                |

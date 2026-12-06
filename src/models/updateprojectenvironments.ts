@@ -859,6 +859,9 @@ export type UpdateProjectDismissedToasts = {
 };
 
 export type UpdateProjectRequestBody = {
+  /**
+   * Specifies if Vercel adds System Environment Variables to builds and deployments of the project. A new project starts with `true`.
+   */
   autoExposeSystemEnvs?: boolean | undefined;
   autoAssignCustomDomains?: boolean | undefined;
   autoAssignCustomDomainsUpdatedBy?: string | undefined;

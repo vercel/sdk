@@ -5,21 +5,24 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { NinetyThree } from "@vercel/sdk/models/previousbudget.js";
+import { NinetyThree } from "@vercel/sdk/models/eightyfive.js";
 
 let value: NinetyThree = {
-  amount: 2397.72,
-  invoiceId: "<id>",
-  lineItemCount: 9297.42,
-  refundReason: "<value>",
+  key: "<key>",
+  organizationId: "<id>",
+  provider: "<value>",
+  repository: "<value>",
+  visibility: "config",
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `amount`           | *number*           | :heavy_check_mark: | N/A                |
-| `invoiceId`        | *string*           | :heavy_check_mark: | N/A                |
-| `lineItemCount`    | *number*           | :heavy_check_mark: | N/A                |
-| `refundReason`     | *string*           | :heavy_check_mark: | N/A                |
+| Field                                        | Type                                         | Required                                     | Description                                  |
+| -------------------------------------------- | -------------------------------------------- | -------------------------------------------- | -------------------------------------------- |
+| `changedFields`                              | *string*[]                                   | :heavy_minus_sign:                           | N/A                                          |
+| `key`                                        | *string*                                     | :heavy_check_mark:                           | N/A                                          |
+| `organizationId`                             | *string*                                     | :heavy_check_mark:                           | N/A                                          |
+| `provider`                                   | *string*                                     | :heavy_check_mark:                           | N/A                                          |
+| `repository`                                 | *string*                                     | :heavy_check_mark:                           | N/A                                          |
+| `visibility`                                 | [models.Visibility](../models/visibility.md) | :heavy_check_mark:                           | N/A                                          |

@@ -5,11 +5,11 @@
 ```typescript
 import { QueryParamConclusion } from "@vercel/sdk/models/listvercelciinvocationsop.js";
 
-let value: QueryParamConclusion = "failed";
+let value: QueryParamConclusion = "skipped";
 ```
 
 ## Values
 
 ```typescript
-"succeeded" | "failed" | "skipped"
+"succeeded" | "failed" | "skipped" | "canceled"
 ```

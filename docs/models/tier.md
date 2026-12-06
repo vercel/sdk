@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { Tier } from "@vercel/sdk/models/fivehundredandtwentyfive.js";
+import { Tier } from "@vercel/sdk/models/usereventpayload468action.js";
 
 let value: Tier = "plus";
 ```

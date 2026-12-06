@@ -7,14 +7,14 @@ The payload of the event, if requested.
 ```typescript
 import { ThreeHundredAndTwentyOne } from "@vercel/sdk/models/twohundredandseventysix.js";
 
-let value: ThreeHundredAndTwentyOne = {
-  projectId: "<id>",
-};
+let value: ThreeHundredAndTwentyOne = {};
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `projectId`        | *string*           | :heavy_check_mark: | N/A                |
-| `projectName`      | *string*           | :heavy_minus_sign: | N/A                |
+| Field                                          | Type                                           | Required                                       | Description                                    |
+| ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- |
+| `failureMode`                                  | [models.FailureMode](../models/failuremode.md) | :heavy_minus_sign:                             | N/A                                            |
+| `mode`                                         | [models.PayloadMode](../models/payloadmode.md) | :heavy_minus_sign:                             | N/A                                            |
+| `rolloutPercent`                               | *number*                                       | :heavy_minus_sign:                             | N/A                                            |
+| `timeoutMs`                                    | *number*                                       | :heavy_minus_sign:                             | N/A                                            |

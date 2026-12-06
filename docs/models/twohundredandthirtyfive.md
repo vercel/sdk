@@ -5,16 +5,13 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { TwoHundredAndThirtyFive } from "@vercel/sdk/models/twohundred.js";
+import { TwoHundredAndThirtyFive } from "@vercel/sdk/models/oldssoprotectiondeploymenttype.js";
 
-let value: TwoHundredAndThirtyFive = {
-  logDrainUrl: "https://pink-gym.name",
-};
+let value: TwoHundredAndThirtyFive = {};
 ```
 
 ## Fields
 
 | Field              | Type               | Required           | Description        |
 | ------------------ | ------------------ | ------------------ | ------------------ |
-| `integrationName`  | *string*           | :heavy_minus_sign: | N/A                |
-| `logDrainUrl`      | *string*           | :heavy_check_mark: | N/A                |
+| `emailDomain`      | *string*           | :heavy_minus_sign: | N/A                |

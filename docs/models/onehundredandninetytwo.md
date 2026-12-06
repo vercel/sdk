@@ -5,28 +5,18 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { OneHundredAndNinetyTwo } from "@vercel/sdk/models/usereventjobpayload141nsnbsideeffect.js";
+import { OneHundredAndNinetyTwo } from "@vercel/sdk/models/aws.js";
 
 let value: OneHundredAndNinetyTwo = {
-  deploymentId: "<id>",
-  deploymentUrl: "https://upbeat-jungle.net",
+  consent: "refused",
+  projectName: "<value>",
 };
 ```
 
 ## Fields
 
-| Field                           | Type                            | Required                        | Description                     |
-| ------------------------------- | ------------------------------- | ------------------------------- | ------------------------------- |
-| `customEnvironmentSlugs`        | *string*[]                      | :heavy_minus_sign:              | N/A                             |
-| `edgeConfigId`                  | *string*                        | :heavy_minus_sign:              | N/A                             |
-| `edgeConfigTokenId`             | *string*                        | :heavy_minus_sign:              | N/A                             |
-| `gitBranch`                     | *string*                        | :heavy_minus_sign:              | N/A                             |
-| `id`                            | *string*                        | :heavy_minus_sign:              | N/A                             |
-| `ipAddress`                     | *string*                        | :heavy_minus_sign:              | N/A                             |
-| `key`                           | *string*                        | :heavy_minus_sign:              | N/A                             |
-| `projectId`                     | *string*                        | :heavy_minus_sign:              | N/A                             |
-| `projectName`                   | *string*                        | :heavy_minus_sign:              | N/A                             |
-| `source`                        | *string*                        | :heavy_minus_sign:              | N/A                             |
-| `target`                        | *models.UserEventPayloadTarget* | :heavy_minus_sign:              | N/A                             |
-| `deploymentId`                  | *string*                        | :heavy_check_mark:              | N/A                             |
-| `deploymentUrl`                 | *string*                        | :heavy_check_mark:              | N/A                             |
+| Field                                  | Type                                   | Required                               | Description                            |
+| -------------------------------------- | -------------------------------------- | -------------------------------------- | -------------------------------------- |
+| `consent`                              | [models.Consent](../models/consent.md) | :heavy_check_mark:                     | N/A                                    |
+| `projectId`                            | *string*                               | :heavy_minus_sign:                     | N/A                                    |
+| `projectName`                          | *string*                               | :heavy_check_mark:                     | N/A                                    |

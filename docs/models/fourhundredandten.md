@@ -5,19 +5,17 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndTen } from "@vercel/sdk/models/usereventpayloaddeliverymode.js";
+import { FourHundredAndTen } from "@vercel/sdk/models/threehundredandninetyeight.js";
 
 let value: FourHundredAndTen = {
-  processes: "stop",
-  projectId: "<id>",
-  sandboxName: "<value>",
+  avatar: "https://picsum.photos/seed/eofGK/1897/925",
+  organizationId: "<id>",
 };
 ```
 
 ## Fields
 
-| Field                                      | Type                                       | Required                                   | Description                                |
-| ------------------------------------------ | ------------------------------------------ | ------------------------------------------ | ------------------------------------------ |
-| `processes`                                | [models.Processes](../models/processes.md) | :heavy_check_mark:                         | N/A                                        |
-| `projectId`                                | *string*                                   | :heavy_check_mark:                         | N/A                                        |
-| `sandboxName`                              | *string*                                   | :heavy_check_mark:                         | N/A                                        |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `avatar`           | *string*           | :heavy_check_mark: | N/A                |
+| `organizationId`   | *string*           | :heavy_check_mark: | N/A                |

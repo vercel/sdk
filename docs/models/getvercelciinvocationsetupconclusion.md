@@ -1,6 +1,6 @@
 # GetVercelCiInvocationSetupConclusion
 
-The terminal setup result. Omitted while invocation setup is still running.
+The terminal setup result. Omitted while invocation setup is still running, and when the invocation was canceled before setup finished.
 
 ## Example Usage
 

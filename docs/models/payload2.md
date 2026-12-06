@@ -8,8 +8,9 @@ The payload of the event, if requested.
 import { Payload2 } from "@vercel/sdk/models/userevent.js";
 
 let value: Payload2 = {
-  enabled: true,
-  slackConfigured: false,
+  policyId: "<id>",
+  projectId: "<id>",
+  projectName: "<value>",
 };
 ```
 
@@ -17,5 +18,6 @@ let value: Payload2 = {
 
 | Field              | Type               | Required           | Description        |
 | ------------------ | ------------------ | ------------------ | ------------------ |
-| `enabled`          | *boolean*          | :heavy_check_mark: | N/A                |
-| `slackConfigured`  | *boolean*          | :heavy_check_mark: | N/A                |
+| `policyId`         | *string*           | :heavy_check_mark: | N/A                |
+| `projectId`        | *string*           | :heavy_check_mark: | N/A                |
+| `projectName`      | *string*           | :heavy_check_mark: | N/A                |

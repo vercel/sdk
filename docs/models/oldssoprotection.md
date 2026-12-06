@@ -1,19 +1,19 @@
 # OldSsoProtection
 
-## Example Usage
+
+## Supported Types
+
+### `models.OldSsoProtection1`
 
 ```typescript
-import { OldSsoProtection } from "@vercel/sdk/models/usereventpayloadchangedfields.js";
-
-let value: OldSsoProtection = {
+const value: models.OldSsoProtection1 = {
   deploymentType: "preview",
 };
 ```
 
-## Fields
+### `models.OldSsoProtection2`
 
-| Field                                                                                                              | Type                                                                                                               | Required                                                                                                           | Description                                                                                                        |
-| ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
-| `april2026SecurityIncidentMigrationAppliedFrom`                                                                    | [models.April2026SecurityIncidentMigrationAppliedFrom](../models/april2026securityincidentmigrationappliedfrom.md) | :heavy_minus_sign:                                                                                                 | N/A                                                                                                                |
-| `cve55182MigrationAppliedFrom`                                                                                     | [models.Cve55182MigrationAppliedFrom](../models/cve55182migrationappliedfrom.md)                                   | :heavy_minus_sign:                                                                                                 | N/A                                                                                                                |
-| `deploymentType`                                                                                                   | [models.UserEventPayloadDeploymentType](../models/usereventpayloaddeploymenttype.md)                               | :heavy_check_mark:                                                                                                 | N/A                                                                                                                |
+```typescript
+const value: models.OldSsoProtection2 = "prod_deployment_urls_and_all_previews";
+```
+

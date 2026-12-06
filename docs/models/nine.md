@@ -8,16 +8,18 @@ The payload of the event, if requested.
 import { Nine } from "@vercel/sdk/models/userevent.js";
 
 let value: Nine = {
-  policyId: "<id>",
-  projectId: "<id>",
-  projectName: "<value>",
+  action: "read",
+  environment: [
+    "<value 1>",
+  ],
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `policyId`         | *string*           | :heavy_check_mark: | N/A                |
-| `projectId`        | *string*           | :heavy_check_mark: | N/A                |
-| `projectName`      | *string*           | :heavy_check_mark: | N/A                |
+| Field                                                                  | Type                                                                   | Required                                                               | Description                                                            |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `action`                                                               | [models.UserEventPayload9Action](../models/usereventpayload9action.md) | :heavy_check_mark:                                                     | N/A                                                                    |
+| `environment`                                                          | *string*[]                                                             | :heavy_check_mark:                                                     | N/A                                                                    |
+| `projectId`                                                            | *string*                                                               | :heavy_minus_sign:                                                     | N/A                                                                    |
+| `projectName`                                                          | *string*                                                               | :heavy_minus_sign:                                                     | N/A                                                                    |

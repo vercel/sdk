@@ -8,19 +8,15 @@ The payload of the event, if requested.
 import { ThreeHundredAndTwentyNine } from "@vercel/sdk/models/twohundredandseventysix.js";
 
 let value: ThreeHundredAndTwentyNine = {
-  customEnvironmentId: "<id>",
-  customEnvironmentSlug: "<value>",
-  projectId: "<id>",
-  projectName: "<value>",
+  rule: {
+    id: "<id>",
+    type: "<value>",
+  },
 };
 ```
 
 ## Fields
 
-| Field                      | Type                       | Required                   | Description                |
-| -------------------------- | -------------------------- | -------------------------- | -------------------------- |
-| `customEnvironmentId`      | *string*                   | :heavy_check_mark:         | N/A                        |
-| `customEnvironmentSlug`    | *string*                   | :heavy_check_mark:         | N/A                        |
-| `enableSchedulesByDefault` | *boolean*                  | :heavy_minus_sign:         | N/A                        |
-| `projectId`                | *string*                   | :heavy_check_mark:         | N/A                        |
-| `projectName`              | *string*                   | :heavy_check_mark:         | N/A                        |
+| Field                            | Type                             | Required                         | Description                      |
+| -------------------------------- | -------------------------------- | -------------------------------- | -------------------------------- |
+| `rule`                           | [models.Rule](../models/rule.md) | :heavy_check_mark:               | N/A                              |

@@ -3,17 +3,13 @@
 ## Example Usage
 
 ```typescript
-import { PayloadNext } from "@vercel/sdk/models/usereventpayloadchangedfields.js";
+import { PayloadNext } from "@vercel/sdk/models/eightyfive.js";
 
-let value: PayloadNext = {
-  autoAddReviewers: true,
-  enabled: false,
-};
+let value: PayloadNext = {};
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `autoAddReviewers` | *boolean*          | :heavy_check_mark: | N/A                |
-| `enabled`          | *boolean*          | :heavy_check_mark: | N/A                |
+| Field                                    | Type                                     | Required                                 | Description                              |
+| ---------------------------------------- | ---------------------------------------- | ---------------------------------------- | ---------------------------------------- |
+| `passport`                               | [models.Passport](../models/passport.md) | :heavy_minus_sign:                       | N/A                                      |

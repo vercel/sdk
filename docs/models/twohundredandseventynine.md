@@ -8,26 +8,21 @@ The payload of the event, if requested.
 import { TwoHundredAndSeventyNine } from "@vercel/sdk/models/twohundredandseventysix.js";
 
 let value: TwoHundredAndSeventyNine = {
-  connectSrcCount: 9257.12,
-  connectSrcOriginCount: 4388.76,
-  deletedCount: 3186.22,
-  headerCount: 3290.06,
-  projectId: "<id>",
-  projectName: "<value>",
-  scriptCount: 8342.34,
+  cadence: "weekly",
+  projectIds: [
+    "<value 1>",
+  ],
+  team: {
+    id: "<id>",
+  },
 };
 ```
 
 ## Fields
 
-| Field                                  | Type                                   | Required                               | Description                            |
-| -------------------------------------- | -------------------------------------- | -------------------------------------- | -------------------------------------- |
-| `connectSrcCount`                      | *number*                               | :heavy_check_mark:                     | N/A                                    |
-| `connectSrcNormalizationRulesCleared`  | *boolean*                              | :heavy_minus_sign:                     | N/A                                    |
-| `connectSrcOriginCount`                | *number*                               | :heavy_check_mark:                     | N/A                                    |
-| `connectSrcUserNormalizationRuleCount` | *number*                               | :heavy_minus_sign:                     | N/A                                    |
-| `deletedCount`                         | *number*                               | :heavy_check_mark:                     | N/A                                    |
-| `headerCount`                          | *number*                               | :heavy_check_mark:                     | N/A                                    |
-| `projectId`                            | *string*                               | :heavy_check_mark:                     | N/A                                    |
-| `projectName`                          | *string*                               | :heavy_check_mark:                     | N/A                                    |
-| `scriptCount`                          | *number*                               | :heavy_check_mark:                     | N/A                                    |
+| Field                                                                    | Type                                                                     | Required                                                                 | Description                                                              |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| `cadence`                                                                | [models.Cadence](../models/cadence.md)                                   | :heavy_check_mark:                                                       | N/A                                                                      |
+| `projectIds`                                                             | *string*[]                                                               | :heavy_check_mark:                                                       | N/A                                                                      |
+| `scope`                                                                  | [models.UserEventPayload279Scope](../models/usereventpayload279scope.md) | :heavy_minus_sign:                                                       | N/A                                                                      |
+| `team`                                                                   | [models.UserEventPayload279Team](../models/usereventpayload279team.md)   | :heavy_check_mark:                                                       | N/A                                                                      |

@@ -42,6 +42,10 @@ export type UpdateResourceSecretsByIdRequestBody = {
    * If true, will only overwrite the provided secrets instead of replacing all secrets.
    */
   partial?: boolean | undefined;
+  /**
+   * Names of secrets to remove from the resource. Requires `partial: true`. The listed secrets are removed and all other existing secrets are kept. A name cannot be in both `secrets` and `removeSecrets`.
+   */
+  removeSecrets?: Array<string> | undefined;
 };
 
 export type UpdateResourceSecretsByIdRequest = {
@@ -122,6 +126,7 @@ export function updateResourceSecretsByIdSecretsToJSON(
 export type UpdateResourceSecretsByIdRequestBody$Outbound = {
   secrets: Array<UpdateResourceSecretsByIdSecrets$Outbound>;
   partial?: boolean | undefined;
+  removeSecrets?: Array<string> | undefined;
 };
 
 /** @internal */
@@ -135,6 +140,7 @@ export const UpdateResourceSecretsByIdRequestBody$outboundSchema: z.ZodType<
       z.lazy(() => UpdateResourceSecretsByIdSecrets$outboundSchema),
     ),
     partial: z.boolean().optional(),
+    removeSecrets: z.array(z.string()).optional(),
   })
 );
 

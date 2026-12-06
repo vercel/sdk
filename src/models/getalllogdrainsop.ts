@@ -234,6 +234,8 @@ export type GetAllLogDrainsDrainsLogDrainsAnalytics = {};
 
 export type GetAllLogDrainsDrainsLogDrainsAuditLog = {};
 
+export type GetAllLogDrainsDrainsLogDrainsCdnRequest = {};
+
 export type GetAllLogDrainsDrainsLogDrainsConnect = {};
 
 export type GetAllLogDrainsDrainsLogDrainsLog = {};
@@ -246,6 +248,7 @@ export type GetAllLogDrainsDrainsLogDrainsSchemas = {
   aiGateway?: GetAllLogDrainsDrainsLogDrainsAiGateway | undefined;
   analytics?: GetAllLogDrainsDrainsLogDrainsAnalytics | undefined;
   auditLog?: GetAllLogDrainsDrainsLogDrainsAuditLog | undefined;
+  cdnRequest?: GetAllLogDrainsDrainsLogDrainsCdnRequest | undefined;
   connect?: GetAllLogDrainsDrainsLogDrainsConnect | undefined;
   log?: GetAllLogDrainsDrainsLogDrainsLog | undefined;
   speedInsights?: GetAllLogDrainsDrainsSpeedInsights | undefined;
@@ -675,6 +678,8 @@ export type GetAllLogDrainsDrainsAnalytics = {};
 
 export type GetAllLogDrainsDrainsAuditLog = {};
 
+export type GetAllLogDrainsDrainsCdnRequest = {};
+
 export type GetAllLogDrainsDrainsConnect = {};
 
 export type GetAllLogDrainsDrainsLog = {};
@@ -687,6 +692,7 @@ export type GetAllLogDrainsDrainsSchemas = {
   aiGateway?: GetAllLogDrainsDrainsAiGateway | undefined;
   analytics?: GetAllLogDrainsDrainsAnalytics | undefined;
   auditLog?: GetAllLogDrainsDrainsAuditLog | undefined;
+  cdnRequest?: GetAllLogDrainsDrainsCdnRequest | undefined;
   connect?: GetAllLogDrainsDrainsConnect | undefined;
   log?: GetAllLogDrainsDrainsLog | undefined;
   speedInsights?: GetAllLogDrainsDrainsLogDrainsSpeedInsights | undefined;
@@ -1496,6 +1502,29 @@ export function getAllLogDrainsDrainsLogDrainsAuditLogFromJSON(
 }
 
 /** @internal */
+export const GetAllLogDrainsDrainsLogDrainsCdnRequest$inboundSchema: z.ZodType<
+  GetAllLogDrainsDrainsLogDrainsCdnRequest,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function getAllLogDrainsDrainsLogDrainsCdnRequestFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  GetAllLogDrainsDrainsLogDrainsCdnRequest,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetAllLogDrainsDrainsLogDrainsCdnRequest$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'GetAllLogDrainsDrainsLogDrainsCdnRequest' from JSON`,
+  );
+}
+
+/** @internal */
 export const GetAllLogDrainsDrainsLogDrainsConnect$inboundSchema: z.ZodType<
   GetAllLogDrainsDrainsLogDrainsConnect,
   z.ZodTypeDef,
@@ -1582,6 +1611,9 @@ export const GetAllLogDrainsDrainsLogDrainsSchemas$inboundSchema: z.ZodType<
     audit_log: types.optional(
       z.lazy(() => GetAllLogDrainsDrainsLogDrainsAuditLog$inboundSchema),
     ),
+    cdn_request: types.optional(
+      z.lazy(() => GetAllLogDrainsDrainsLogDrainsCdnRequest$inboundSchema),
+    ),
     connect: types.optional(
       z.lazy(() => GetAllLogDrainsDrainsLogDrainsConnect$inboundSchema),
     ),
@@ -1598,6 +1630,7 @@ export const GetAllLogDrainsDrainsLogDrainsSchemas$inboundSchema: z.ZodType<
     return remap$(v, {
       "ai_gateway": "aiGateway",
       "audit_log": "auditLog",
+      "cdn_request": "cdnRequest",
       "speed_insights": "speedInsights",
     });
   })
@@ -2557,6 +2590,23 @@ export function getAllLogDrainsDrainsAuditLogFromJSON(
 }
 
 /** @internal */
+export const GetAllLogDrainsDrainsCdnRequest$inboundSchema: z.ZodType<
+  GetAllLogDrainsDrainsCdnRequest,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function getAllLogDrainsDrainsCdnRequestFromJSON(
+  jsonString: string,
+): SafeParseResult<GetAllLogDrainsDrainsCdnRequest, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetAllLogDrainsDrainsCdnRequest$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetAllLogDrainsDrainsCdnRequest' from JSON`,
+  );
+}
+
+/** @internal */
 export const GetAllLogDrainsDrainsConnect$inboundSchema: z.ZodType<
   GetAllLogDrainsDrainsConnect,
   z.ZodTypeDef,
@@ -2647,6 +2697,9 @@ export const GetAllLogDrainsDrainsSchemas$inboundSchema: z.ZodType<
     audit_log: types.optional(
       z.lazy(() => GetAllLogDrainsDrainsAuditLog$inboundSchema),
     ),
+    cdn_request: types.optional(
+      z.lazy(() => GetAllLogDrainsDrainsCdnRequest$inboundSchema),
+    ),
     connect: types.optional(
       z.lazy(() => GetAllLogDrainsDrainsConnect$inboundSchema),
     ),
@@ -2661,6 +2714,7 @@ export const GetAllLogDrainsDrainsSchemas$inboundSchema: z.ZodType<
     return remap$(v, {
       "ai_gateway": "aiGateway",
       "audit_log": "auditLog",
+      "cdn_request": "cdnRequest",
       "speed_insights": "speedInsights",
     });
   })

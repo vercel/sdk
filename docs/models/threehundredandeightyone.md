@@ -5,19 +5,21 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndEightyOne } from "@vercel/sdk/models/threehundredandthirtyfive.js";
+import { ThreeHundredAndEightyOne } from "@vercel/sdk/models/usereventpayload346action.js";
 
 let value: ThreeHundredAndEightyOne = {
-  projectId: "<id>",
-  projectName: "<value>",
-  protectedSourcemaps: false,
+  appName: "<value>",
+  scopes: [
+    "openid",
+  ],
 };
 ```
 
 ## Fields
 
-| Field                 | Type                  | Required              | Description           |
-| --------------------- | --------------------- | --------------------- | --------------------- |
-| `projectId`           | *string*              | :heavy_check_mark:    | N/A                   |
-| `projectName`         | *string*              | :heavy_check_mark:    | N/A                   |
-| `protectedSourcemaps` | *boolean*             | :heavy_check_mark:    | N/A                   |
+| Field                                                | Type                                                 | Required                                             | Description                                          |
+| ---------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------- |
+| `appId`                                              | *string*                                             | :heavy_minus_sign:                                   | N/A                                                  |
+| `appName`                                            | *string*                                             | :heavy_check_mark:                                   | N/A                                                  |
+| `permissions`                                        | [models.Permissions](../models/permissions.md)[]     | :heavy_minus_sign:                                   | N/A                                                  |
+| `scopes`                                             | [models.PayloadScopes](../models/payloadscopes.md)[] | :heavy_check_mark:                                   | N/A                                                  |

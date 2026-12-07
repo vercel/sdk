@@ -26,7 +26,7 @@ export type SearchVercelCiLogsQueryParamLevel = ClosedEnum<
 
 export type SearchVercelCiLogsRequest = {
   /**
-   * Invocation attempts to search, as \"<invocationId>:<attempt>\" (at most 50).
+   * Invocation attempts to search, as "<invocationId>:<attempt>", with or without the `invo1_` prefix (at most 50).
    */
   invocation: Array<string>;
   /**

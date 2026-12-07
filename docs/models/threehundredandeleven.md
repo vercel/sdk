@@ -8,16 +8,17 @@ The payload of the event, if requested.
 import { ThreeHundredAndEleven } from "@vercel/sdk/models/twohundredandseventysix.js";
 
 let value: ThreeHundredAndEleven = {
-  enableAffectedProjectsDeployments: false,
-  projectId: "<id>",
-  projectName: "<value>",
+  change: "set",
+  scopeType: "app",
 };
 ```
 
 ## Fields
 
-| Field                               | Type                                | Required                            | Description                         |
-| ----------------------------------- | ----------------------------------- | ----------------------------------- | ----------------------------------- |
-| `enableAffectedProjectsDeployments` | *boolean*                           | :heavy_check_mark:                  | N/A                                 |
-| `projectId`                         | *string*                            | :heavy_check_mark:                  | N/A                                 |
-| `projectName`                       | *string*                            | :heavy_check_mark:                  | N/A                                 |
+| Field                                                                | Type                                                                 | Required                                                             | Description                                                          |
+| -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `budget`                                                             | [models.UserEventPayloadBudget](../models/usereventpayloadbudget.md) | :heavy_minus_sign:                                                   | `api-key` defaults may cover only some key spend attributions.       |
+| `change`                                                             | [models.UserEventPayloadChange](../models/usereventpayloadchange.md) | :heavy_check_mark:                                                   | N/A                                                                  |
+| `justification`                                                      | *string*                                                             | :heavy_minus_sign:                                                   | N/A                                                                  |
+| `previousBudget`                                                     | [models.PayloadPreviousBudget](../models/payloadpreviousbudget.md)   | :heavy_minus_sign:                                                   | `api-key` defaults may cover only some key spend attributions.       |
+| `scopeType`                                                          | [models.PayloadScopeType](../models/payloadscopetype.md)             | :heavy_check_mark:                                                   | N/A                                                                  |

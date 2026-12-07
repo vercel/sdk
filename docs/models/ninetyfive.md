@@ -5,15 +5,27 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { NinetyFive } from "@vercel/sdk/models/previousbudget.js";
+import { NinetyFive } from "@vercel/sdk/models/eightyfive.js";
 
 let value: NinetyFive = {
-  subscriptionId: "<id>",
+  envId: "<id>",
+  envKey: "<value>",
+  organizationId: "<id>",
+  provider: "<value>",
+  repository: "<value>",
+  target: [
+    "preview",
+  ],
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `subscriptionId`   | *string*           | :heavy_check_mark: | N/A                |
+| Field                                                                      | Type                                                                       | Required                                                                   | Description                                                                |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `envId`                                                                    | *string*                                                                   | :heavy_check_mark:                                                         | N/A                                                                        |
+| `envKey`                                                                   | *string*                                                                   | :heavy_check_mark:                                                         | N/A                                                                        |
+| `organizationId`                                                           | *string*                                                                   | :heavy_check_mark:                                                         | N/A                                                                        |
+| `provider`                                                                 | *string*                                                                   | :heavy_check_mark:                                                         | N/A                                                                        |
+| `repository`                                                               | *string*                                                                   | :heavy_check_mark:                                                         | N/A                                                                        |
+| `target`                                                                   | [models.UserEventPayload95Target](../models/usereventpayload95target.md)[] | :heavy_check_mark:                                                         | N/A                                                                        |

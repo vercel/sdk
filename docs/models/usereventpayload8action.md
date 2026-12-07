@@ -5,11 +5,11 @@
 ```typescript
 import { UserEventPayload8Action } from "@vercel/sdk/models/userevent.js";
 
-let value: UserEventPayload8Action = "read";
+let value: UserEventPayload8Action = "deleted";
 ```
 
 ## Values
 
 ```typescript
-"read"
+"added" | "deleted" | "rotated"
 ```

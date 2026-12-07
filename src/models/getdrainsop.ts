@@ -226,6 +226,8 @@ export type GetDrainsDrainsAnalytics = {};
 
 export type GetDrainsDrainsAuditLog = {};
 
+export type GetDrainsDrainsCdnRequest = {};
+
 export type GetDrainsDrainsConnect = {};
 
 export type GetDrainsDrainsLog = {};
@@ -238,6 +240,7 @@ export type GetDrainsDrainsSchemas = {
   aiGateway?: GetDrainsDrainsAiGateway | undefined;
   analytics?: GetDrainsDrainsAnalytics | undefined;
   auditLog?: GetDrainsDrainsAuditLog | undefined;
+  cdnRequest?: GetDrainsDrainsCdnRequest | undefined;
   connect?: GetDrainsDrainsConnect | undefined;
   log?: GetDrainsDrainsLog | undefined;
   speedInsights?: GetDrainsDrainsSpeedInsights | undefined;
@@ -639,6 +642,8 @@ export type DrainsAnalytics = {};
 
 export type DrainsAuditLog = {};
 
+export type DrainsCdnRequest = {};
+
 export type DrainsConnect = {};
 
 export type DrainsLog = {};
@@ -651,6 +656,7 @@ export type DrainsSchemas = {
   aiGateway?: DrainsAiGateway | undefined;
   analytics?: DrainsAnalytics | undefined;
   auditLog?: DrainsAuditLog | undefined;
+  cdnRequest?: DrainsCdnRequest | undefined;
   connect?: DrainsConnect | undefined;
   log?: DrainsLog | undefined;
   speedInsights?: DrainsSpeedInsights | undefined;
@@ -1314,6 +1320,23 @@ export function getDrainsDrainsAuditLogFromJSON(
 }
 
 /** @internal */
+export const GetDrainsDrainsCdnRequest$inboundSchema: z.ZodType<
+  GetDrainsDrainsCdnRequest,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function getDrainsDrainsCdnRequestFromJSON(
+  jsonString: string,
+): SafeParseResult<GetDrainsDrainsCdnRequest, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetDrainsDrainsCdnRequest$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDrainsDrainsCdnRequest' from JSON`,
+  );
+}
+
+/** @internal */
 export const GetDrainsDrainsConnect$inboundSchema: z.ZodType<
   GetDrainsDrainsConnect,
   z.ZodTypeDef,
@@ -1397,6 +1420,9 @@ export const GetDrainsDrainsSchemas$inboundSchema: z.ZodType<
     audit_log: types.optional(
       z.lazy(() => GetDrainsDrainsAuditLog$inboundSchema),
     ),
+    cdn_request: types.optional(
+      z.lazy(() => GetDrainsDrainsCdnRequest$inboundSchema),
+    ),
     connect: types.optional(z.lazy(() => GetDrainsDrainsConnect$inboundSchema)),
     log: types.optional(z.lazy(() => GetDrainsDrainsLog$inboundSchema)),
     speed_insights: types.optional(
@@ -1407,6 +1433,7 @@ export const GetDrainsDrainsSchemas$inboundSchema: z.ZodType<
     return remap$(v, {
       "ai_gateway": "aiGateway",
       "audit_log": "auditLog",
+      "cdn_request": "cdnRequest",
       "speed_insights": "speedInsights",
     });
   })
@@ -2293,6 +2320,23 @@ export function drainsAuditLogFromJSON(
 }
 
 /** @internal */
+export const DrainsCdnRequest$inboundSchema: z.ZodType<
+  DrainsCdnRequest,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function drainsCdnRequestFromJSON(
+  jsonString: string,
+): SafeParseResult<DrainsCdnRequest, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => DrainsCdnRequest$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'DrainsCdnRequest' from JSON`,
+  );
+}
+
+/** @internal */
 export const DrainsConnect$inboundSchema: z.ZodType<
   DrainsConnect,
   z.ZodTypeDef,
@@ -2370,6 +2414,7 @@ export const DrainsSchemas$inboundSchema: z.ZodType<
     ai_gateway: types.optional(z.lazy(() => DrainsAiGateway$inboundSchema)),
     analytics: types.optional(z.lazy(() => DrainsAnalytics$inboundSchema)),
     audit_log: types.optional(z.lazy(() => DrainsAuditLog$inboundSchema)),
+    cdn_request: types.optional(z.lazy(() => DrainsCdnRequest$inboundSchema)),
     connect: types.optional(z.lazy(() => DrainsConnect$inboundSchema)),
     log: types.optional(z.lazy(() => DrainsLog$inboundSchema)),
     speed_insights: types.optional(
@@ -2380,6 +2425,7 @@ export const DrainsSchemas$inboundSchema: z.ZodType<
     return remap$(v, {
       "ai_gateway": "aiGateway",
       "audit_log": "auditLog",
+      "cdn_request": "cdnRequest",
       "speed_insights": "speedInsights",
     });
   })

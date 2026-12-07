@@ -5,19 +5,35 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndEightyFour } from "@vercel/sdk/models/fourhundredandfiftyfour.js";
+import { FourHundredAndEightyFour } from "@vercel/sdk/models/usereventpayload468action.js";
 
 let value: FourHundredAndEightyFour = {
-  actorId: "<id>",
-  actorType: "admin",
+  configurationId: "<id>",
+  integrationId: "<id>",
+  integrationProductSlug: "<value>",
+  integrationSlug: "<value>",
+  resourceId: "<id>",
+  commands: [
+    {
+      command: "<value>",
+    },
+  ],
+  readonly: false,
+  requestKind: "raw_commands",
 };
 ```
 
 ## Fields
 
-| Field                                                                            | Type                                                                             | Required                                                                         | Description                                                                      |
-| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `name`                                                                           | *string*                                                                         | :heavy_minus_sign:                                                               | N/A                                                                              |
-| `actorId`                                                                        | *string*                                                                         | :heavy_check_mark:                                                               | Okta user id.                                                                    |
-| `actorName`                                                                      | *string*                                                                         | :heavy_minus_sign:                                                               | N/A                                                                              |
-| `actorType`                                                                      | [models.UserEventPayload484ActorType](../models/usereventpayload484actortype.md) | :heavy_check_mark:                                                               | N/A                                                                              |
+| Field                                          | Type                                           | Required                                       | Description                                    |
+| ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- |
+| `configurationId`                              | *string*                                       | :heavy_check_mark:                             | N/A                                            |
+| `errorCode`                                    | *string*                                       | :heavy_minus_sign:                             | N/A                                            |
+| `integrationId`                                | *string*                                       | :heavy_check_mark:                             | N/A                                            |
+| `integrationProductSlug`                       | *string*                                       | :heavy_check_mark:                             | N/A                                            |
+| `integrationSlug`                              | *string*                                       | :heavy_check_mark:                             | N/A                                            |
+| `resourceId`                                   | *string*                                       | :heavy_check_mark:                             | N/A                                            |
+| `commands`                                     | [models.Commands](../models/commands.md)[]     | :heavy_check_mark:                             | N/A                                            |
+| `errorIndex`                                   | *number*                                       | :heavy_minus_sign:                             | N/A                                            |
+| `readonly`                                     | *boolean*                                      | :heavy_check_mark:                             | N/A                                            |
+| `requestKind`                                  | [models.RequestKind](../models/requestkind.md) | :heavy_check_mark:                             | N/A                                            |

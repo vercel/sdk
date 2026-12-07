@@ -5,10 +5,10 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiftySix } from "@vercel/sdk/models/previousbudget.js";
+import { FiftySix } from "@vercel/sdk/models/usereventpayloadteam.js";
 
 let value: FiftySix = {
-  headerNames: [],
+  suffix: "<value>",
 };
 ```
 
@@ -16,4 +16,4 @@ let value: FiftySix = {
 
 | Field              | Type               | Required           | Description        |
 | ------------------ | ------------------ | ------------------ | ------------------ |
-| `headerNames`      | *string*[]         | :heavy_check_mark: | N/A                |
+| `suffix`           | *string*           | :heavy_check_mark: | N/A                |

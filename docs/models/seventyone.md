@@ -5,12 +5,11 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { SeventyOne } from "@vercel/sdk/models/previousbudget.js";
+import { SeventyOne } from "@vercel/sdk/models/usereventpayloadteam.js";
 
 let value: SeventyOne = {
-  alias: "<value>",
-  aliasId: "<id>",
-  deploymentId: "<id>",
+  cdnEnabled: false,
+  name: "<value>",
 };
 ```
 
@@ -18,7 +17,5 @@ let value: SeventyOne = {
 
 | Field              | Type               | Required           | Description        |
 | ------------------ | ------------------ | ------------------ | ------------------ |
-| `alias`            | *string*           | :heavy_check_mark: | N/A                |
-| `aliasId`          | *string*           | :heavy_check_mark: | N/A                |
-| `deploymentId`     | *string*           | :heavy_check_mark: | N/A                |
-| `name`             | *string*           | :heavy_minus_sign: | N/A                |
+| `cdnEnabled`       | *boolean*          | :heavy_check_mark: | N/A                |
+| `name`             | *string*           | :heavy_check_mark: | N/A                |

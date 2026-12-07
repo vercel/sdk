@@ -5,7 +5,7 @@ A repository's findings are in code no project runs.
 ## Example Usage
 
 ```typescript
-import { TargetKind } from "@vercel/sdk/models/usereventpayloaddeliverymode.js";
+import { TargetKind } from "@vercel/sdk/models/fivehundredandthirtyone.js";
 
 let value: TargetKind = "repository";
 ```

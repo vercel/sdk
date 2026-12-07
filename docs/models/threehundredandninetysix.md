@@ -5,11 +5,15 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndNinetySix } from "@vercel/sdk/models/usereventpayloaddeliverymode.js";
+import { ThreeHundredAndNinetySix } from "@vercel/sdk/models/usereventpayload346action.js";
 
 let value: ThreeHundredAndNinetySix = {
-  projectId: "<id>",
-  projectName: "<value>",
+  previousRule: {
+    email: "Julie_Powlowski73@gmail.com",
+  },
+  team: {
+    id: "<id>",
+  },
 };
 ```
 
@@ -17,7 +21,5 @@ let value: ThreeHundredAndNinetySix = {
 
 | Field                                                                  | Type                                                                   | Required                                                               | Description                                                            |
 | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `prevProjectWebAnalytics`                                              | [models.PrevProjectWebAnalytics](../models/prevprojectwebanalytics.md) | :heavy_minus_sign:                                                     | N/A                                                                    |
-| `projectId`                                                            | *string*                                                               | :heavy_check_mark:                                                     | N/A                                                                    |
-| `projectName`                                                          | *string*                                                               | :heavy_check_mark:                                                     | N/A                                                                    |
-| `projectWebAnalytics`                                                  | [models.ProjectWebAnalytics](../models/projectwebanalytics.md)         | :heavy_minus_sign:                                                     | N/A                                                                    |
+| `previousRule`                                                         | [models.PreviousRule](../models/previousrule.md)                       | :heavy_check_mark:                                                     | N/A                                                                    |
+| `team`                                                                 | [models.UserEventPayload396Team](../models/usereventpayload396team.md) | :heavy_check_mark:                                                     | N/A                                                                    |

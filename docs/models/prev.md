@@ -3,20 +3,15 @@
 ## Example Usage
 
 ```typescript
-import { Prev } from "@vercel/sdk/models/twohundred.js";
+import { Prev } from "@vercel/sdk/models/eightyfive.js";
 
 let value: Prev = {
-  fallbackEnvironment: "<value>",
-  name: "<value>",
-  slug: "<value>",
+  project: {},
 };
 ```
 
 ## Fields
 
-| Field                         | Type                          | Required                      | Description                   |
-| ----------------------------- | ----------------------------- | ----------------------------- | ----------------------------- |
-| `enablePolyrepoBranchRouting` | *boolean*                     | :heavy_minus_sign:            | N/A                           |
-| `fallbackEnvironment`         | *string*                      | :heavy_check_mark:            | N/A                           |
-| `name`                        | *string*                      | :heavy_check_mark:            | N/A                           |
-| `slug`                        | *string*                      | :heavy_check_mark:            | N/A                           |
+| Field                                                                                | Type                                                                                 | Required                                                                             | Description                                                                          |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| `project`                                                                            | [models.UserEventPayload106PrevProject](../models/usereventpayload106prevproject.md) | :heavy_check_mark:                                                                   | N/A                                                                                  |

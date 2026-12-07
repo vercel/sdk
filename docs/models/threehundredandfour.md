@@ -8,15 +8,18 @@ The payload of the event, if requested.
 import { ThreeHundredAndFour } from "@vercel/sdk/models/twohundredandseventysix.js";
 
 let value: ThreeHundredAndFour = {
-  branch: "<value>",
-  projectName: "<value>",
+  accessPolicy: {
+    id: "<id>",
+    name: "<value>",
+  },
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `branch`           | *string*           | :heavy_check_mark: | N/A                |
-| `projectId`        | *string*           | :heavy_minus_sign: | N/A                |
-| `projectName`      | *string*           | :heavy_check_mark: | N/A                |
+| Field                                                                        | Type                                                                         | Required                                                                     | Description                                                                  |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `accessPolicy`                                                               | [models.PayloadAccessPolicy](../models/payloadaccesspolicy.md)               | :heavy_check_mark:                                                           | N/A                                                                          |
+| `parentAccessPolicy`                                                         | [models.PayloadParentAccessPolicy](../models/payloadparentaccesspolicy.md)   | :heavy_minus_sign:                                                           | N/A                                                                          |
+| `previousName`                                                               | *string*                                                                     | :heavy_minus_sign:                                                           | N/A                                                                          |
+| `previousParentAccessPolicy`                                                 | [models.PreviousParentAccessPolicy](../models/previousparentaccesspolicy.md) | :heavy_minus_sign:                                                           | N/A                                                                          |

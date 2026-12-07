@@ -7,17 +7,11 @@ The payload of the event, if requested.
 ```typescript
 import { ThreeHundredAndTwentyTwo } from "@vercel/sdk/models/twohundredandseventysix.js";
 
-let value: ThreeHundredAndTwentyTwo = {
-  action: "enabled",
-  projectId: "<id>",
-  projectName: "<value>",
-};
+let value: ThreeHundredAndTwentyTwo = {};
 ```
 
 ## Fields
 
-| Field                                                                      | Type                                                                       | Required                                                                   | Description                                                                |
-| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| `action`                                                                   | [models.UserEventPayload322Action](../models/usereventpayload322action.md) | :heavy_check_mark:                                                         | N/A                                                                        |
-| `projectId`                                                                | *string*                                                                   | :heavy_check_mark:                                                         | N/A                                                                        |
-| `projectName`                                                              | *string*                                                                   | :heavy_check_mark:                                                         | N/A                                                                        |
+| Field                            | Type                             | Required                         | Description                      |
+| -------------------------------- | -------------------------------- | -------------------------------- | -------------------------------- |
+| `previousSecretGracePeriodHours` | *number*                         | :heavy_minus_sign:               | N/A                              |

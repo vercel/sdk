@@ -7,24 +7,14 @@ The payload of the event, if requested.
 ```typescript
 import { TwoHundredAndNinetyTwo } from "@vercel/sdk/models/twohundredandseventysix.js";
 
-let value: TwoHundredAndNinetyTwo = {
-  next: [],
-  previous: [
-    {
-      envId: "preview",
-      perimeterId: "<id>",
-    },
-  ],
-  projectId: "<id>",
-  projectName: "<value>",
-};
+let value: TwoHundredAndNinetyTwo = {};
 ```
 
 ## Fields
 
 | Field                                                                            | Type                                                                             | Required                                                                         | Description                                                                      |
 | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `next`                                                                           | [models.UserEventPayload292Next](../models/usereventpayload292next.md)[]         | :heavy_check_mark:                                                               | N/A                                                                              |
-| `previous`                                                                       | [models.UserEventPayload292Previous](../models/usereventpayload292previous.md)[] | :heavy_check_mark:                                                               | N/A                                                                              |
-| `projectId`                                                                      | *string*                                                                         | :heavy_check_mark:                                                               | N/A                                                                              |
-| `projectName`                                                                    | *string*                                                                         | :heavy_check_mark:                                                               | N/A                                                                              |
+| `boardId`                                                                        | *string*                                                                         | :heavy_minus_sign:                                                               | N/A                                                                              |
+| `name`                                                                           | *string*                                                                         | :heavy_minus_sign:                                                               | N/A                                                                              |
+| `actorName`                                                                      | *string*                                                                         | :heavy_minus_sign:                                                               | N/A                                                                              |
+| `actorType`                                                                      | [models.UserEventPayload292ActorType](../models/usereventpayload292actortype.md) | :heavy_minus_sign:                                                               | N/A                                                                              |

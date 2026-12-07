@@ -5,10 +5,11 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { EightySeven } from "@vercel/sdk/models/previousbudget.js";
+import { EightySeven } from "@vercel/sdk/models/eightyfive.js";
 
 let value: EightySeven = {
-  appName: "<value>",
+  drainName: null,
+  drainUrl: "https://hefty-habit.name",
 };
 ```
 
@@ -16,6 +17,7 @@ let value: EightySeven = {
 
 | Field              | Type               | Required           | Description        |
 | ------------------ | ------------------ | ------------------ | ------------------ |
-| `appId`            | *string*           | :heavy_minus_sign: | N/A                |
-| `appName`          | *string*           | :heavy_check_mark: | N/A                |
-| `organizationId`   | *string*           | :heavy_minus_sign: | N/A                |
+| `drainName`        | *string*           | :heavy_check_mark: | N/A                |
+| `drainUrl`         | *string*           | :heavy_check_mark: | N/A                |
+| `id`               | *string*           | :heavy_minus_sign: | N/A                |
+| `integrationName`  | *string*           | :heavy_minus_sign: | N/A                |

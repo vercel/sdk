@@ -8,8 +8,16 @@ The payload of the event, if requested.
 import { TwoHundredAndEightyNine } from "@vercel/sdk/models/twohundredandseventysix.js";
 
 let value: TwoHundredAndEightyNine = {
-  next: {},
-  previous: {},
+  gitOwnerName: "<value>",
+  gitRepositoryName: "<value>",
+  next: {
+    autoAddReviewers: true,
+    enabled: true,
+  },
+  previous: {
+    autoAddReviewers: true,
+    enabled: false,
+  },
 };
 ```
 
@@ -17,6 +25,7 @@ let value: TwoHundredAndEightyNine = {
 
 | Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
 | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `gitOwnerName`                                                                 | *string*                                                                       | :heavy_check_mark:                                                             | N/A                                                                            |
+| `gitRepositoryName`                                                            | *string*                                                                       | :heavy_check_mark:                                                             | N/A                                                                            |
 | `next`                                                                         | [models.UserEventPayload289Next](../models/usereventpayload289next.md)         | :heavy_check_mark:                                                             | N/A                                                                            |
 | `previous`                                                                     | [models.UserEventPayload289Previous](../models/usereventpayload289previous.md) | :heavy_check_mark:                                                             | N/A                                                                            |
-| `scope`                                                                        | [models.UserEventPayload289Scope](../models/usereventpayload289scope.md)       | :heavy_minus_sign:                                                             | N/A                                                                            |

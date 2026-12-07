@@ -5,12 +5,11 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { Fifty } from "@vercel/sdk/models/previousbudget.js";
+import { Fifty } from "@vercel/sdk/models/usereventpayloadteam.js";
 
 let value: Fifty = {
-  regions: [
-    "<value 1>",
-  ],
+  gitlabLogin: "<value>",
+  gitlabUserId: 3882.69,
 };
 ```
 
@@ -18,4 +17,5 @@ let value: Fifty = {
 
 | Field              | Type               | Required           | Description        |
 | ------------------ | ------------------ | ------------------ | ------------------ |
-| `regions`          | *string*[]         | :heavy_check_mark: | N/A                |
+| `gitlabLogin`      | *string*           | :heavy_check_mark: | N/A                |
+| `gitlabUserId`     | *number*           | :heavy_check_mark: | N/A                |

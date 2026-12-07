@@ -3,13 +3,13 @@
 ## Example Usage
 
 ```typescript
-import { UserEventPayloadSource } from "@vercel/sdk/models/fourhundredandfiftyfour.js";
+import { UserEventPayloadSource } from "@vercel/sdk/models/usereventpayload468action.js";
 
-let value: UserEventPayloadSource = "bitbucket";
+let value: UserEventPayloadSource = "create";
 ```
 
 ## Values
 
 ```typescript
-"account-update" | "bitbucket" | "dsync" | "feedback" | "github" | "gitlab" | "import" | "link" | "mail" | "nsnb-auto-approve" | "nsnb-hobby-upgrade" | "nsnb-invite" | "nsnb-redeploy" | "nsnb-redeploy-attribution-card" | "nsnb-request-access" | "nsnb-viewer-upgrade" | "org-admin-sync" | "organization-teams" | "saml" | "teams"
+"create" | "enable" | "upgrade"
 ```

@@ -8,16 +8,16 @@ The payload of the event, if requested.
 import { TwoHundredAndNinety } from "@vercel/sdk/models/twohundredandseventysix.js";
 
 let value: TwoHundredAndNinety = {
-  perimeter: {
-    id: "<id>",
-    name: "<value>",
-    version: 2000.02,
-  },
+  boardId: "<id>",
+  grantId: "<id>",
+  operationId: "<id>",
 };
 ```
 
 ## Fields
 
-| Field                                      | Type                                       | Required                                   | Description                                |
-| ------------------------------------------ | ------------------------------------------ | ------------------------------------------ | ------------------------------------------ |
-| `perimeter`                                | [models.Perimeter](../models/perimeter.md) | :heavy_check_mark:                         | N/A                                        |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `boardId`          | *string*           | :heavy_check_mark: | N/A                |
+| `grantId`          | *string*           | :heavy_check_mark: | N/A                |
+| `operationId`      | *string*           | :heavy_check_mark: | N/A                |

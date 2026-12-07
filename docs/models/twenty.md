@@ -7,17 +7,22 @@ The payload of the event, if requested.
 ```typescript
 import { Twenty } from "@vercel/sdk/models/userevent.js";
 
-let value: Twenty = {
-  boardId: "<id>",
-  operationId: "<id>",
-  visibility: "team",
-};
+let value: Twenty = {};
 ```
 
 ## Fields
 
 | Field                                        | Type                                         | Required                                     | Description                                  |
 | -------------------------------------------- | -------------------------------------------- | -------------------------------------------- | -------------------------------------------- |
-| `boardId`                                    | *string*                                     | :heavy_check_mark:                           | N/A                                          |
-| `operationId`                                | *string*                                     | :heavy_check_mark:                           | N/A                                          |
-| `visibility`                                 | [models.Visibility](../models/visibility.md) | :heavy_check_mark:                           | N/A                                          |
+| `alias`                                      | *string*                                     | :heavy_minus_sign:                           | N/A                                          |
+| `aliasId`                                    | *string*                                     | :heavy_minus_sign:                           | N/A                                          |
+| `aliasUpdatedAt`                             | *number*                                     | :heavy_minus_sign:                           | N/A                                          |
+| `deployment`                                 | [models.Deployment](../models/deployment.md) | :heavy_minus_sign:                           | N/A                                          |
+| `deploymentId`                               | *string*                                     | :heavy_minus_sign:                           | N/A                                          |
+| `deploymentUrl`                              | *string*                                     | :heavy_minus_sign:                           | N/A                                          |
+| `oldDeploymentId`                            | *string*                                     | :heavy_minus_sign:                           | N/A                                          |
+| `redirect`                                   | *string*                                     | :heavy_minus_sign:                           | N/A                                          |
+| `redirectStatusCode`                         | *number*                                     | :heavy_minus_sign:                           | N/A                                          |
+| `ruleCount`                                  | *number*                                     | :heavy_minus_sign:                           | N/A                                          |
+| `system`                                     | *boolean*                                    | :heavy_minus_sign:                           | N/A                                          |
+| `target`                                     | *string*                                     | :heavy_minus_sign:                           | N/A                                          |

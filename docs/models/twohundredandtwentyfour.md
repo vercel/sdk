@@ -5,28 +5,22 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { TwoHundredAndTwentyFour } from "@vercel/sdk/models/twohundred.js";
+import { TwoHundredAndTwentyFour } from "@vercel/sdk/models/oldssoprotectiondeploymenttype.js";
 
 let value: TwoHundredAndTwentyFour = {
-  configurationId: "<id>",
-  integrationId: "<id>",
-  integrationProductSlug: "<value>",
-  integrationSlug: "<value>",
-  resourceId: "<id>",
-  requestKind: "list_keys",
+  id: "<id>",
+  type: "redis",
 };
 ```
 
 ## Fields
 
-| Field                                                        | Type                                                         | Required                                                     | Description                                                  |
-| ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| `configurationId`                                            | *string*                                                     | :heavy_check_mark:                                           | N/A                                                          |
-| `errorCode`                                                  | *string*                                                     | :heavy_minus_sign:                                           | N/A                                                          |
-| `integrationId`                                              | *string*                                                     | :heavy_check_mark:                                           | N/A                                                          |
-| `integrationProductSlug`                                     | *string*                                                     | :heavy_check_mark:                                           | N/A                                                          |
-| `integrationSlug`                                            | *string*                                                     | :heavy_check_mark:                                           | N/A                                                          |
-| `resourceId`                                                 | *string*                                                     | :heavy_check_mark:                                           | N/A                                                          |
-| `pattern`                                                    | *string*                                                     | :heavy_minus_sign:                                           | N/A                                                          |
-| `requestKind`                                                | [models.PayloadRequestKind](../models/payloadrequestkind.md) | :heavy_check_mark:                                           | N/A                                                          |
-| `type`                                                       | *string*                                                     | :heavy_minus_sign:                                           | N/A                                                          |
+| Field                                                                  | Type                                                                   | Required                                                               | Description                                                            |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `access`                                                               | [models.Access](../models/access.md)                                   | :heavy_minus_sign:                                                     | N/A                                                                    |
+| `computeUnitsMax`                                                      | *number*                                                               | :heavy_minus_sign:                                                     | N/A                                                                    |
+| `computeUnitsMin`                                                      | *number*                                                               | :heavy_minus_sign:                                                     | N/A                                                                    |
+| `id`                                                                   | *string*                                                               | :heavy_check_mark:                                                     | N/A                                                                    |
+| `name`                                                                 | *string*                                                               | :heavy_minus_sign:                                                     | N/A                                                                    |
+| `suspendTimeoutSeconds`                                                | *number*                                                               | :heavy_minus_sign:                                                     | N/A                                                                    |
+| `type`                                                                 | [models.UserEventPayload224Type](../models/usereventpayload224type.md) | :heavy_check_mark:                                                     | N/A                                                                    |

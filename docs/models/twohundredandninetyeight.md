@@ -8,21 +8,22 @@ The payload of the event, if requested.
 import { TwoHundredAndNinetyEight } from "@vercel/sdk/models/twohundredandseventysix.js";
 
 let value: TwoHundredAndNinetyEight = {
-  endpoint: {
-    awsServiceName: "<value>",
-    configurationId: "<id>",
-    id: "<id>",
-    name: "<value>",
-    vercelRegion: "<value>",
-  },
-  scope: "network",
+  boardId: "<id>",
+  channelId: "<id>",
+  operationId: "<id>",
+  source: "<value>",
+  syncId: "<id>",
 };
 ```
 
 ## Fields
 
-| Field                                                                    | Type                                                                     | Required                                                                 | Description                                                              |
-| ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
-| `endpoint`                                                               | [models.Endpoint](../models/endpoint.md)                                 | :heavy_check_mark:                                                       | N/A                                                                      |
-| `networkName`                                                            | *string*                                                                 | :heavy_minus_sign:                                                       | N/A                                                                      |
-| `scope`                                                                  | [models.UserEventPayload298Scope](../models/usereventpayload298scope.md) | :heavy_check_mark:                                                       | N/A                                                                      |
+| Field                                                              | Type                                                               | Required                                                           | Description                                                        |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| `boardId`                                                          | *string*                                                           | :heavy_check_mark:                                                 | N/A                                                                |
+| `channelId`                                                        | *string*                                                           | :heavy_check_mark:                                                 | N/A                                                                |
+| `environment`                                                      | *string*                                                           | :heavy_minus_sign:                                                 | N/A                                                                |
+| `operationId`                                                      | *string*                                                           | :heavy_check_mark:                                                 | N/A                                                                |
+| `projectId`                                                        | *string*                                                           | :heavy_minus_sign:                                                 | Set when a deployment asked, which a user event has no author for. |
+| `source`                                                           | *string*                                                           | :heavy_check_mark:                                                 | N/A                                                                |
+| `syncId`                                                           | *string*                                                           | :heavy_check_mark:                                                 | N/A                                                                |

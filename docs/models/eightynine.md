@@ -5,20 +5,17 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { EightyNine } from "@vercel/sdk/models/previousbudget.js";
+import { EightyNine } from "@vercel/sdk/models/eightyfive.js";
 
 let value: EightyNine = {
-  expiresAt: 3127.76,
-  originSessionId: "<id>",
-  sessionId: "<id>",
+  email: "Birdie52@gmail.com",
+  name: "<value>",
 };
 ```
 
 ## Fields
 
-| Field                            | Type                             | Required                         | Description                      |
-| -------------------------------- | -------------------------------- | -------------------------------- | -------------------------------- |
-| `expiresAt`                      | *number*                         | :heavy_check_mark:               | UNIX timestamp in milliseconds.  |
-| `name`                           | *string*                         | :heavy_minus_sign:               | N/A                              |
-| `originSessionId`                | *string*                         | :heavy_check_mark:               | The session it was started from. |
-| `sessionId`                      | *string*                         | :heavy_check_mark:               | N/A                              |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `email`            | *string*           | :heavy_check_mark: | N/A                |
+| `name`             | *string*           | :heavy_check_mark: | N/A                |

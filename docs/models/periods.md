@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { Periods } from "@vercel/sdk/models/twohundred.js";
+import { Periods } from "@vercel/sdk/models/usereventpayload468action.js";
 
 let value: Periods = {
   endDate: "<value>",

@@ -5,7 +5,7 @@ Specific project IDs or all projects on the team (`['*']`).
 ## Example Usage
 
 ```typescript
-import { UserEventPayloadProjectIds } from "@vercel/sdk/models/previousbudget.js";
+import { UserEventPayloadProjectIds } from "@vercel/sdk/models/usereventpayload346action.js";
 
 let value: UserEventPayloadProjectIds = {
   items: {
@@ -18,8 +18,8 @@ let value: UserEventPayloadProjectIds = {
 
 ## Fields
 
-| Field                                                                | Type                                                                 | Required                                                             | Description                                                          |
-| -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `items`                                                              | [models.UserEventPayloadItems](../models/usereventpayloaditems.md)   | :heavy_check_mark:                                                   | N/A                                                                  |
-| `required`                                                           | *true*                                                               | :heavy_check_mark:                                                   | N/A                                                                  |
-| `type`                                                               | [models.UserEventPayload83Type](../models/usereventpayload83type.md) | :heavy_check_mark:                                                   | N/A                                                                  |
+| Field                                                                  | Type                                                                   | Required                                                               | Description                                                            |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `items`                                                                | [models.UserEventPayloadItems](../models/usereventpayloaditems.md)     | :heavy_check_mark:                                                     | N/A                                                                    |
+| `required`                                                             | *true*                                                                 | :heavy_check_mark:                                                     | N/A                                                                    |
+| `type`                                                                 | [models.UserEventPayload384Type](../models/usereventpayload384type.md) | :heavy_check_mark:                                                     | N/A                                                                    |

@@ -1,17 +1,19 @@
 # OldPasswordProtection
 
-## Example Usage
+
+## Supported Types
+
+### `models.OldPasswordProtection1`
 
 ```typescript
-import { OldPasswordProtection } from "@vercel/sdk/models/usereventpayloadchangedfields.js";
-
-let value: OldPasswordProtection = {
-  deploymentType: "all",
+const value: models.OldPasswordProtection1 = {
+  deploymentType: "all_except_custom_domains",
 };
 ```
 
-## Fields
+### `models.OldPasswordProtection2`
 
-| Field                                                                                      | Type                                                                                       | Required                                                                                   | Description                                                                                |
-| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| `deploymentType`                                                                           | [models.UserEventPayload134DeploymentType](../models/usereventpayload134deploymenttype.md) | :heavy_check_mark:                                                                         | N/A                                                                                        |
+```typescript
+const value: models.OldPasswordProtection2 = "all_except_custom_domains";
+```
+

@@ -23,7 +23,7 @@ let value: ListUserEventsResponseBody = {
       ],
       id: "uev_bfmMjiMnXfnPbT97dGdpJbCN",
       payload: {
-        appName: "<value>",
+        name: "<value>",
       },
       principalId: "<id>",
       text: "You logged in via GitHub",

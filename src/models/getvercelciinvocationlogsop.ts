@@ -23,6 +23,9 @@ export const QueryParamLevel = {
 export type QueryParamLevel = ClosedEnum<typeof QueryParamLevel>;
 
 export type GetVercelCiInvocationLogsRequest = {
+  /**
+   * Invocation ID, with or without the `invo1_` prefix (for example, the ID from a `vercel.com/<team>/~/ci/<id>` URL).
+   */
   invocationId: string;
   attempt: string;
   /**

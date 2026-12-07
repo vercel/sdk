@@ -3,13 +3,13 @@
 ## Example Usage
 
 ```typescript
-import { Visibility } from "@vercel/sdk/models/userevent.js";
+import { Visibility } from "@vercel/sdk/models/eightyfive.js";
 
-let value: Visibility = "private";
+let value: Visibility = "config";
 ```
 
 ## Values
 
 ```typescript
-"private" | "team"
+"config" | "secret"
 ```

@@ -5,10 +5,11 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { Forty } from "@vercel/sdk/models/previousbudget.js";
+import { Forty } from "@vercel/sdk/models/userevent.js";
 
 let value: Forty = {
-  enabled: true,
+  dst: "<value>",
+  src: "<value>",
 };
 ```
 
@@ -16,4 +17,5 @@ let value: Forty = {
 
 | Field              | Type               | Required           | Description        |
 | ------------------ | ------------------ | ------------------ | ------------------ |
-| `enabled`          | *boolean*          | :heavy_check_mark: | N/A                |
+| `dst`              | *string*           | :heavy_check_mark: | N/A                |
+| `src`              | *string*           | :heavy_check_mark: | N/A                |

@@ -5,17 +5,14 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { TwoHundredAndFiftyFour } from "@vercel/sdk/models/twohundred.js";
+import { TwoHundredAndFiftyFour } from "@vercel/sdk/models/oldssoprotectiondeploymenttype.js";
 
-let value: TwoHundredAndFiftyFour = {
-  avatar: "https://picsum.photos/seed/YNLqS35Zd/505/800",
-  organizationId: "<id>",
-};
+let value: TwoHundredAndFiftyFour = {};
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `avatar`           | *string*           | :heavy_check_mark: | N/A                |
-| `organizationId`   | *string*           | :heavy_check_mark: | N/A                |
+| Field                                                | Type                                                 | Required                                             | Description                                          |
+| ---------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------- |
+| `next`                                               | Record<string, *models.UserEventPayload254Next*>     | :heavy_minus_sign:                                   | N/A                                                  |
+| `previous`                                           | Record<string, *models.UserEventPayload254Previous*> | :heavy_minus_sign:                                   | N/A                                                  |

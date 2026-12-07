@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { UserEventPayloadPassport } from "@vercel/sdk/models/twohundredandseventysix.js";
+import { UserEventPayloadPassport } from "@vercel/sdk/models/eightyfive.js";
 
 let value: UserEventPayloadPassport = {
   connectorId: "<id>",
@@ -13,7 +13,7 @@ let value: UserEventPayloadPassport = {
 
 ## Fields
 
-| Field                                                                                      | Type                                                                                       | Required                                                                                   | Description                                                                                |
-| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| `connectorId`                                                                              | *string*                                                                                   | :heavy_check_mark:                                                                         | N/A                                                                                        |
-| `deploymentType`                                                                           | [models.UserEventPayload289DeploymentType](../models/usereventpayload289deploymenttype.md) | :heavy_check_mark:                                                                         | N/A                                                                                        |
+| Field                                                                                              | Type                                                                                               | Required                                                                                           | Description                                                                                        |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `connectorId`                                                                                      | *string*                                                                                           | :heavy_check_mark:                                                                                 | N/A                                                                                                |
+| `deploymentType`                                                                                   | [models.UserEventPayload126NextDeploymentType](../models/usereventpayload126nextdeploymenttype.md) | :heavy_check_mark:                                                                                 | N/A                                                                                                |

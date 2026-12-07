@@ -1,0 +1,26 @@
+# GetVercelCiInvocationCancellation
+
+Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped.
+
+## Example Usage
+
+```typescript
+import { GetVercelCiInvocationCancellation } from "@vercel/sdk/models/getvercelciinvocationop.js";
+
+let value: GetVercelCiInvocationCancellation = {
+  mode: "cancel",
+  requestedAt: 178.99,
+  requestedBy: {
+    userId: "<id>",
+  },
+};
+```
+
+## Fields
+
+| Field                                                                                                                       | Type                                                                                                                        | Required                                                                                                                    | Description                                                                                                                 |
+| --------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `mode`                                                                                                                      | [models.GetVercelCiInvocationMode](../models/getvercelciinvocationmode.md)                                                  | :heavy_check_mark:                                                                                                          | "cancel" starts no new work and lets work that is already running finish. "stop" also interrupts the work that is running.  |
+| `requestedAt`                                                                                                               | *number*                                                                                                                    | :heavy_check_mark:                                                                                                          | N/A                                                                                                                         |
+| `requestedBy`                                                                                                               | [models.GetVercelCiInvocationRequestedBy](../models/getvercelciinvocationrequestedby.md)                                    | :heavy_check_mark:                                                                                                          | N/A                                                                                                                         |
+| `raisedToStop`                                                                                                              | [models.GetVercelCiInvocationRaisedToStop](../models/getvercelciinvocationraisedtostop.md)                                  | :heavy_minus_sign:                                                                                                          | Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel. |

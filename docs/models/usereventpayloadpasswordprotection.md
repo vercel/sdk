@@ -1,17 +1,20 @@
 # UserEventPayloadPasswordProtection
 
-## Example Usage
+
+## Supported Types
+
+### `models.PasswordProtection1`
 
 ```typescript
-import { UserEventPayloadPasswordProtection } from "@vercel/sdk/models/usereventpayloadchangedfields.js";
-
-let value: UserEventPayloadPasswordProtection = {
-  deploymentType: "all_except_custom_domains",
+const value: models.PasswordProtection1 = {
+  deploymentType: "all",
 };
 ```
 
-## Fields
+### `models.PasswordProtection2`
 
-| Field                                                              | Type                                                               | Required                                                           | Description                                                        |
-| ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ |
-| `deploymentType`                                                   | [models.PayloadDeploymentType](../models/payloaddeploymenttype.md) | :heavy_check_mark:                                                 | N/A                                                                |
+```typescript
+const value: models.PasswordProtection2 =
+  "prod_deployment_urls_and_all_previews";
+```
+

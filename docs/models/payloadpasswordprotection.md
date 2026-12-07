@@ -1,20 +1,17 @@
 # PayloadPasswordProtection
 
-
-## Supported Types
-
-### `models.PasswordProtection1`
+## Example Usage
 
 ```typescript
-const value: models.PasswordProtection1 = {
-  deploymentType: "all",
+import { PayloadPasswordProtection } from "@vercel/sdk/models/usereventpayload346action.js";
+
+let value: PayloadPasswordProtection = {
+  deploymentType: "prod_deployment_urls_and_all_previews",
 };
 ```
 
-### `models.PasswordProtection2`
+## Fields
 
-```typescript
-const value: models.PasswordProtection2 =
-  "prod_deployment_urls_and_all_previews";
-```
-
+| Field                                                              | Type                                                               | Required                                                           | Description                                                        |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| `deploymentType`                                                   | [models.PayloadDeploymentType](../models/payloaddeploymenttype.md) | :heavy_check_mark:                                                 | N/A                                                                |

@@ -5,19 +5,22 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndEighty } from "@vercel/sdk/models/threehundredandthirtyfive.js";
+import { ThreeHundredAndEighty } from "@vercel/sdk/models/usereventpayload346action.js";
 
 let value: ThreeHundredAndEighty = {
-  gitForkProtection: true,
-  projectId: "<id>",
-  projectName: "<value>",
+  accessGroup: {
+    id: "<id>",
+  },
+  user: {
+    id: "<id>",
+  },
 };
 ```
 
 ## Fields
 
-| Field               | Type                | Required            | Description         |
-| ------------------- | ------------------- | ------------------- | ------------------- |
-| `gitForkProtection` | *boolean*           | :heavy_check_mark:  | N/A                 |
-| `projectId`         | *string*            | :heavy_check_mark:  | N/A                 |
-| `projectName`       | *string*            | :heavy_check_mark:  | N/A                 |
+| Field                                                                                | Type                                                                                 | Required                                                                             | Description                                                                          |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| `accessGroup`                                                                        | [models.UserEventPayload380AccessGroup](../models/usereventpayload380accessgroup.md) | :heavy_check_mark:                                                                   | N/A                                                                                  |
+| `directoryType`                                                                      | *string*                                                                             | :heavy_minus_sign:                                                                   | N/A                                                                                  |
+| `user`                                                                               | [models.UserEventPayloadUser](../models/usereventpayloaduser.md)                     | :heavy_check_mark:                                                                   | N/A                                                                                  |

@@ -7,13 +7,17 @@ The payload of the event, if requested.
 ```typescript
 import { TwoHundredAndNinetyFive } from "@vercel/sdk/models/twohundredandseventysix.js";
 
-let value: TwoHundredAndNinetyFive = {};
+let value: TwoHundredAndNinetyFive = {
+  boardId: "<id>",
+  channelId: "<id>",
+  operationId: "<id>",
+};
 ```
 
 ## Fields
 
 | Field              | Type               | Required           | Description        |
 | ------------------ | ------------------ | ------------------ | ------------------ |
-| `currency`         | *string*           | :heavy_minus_sign: | N/A                |
-| `enabled`          | *boolean*          | :heavy_minus_sign: | N/A                |
-| `price`            | *number*           | :heavy_minus_sign: | N/A                |
+| `boardId`          | *string*           | :heavy_check_mark: | N/A                |
+| `channelId`        | *string*           | :heavy_check_mark: | N/A                |
+| `operationId`      | *string*           | :heavy_check_mark: | N/A                |

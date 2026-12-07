@@ -8,18 +8,18 @@ The payload of the event, if requested.
 import { ThreeHundredAndThirty } from "@vercel/sdk/models/twohundredandseventysix.js";
 
 let value: ThreeHundredAndThirty = {
-  customEnvironmentId: "<id>",
-  customEnvironmentSlug: "<value>",
-  projectId: "<id>",
-  projectName: "<value>",
+  rule: {
+    id: "<id>",
+    type: "<value>",
+  },
 };
 ```
 
 ## Fields
 
-| Field                   | Type                    | Required                | Description             |
-| ----------------------- | ----------------------- | ----------------------- | ----------------------- |
-| `customEnvironmentId`   | *string*                | :heavy_check_mark:      | N/A                     |
-| `customEnvironmentSlug` | *string*                | :heavy_check_mark:      | N/A                     |
-| `projectId`             | *string*                | :heavy_check_mark:      | N/A                     |
-| `projectName`           | *string*                | :heavy_check_mark:      | N/A                     |
+| Field                                                | Type                                                 | Required                                             | Description                                          |
+| ---------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------- |
+| `changedFields`                                      | [models.ChangedFields](../models/changedfields.md)[] | :heavy_minus_sign:                                   | N/A                                                  |
+| `enabled`                                            | *boolean*                                            | :heavy_minus_sign:                                   | N/A                                                  |
+| `previousRewriteModel`                               | *string*                                             | :heavy_minus_sign:                                   | N/A                                                  |
+| `rule`                                               | [models.PayloadRule](../models/payloadrule.md)       | :heavy_check_mark:                                   | N/A                                                  |

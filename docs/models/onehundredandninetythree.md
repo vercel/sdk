@@ -5,24 +5,19 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { OneHundredAndNinetyThree } from "@vercel/sdk/models/usereventjobpayload141nsnbsideeffect.js";
+import { OneHundredAndNinetyThree } from "@vercel/sdk/models/aws.js";
 
 let value: OneHundredAndNinetyThree = {
-  key: "<key>",
-  organizationId: "<id>",
-  provider: "<value>",
-  repository: "<value>",
-  visibility: "config",
+  projectId: "<id>",
+  projectName: "<value>",
+  removeVercelRequestHeaders: true,
 };
 ```
 
 ## Fields
 
-| Field                                                      | Type                                                       | Required                                                   | Description                                                |
-| ---------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- |
-| `changedFields`                                            | *string*[]                                                 | :heavy_minus_sign:                                         | N/A                                                        |
-| `key`                                                      | *string*                                                   | :heavy_check_mark:                                         | N/A                                                        |
-| `organizationId`                                           | *string*                                                   | :heavy_check_mark:                                         | N/A                                                        |
-| `provider`                                                 | *string*                                                   | :heavy_check_mark:                                         | N/A                                                        |
-| `repository`                                               | *string*                                                   | :heavy_check_mark:                                         | N/A                                                        |
-| `visibility`                                               | [models.PayloadVisibility](../models/payloadvisibility.md) | :heavy_check_mark:                                         | N/A                                                        |
+| Field                        | Type                         | Required                     | Description                  |
+| ---------------------------- | ---------------------------- | ---------------------------- | ---------------------------- |
+| `projectId`                  | *string*                     | :heavy_check_mark:           | N/A                          |
+| `projectName`                | *string*                     | :heavy_check_mark:           | N/A                          |
+| `removeVercelRequestHeaders` | *boolean*                    | :heavy_check_mark:           | N/A                          |

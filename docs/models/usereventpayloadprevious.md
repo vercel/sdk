@@ -1,24 +1,15 @@
 # UserEventPayloadPrevious
 
-
-## Supported Types
-
-### `models.Previous1`
+## Example Usage
 
 ```typescript
-const value: models.Previous1 = {
-  maximumMonthlySpend: "<value>",
-  minimumBalance: "<value>",
-  targetBalance: "<value>",
-};
+import { UserEventPayloadPrevious } from "@vercel/sdk/models/eightyfive.js";
+
+let value: UserEventPayloadPrevious = {};
 ```
 
-### `models.Previous2`
+## Fields
 
-```typescript
-const value: models.Previous2 = {
-  deferredInvoiceTargetBalance: "<value>",
-  maximumMonthlySpend: "<value>",
-};
-```
-
+| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `passport`                                                                     | [models.UserEventPayload126Passport](../models/usereventpayload126passport.md) | :heavy_minus_sign:                                                             | N/A                                                                            |

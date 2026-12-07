@@ -3,1406 +3,1777 @@
  */
 
 import * as z from "zod/v3";
-import {
-  collectExtraKeys as collectExtraKeys$,
-  lazySchema as lazySchema$,
-  safeParse,
-} from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { ClosedEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { smartUnion } from "../types/smartUnion.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
+import {
+  UserEventPayload346Action,
+  UserEventPayload346Action$inboundSchema,
+} from "./usereventpayload346action.js";
 
-export type UserEventPayload334Next = {
-  functionDefaultRegions: Array<string>;
+export type RuleGroups = {
+  action?: UserEventPayload346Action | undefined;
+  active: boolean;
 };
 
-export type UserEventPayload334Previous = {
-  functionDefaultRegions: Array<string> | null;
+/**
+ * The payload of the event, if requested.
+ */
+export type ThreeHundredAndFortySix = {
+  projectId: string;
+  ruleGroups: { [k: string]: RuleGroups };
+  rulesetName: string;
+};
+
+export type PayloadConfigChanges = {};
+
+/**
+ * The payload of the event, if requested.
+ */
+export type ThreeHundredAndFortyFive = {
+  configChangeCount: number;
+  configChanges: Array<PayloadConfigChanges>;
+  configVersion: number;
+  projectId: string;
+  projectName?: string | undefined;
+  restore: boolean;
+};
+
+export type ConfigChanges = {};
+
+export type UserEventPayloadConfigVersion = string | number;
+
+/**
+ * The payload of the event, if requested.
+ */
+export type ThreeHundredAndFortyFour = {
+  configChangeCount?: number | undefined;
+  configChanges?: Array<ConfigChanges> | undefined;
+  configVersion: string | number;
+};
+
+export type PayloadConfigVersion = string | number;
+
+/**
+ * The payload of the event, if requested.
+ */
+export type ThreeHundredAndFortyThree = {
+  configVersion: string | number;
+};
+
+export type ConfigVersion = string | number;
+
+/**
+ * The payload of the event, if requested.
+ */
+export type ThreeHundredAndFortyTwo = {
+  configVersion: string | number;
+  projectId: string;
+  projectName: string;
+};
+
+/**
+ * The payload of the event, if requested.
+ */
+export type ThreeHundredAndFortyOne = {
+  projectId: string;
+  scope: string;
+  source: string;
+};
+
+/**
+ * The payload of the event, if requested.
+ */
+export type ThreeHundredAndForty = {
+  expiresAt?: number | null | undefined;
+  projectId: string;
+  scope: string;
+  source: string;
+};
+
+/**
+ * The payload of the event, if requested.
+ */
+export type ThreeHundredAndThirtyNine = {
+  projectId: string;
+  projectName: string;
+};
+
+/**
+ * The payload of the event, if requested.
+ */
+export type ThreeHundredAndThirtyEight = {
+  path: string;
+  projectId: string;
+  projectName: string;
+};
+
+/**
+ * The payload of the event, if requested.
+ */
+export type ThreeHundredAndThirtySeven = {
+  projectId: string;
+  projectName: string;
+  tags: Array<string>;
+  target?: string | undefined;
+};
+
+/**
+ * The payload of the event, if requested.
+ */
+export type ThreeHundredAndThirtySix = {
+  projectId: string;
+  projectName: string;
+  srcImages: Array<string>;
+};
+
+/**
+ * The payload of the event, if requested.
+ */
+export type ThreeHundredAndThirtyFive = {
+  name: string;
+  ownerId: string;
+};
+
+export const PayloadChangedFields = {
+  AllowFallbackFromFast: "allowFallbackFromFast",
+  BaseUrl: "baseUrl",
+  ByokCredentialIds: "byokCredentialIds",
+  Caching: "caching",
+  Description: "description",
+  DisallowPromptTraining: "disallowPromptTraining",
+  DisplayName: "displayName",
+  Has: "has",
+  HipaaCompliant: "hipaaCompliant",
+  InferenceRegion: "inferenceRegion",
+  ModelSlug: "modelSlug",
+  Models: "models",
+  ObservabilityTags: "observabilityTags",
+  ProviderOnly: "providerOnly",
+  ProviderOptions: "providerOptions",
+  ProviderOrder: "providerOrder",
+  ProviderTimeouts: "providerTimeouts",
+  Selector: "selector",
+  SelectorOptions: "selectorOptions",
+  ServiceTier: "serviceTier",
+  Sort: "sort",
+  Speed: "speed",
+  Status: "status",
+  Visibility: "visibility",
+  ZeroDataRetention: "zeroDataRetention",
+} as const;
+export type PayloadChangedFields = ClosedEnum<typeof PayloadChangedFields>;
+
+export type PayloadVirtualModelConfig = {
+  displayName?: string | undefined;
+  id: string;
+  modelSlug?: string | undefined;
 };
 
 /**
  * The payload of the event, if requested.
  */
 export type ThreeHundredAndThirtyFour = {
-  next: UserEventPayload334Next;
-  previous: UserEventPayload334Previous;
-  projectId: string;
-  projectName: string;
+  changedFields?: Array<PayloadChangedFields> | undefined;
+  virtualModelConfig: PayloadVirtualModelConfig;
 };
 
-export type UserEventPayload333Next = {
-  functionDefaultMemoryType: string;
-};
-
-export type UserEventPayload333Previous = {
-  functionDefaultMemoryType: string | null;
+export type VirtualModelConfig = {
+  displayName?: string | undefined;
+  id: string;
+  modelSlug?: string | undefined;
 };
 
 /**
  * The payload of the event, if requested.
  */
 export type ThreeHundredAndThirtyThree = {
-  next: UserEventPayload333Next;
-  previous: UserEventPayload333Previous;
-  projectId: string;
-  projectName: string;
+  virtualModelConfig: VirtualModelConfig;
 };
 
-export type UserEventPayload332Next = {
-  functionDefaultTimeout: number;
-};
+export const CeilingMode = {
+  Days: "days",
+  UntilRequested: "until-requested",
+} as const;
+export type CeilingMode = ClosedEnum<typeof CeilingMode>;
 
-export type UserEventPayload332Previous = {
-  functionDefaultTimeout: number | null;
+export const DefaultMode = {
+  Days: "days",
+  UntilRequested: "until-requested",
+} as const;
+export type DefaultMode = ClosedEnum<typeof DefaultMode>;
+
+export type Retention = {
+  ceilingDays?: number | undefined;
+  ceilingMode: CeilingMode;
+  defaultDays?: number | undefined;
+  defaultMode: DefaultMode;
 };
 
 /**
  * The payload of the event, if requested.
  */
 export type ThreeHundredAndThirtyTwo = {
-  next: UserEventPayload332Next;
-  previous: UserEventPayload332Previous;
-  projectId: string;
-  projectName: string;
+  retention: Retention;
 };
+
+export const UserEventPayload331RefreshPeriod = {
+  Daily: "daily",
+  Monthly: "monthly",
+  None: "none",
+  Weekly: "weekly",
+} as const;
+export type UserEventPayload331RefreshPeriod = ClosedEnum<
+  typeof UserEventPayload331RefreshPeriod
+>;
+
+/**
+ * Spend budget on an AI Gateway API key, scope, or budget default, as surfaced in activity messages. Defined locally (rather than imported from `@api/pubsub-types`) because `@api/pubsub-types` already depends on `@api/events`; importing it here would create a circular dependency. Must stay structurally aligned with `APIKeyBudget` in `@api/pubsub-types/event-payloads/api-keys`.
+ */
+export type UserEventPayload331Budget = {
+  alertThresholds?: Array<number> | undefined;
+  /**
+   * When the budget lapses to the scope's default, in ms since the epoch.
+   */
+  expiresAt?: number | undefined;
+  /**
+   * Spend cap, in dollars.
+   */
+  limitAmount: number;
+  refreshPeriod: UserEventPayload331RefreshPeriod;
+};
+
+export const UserEventPayload331Change = {
+  Disable: "disable",
+  Enable: "enable",
+  Remove: "remove",
+  Set: "set",
+} as const;
+export type UserEventPayload331Change = ClosedEnum<
+  typeof UserEventPayload331Change
+>;
+
+export const UserEventPayload331PreviousBudgetRefreshPeriod = {
+  Daily: "daily",
+  Monthly: "monthly",
+  None: "none",
+  Weekly: "weekly",
+} as const;
+export type UserEventPayload331PreviousBudgetRefreshPeriod = ClosedEnum<
+  typeof UserEventPayload331PreviousBudgetRefreshPeriod
+>;
+
+/**
+ * Spend budget on an AI Gateway API key, scope, or budget default, as surfaced in activity messages. Defined locally (rather than imported from `@api/pubsub-types`) because `@api/pubsub-types` already depends on `@api/events`; importing it here would create a circular dependency. Must stay structurally aligned with `APIKeyBudget` in `@api/pubsub-types/event-payloads/api-keys`.
+ */
+export type UserEventPayloadPreviousBudget = {
+  alertThresholds?: Array<number> | undefined;
+  /**
+   * When the budget lapses to the scope's default, in ms since the epoch.
+   */
+  expiresAt?: number | undefined;
+  /**
+   * Spend cap, in dollars.
+   */
+  limitAmount: number;
+  refreshPeriod: UserEventPayload331PreviousBudgetRefreshPeriod;
+};
+
+export const UserEventPayloadScopeType = {
+  App: "app",
+  Project: "project",
+  Team: "team",
+  User: "user",
+} as const;
+export type UserEventPayloadScopeType = ClosedEnum<
+  typeof UserEventPayloadScopeType
+>;
 
 /**
  * The payload of the event, if requested.
  */
 export type ThreeHundredAndThirtyOne = {
-  enableFunctionsBeta: boolean;
-  projectId: string;
+  /**
+   * Associates the event with a Vercel App; rendered when `appName` is absent.
+   */
+  appId?: string | undefined;
+  appName?: string | undefined;
+  /**
+   * Spend budget on an AI Gateway API key, scope, or budget default, as surfaced in activity messages. Defined locally (rather than imported from `@api/pubsub-types`) because `@api/pubsub-types` already depends on `@api/events`; importing it here would create a circular dependency. Must stay structurally aligned with `APIKeyBudget` in `@api/pubsub-types/event-payloads/api-keys`.
+   */
+  budget?: UserEventPayload331Budget | null | undefined;
+  change: UserEventPayload331Change;
+  justification?: string | undefined;
+  /**
+   * Spend budget on an AI Gateway API key, scope, or budget default, as surfaced in activity messages. Defined locally (rather than imported from `@api/pubsub-types`) because `@api/pubsub-types` already depends on `@api/events`; importing it here would create a circular dependency. Must stay structurally aligned with `APIKeyBudget` in `@api/pubsub-types/event-payloads/api-keys`.
+   */
+  previousBudget?: UserEventPayloadPreviousBudget | null | undefined;
+  /**
+   * Associates the event with a project for filtering; not rendered.
+   */
+  projectId?: string | undefined;
   projectName?: string | undefined;
+  scopeType: UserEventPayloadScopeType;
+  /**
+   * Associates the event with a member for filtering; not rendered.
+   */
+  userId?: string | undefined;
+  userName?: string | undefined;
+};
+
+export const ChangedFields = {
+  Description: "description",
+  Enabled: "enabled",
+  Reason: "reason",
+  RewriteModel: "rewriteModel",
+} as const;
+export type ChangedFields = ClosedEnum<typeof ChangedFields>;
+
+export type PayloadRule = {
+  id: string;
+  model?: string | undefined;
+  rewriteModel?: string | undefined;
+  type: string;
 };
 
 /**
  * The payload of the event, if requested.
  */
 export type ThreeHundredAndThirty = {
-  customEnvironmentId: string;
-  customEnvironmentSlug: string;
-  projectId: string;
-  projectName: string;
+  changedFields?: Array<ChangedFields> | undefined;
+  enabled?: boolean | undefined;
+  previousRewriteModel?: string | undefined;
+  rule: PayloadRule;
+};
+
+export type Rule = {
+  id: string;
+  model?: string | undefined;
+  rewriteModel?: string | undefined;
+  type: string;
 };
 
 /**
  * The payload of the event, if requested.
  */
 export type ThreeHundredAndTwentyNine = {
-  customEnvironmentId: string;
-  customEnvironmentSlug: string;
-  enableSchedulesByDefault?: boolean | undefined;
-  projectId: string;
-  projectName: string;
+  rule: Rule;
+};
+
+export type PrivateProvider = {
+  slug: string;
 };
 
 /**
  * The payload of the event, if requested.
  */
 export type ThreeHundredAndTwentyEight = {
-  customEnvironmentId: string;
-  customEnvironmentSlug: string;
-  enableSchedulesByDefault: boolean;
-  projectId: string;
-  projectName: string;
+  privateProvider: PrivateProvider;
 };
 
-/**
- * The type of matching to perform
- */
-export const UserEventPayload327Type = {
-  EndsWith: "endsWith",
-  Equals: "equals",
-  StartsWith: "startsWith",
-} as const;
-/**
- * The type of matching to perform
- */
-export type UserEventPayload327Type = ClosedEnum<
-  typeof UserEventPayload327Type
->;
-
-export type BranchMatcher = {
-  /**
-   * The pattern to match against branch names
-   */
-  pattern: string;
-  /**
-   * The type of matching to perform
-   */
-  type: UserEventPayload327Type;
-};
-
-export type UserEventPayload327Next = {
-  branchMatcher?: BranchMatcher | undefined;
-};
-
-/**
- * The type of matching to perform
- */
-export const UserEventPayload327PreviousType = {
-  EndsWith: "endsWith",
-  Equals: "equals",
-  StartsWith: "startsWith",
-} as const;
-/**
- * The type of matching to perform
- */
-export type UserEventPayload327PreviousType = ClosedEnum<
-  typeof UserEventPayload327PreviousType
->;
-
-export type PayloadBranchMatcher = {
-  /**
-   * The pattern to match against branch names
-   */
-  pattern: string;
-  /**
-   * The type of matching to perform
-   */
-  type: UserEventPayload327PreviousType;
-};
-
-export type UserEventPayload327Previous = {
-  branchMatcher?: PayloadBranchMatcher | undefined;
+export type PayloadPrivateModel = {
+  slug: string;
 };
 
 /**
  * The payload of the event, if requested.
  */
 export type ThreeHundredAndTwentySeven = {
-  customEnvironmentId: string;
-  customEnvironmentSlug: string;
-  next: UserEventPayload327Next;
-  previous: UserEventPayload327Previous;
-  projectId: string;
-  projectName: string;
+  privateModel: PayloadPrivateModel;
+};
+
+export type PrivateModel = {
+  providerSlug: string;
+  slug: string;
 };
 
 /**
  * The payload of the event, if requested.
  */
 export type ThreeHundredAndTwentySix = {
-  previewDeploymentsEnabled: boolean;
-  projectId: string;
-  projectName: string;
+  privateModel: PrivateModel;
 };
 
 /**
  * The payload of the event, if requested.
  */
 export type ThreeHundredAndTwentyFive = {
-  autoAssignCustomDomains: boolean;
-  projectId: string;
-  projectName: string;
+  added: Array<string>;
+  removed: Array<string>;
 };
-
-export const BuildQueueConfiguration = {
-  SkipNamespaceQueue: "SKIP_NAMESPACE_QUEUE",
-  WaitForNamespaceQueue: "WAIT_FOR_NAMESPACE_QUEUE",
-} as const;
-export type BuildQueueConfiguration = ClosedEnum<
-  typeof BuildQueueConfiguration
->;
-
-export const OldBuildQueueConfiguration = {
-  SkipNamespaceQueue: "SKIP_NAMESPACE_QUEUE",
-  WaitForNamespaceQueue: "WAIT_FOR_NAMESPACE_QUEUE",
-} as const;
-export type OldBuildQueueConfiguration = ClosedEnum<
-  typeof OldBuildQueueConfiguration
->;
 
 /**
  * The payload of the event, if requested.
  */
 export type ThreeHundredAndTwentyFour = {
-  buildQueueConfiguration?: BuildQueueConfiguration | undefined;
-  elasticConcurrencyEnabled: boolean;
-  oldBuildQueueConfiguration?: OldBuildQueueConfiguration | undefined;
-  oldElasticConcurrencyEnabled: boolean;
-  projectId: string;
-  projectName: string;
+  regions: Array<string>;
 };
 
 /**
  * The payload of the event, if requested.
  */
 export type ThreeHundredAndTwentyThree = {
-  name: string;
-  ownerId: string;
+  headerNames: Array<string>;
 };
-
-export const UserEventPayload322Action = {
-  Disabled: "disabled",
-  Enabled: "enabled",
-} as const;
-export type UserEventPayload322Action = ClosedEnum<
-  typeof UserEventPayload322Action
->;
 
 /**
  * The payload of the event, if requested.
  */
 export type ThreeHundredAndTwentyTwo = {
-  action: UserEventPayload322Action;
-  projectId: string;
-  projectName: string;
+  previousSecretGracePeriodHours?: number | undefined;
 };
+
+export const FailureMode = {
+  Closed: "closed",
+  Open: "open",
+} as const;
+export type FailureMode = ClosedEnum<typeof FailureMode>;
+
+export const PayloadMode = {
+  Enforce: "enforce",
+  Shadow: "shadow",
+} as const;
+export type PayloadMode = ClosedEnum<typeof PayloadMode>;
 
 /**
  * The payload of the event, if requested.
  */
 export type ThreeHundredAndTwentyOne = {
-  projectId: string;
-  projectName?: string | undefined;
-};
-
-export type Aws = {
-  securityGroupId?: string | undefined;
-  subnetIds: Array<string>;
-};
-
-export const UserEventEnvIdPayload2 = {
-  Preview: "preview",
-  Production: "production",
-} as const;
-export type UserEventEnvIdPayload2 = ClosedEnum<typeof UserEventEnvIdPayload2>;
-
-export type UserEventPayloadEnvId = string | UserEventEnvIdPayload2;
-
-export type NewConnectConfigurations = {
-  aws?: Aws | undefined;
-  buildsEnabled: boolean;
-  connectConfigurationId: string;
-  createdAt: number;
-  dc?: string | undefined;
-  envId: string | UserEventEnvIdPayload2;
-  passive: boolean;
-  updatedAt: number;
-};
-
-export type PayloadAws = {
-  securityGroupId?: string | undefined;
-  subnetIds: Array<string>;
-};
-
-export const UserEventEnvIdPayload3202 = {
-  Preview: "preview",
-  Production: "production",
-} as const;
-export type UserEventEnvIdPayload3202 = ClosedEnum<
-  typeof UserEventEnvIdPayload3202
->;
-
-export type UserEventPayload320EnvId = string | UserEventEnvIdPayload3202;
-
-export type OldConnectConfigurations = {
-  aws?: PayloadAws | undefined;
-  buildsEnabled: boolean;
-  connectConfigurationId: string;
-  createdAt: number;
-  dc?: string | undefined;
-  envId: string | UserEventEnvIdPayload3202;
-  passive: boolean;
-  updatedAt: number;
-};
-
-export type UserEventPayload320Project = {
-  id: string;
-  name?: string | undefined;
-  newConnectConfigurations: Array<NewConnectConfigurations> | null;
-  oldConnectConfigurations: Array<OldConnectConfigurations> | null;
-};
-
-export type UserEventPayload320Team = {
-  id: string;
-  name: string;
+  failureMode?: FailureMode | undefined;
+  mode?: PayloadMode | undefined;
+  rolloutPercent?: number | undefined;
+  timeoutMs?: number | undefined;
 };
 
 /**
  * The payload of the event, if requested.
  */
 export type ThreeHundredAndTwenty = {
-  project: UserEventPayload320Project;
-  team: UserEventPayload320Team;
+  endpointOrigin: string;
 };
+
+export const UserEventPayload319Mode = {
+  Enforce: "enforce",
+  Shadow: "shadow",
+} as const;
+export type UserEventPayload319Mode = ClosedEnum<
+  typeof UserEventPayload319Mode
+>;
 
 /**
  * The payload of the event, if requested.
  */
 export type ThreeHundredAndNineteen = {
-  projectId?: string | undefined;
-  projectName?: string | undefined;
-  target?: Array<string> | undefined;
-  updated?: boolean | undefined;
+  enabled: boolean;
+  mode: UserEventPayload319Mode;
 };
 
 /**
  * The payload of the event, if requested.
  */
 export type ThreeHundredAndEighteen = {
-  certId?: string | undefined;
-  origin?: string | undefined;
-  projectId?: string | undefined;
-  projectName?: string | undefined;
+  countries: Array<string>;
 };
 
-export const Widget = {
-  Alert: "alert",
-  AnalyticsOnline: "analytics-online",
-  AnalyticsPageViews: "analytics-page-views",
-  AnalyticsVisitors: "analytics-visitors",
-  FirewallAllowed: "firewall-allowed",
-  FirewallDenied: "firewall-denied",
-  ObservabilityAlert: "observability-alert",
-  ObservabilityEdgeRequests: "observability-edge-requests",
-  ObservabilityErrorRate: "observability-error-rate",
-  ObservabilityFunctionInvocations: "observability-function-invocations",
-  Online: "online",
-  Res: "res",
-  Shortcut: "shortcut",
-  SpeedInsightsCls: "speed-insights-cls",
-  SpeedInsightsLcp: "speed-insights-lcp",
-  SpeedInsightsRes: "speed-insights-res",
-} as const;
-export type Widget = ClosedEnum<typeof Widget>;
+export type PiiRedaction = {
+  from: boolean;
+  to: boolean;
+};
 
 /**
  * The payload of the event, if requested.
  */
 export type ThreeHundredAndSeventeen = {
-  projectId: string;
-  projectName: string;
-  widget: Widget | null;
+  moderationPolicyCount: number;
+  piiRedaction: PiiRedaction;
+  policiesAdded: Array<string>;
+  policiesModified: Array<string>;
+  policiesRemoved: Array<string>;
 };
 
 /**
  * The payload of the event, if requested.
  */
 export type ThreeHundredAndSixteen = {
-  /**
-   * Deployment whose outcome caused a system-initiated elastic resize.
-   */
-  deploymentId?: string | undefined;
-  isSystemInitiated?: boolean | undefined;
-  nextBuildMachineSelection: string;
-  nextBuildMachineType: string;
-  previousBuildMachineSelection: string;
-  previousBuildMachineType?: string | undefined;
-  projectId?: string | undefined;
-  projectName: string;
-  /**
-   * For system-initiated (elastic) changes, why the build machine was upgraded/downgraded. Stored as the raw reason code (see `ElasticChangeReason` in `@api/build-machines-types`) and rendered as a human-readable clause in the activity/audit log.
-   */
-  reason?: string | undefined;
+  amount: string;
+  purchaseIntentId: string;
 };
 
 /**
  * The payload of the event, if requested.
  */
 export type ThreeHundredAndFifteen = {
-  projectId: string;
-  projectName: string;
-  sourceFilesOutsideRootDirectory: boolean;
+  enabled: boolean;
+};
+
+export type UserEventPayloadCredential = {
+  id: string;
+  name: string;
+  providerSlug: string;
 };
 
 /**
  * The payload of the event, if requested.
  */
 export type ThreeHundredAndFourteen = {
-  productionDeploymentsFastLane: boolean;
-  projectId: string;
-  projectName: string;
+  added: Array<string>;
+  changed: Array<string>;
+  credential: UserEventPayloadCredential;
+  removed: Array<string>;
 };
 
-export type UserEventPayload313Next = {};
+export type Changes = {
+  active?: boolean | undefined;
+  keyReplaced?: boolean | undefined;
+  previousName?: string | undefined;
+  zeroDataRetention?: boolean | undefined;
+};
 
-export type UserEventPayload313Previous = {};
+export type PayloadCredential = {
+  id: string;
+  name: string;
+  providerSlug: string;
+};
 
 /**
  * The payload of the event, if requested.
  */
 export type ThreeHundredAndThirteen = {
-  next: UserEventPayload313Next;
-  previous: UserEventPayload313Previous;
-  projectId: string;
-  projectName: string;
+  changes?: Changes | undefined;
+  credential: PayloadCredential;
+};
+
+export type Credential = {
+  id: string;
+  name: string;
+  providerSlug: string;
 };
 
 /**
  * The payload of the event, if requested.
  */
 export type ThreeHundredAndTwelve = {
-  enableExternalRewriteCaching: boolean;
-  projectId: string;
-  projectName: string;
+  credential: Credential;
 };
+
+export const UserEventPayload311RefreshPeriod = {
+  Daily: "daily",
+  Monthly: "monthly",
+  None: "none",
+  Weekly: "weekly",
+} as const;
+export type UserEventPayload311RefreshPeriod = ClosedEnum<
+  typeof UserEventPayload311RefreshPeriod
+>;
+
+export const PayloadAppliesTo = {
+  Team: "team",
+  User: "user",
+} as const;
+export type PayloadAppliesTo = ClosedEnum<typeof PayloadAppliesTo>;
+
+/**
+ * `api-key` defaults may cover only some key spend attributions.
+ */
+export type UserEventPayloadBudget = {
+  alertThresholds?: Array<number> | undefined;
+  /**
+   * When the budget lapses to the scope's default, in ms since the epoch.
+   */
+  expiresAt?: number | undefined;
+  /**
+   * Spend cap, in dollars.
+   */
+  limitAmount: number;
+  refreshPeriod: UserEventPayload311RefreshPeriod;
+  appliesTo?: Array<PayloadAppliesTo> | undefined;
+};
+
+export const UserEventPayloadChange = {
+  Disable: "disable",
+  Enable: "enable",
+  Remove: "remove",
+  Set: "set",
+} as const;
+export type UserEventPayloadChange = ClosedEnum<typeof UserEventPayloadChange>;
+
+export const UserEventPayload311PreviousBudgetRefreshPeriod = {
+  Daily: "daily",
+  Monthly: "monthly",
+  None: "none",
+  Weekly: "weekly",
+} as const;
+export type UserEventPayload311PreviousBudgetRefreshPeriod = ClosedEnum<
+  typeof UserEventPayload311PreviousBudgetRefreshPeriod
+>;
+
+export const UserEventPayloadAppliesTo = {
+  Team: "team",
+  User: "user",
+} as const;
+export type UserEventPayloadAppliesTo = ClosedEnum<
+  typeof UserEventPayloadAppliesTo
+>;
+
+/**
+ * `api-key` defaults may cover only some key spend attributions.
+ */
+export type PayloadPreviousBudget = {
+  alertThresholds?: Array<number> | undefined;
+  /**
+   * When the budget lapses to the scope's default, in ms since the epoch.
+   */
+  expiresAt?: number | undefined;
+  /**
+   * Spend cap, in dollars.
+   */
+  limitAmount: number;
+  refreshPeriod: UserEventPayload311PreviousBudgetRefreshPeriod;
+  appliesTo?: Array<UserEventPayloadAppliesTo> | undefined;
+};
+
+export const PayloadScopeType = {
+  ApiKey: "api-key",
+  App: "app",
+  Project: "project",
+  Team: "team",
+  User: "user",
+} as const;
+export type PayloadScopeType = ClosedEnum<typeof PayloadScopeType>;
 
 /**
  * The payload of the event, if requested.
  */
 export type ThreeHundredAndEleven = {
-  enableAffectedProjectsDeployments: boolean;
-  projectId: string;
-  projectName: string;
+  /**
+   * `api-key` defaults may cover only some key spend attributions.
+   */
+  budget?: UserEventPayloadBudget | null | undefined;
+  change: UserEventPayloadChange;
+  justification?: string | undefined;
+  /**
+   * `api-key` defaults may cover only some key spend attributions.
+   */
+  previousBudget?: PayloadPreviousBudget | null | undefined;
+  scopeType: PayloadScopeType;
+};
+
+export const PayloadChange = {
+  Disable: "disable",
+  DisableCommitment: "disable-commitment",
+  Enable: "enable",
+  EnableCommitment: "enable-commitment",
+  Update: "update",
+  UpdateCommitment: "update-commitment",
+} as const;
+export type PayloadChange = ClosedEnum<typeof PayloadChange>;
+
+export type Commitment = {
+  deferredInvoiceTargetBalance: string;
+  maximumMonthlySpend: string | null;
+};
+
+export type UserEventPrevious2 = {
+  deferredInvoiceTargetBalance: string;
+  maximumMonthlySpend: string | null;
+};
+
+export type UserEventPrevious1 = {
+  maximumMonthlySpend: string | null;
+  minimumBalance: string;
+  targetBalance: string;
+};
+
+export type UserEventPayload310Previous =
+  | UserEventPrevious1
+  | UserEventPrevious2;
+
+export type Settings = {
+  maximumMonthlySpend: string | null;
+  minimumBalance: string;
+  targetBalance: string;
 };
 
 /**
  * The payload of the event, if requested.
  */
 export type ThreeHundredAndTen = {
-  avatarDarkMode?: string | null | undefined;
-  projectId: string;
-  projectName: string;
+  change: PayloadChange;
+  commitment?: Commitment | undefined;
+  previous?: UserEventPrevious1 | UserEventPrevious2 | undefined;
+  settings?: Settings | undefined;
+};
+
+export type UserEventPayloadApiKey = {
+  id: string;
+  name: string;
+};
+
+export const UserEventPayloadRefreshPeriod = {
+  Daily: "daily",
+  Monthly: "monthly",
+  None: "none",
+  Weekly: "weekly",
+} as const;
+export type UserEventPayloadRefreshPeriod = ClosedEnum<
+  typeof UserEventPayloadRefreshPeriod
+>;
+
+/**
+ * Spend budget on an AI Gateway API key, scope, or budget default, as surfaced in activity messages. Defined locally (rather than imported from `@api/pubsub-types`) because `@api/pubsub-types` already depends on `@api/events`; importing it here would create a circular dependency. Must stay structurally aligned with `APIKeyBudget` in `@api/pubsub-types/event-payloads/api-keys`.
+ */
+export type PayloadBudget = {
+  alertThresholds?: Array<number> | undefined;
+  /**
+   * When the budget lapses to the scope's default, in ms since the epoch.
+   */
+  expiresAt?: number | undefined;
+  /**
+   * Spend cap, in dollars.
+   */
+  limitAmount: number;
+  refreshPeriod: UserEventPayloadRefreshPeriod;
+};
+
+export const Change = {
+  Disable: "disable",
+  Enable: "enable",
+  Remove: "remove",
+  Set: "set",
+} as const;
+export type Change = ClosedEnum<typeof Change>;
+
+export const UserEventPayload309RefreshPeriod = {
+  Daily: "daily",
+  Monthly: "monthly",
+  None: "none",
+  Weekly: "weekly",
+} as const;
+export type UserEventPayload309RefreshPeriod = ClosedEnum<
+  typeof UserEventPayload309RefreshPeriod
+>;
+
+/**
+ * Spend budget on an AI Gateway API key, scope, or budget default, as surfaced in activity messages. Defined locally (rather than imported from `@api/pubsub-types`) because `@api/pubsub-types` already depends on `@api/events`; importing it here would create a circular dependency. Must stay structurally aligned with `APIKeyBudget` in `@api/pubsub-types/event-payloads/api-keys`.
+ */
+export type PreviousBudget = {
+  alertThresholds?: Array<number> | undefined;
+  /**
+   * When the budget lapses to the scope's default, in ms since the epoch.
+   */
+  expiresAt?: number | undefined;
+  /**
+   * Spend cap, in dollars.
+   */
+  limitAmount: number;
+  refreshPeriod: UserEventPayload309RefreshPeriod;
 };
 
 /**
  * The payload of the event, if requested.
  */
 export type ThreeHundredAndNine = {
-  avatar?: string | null | undefined;
-  projectId: string;
-  projectName: string;
+  apiKey: UserEventPayloadApiKey;
+  /**
+   * Spend budget on an AI Gateway API key, scope, or budget default, as surfaced in activity messages. Defined locally (rather than imported from `@api/pubsub-types`) because `@api/pubsub-types` already depends on `@api/events`; importing it here would create a circular dependency. Must stay structurally aligned with `APIKeyBudget` in `@api/pubsub-types/event-payloads/api-keys`.
+   */
+  budget?: PayloadBudget | null | undefined;
+  change: Change;
+  justification?: string | undefined;
+  /**
+   * Spend budget on an AI Gateway API key, scope, or budget default, as surfaced in activity messages. Defined locally (rather than imported from `@api/pubsub-types`) because `@api/pubsub-types` already depends on `@api/events`; importing it here would create a circular dependency. Must stay structurally aligned with `APIKeyBudget` in `@api/pubsub-types/event-payloads/api-keys`.
+   */
+  previousBudget?: PreviousBudget | null | undefined;
 };
 
-export const UserEventPayload308Action = {
-  Disabled: "disabled",
-  Enabled: "enabled",
-  Regenerated: "regenerated",
-  Updated: "updated",
-} as const;
-export type UserEventPayload308Action = ClosedEnum<
-  typeof UserEventPayload308Action
->;
+export type PayloadApiKey = {
+  id: string;
+  name: string;
+};
 
 /**
  * The payload of the event, if requested.
  */
 export type ThreeHundredAndEight = {
-  action: UserEventPayload308Action;
-  isEnvVar?: boolean | undefined;
-  note?: string | undefined;
-  projectId: string;
-  projectName: string;
+  apiKey: PayloadApiKey;
+};
+
+export type UserEventPayload307ApiKey = {
+  id: string;
+  name: string;
+};
+
+export const PayloadRefreshPeriod = {
+  Daily: "daily",
+  Monthly: "monthly",
+  None: "none",
+  Weekly: "weekly",
+} as const;
+export type PayloadRefreshPeriod = ClosedEnum<typeof PayloadRefreshPeriod>;
+
+/**
+ * Spend budget on an AI Gateway API key, scope, or budget default, as surfaced in activity messages. Defined locally (rather than imported from `@api/pubsub-types`) because `@api/pubsub-types` already depends on `@api/events`; importing it here would create a circular dependency. Must stay structurally aligned with `APIKeyBudget` in `@api/pubsub-types/event-payloads/api-keys`.
+ */
+export type Budget = {
+  alertThresholds?: Array<number> | undefined;
+  /**
+   * When the budget lapses to the scope's default, in ms since the epoch.
+   */
+  expiresAt?: number | undefined;
+  /**
+   * Spend cap, in dollars.
+   */
+  limitAmount: number;
+  refreshPeriod: PayloadRefreshPeriod;
 };
 
 /**
  * The payload of the event, if requested.
  */
 export type ThreeHundredAndSeven = {
-  prevProjectAnalytics?: { [k: string]: any } | null | undefined;
-  projectAnalytics?: { [k: string]: any } | undefined;
-  projectId: string;
-  projectName?: string | undefined;
+  apiKey: UserEventPayload307ApiKey;
+  /**
+   * Spend budget on an AI Gateway API key, scope, or budget default, as surfaced in activity messages. Defined locally (rather than imported from `@api/pubsub-types`) because `@api/pubsub-types` already depends on `@api/events`; importing it here would create a circular dependency. Must stay structurally aligned with `APIKeyBudget` in `@api/pubsub-types/event-payloads/api-keys`.
+   */
+  budget?: Budget | null | undefined;
+  /**
+   * True when the key was created to bypass all of the team's restrictions (the ZDR-only model restriction and the provider/model allowlist).
+   */
+  bypassAll?: boolean | undefined;
+  /**
+   * True when the key was created with a ZDR exemption.
+   */
+  zdrExemption?: boolean | undefined;
 };
 
-export type PrevProjectAnalytics = {
-  canceledAt?: number | null | undefined;
-  disabledAt: number;
-  enabledAt: number;
+export type UserEventPayload306AccessPolicy = {
   id: string;
-  paidAt?: number | undefined;
-  sampleRatePercent?: number | null | undefined;
-  spendLimitInDollars?: number | null | undefined;
+  name: string;
 };
 
-export type ProjectAnalytics = {
-  canceledAt?: number | null | undefined;
-  disabledAt: number;
-  enabledAt: number;
+export const UserEventPayload306Kind = {
+  IamAccessGroup: "iam-access-group",
+  Project: "project",
+  Team: "team",
+  User: "user",
+} as const;
+export type UserEventPayload306Kind = ClosedEnum<
+  typeof UserEventPayload306Kind
+>;
+
+export type Member = {
   id: string;
-  paidAt?: number | undefined;
-  sampleRatePercent?: number | null | undefined;
-  spendLimitInDollars?: number | null | undefined;
+  kind: UserEventPayload306Kind;
+  name?: string | undefined;
 };
 
 /**
  * The payload of the event, if requested.
  */
 export type ThreeHundredAndSix = {
-  prevProjectAnalytics: PrevProjectAnalytics | null;
-  projectAnalytics: ProjectAnalytics | null;
-  projectId: string;
-  projectName?: string | undefined;
+  accessPolicy: UserEventPayload306AccessPolicy;
+  member: Member;
+};
+
+export type UserEventPayloadAccessPolicy = {
+  id: string;
+  name: string;
 };
 
 /**
  * The payload of the event, if requested.
  */
 export type ThreeHundredAndFive = {
-  directoryListing: boolean;
-  projectId: string;
-  projectName: string;
+  accessPolicy: UserEventPayloadAccessPolicy;
+};
+
+export type PayloadAccessPolicy = {
+  id: string;
+  name: string;
+};
+
+export type PayloadParentAccessPolicy = {
+  id: string;
+  name: string;
+};
+
+export type PreviousParentAccessPolicy = {
+  id: string;
+  name: string;
 };
 
 /**
  * The payload of the event, if requested.
  */
 export type ThreeHundredAndFour = {
-  branch: string;
-  projectId?: string | undefined;
-  projectName: string;
+  accessPolicy: PayloadAccessPolicy;
+  parentAccessPolicy?: PayloadParentAccessPolicy | null | undefined;
+  previousName?: string | undefined;
+  previousParentAccessPolicy?: PreviousParentAccessPolicy | undefined;
 };
 
-export type PreviousEndpoint = {
-  environmentIds?: Array<string> | undefined;
-  name: string;
-  privateDnsNames?: Array<string> | undefined;
-};
-
-export type UserEventPayloadPrivateLinkEndpoint = {
+export type AccessPolicy = {
   id: string;
-  environmentIds?: Array<string> | undefined;
   name: string;
-  privateDnsNames?: Array<string> | undefined;
 };
 
-export const UserEventPayload303Scope = {
-  Project: "project",
-} as const;
-export type UserEventPayload303Scope = ClosedEnum<
-  typeof UserEventPayload303Scope
->;
+export type ParentAccessPolicy = {
+  id: string;
+  name: string;
+};
 
 /**
  * The payload of the event, if requested.
  */
 export type ThreeHundredAndThree = {
-  previousEndpoint: PreviousEndpoint;
-  privateLinkEndpoint: UserEventPayloadPrivateLinkEndpoint;
-  projectId: string;
-  projectName?: string | undefined;
-  scope?: UserEventPayload303Scope | undefined;
+  accessPolicy: AccessPolicy;
+  parentAccessPolicy?: ParentAccessPolicy | undefined;
 };
-
-export type PayloadCurrent = {
-  awsServiceName: string;
-  id: string;
-  name: string;
-  privateDnsNames?: Array<string> | undefined;
-  projectId: string;
-  vercelRegion: string;
-};
-
-export type UserEventPayload302Prev = {
-  awsServiceName: string;
-  id: string;
-  name: string;
-  privateDnsNames?: Array<string> | undefined;
-  projectId: string;
-  vercelRegion: string;
-};
-
-export const UserEventPayload302Scope = {
-  Project: "project",
-} as const;
-export type UserEventPayload302Scope = ClosedEnum<
-  typeof UserEventPayload302Scope
->;
 
 /**
  * The payload of the event, if requested.
  */
 export type ThreeHundredAndTwo = {
-  current: PayloadCurrent;
-  prev: UserEventPayload302Prev;
-  projectName?: string | undefined;
-  scope?: UserEventPayload302Scope | undefined;
+  operationId: string;
+  schemaId: string;
 };
-
-export type Current = {
-  awsServiceName: string;
-  configurationId: string;
-  id: string;
-  name: string;
-  privateDnsNames?: Array<string> | undefined;
-  vercelRegion: string;
-};
-
-export type UserEventPayloadPrev = {
-  awsServiceName: string;
-  configurationId: string;
-  id: string;
-  name: string;
-  privateDnsNames?: Array<string> | undefined;
-  vercelRegion: string;
-};
-
-export const UserEventPayload301Scope = {
-  Network: "network",
-} as const;
-export type UserEventPayload301Scope = ClosedEnum<
-  typeof UserEventPayload301Scope
->;
 
 /**
  * The payload of the event, if requested.
  */
 export type ThreeHundredAndOne = {
-  current: Current;
-  networkName?: string | undefined;
-  prev: UserEventPayloadPrev;
-  scope: UserEventPayload301Scope;
+  boardId: string;
+  operationId: string;
+  projectId: string;
 };
-
-export type PayloadPrivateLinkEndpoint = {
-  id: string;
-  name: string;
-};
-
-export const UserEventPayload300Scope = {
-  Project: "project",
-} as const;
-export type UserEventPayload300Scope = ClosedEnum<
-  typeof UserEventPayload300Scope
->;
 
 /**
  * The payload of the event, if requested.
  */
 export type ThreeHundred = {
-  privateLinkEndpoint: PayloadPrivateLinkEndpoint;
+  boardId: string;
+  environments: Array<string>;
+  operationId: string;
   projectId: string;
-  projectName?: string | undefined;
-  scope?: UserEventPayload300Scope | undefined;
 };
 
-export type PayloadEndpoint = {
-  awsServiceName: string;
-  id: string;
-  name: string;
-  privateDnsNames?: Array<string> | undefined;
-  projectId: string;
-  vercelRegion: string;
-};
-
-export const UserEventPayload299Scope = {
-  Project: "project",
+export const PayloadVisibility = {
+  Private: "private",
+  Team: "team",
 } as const;
-export type UserEventPayload299Scope = ClosedEnum<
-  typeof UserEventPayload299Scope
->;
+export type PayloadVisibility = ClosedEnum<typeof PayloadVisibility>;
 
 /**
  * The payload of the event, if requested.
  */
 export type TwoHundredAndNinetyNine = {
-  endpoint: PayloadEndpoint;
-  projectName?: string | undefined;
-  scope?: UserEventPayload299Scope | undefined;
+  boardId: string;
+  operationId: string;
+  visibility: PayloadVisibility;
 };
-
-export type Endpoint = {
-  awsServiceName: string;
-  configurationId: string;
-  id: string;
-  name: string;
-  privateDnsNames?: Array<string> | undefined;
-  vercelRegion: string;
-};
-
-export const UserEventPayload298Scope = {
-  Network: "network",
-} as const;
-export type UserEventPayload298Scope = ClosedEnum<
-  typeof UserEventPayload298Scope
->;
 
 /**
  * The payload of the event, if requested.
  */
 export type TwoHundredAndNinetyEight = {
-  endpoint: Endpoint;
-  networkName?: string | undefined;
-  scope: UserEventPayload298Scope;
+  boardId: string;
+  channelId: string;
+  environment?: string | undefined;
+  operationId: string;
+  /**
+   * Set when a deployment asked, which a user event has no author for.
+   */
+  projectId?: string | undefined;
+  source: string;
+  syncId: string;
 };
-
-export const UserEventPayload297ActorType = {
-  Admin: "admin",
-} as const;
-export type UserEventPayload297ActorType = ClosedEnum<
-  typeof UserEventPayload297ActorType
->;
 
 /**
  * The payload of the event, if requested.
  */
 export type TwoHundredAndNinetySeven = {
-  previousTeamSuffix: string | null;
-  projectCount: number;
-  reason: string;
-  /**
-   * Okta user id.
-   */
-  actorId: string;
-  actorName?: string | undefined;
-  actorType: UserEventPayload297ActorType;
+  boardId: string;
+  channelId: string;
+  fields: Array<string>;
+  operationId: string;
 };
 
 /**
  * The payload of the event, if requested.
  */
 export type TwoHundredAndNinetySix = {
-  previewDeploymentSuffix?: string | null | undefined;
-  previousPreviewDeploymentSuffix?: string | null | undefined;
+  boardId: string;
+  channelId: string;
+  environment: string;
+  /**
+   * Left out when the board no longer lets the team in, though its log still shows the board.
+   */
+  name?: string | undefined;
+  operationId: string;
+  projectId: string;
+  userId?: string | undefined;
 };
 
 /**
  * The payload of the event, if requested.
  */
 export type TwoHundredAndNinetyFive = {
-  currency?: string | undefined;
-  enabled?: boolean | undefined;
-  price?: number | undefined;
+  boardId: string;
+  channelId: string;
+  operationId: string;
 };
-
-export type PayloadGitUserId = string | number;
-
-export const UserEventPayload294Origin = {
-  AccountUpdate: "account-update",
-  Bitbucket: "bitbucket",
-  Dsync: "dsync",
-  Feedback: "feedback",
-  Github: "github",
-  Gitlab: "gitlab",
-  Import: "import",
-  Link: "link",
-  Mail: "mail",
-  NsnbAutoApprove: "nsnb-auto-approve",
-  NsnbHobbyUpgrade: "nsnb-hobby-upgrade",
-  NsnbInvite: "nsnb-invite",
-  NsnbRedeploy: "nsnb-redeploy",
-  NsnbRedeployAttributionCard: "nsnb-redeploy-attribution-card",
-  NsnbRequestAccess: "nsnb-request-access",
-  NsnbViewerUpgrade: "nsnb-viewer-upgrade",
-  OrgAdminSync: "org-admin-sync",
-  OrganizationTeams: "organization-teams",
-  Saml: "saml",
-  Teams: "teams",
-} as const;
-export type UserEventPayload294Origin = ClosedEnum<
-  typeof UserEventPayload294Origin
->;
-
-export type PayloadJoinedFrom = {
-  commitId?: string | undefined;
-  dsyncConnectedAt?: number | undefined;
-  dsyncUserId?: string | undefined;
-  gitUserId?: string | number | undefined;
-  gitUserLogin?: string | undefined;
-  idpUserId?: string | undefined;
-  origin: UserEventPayload294Origin;
-  repoId?: string | undefined;
-  repoPath?: string | undefined;
-  ssoConnectedAt?: number | undefined;
-  /**
-   * How `ssoUserId` and `idpUserId` were made; absent when unknown.
-   */
-  ssoIdFingerprint?: string | undefined;
-  ssoUserId?: string | undefined;
-};
-
-export const UserEventPayload294Role = {
-  Billing: "BILLING",
-  Contributor: "CONTRIBUTOR",
-  Developer: "DEVELOPER",
-  Member: "MEMBER",
-  Owner: "OWNER",
-  Security: "SECURITY",
-  Viewer: "VIEWER",
-  ViewerForPlus: "VIEWER_FOR_PLUS",
-} as const;
-export type UserEventPayload294Role = ClosedEnum<
-  typeof UserEventPayload294Role
->;
-
-export type PayloadRemovedUsers = {
-  confirmed: boolean;
-  confirmedAt?: number | undefined;
-  joinedFrom?: PayloadJoinedFrom | undefined;
-  role: UserEventPayload294Role;
-};
-
-export const UserEventPayloadActorType = {
-  Admin: "admin",
-} as const;
-export type UserEventPayloadActorType = ClosedEnum<
-  typeof UserEventPayloadActorType
->;
 
 /**
  * The payload of the event, if requested.
  */
 export type TwoHundredAndNinetyFour = {
-  /**
-   * Whether the plan change was system-initiated rather than human-initiated.
-   */
-  automated?: boolean | undefined;
-  isDowngrade?: boolean | undefined;
-  isReactivate?: boolean | undefined;
-  isTrialUpgrade?: boolean | undefined;
-  plan: string;
-  prevPlan?: string | undefined;
-  priorPlan?: string | undefined;
-  /**
-   * Why the plan changed. For downgrades, this is a {@link DowngradeReason} from `@api/pubsub-types` (e.g. `user_downgrade`, `trial_expired`).
-   */
-  reason?: string | undefined;
-  removedMemberCount?: number | undefined;
-  removedUsers?: { [k: string]: PayloadRemovedUsers } | undefined;
-  timestamp?: number | undefined;
-  userAgent?: string | undefined;
-  /**
-   * Okta user id.
-   */
-  actorId: string;
-  actorName?: string | undefined;
-  actorType: UserEventPayloadActorType;
-};
-
-export type UserEventPayloadGitUserId = string | number;
-
-export const UserEventPayload293Origin = {
-  AccountUpdate: "account-update",
-  Bitbucket: "bitbucket",
-  Dsync: "dsync",
-  Feedback: "feedback",
-  Github: "github",
-  Gitlab: "gitlab",
-  Import: "import",
-  Link: "link",
-  Mail: "mail",
-  NsnbAutoApprove: "nsnb-auto-approve",
-  NsnbHobbyUpgrade: "nsnb-hobby-upgrade",
-  NsnbInvite: "nsnb-invite",
-  NsnbRedeploy: "nsnb-redeploy",
-  NsnbRedeployAttributionCard: "nsnb-redeploy-attribution-card",
-  NsnbRequestAccess: "nsnb-request-access",
-  NsnbViewerUpgrade: "nsnb-viewer-upgrade",
-  OrgAdminSync: "org-admin-sync",
-  OrganizationTeams: "organization-teams",
-  Saml: "saml",
-  Teams: "teams",
-} as const;
-export type UserEventPayload293Origin = ClosedEnum<
-  typeof UserEventPayload293Origin
->;
-
-export type UserEventPayloadJoinedFrom = {
-  commitId?: string | undefined;
-  dsyncConnectedAt?: number | undefined;
-  dsyncUserId?: string | undefined;
-  gitUserId?: string | number | undefined;
-  gitUserLogin?: string | undefined;
-  idpUserId?: string | undefined;
-  origin: UserEventPayload293Origin;
-  repoId?: string | undefined;
-  repoPath?: string | undefined;
-  ssoConnectedAt?: number | undefined;
-  /**
-   * How `ssoUserId` and `idpUserId` were made; absent when unknown.
-   */
-  ssoIdFingerprint?: string | undefined;
-  ssoUserId?: string | undefined;
-};
-
-export const UserEventPayload293Role = {
-  Billing: "BILLING",
-  Contributor: "CONTRIBUTOR",
-  Developer: "DEVELOPER",
-  Member: "MEMBER",
-  Owner: "OWNER",
-  Security: "SECURITY",
-  Viewer: "VIEWER",
-  ViewerForPlus: "VIEWER_FOR_PLUS",
-} as const;
-export type UserEventPayload293Role = ClosedEnum<
-  typeof UserEventPayload293Role
->;
-
-export type RemovedUsers = {
-  confirmed: boolean;
-  confirmedAt?: number | undefined;
-  joinedFrom?: UserEventPayloadJoinedFrom | undefined;
-  role: UserEventPayload293Role;
+  boardId: string;
+  environment: string;
+  name: string;
+  operationId: string;
+  projectId: string;
+  userId?: string | undefined;
 };
 
 /**
  * The payload of the event, if requested.
  */
 export type TwoHundredAndNinetyThree = {
-  /**
-   * Whether the plan change was system-initiated rather than human-initiated.
-   */
-  automated?: boolean | undefined;
-  isDowngrade?: boolean | undefined;
-  isReactivate?: boolean | undefined;
-  isTrialUpgrade?: boolean | undefined;
-  plan: string;
-  prevPlan?: string | undefined;
-  priorPlan?: string | undefined;
-  /**
-   * Why the plan changed. For downgrades, this is a {@link DowngradeReason} from `@api/pubsub-types` (e.g. `user_downgrade`, `trial_expired`).
-   */
-  reason?: string | undefined;
-  removedMemberCount?: number | undefined;
-  removedUsers?: { [k: string]: RemovedUsers } | undefined;
-  timestamp?: number | undefined;
-  userAgent?: string | undefined;
+  boardId: string;
+  fields: Array<string>;
+  name: string;
+  operationId: string;
+  previousName: string;
 };
 
-export const EnvId2 = {
-  Preview: "preview",
-  Production: "production",
+export const UserEventPayload292ActorType = {
+  Admin: "admin",
 } as const;
-export type EnvId2 = ClosedEnum<typeof EnvId2>;
-
-export type EnvId = string | EnvId2;
-
-export type UserEventPayload292Next = {
-  /**
-   * Explicit opt-in; missing values are false.
-   */
-  enableBuilds?: boolean | undefined;
-  /**
-   * Explicit opt-in; missing values are false. Authorization does not enable a workload.
-   */
-  enableFunctions?: boolean | undefined;
-  envId: string | EnvId2;
-  perimeterId: string;
-};
-
-export const UserEventEnvId2 = {
-  Preview: "preview",
-  Production: "production",
-} as const;
-export type UserEventEnvId2 = ClosedEnum<typeof UserEventEnvId2>;
-
-export type PayloadEnvId = string | UserEventEnvId2;
-
-export type UserEventPayload292Previous = {
-  /**
-   * Explicit opt-in; missing values are false.
-   */
-  enableBuilds?: boolean | undefined;
-  /**
-   * Explicit opt-in; missing values are false. Authorization does not enable a workload.
-   */
-  enableFunctions?: boolean | undefined;
-  envId: string | UserEventEnvId2;
-  perimeterId: string;
-};
+export type UserEventPayload292ActorType = ClosedEnum<
+  typeof UserEventPayload292ActorType
+>;
 
 /**
  * The payload of the event, if requested.
  */
 export type TwoHundredAndNinetyTwo = {
-  next: Array<UserEventPayload292Next>;
-  previous: Array<UserEventPayload292Previous>;
-  projectId: string;
-  projectName: string;
-};
-
-export type PayloadPerimeter = {
-  id: string;
-  name: string;
-  version: number;
+  boardId?: string | undefined;
+  name?: string | undefined;
+  actorName?: string | undefined;
+  actorType?: UserEventPayload292ActorType | undefined;
 };
 
 /**
  * The payload of the event, if requested.
  */
 export type TwoHundredAndNinetyOne = {
-  perimeter: PayloadPerimeter;
-  sourceVersion: number;
-};
-
-export type Perimeter = {
-  id: string;
-  name: string;
-  version: number;
+  boardId: string;
+  operationId: string;
 };
 
 /**
  * The payload of the event, if requested.
  */
 export type TwoHundredAndNinety = {
-  perimeter: Perimeter;
-};
-
-export const UserEventPayload289DeploymentType = {
-  All: "all",
-  AllExceptCustomDomains: "all_except_custom_domains",
-  Preview: "preview",
-  ProdDeploymentUrlsAndAllPreviews: "prod_deployment_urls_and_all_previews",
-} as const;
-export type UserEventPayload289DeploymentType = ClosedEnum<
-  typeof UserEventPayload289DeploymentType
->;
-
-export type UserEventPayloadPassport = {
-  connectorId: string;
-  deploymentType: UserEventPayload289DeploymentType;
+  boardId: string;
+  grantId: string;
+  operationId: string;
 };
 
 export type UserEventPayload289Next = {
-  passport?: UserEventPayloadPassport | null | undefined;
-};
-
-export const UserEventPayload289PreviousDeploymentType = {
-  All: "all",
-  AllExceptCustomDomains: "all_except_custom_domains",
-  Preview: "preview",
-  ProdDeploymentUrlsAndAllPreviews: "prod_deployment_urls_and_all_previews",
-} as const;
-export type UserEventPayload289PreviousDeploymentType = ClosedEnum<
-  typeof UserEventPayload289PreviousDeploymentType
->;
-
-export type UserEventPayload289Passport = {
-  connectorId: string;
-  deploymentType: UserEventPayload289PreviousDeploymentType;
+  autoAddReviewers: boolean;
+  enabled: boolean;
 };
 
 export type UserEventPayload289Previous = {
-  passport?: UserEventPayload289Passport | null | undefined;
+  autoAddReviewers: boolean;
+  enabled: boolean;
 };
-
-export const UserEventPayload289Scope = {
-  Organization: "organization",
-} as const;
-export type UserEventPayload289Scope = ClosedEnum<
-  typeof UserEventPayload289Scope
->;
 
 /**
  * The payload of the event, if requested.
  */
 export type TwoHundredAndEightyNine = {
+  gitOwnerName: string;
+  gitRepositoryName: string;
   next: UserEventPayload289Next;
   previous: UserEventPayload289Previous;
-  scope?: UserEventPayload289Scope | undefined;
-};
-
-export const UserEventPayload288DeploymentType = {
-  All: "all",
-  AllExceptCustomDomains: "all_except_custom_domains",
-  Preview: "preview",
-  ProdDeploymentUrlsAndAllPreviews: "prod_deployment_urls_and_all_previews",
-} as const;
-export type UserEventPayload288DeploymentType = ClosedEnum<
-  typeof UserEventPayload288DeploymentType
->;
-
-export type Passport = {
-  connectorId: string;
-  deploymentType: UserEventPayload288DeploymentType;
-};
-
-export type UserEventPayload288Next = {
-  passport?: Passport | null | undefined;
-};
-
-export const UserEventPayload288PreviousDeploymentType = {
-  All: "all",
-  AllExceptCustomDomains: "all_except_custom_domains",
-  Preview: "preview",
-  ProdDeploymentUrlsAndAllPreviews: "prod_deployment_urls_and_all_previews",
-} as const;
-export type UserEventPayload288PreviousDeploymentType = ClosedEnum<
-  typeof UserEventPayload288PreviousDeploymentType
->;
-
-export type PayloadPassport = {
-  connectorId: string;
-  deploymentType: UserEventPayload288PreviousDeploymentType;
-};
-
-export type UserEventPayload288Previous = {
-  passport?: PayloadPassport | null | undefined;
 };
 
 /**
  * The payload of the event, if requested.
  */
 export type TwoHundredAndEightyEight = {
-  next: UserEventPayload288Next;
-  previous: UserEventPayload288Previous;
-  projectId: string;
-  projectName: string;
+  /**
+   * Stable GitHub user id.
+   */
+  actorAccountId: number | null;
+  /**
+   * Display name only. Logins are mutable; join on `actorAccountId`.
+   */
+  actorLogin: string;
+  gitOwnerName: string;
+  gitRepositoryName: string;
+  headSha: string;
+  /**
+   * The actor opted in on their own pull request instead of approving it.
+   */
+  isAuthor?: boolean | undefined;
+  prNumber: number;
+  reviewUrl: string;
+  /**
+   * The `:must-assume` team the approval counted for, e.g. "vercel/leads".
+   */
+  team: string;
 };
 
 /**
  * The payload of the event, if requested.
  */
 export type TwoHundredAndEightySeven = {
-  connectorId: string;
-  connectorService: string;
-  connectorType: string;
-  emailVerified?: boolean | undefined;
-  environment: string;
-  externalIssuer: string;
-  externalSubject: string;
-  host: string;
-  installationId?: string | undefined;
-  projectId: string;
-  sessionId: string;
-  tenantId?: string | undefined;
+  analysisId: string;
+  commitSha: string;
+  organizationId: string;
+  repository: string;
 };
 
 /**
  * The payload of the event, if requested.
  */
 export type TwoHundredAndEightySix = {
-  newName: string;
-  oldName: string;
+  commitSha: string;
+  invocationId: string;
+  organizationId: string;
+  pullRequestNumber: number;
+  repository: string;
 };
 
 /**
  * The payload of the event, if requested.
  */
 export type TwoHundredAndEightyFive = {
-  justification: string;
-  pattern: string;
-  projectId: string;
-  projectName: string;
-  additionalProperties?: { [k: string]: any } | undefined;
+  enabled: boolean;
+  organizationId?: string | undefined;
+  repository?: string | undefined;
+  repositoryId: string;
 };
 
-export const PayloadKind = {
-  ConnectSrc: "connectSrc",
-  Script: "script",
+/**
+ * Mirrors `PushFailureStage` in `api-git-providers`.
+ */
+export const FailureStage = {
+  Authorization: "authorization",
+  Push: "push",
+  Unexpected: "unexpected",
+  Unknown: "unknown",
+  Validation: "validation",
 } as const;
-export type PayloadKind = ClosedEnum<typeof PayloadKind>;
+/**
+ * Mirrors `PushFailureStage` in `api-git-providers`.
+ */
+export type FailureStage = ClosedEnum<typeof FailureStage>;
+
+export const PayloadOutcome = {
+  Failure: "failure",
+  Success: "success",
+} as const;
+export type PayloadOutcome = ClosedEnum<typeof PayloadOutcome>;
+
+export const UserEventPayload284Provider = {
+  Bitbucket: "bitbucket",
+  CursorOrigin: "cursor-origin",
+  Github: "github",
+  Gitlab: "gitlab",
+} as const;
+export type UserEventPayload284Provider = ClosedEnum<
+  typeof UserEventPayload284Provider
+>;
 
 /**
  * The payload of the event, if requested.
  */
 export type TwoHundredAndEightyFour = {
-  headerName?: string | undefined;
-  justification: string | null;
-  kind?: PayloadKind | undefined;
-  previousStatus: string;
-  projectId: string;
-  url?: string | undefined;
+  /**
+   * Stable account id on `provider`.
+   */
+  actorAccountId: string | null;
+  /**
+   * Display name only. Logins are mutable; join on `actorAccountId`.
+   */
+  actorLogin: string | null;
+  /**
+   * Branch actually pushed to, or the requested one if blocked.
+   */
+  destinationBranch: string | null;
+  /**
+   * "owner/name", or the raw request value if blocked before it resolved.
+   */
+  destinationRepo: string;
+  /**
+   * Sanitized code, never a raw error message.
+   */
+  failureCode?: string | undefined;
+  /**
+   * Mirrors `PushFailureStage` in `api-git-providers`.
+   */
+  failureStage?: FailureStage | undefined;
+  /**
+   * Set only when an App installation token was minted (GitHub only).
+   */
+  installationId: string | null;
+  outcome: PayloadOutcome;
+  provider: UserEventPayload284Provider;
+  resultCommitSha: string | null;
+  sourceCommitSha: string | null;
+  /**
+   * Source repository, "owner/name". Null when the pushed content was generated in-request (push-files-to-repo) rather than copied from a repository.
+   */
+  sourceRepo: string | null;
+  usedAppToken: boolean;
 };
 
-export const UserEventPayload283Type = {
-  ConnectSrc: "connectSrc",
-} as const;
-export type UserEventPayload283Type = ClosedEnum<
-  typeof UserEventPayload283Type
->;
-
-/**
- * The payload of the event, if requested.
- */
-export type TwoHundredAndEightyThree = {
-  projectId: string;
-  resourceUrl: string;
-  type: UserEventPayload283Type;
-};
-
-export const UserEventPayload282Type = {
-  Header: "header",
-} as const;
-export type UserEventPayload282Type = ClosedEnum<
-  typeof UserEventPayload282Type
->;
-
-/**
- * The payload of the event, if requested.
- */
-export type TwoHundredAndEightyTwo = {
-  headerName: string;
-  projectId: string;
-  type: UserEventPayload282Type;
-};
-
-export const UserEventPayloadType = {
-  Script: "script",
-} as const;
-export type UserEventPayloadType = ClosedEnum<typeof UserEventPayloadType>;
-
-/**
- * The payload of the event, if requested.
- */
-export type TwoHundredAndEightyOne = {
-  projectId: string;
-  resourceUrl: string;
-  type: UserEventPayloadType;
-};
-
-export const ApprovalScope = {
-  All: "all",
-  Preview: "preview",
-} as const;
-export type ApprovalScope = ClosedEnum<typeof ApprovalScope>;
-
-export const UserEventPayloadKind = {
-  ConnectSrc: "connectSrc",
-  Script: "script",
-} as const;
-export type UserEventPayloadKind = ClosedEnum<typeof UserEventPayloadKind>;
-
-/**
- * The payload of the event, if requested.
- */
-export type TwoHundredAndEighty = {
-  approvalScope?: ApprovalScope | undefined;
-  justification: string;
-  kind?: UserEventPayloadKind | undefined;
-  previousStatus: string;
-  projectId: string;
+export type UserEventPayload283Deployment = {
+  id: string;
+  meta: { [k: string]: string };
+  name: string;
   url: string;
 };
 
 /**
  * The payload of the event, if requested.
  */
-export type TwoHundredAndSeventyNine = {
-  connectSrcCount: number;
-  connectSrcNormalizationRulesCleared?: boolean | undefined;
-  connectSrcOriginCount: number;
-  connectSrcUserNormalizationRuleCount?: number | undefined;
-  deletedCount: number;
-  headerCount: number;
+export type TwoHundredAndEightyThree = {
+  deployment: UserEventPayload283Deployment;
+  deploymentId: string;
+  projectId?: string | undefined;
+  url: string;
+};
+
+/**
+ * The payload of the event, if requested.
+ */
+export type TwoHundredAndEightyOne = {
+  checkId: string;
+  checkName: string;
   projectId: string;
   projectName: string;
-  scriptCount: number;
+};
+
+export type UserEventPayload280Next = {
+  enabled: boolean;
+  issuerUrls: Array<string>;
+};
+
+export type UserEventPayload280Previous = {
+  enabled: boolean;
+  issuerUrls: Array<string>;
+};
+
+export const UserEventPayload280Scope = {
+  Organization: "organization",
+  Team: "team",
+} as const;
+export type UserEventPayload280Scope = ClosedEnum<
+  typeof UserEventPayload280Scope
+>;
+
+/**
+ * The payload of the event, if requested.
+ */
+export type TwoHundredAndEighty = {
+  next: UserEventPayload280Next;
+  previous: UserEventPayload280Previous;
+  scope: UserEventPayload280Scope;
+};
+
+export const Cadence = {
+  Monthly: "monthly",
+  Weekly: "weekly",
+} as const;
+export type Cadence = ClosedEnum<typeof Cadence>;
+
+export const UserEventPayload279Scope = {
+  All: "all",
+  Selected: "selected",
+} as const;
+export type UserEventPayload279Scope = ClosedEnum<
+  typeof UserEventPayload279Scope
+>;
+
+export type UserEventPayload279Team = {
+  id: string;
+  name?: string | undefined;
+};
+
+/**
+ * The payload of the event, if requested.
+ */
+export type TwoHundredAndSeventyNine = {
+  cadence: Cadence;
+  projectIds: Array<string>;
+  scope?: UserEventPayload279Scope | undefined;
+  team: UserEventPayload279Team;
 };
 
 /**
  * The payload of the event, if requested.
  */
 export type TwoHundredAndSeventyEight = {
-  headerName: string;
-  justification: string | null;
-  previousStatus: string;
-  projectId: string;
+  /**
+   * When the pause would have ended on its own, in epoch milliseconds.
+   */
+  blockedUntil: number;
 };
 
 /**
  * The payload of the event, if requested.
  */
 export type TwoHundredAndSeventySeven = {
-  headerName: string;
-  justification: string;
-  previousStatus: string;
-  projectId: string;
+  ciEnabled: boolean;
+  organizationId: string;
+  repository: string;
 };
 
-export const EnforcementScope = {
-  All: "all",
-  Preview: "preview",
+export const UserEventPayload276ActorType = {
+  Admin: "admin",
 } as const;
-export type EnforcementScope = ClosedEnum<typeof EnforcementScope>;
-
-export const NewResourceBlockingPolicy = {
-  Allow: "allow",
-  Block: "block",
-} as const;
-export type NewResourceBlockingPolicy = ClosedEnum<
-  typeof NewResourceBlockingPolicy
+export type UserEventPayload276ActorType = ClosedEnum<
+  typeof UserEventPayload276ActorType
 >;
-
-export type UserEventPayload276Next = {
-  allowUnsafeScriptSrcKeywords: boolean;
-  computedConnectSrc?: string | undefined;
-  computedConnectSrcPreview?: string | undefined;
-  computedScriptSrc?: string | undefined;
-  computedScriptSrcPreview?: string | undefined;
-  connectSrcNotificationsEnabled?: boolean | undefined;
-  enabled: boolean;
-  enforcementScope?: EnforcementScope | undefined;
-  enforcePercentage: number;
-  mode: string;
-  newResourceBlockingPolicy: NewResourceBlockingPolicy;
-  omitScriptNonce?: boolean | undefined;
-};
-
-export const PayloadEnforcementScope = {
-  All: "all",
-  Preview: "preview",
-} as const;
-export type PayloadEnforcementScope = ClosedEnum<
-  typeof PayloadEnforcementScope
->;
-
-export const PayloadNewResourceBlockingPolicy = {
-  Allow: "allow",
-  Block: "block",
-} as const;
-export type PayloadNewResourceBlockingPolicy = ClosedEnum<
-  typeof PayloadNewResourceBlockingPolicy
->;
-
-export type UserEventPayload276Previous = {
-  allowUnsafeScriptSrcKeywords: boolean;
-  computedConnectSrc?: string | undefined;
-  computedConnectSrcPreview?: string | undefined;
-  computedScriptSrc?: string | undefined;
-  computedScriptSrcPreview?: string | undefined;
-  connectSrcNotificationsEnabled?: boolean | undefined;
-  enabled: boolean;
-  enforcementScope?: PayloadEnforcementScope | undefined;
-  enforcePercentage: number;
-  mode: string;
-  newResourceBlockingPolicy: PayloadNewResourceBlockingPolicy;
-  omitScriptNonce?: boolean | undefined;
-};
 
 /**
  * The payload of the event, if requested.
  */
 export type TwoHundredAndSeventySix = {
-  next: UserEventPayload276Next;
-  previous: UserEventPayload276Previous | null;
-  projectId: string;
+  username: string;
+  /**
+   * Okta user id.
+   */
+  actorId: string;
+  actorName?: string | undefined;
+  actorType: UserEventPayload276ActorType;
 };
 
 /** @internal */
-export const UserEventPayload334Next$inboundSchema: z.ZodType<
-  UserEventPayload334Next,
+export const RuleGroups$inboundSchema: z.ZodType<
+  RuleGroups,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    functionDefaultRegions: z.array(types.string()),
+    action: types.optional(UserEventPayload346Action$inboundSchema),
+    active: types.boolean(),
   })
 );
 
-export function userEventPayload334NextFromJSON(
+export function ruleGroupsFromJSON(
   jsonString: string,
-): SafeParseResult<UserEventPayload334Next, SDKValidationError> {
+): SafeParseResult<RuleGroups, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => UserEventPayload334Next$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload334Next' from JSON`,
+    (x) => RuleGroups$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'RuleGroups' from JSON`,
   );
 }
 
 /** @internal */
-export const UserEventPayload334Previous$inboundSchema: z.ZodType<
-  UserEventPayload334Previous,
+export const ThreeHundredAndFortySix$inboundSchema: z.ZodType<
+  ThreeHundredAndFortySix,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    functionDefaultRegions: types.nullable(z.array(types.string())),
+    projectId: types.string(),
+    ruleGroups: z.record(z.lazy(() => RuleGroups$inboundSchema)),
+    rulesetName: types.string(),
   })
 );
 
-export function userEventPayload334PreviousFromJSON(
+export function threeHundredAndFortySixFromJSON(
   jsonString: string,
-): SafeParseResult<UserEventPayload334Previous, SDKValidationError> {
+): SafeParseResult<ThreeHundredAndFortySix, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => UserEventPayload334Previous$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload334Previous' from JSON`,
+    (x) => ThreeHundredAndFortySix$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ThreeHundredAndFortySix' from JSON`,
+  );
+}
+
+/** @internal */
+export const PayloadConfigChanges$inboundSchema: z.ZodType<
+  PayloadConfigChanges,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function payloadConfigChangesFromJSON(
+  jsonString: string,
+): SafeParseResult<PayloadConfigChanges, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PayloadConfigChanges$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PayloadConfigChanges' from JSON`,
+  );
+}
+
+/** @internal */
+export const ThreeHundredAndFortyFive$inboundSchema: z.ZodType<
+  ThreeHundredAndFortyFive,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    configChangeCount: types.number(),
+    configChanges: z.array(z.lazy(() => PayloadConfigChanges$inboundSchema)),
+    configVersion: types.number(),
+    projectId: types.string(),
+    projectName: types.optional(types.string()),
+    restore: types.boolean(),
+  })
+);
+
+export function threeHundredAndFortyFiveFromJSON(
+  jsonString: string,
+): SafeParseResult<ThreeHundredAndFortyFive, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ThreeHundredAndFortyFive$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ThreeHundredAndFortyFive' from JSON`,
+  );
+}
+
+/** @internal */
+export const ConfigChanges$inboundSchema: z.ZodType<
+  ConfigChanges,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function configChangesFromJSON(
+  jsonString: string,
+): SafeParseResult<ConfigChanges, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ConfigChanges$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ConfigChanges' from JSON`,
+  );
+}
+
+/** @internal */
+export const UserEventPayloadConfigVersion$inboundSchema: z.ZodType<
+  UserEventPayloadConfigVersion,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([types.string(), types.number()])
+);
+
+export function userEventPayloadConfigVersionFromJSON(
+  jsonString: string,
+): SafeParseResult<UserEventPayloadConfigVersion, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UserEventPayloadConfigVersion$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayloadConfigVersion' from JSON`,
+  );
+}
+
+/** @internal */
+export const ThreeHundredAndFortyFour$inboundSchema: z.ZodType<
+  ThreeHundredAndFortyFour,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    configChangeCount: types.optional(types.number()),
+    configChanges: types.optional(
+      z.array(z.lazy(() => ConfigChanges$inboundSchema)),
+    ),
+    configVersion: smartUnion([types.string(), types.number()]),
+  })
+);
+
+export function threeHundredAndFortyFourFromJSON(
+  jsonString: string,
+): SafeParseResult<ThreeHundredAndFortyFour, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ThreeHundredAndFortyFour$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ThreeHundredAndFortyFour' from JSON`,
+  );
+}
+
+/** @internal */
+export const PayloadConfigVersion$inboundSchema: z.ZodType<
+  PayloadConfigVersion,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([types.string(), types.number()])
+);
+
+export function payloadConfigVersionFromJSON(
+  jsonString: string,
+): SafeParseResult<PayloadConfigVersion, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PayloadConfigVersion$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PayloadConfigVersion' from JSON`,
+  );
+}
+
+/** @internal */
+export const ThreeHundredAndFortyThree$inboundSchema: z.ZodType<
+  ThreeHundredAndFortyThree,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    configVersion: smartUnion([types.string(), types.number()]),
+  })
+);
+
+export function threeHundredAndFortyThreeFromJSON(
+  jsonString: string,
+): SafeParseResult<ThreeHundredAndFortyThree, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ThreeHundredAndFortyThree$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ThreeHundredAndFortyThree' from JSON`,
+  );
+}
+
+/** @internal */
+export const ConfigVersion$inboundSchema: z.ZodType<
+  ConfigVersion,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([types.string(), types.number()])
+);
+
+export function configVersionFromJSON(
+  jsonString: string,
+): SafeParseResult<ConfigVersion, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ConfigVersion$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ConfigVersion' from JSON`,
+  );
+}
+
+/** @internal */
+export const ThreeHundredAndFortyTwo$inboundSchema: z.ZodType<
+  ThreeHundredAndFortyTwo,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    configVersion: smartUnion([types.string(), types.number()]),
+    projectId: types.string(),
+    projectName: types.string(),
+  })
+);
+
+export function threeHundredAndFortyTwoFromJSON(
+  jsonString: string,
+): SafeParseResult<ThreeHundredAndFortyTwo, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ThreeHundredAndFortyTwo$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ThreeHundredAndFortyTwo' from JSON`,
+  );
+}
+
+/** @internal */
+export const ThreeHundredAndFortyOne$inboundSchema: z.ZodType<
+  ThreeHundredAndFortyOne,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    projectId: types.string(),
+    scope: types.string(),
+    source: types.string(),
+  })
+);
+
+export function threeHundredAndFortyOneFromJSON(
+  jsonString: string,
+): SafeParseResult<ThreeHundredAndFortyOne, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ThreeHundredAndFortyOne$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ThreeHundredAndFortyOne' from JSON`,
+  );
+}
+
+/** @internal */
+export const ThreeHundredAndForty$inboundSchema: z.ZodType<
+  ThreeHundredAndForty,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    expiresAt: z.nullable(types.number()).optional(),
+    projectId: types.string(),
+    scope: types.string(),
+    source: types.string(),
+  })
+);
+
+export function threeHundredAndFortyFromJSON(
+  jsonString: string,
+): SafeParseResult<ThreeHundredAndForty, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ThreeHundredAndForty$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ThreeHundredAndForty' from JSON`,
+  );
+}
+
+/** @internal */
+export const ThreeHundredAndThirtyNine$inboundSchema: z.ZodType<
+  ThreeHundredAndThirtyNine,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    projectId: types.string(),
+    projectName: types.string(),
+  })
+);
+
+export function threeHundredAndThirtyNineFromJSON(
+  jsonString: string,
+): SafeParseResult<ThreeHundredAndThirtyNine, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ThreeHundredAndThirtyNine$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ThreeHundredAndThirtyNine' from JSON`,
+  );
+}
+
+/** @internal */
+export const ThreeHundredAndThirtyEight$inboundSchema: z.ZodType<
+  ThreeHundredAndThirtyEight,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    path: types.string(),
+    projectId: types.string(),
+    projectName: types.string(),
+  })
+);
+
+export function threeHundredAndThirtyEightFromJSON(
+  jsonString: string,
+): SafeParseResult<ThreeHundredAndThirtyEight, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ThreeHundredAndThirtyEight$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ThreeHundredAndThirtyEight' from JSON`,
+  );
+}
+
+/** @internal */
+export const ThreeHundredAndThirtySeven$inboundSchema: z.ZodType<
+  ThreeHundredAndThirtySeven,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    projectId: types.string(),
+    projectName: types.string(),
+    tags: z.array(types.string()),
+    target: types.optional(types.string()),
+  })
+);
+
+export function threeHundredAndThirtySevenFromJSON(
+  jsonString: string,
+): SafeParseResult<ThreeHundredAndThirtySeven, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ThreeHundredAndThirtySeven$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ThreeHundredAndThirtySeven' from JSON`,
+  );
+}
+
+/** @internal */
+export const ThreeHundredAndThirtySix$inboundSchema: z.ZodType<
+  ThreeHundredAndThirtySix,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    projectId: types.string(),
+    projectName: types.string(),
+    srcImages: z.array(types.string()),
+  })
+);
+
+export function threeHundredAndThirtySixFromJSON(
+  jsonString: string,
+): SafeParseResult<ThreeHundredAndThirtySix, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ThreeHundredAndThirtySix$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ThreeHundredAndThirtySix' from JSON`,
+  );
+}
+
+/** @internal */
+export const ThreeHundredAndThirtyFive$inboundSchema: z.ZodType<
+  ThreeHundredAndThirtyFive,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    name: types.string(),
+    ownerId: types.string(),
+  })
+);
+
+export function threeHundredAndThirtyFiveFromJSON(
+  jsonString: string,
+): SafeParseResult<ThreeHundredAndThirtyFive, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ThreeHundredAndThirtyFive$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ThreeHundredAndThirtyFive' from JSON`,
+  );
+}
+
+/** @internal */
+export const PayloadChangedFields$inboundSchema: z.ZodNativeEnum<
+  typeof PayloadChangedFields
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PayloadChangedFields));
+
+/** @internal */
+export const PayloadVirtualModelConfig$inboundSchema: z.ZodType<
+  PayloadVirtualModelConfig,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    displayName: types.optional(types.string()),
+    id: types.string(),
+    modelSlug: types.optional(types.string()),
+  })
+);
+
+export function payloadVirtualModelConfigFromJSON(
+  jsonString: string,
+): SafeParseResult<PayloadVirtualModelConfig, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PayloadVirtualModelConfig$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PayloadVirtualModelConfig' from JSON`,
   );
 }
 
@@ -1413,10 +1784,8 @@ export const ThreeHundredAndThirtyFour$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    next: z.lazy(() => UserEventPayload334Next$inboundSchema),
-    previous: z.lazy(() => UserEventPayload334Previous$inboundSchema),
-    projectId: types.string(),
-    projectName: types.string(),
+    changedFields: types.optional(z.array(PayloadChangedFields$inboundSchema)),
+    virtualModelConfig: z.lazy(() => PayloadVirtualModelConfig$inboundSchema),
   })
 );
 
@@ -1431,44 +1800,25 @@ export function threeHundredAndThirtyFourFromJSON(
 }
 
 /** @internal */
-export const UserEventPayload333Next$inboundSchema: z.ZodType<
-  UserEventPayload333Next,
+export const VirtualModelConfig$inboundSchema: z.ZodType<
+  VirtualModelConfig,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    functionDefaultMemoryType: types.string(),
+    displayName: types.optional(types.string()),
+    id: types.string(),
+    modelSlug: types.optional(types.string()),
   })
 );
 
-export function userEventPayload333NextFromJSON(
+export function virtualModelConfigFromJSON(
   jsonString: string,
-): SafeParseResult<UserEventPayload333Next, SDKValidationError> {
+): SafeParseResult<VirtualModelConfig, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => UserEventPayload333Next$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload333Next' from JSON`,
-  );
-}
-
-/** @internal */
-export const UserEventPayload333Previous$inboundSchema: z.ZodType<
-  UserEventPayload333Previous,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    functionDefaultMemoryType: types.nullable(types.string()),
-  })
-);
-
-export function userEventPayload333PreviousFromJSON(
-  jsonString: string,
-): SafeParseResult<UserEventPayload333Previous, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => UserEventPayload333Previous$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload333Previous' from JSON`,
+    (x) => VirtualModelConfig$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'VirtualModelConfig' from JSON`,
   );
 }
 
@@ -1479,10 +1829,7 @@ export const ThreeHundredAndThirtyThree$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    next: z.lazy(() => UserEventPayload333Next$inboundSchema),
-    previous: z.lazy(() => UserEventPayload333Previous$inboundSchema),
-    projectId: types.string(),
-    projectName: types.string(),
+    virtualModelConfig: z.lazy(() => VirtualModelConfig$inboundSchema),
   })
 );
 
@@ -1497,44 +1844,34 @@ export function threeHundredAndThirtyThreeFromJSON(
 }
 
 /** @internal */
-export const UserEventPayload332Next$inboundSchema: z.ZodType<
-  UserEventPayload332Next,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    functionDefaultTimeout: types.number(),
-  })
-);
-
-export function userEventPayload332NextFromJSON(
-  jsonString: string,
-): SafeParseResult<UserEventPayload332Next, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => UserEventPayload332Next$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload332Next' from JSON`,
-  );
-}
+export const CeilingMode$inboundSchema: z.ZodNativeEnum<typeof CeilingMode> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(CeilingMode));
 
 /** @internal */
-export const UserEventPayload332Previous$inboundSchema: z.ZodType<
-  UserEventPayload332Previous,
+export const DefaultMode$inboundSchema: z.ZodNativeEnum<typeof DefaultMode> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(DefaultMode));
+
+/** @internal */
+export const Retention$inboundSchema: z.ZodType<
+  Retention,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    functionDefaultTimeout: types.nullable(types.number()),
+    ceilingDays: types.optional(types.number()),
+    ceilingMode: CeilingMode$inboundSchema,
+    defaultDays: types.optional(types.number()),
+    defaultMode: DefaultMode$inboundSchema,
   })
 );
 
-export function userEventPayload332PreviousFromJSON(
+export function retentionFromJSON(
   jsonString: string,
-): SafeParseResult<UserEventPayload332Previous, SDKValidationError> {
+): SafeParseResult<Retention, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => UserEventPayload332Previous$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload332Previous' from JSON`,
+    (x) => Retention$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'Retention' from JSON`,
   );
 }
 
@@ -1545,10 +1882,7 @@ export const ThreeHundredAndThirtyTwo$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    next: z.lazy(() => UserEventPayload332Next$inboundSchema),
-    previous: z.lazy(() => UserEventPayload332Previous$inboundSchema),
-    projectId: types.string(),
-    projectName: types.string(),
+    retention: z.lazy(() => Retention$inboundSchema),
   })
 );
 
@@ -1563,15 +1897,98 @@ export function threeHundredAndThirtyTwoFromJSON(
 }
 
 /** @internal */
+export const UserEventPayload331RefreshPeriod$inboundSchema: z.ZodNativeEnum<
+  typeof UserEventPayload331RefreshPeriod
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(UserEventPayload331RefreshPeriod)
+);
+
+/** @internal */
+export const UserEventPayload331Budget$inboundSchema: z.ZodType<
+  UserEventPayload331Budget,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    alertThresholds: types.optional(z.array(types.number())),
+    expiresAt: types.optional(types.number()),
+    limitAmount: types.number(),
+    refreshPeriod: UserEventPayload331RefreshPeriod$inboundSchema,
+  })
+);
+
+export function userEventPayload331BudgetFromJSON(
+  jsonString: string,
+): SafeParseResult<UserEventPayload331Budget, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UserEventPayload331Budget$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayload331Budget' from JSON`,
+  );
+}
+
+/** @internal */
+export const UserEventPayload331Change$inboundSchema: z.ZodNativeEnum<
+  typeof UserEventPayload331Change
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventPayload331Change));
+
+/** @internal */
+export const UserEventPayload331PreviousBudgetRefreshPeriod$inboundSchema:
+  z.ZodNativeEnum<typeof UserEventPayload331PreviousBudgetRefreshPeriod> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(UserEventPayload331PreviousBudgetRefreshPeriod)
+    );
+
+/** @internal */
+export const UserEventPayloadPreviousBudget$inboundSchema: z.ZodType<
+  UserEventPayloadPreviousBudget,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    alertThresholds: types.optional(z.array(types.number())),
+    expiresAt: types.optional(types.number()),
+    limitAmount: types.number(),
+    refreshPeriod: UserEventPayload331PreviousBudgetRefreshPeriod$inboundSchema,
+  })
+);
+
+export function userEventPayloadPreviousBudgetFromJSON(
+  jsonString: string,
+): SafeParseResult<UserEventPayloadPreviousBudget, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UserEventPayloadPreviousBudget$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayloadPreviousBudget' from JSON`,
+  );
+}
+
+/** @internal */
+export const UserEventPayloadScopeType$inboundSchema: z.ZodNativeEnum<
+  typeof UserEventPayloadScopeType
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventPayloadScopeType));
+
+/** @internal */
 export const ThreeHundredAndThirtyOne$inboundSchema: z.ZodType<
   ThreeHundredAndThirtyOne,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    enableFunctionsBeta: types.boolean(),
-    projectId: types.string(),
+    appId: types.optional(types.string()),
+    appName: types.optional(types.string()),
+    budget: z.nullable(z.lazy(() => UserEventPayload331Budget$inboundSchema))
+      .optional(),
+    change: UserEventPayload331Change$inboundSchema,
+    justification: types.optional(types.string()),
+    previousBudget: z.nullable(
+      z.lazy(() => UserEventPayloadPreviousBudget$inboundSchema),
+    ).optional(),
+    projectId: types.optional(types.string()),
     projectName: types.optional(types.string()),
+    scopeType: UserEventPayloadScopeType$inboundSchema,
+    userId: types.optional(types.string()),
+    userName: types.optional(types.string()),
   })
 );
 
@@ -1586,16 +2003,45 @@ export function threeHundredAndThirtyOneFromJSON(
 }
 
 /** @internal */
+export const ChangedFields$inboundSchema: z.ZodNativeEnum<
+  typeof ChangedFields
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ChangedFields));
+
+/** @internal */
+export const PayloadRule$inboundSchema: z.ZodType<
+  PayloadRule,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: types.string(),
+    model: types.optional(types.string()),
+    rewriteModel: types.optional(types.string()),
+    type: types.string(),
+  })
+);
+
+export function payloadRuleFromJSON(
+  jsonString: string,
+): SafeParseResult<PayloadRule, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PayloadRule$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PayloadRule' from JSON`,
+  );
+}
+
+/** @internal */
 export const ThreeHundredAndThirty$inboundSchema: z.ZodType<
   ThreeHundredAndThirty,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    customEnvironmentId: types.string(),
-    customEnvironmentSlug: types.string(),
-    projectId: types.string(),
-    projectName: types.string(),
+    changedFields: types.optional(z.array(ChangedFields$inboundSchema)),
+    enabled: types.optional(types.boolean()),
+    previousRewriteModel: types.optional(types.string()),
+    rule: z.lazy(() => PayloadRule$inboundSchema),
   })
 );
 
@@ -1610,17 +2056,34 @@ export function threeHundredAndThirtyFromJSON(
 }
 
 /** @internal */
+export const Rule$inboundSchema: z.ZodType<Rule, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      id: types.string(),
+      model: types.optional(types.string()),
+      rewriteModel: types.optional(types.string()),
+      type: types.string(),
+    })
+  );
+
+export function ruleFromJSON(
+  jsonString: string,
+): SafeParseResult<Rule, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => Rule$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'Rule' from JSON`,
+  );
+}
+
+/** @internal */
 export const ThreeHundredAndTwentyNine$inboundSchema: z.ZodType<
   ThreeHundredAndTwentyNine,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    customEnvironmentId: types.string(),
-    customEnvironmentSlug: types.string(),
-    enableSchedulesByDefault: types.optional(types.boolean()),
-    projectId: types.string(),
-    projectName: types.string(),
+    rule: z.lazy(() => Rule$inboundSchema),
   })
 );
 
@@ -1635,17 +2098,34 @@ export function threeHundredAndTwentyNineFromJSON(
 }
 
 /** @internal */
+export const PrivateProvider$inboundSchema: z.ZodType<
+  PrivateProvider,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    slug: types.string(),
+  })
+);
+
+export function privateProviderFromJSON(
+  jsonString: string,
+): SafeParseResult<PrivateProvider, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PrivateProvider$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PrivateProvider' from JSON`,
+  );
+}
+
+/** @internal */
 export const ThreeHundredAndTwentyEight$inboundSchema: z.ZodType<
   ThreeHundredAndTwentyEight,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    customEnvironmentId: types.string(),
-    customEnvironmentSlug: types.string(),
-    enableSchedulesByDefault: types.boolean(),
-    projectId: types.string(),
-    projectName: types.string(),
+    privateProvider: z.lazy(() => PrivateProvider$inboundSchema),
   })
 );
 
@@ -1660,102 +2140,23 @@ export function threeHundredAndTwentyEightFromJSON(
 }
 
 /** @internal */
-export const UserEventPayload327Type$inboundSchema: z.ZodNativeEnum<
-  typeof UserEventPayload327Type
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventPayload327Type));
-
-/** @internal */
-export const BranchMatcher$inboundSchema: z.ZodType<
-  BranchMatcher,
+export const PayloadPrivateModel$inboundSchema: z.ZodType<
+  PayloadPrivateModel,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    pattern: types.string(),
-    type: UserEventPayload327Type$inboundSchema,
+    slug: types.string(),
   })
 );
 
-export function branchMatcherFromJSON(
+export function payloadPrivateModelFromJSON(
   jsonString: string,
-): SafeParseResult<BranchMatcher, SDKValidationError> {
+): SafeParseResult<PayloadPrivateModel, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => BranchMatcher$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'BranchMatcher' from JSON`,
-  );
-}
-
-/** @internal */
-export const UserEventPayload327Next$inboundSchema: z.ZodType<
-  UserEventPayload327Next,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    branchMatcher: types.optional(z.lazy(() => BranchMatcher$inboundSchema)),
-  })
-);
-
-export function userEventPayload327NextFromJSON(
-  jsonString: string,
-): SafeParseResult<UserEventPayload327Next, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => UserEventPayload327Next$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload327Next' from JSON`,
-  );
-}
-
-/** @internal */
-export const UserEventPayload327PreviousType$inboundSchema: z.ZodNativeEnum<
-  typeof UserEventPayload327PreviousType
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.nativeEnum(UserEventPayload327PreviousType)
-);
-
-/** @internal */
-export const PayloadBranchMatcher$inboundSchema: z.ZodType<
-  PayloadBranchMatcher,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    pattern: types.string(),
-    type: UserEventPayload327PreviousType$inboundSchema,
-  })
-);
-
-export function payloadBranchMatcherFromJSON(
-  jsonString: string,
-): SafeParseResult<PayloadBranchMatcher, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => PayloadBranchMatcher$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'PayloadBranchMatcher' from JSON`,
-  );
-}
-
-/** @internal */
-export const UserEventPayload327Previous$inboundSchema: z.ZodType<
-  UserEventPayload327Previous,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    branchMatcher: types.optional(
-      z.lazy(() => PayloadBranchMatcher$inboundSchema),
-    ),
-  })
-);
-
-export function userEventPayload327PreviousFromJSON(
-  jsonString: string,
-): SafeParseResult<UserEventPayload327Previous, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => UserEventPayload327Previous$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload327Previous' from JSON`,
+    (x) => PayloadPrivateModel$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PayloadPrivateModel' from JSON`,
   );
 }
 
@@ -1766,12 +2167,7 @@ export const ThreeHundredAndTwentySeven$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    customEnvironmentId: types.string(),
-    customEnvironmentSlug: types.string(),
-    next: z.lazy(() => UserEventPayload327Next$inboundSchema),
-    previous: z.lazy(() => UserEventPayload327Previous$inboundSchema),
-    projectId: types.string(),
-    projectName: types.string(),
+    privateModel: z.lazy(() => PayloadPrivateModel$inboundSchema),
   })
 );
 
@@ -1786,15 +2182,35 @@ export function threeHundredAndTwentySevenFromJSON(
 }
 
 /** @internal */
+export const PrivateModel$inboundSchema: z.ZodType<
+  PrivateModel,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    providerSlug: types.string(),
+    slug: types.string(),
+  })
+);
+
+export function privateModelFromJSON(
+  jsonString: string,
+): SafeParseResult<PrivateModel, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PrivateModel$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PrivateModel' from JSON`,
+  );
+}
+
+/** @internal */
 export const ThreeHundredAndTwentySix$inboundSchema: z.ZodType<
   ThreeHundredAndTwentySix,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    previewDeploymentsEnabled: types.boolean(),
-    projectId: types.string(),
-    projectName: types.string(),
+    privateModel: z.lazy(() => PrivateModel$inboundSchema),
   })
 );
 
@@ -1815,9 +2231,8 @@ export const ThreeHundredAndTwentyFive$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    autoAssignCustomDomains: types.boolean(),
-    projectId: types.string(),
-    projectName: types.string(),
+    added: z.array(types.string()),
+    removed: z.array(types.string()),
   })
 );
 
@@ -1832,32 +2247,13 @@ export function threeHundredAndTwentyFiveFromJSON(
 }
 
 /** @internal */
-export const BuildQueueConfiguration$inboundSchema: z.ZodNativeEnum<
-  typeof BuildQueueConfiguration
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(BuildQueueConfiguration));
-
-/** @internal */
-export const OldBuildQueueConfiguration$inboundSchema: z.ZodNativeEnum<
-  typeof OldBuildQueueConfiguration
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(OldBuildQueueConfiguration));
-
-/** @internal */
 export const ThreeHundredAndTwentyFour$inboundSchema: z.ZodType<
   ThreeHundredAndTwentyFour,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    buildQueueConfiguration: types.optional(
-      BuildQueueConfiguration$inboundSchema,
-    ),
-    elasticConcurrencyEnabled: types.boolean(),
-    oldBuildQueueConfiguration: types.optional(
-      OldBuildQueueConfiguration$inboundSchema,
-    ),
-    oldElasticConcurrencyEnabled: types.boolean(),
-    projectId: types.string(),
-    projectName: types.string(),
+    regions: z.array(types.string()),
   })
 );
 
@@ -1878,8 +2274,7 @@ export const ThreeHundredAndTwentyThree$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    name: types.string(),
-    ownerId: types.string(),
+    headerNames: z.array(types.string()),
   })
 );
 
@@ -1894,20 +2289,13 @@ export function threeHundredAndTwentyThreeFromJSON(
 }
 
 /** @internal */
-export const UserEventPayload322Action$inboundSchema: z.ZodNativeEnum<
-  typeof UserEventPayload322Action
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventPayload322Action));
-
-/** @internal */
 export const ThreeHundredAndTwentyTwo$inboundSchema: z.ZodType<
   ThreeHundredAndTwentyTwo,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    action: UserEventPayload322Action$inboundSchema,
-    projectId: types.string(),
-    projectName: types.string(),
+    previousSecretGracePeriodHours: types.optional(types.number()),
   })
 );
 
@@ -1922,14 +2310,24 @@ export function threeHundredAndTwentyTwoFromJSON(
 }
 
 /** @internal */
+export const FailureMode$inboundSchema: z.ZodNativeEnum<typeof FailureMode> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(FailureMode));
+
+/** @internal */
+export const PayloadMode$inboundSchema: z.ZodNativeEnum<typeof PayloadMode> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PayloadMode));
+
+/** @internal */
 export const ThreeHundredAndTwentyOne$inboundSchema: z.ZodType<
   ThreeHundredAndTwentyOne,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    projectId: types.string(),
-    projectName: types.optional(types.string()),
+    failureMode: types.optional(FailureMode$inboundSchema),
+    mode: types.optional(PayloadMode$inboundSchema),
+    rolloutPercent: types.optional(types.number()),
+    timeoutMs: types.optional(types.number()),
   })
 );
 
@@ -1944,212 +2342,13 @@ export function threeHundredAndTwentyOneFromJSON(
 }
 
 /** @internal */
-export const Aws$inboundSchema: z.ZodType<Aws, z.ZodTypeDef, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.object({
-      securityGroupId: types.optional(types.string()),
-      subnetIds: z.array(types.string()),
-    })
-  );
-
-export function awsFromJSON(
-  jsonString: string,
-): SafeParseResult<Aws, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => Aws$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'Aws' from JSON`,
-  );
-}
-
-/** @internal */
-export const UserEventEnvIdPayload2$inboundSchema: z.ZodNativeEnum<
-  typeof UserEventEnvIdPayload2
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventEnvIdPayload2));
-
-/** @internal */
-export const UserEventPayloadEnvId$inboundSchema: z.ZodType<
-  UserEventPayloadEnvId,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  smartUnion([types.string(), UserEventEnvIdPayload2$inboundSchema])
-);
-
-export function userEventPayloadEnvIdFromJSON(
-  jsonString: string,
-): SafeParseResult<UserEventPayloadEnvId, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => UserEventPayloadEnvId$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayloadEnvId' from JSON`,
-  );
-}
-
-/** @internal */
-export const NewConnectConfigurations$inboundSchema: z.ZodType<
-  NewConnectConfigurations,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    aws: types.optional(z.lazy(() => Aws$inboundSchema)),
-    buildsEnabled: types.boolean(),
-    connectConfigurationId: types.string(),
-    createdAt: types.number(),
-    dc: types.optional(types.string()),
-    envId: smartUnion([types.string(), UserEventEnvIdPayload2$inboundSchema]),
-    passive: types.boolean(),
-    updatedAt: types.number(),
-  })
-);
-
-export function newConnectConfigurationsFromJSON(
-  jsonString: string,
-): SafeParseResult<NewConnectConfigurations, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => NewConnectConfigurations$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'NewConnectConfigurations' from JSON`,
-  );
-}
-
-/** @internal */
-export const PayloadAws$inboundSchema: z.ZodType<
-  PayloadAws,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    securityGroupId: types.optional(types.string()),
-    subnetIds: z.array(types.string()),
-  })
-);
-
-export function payloadAwsFromJSON(
-  jsonString: string,
-): SafeParseResult<PayloadAws, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => PayloadAws$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'PayloadAws' from JSON`,
-  );
-}
-
-/** @internal */
-export const UserEventEnvIdPayload3202$inboundSchema: z.ZodNativeEnum<
-  typeof UserEventEnvIdPayload3202
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventEnvIdPayload3202));
-
-/** @internal */
-export const UserEventPayload320EnvId$inboundSchema: z.ZodType<
-  UserEventPayload320EnvId,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  smartUnion([types.string(), UserEventEnvIdPayload3202$inboundSchema])
-);
-
-export function userEventPayload320EnvIdFromJSON(
-  jsonString: string,
-): SafeParseResult<UserEventPayload320EnvId, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => UserEventPayload320EnvId$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload320EnvId' from JSON`,
-  );
-}
-
-/** @internal */
-export const OldConnectConfigurations$inboundSchema: z.ZodType<
-  OldConnectConfigurations,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    aws: types.optional(z.lazy(() => PayloadAws$inboundSchema)),
-    buildsEnabled: types.boolean(),
-    connectConfigurationId: types.string(),
-    createdAt: types.number(),
-    dc: types.optional(types.string()),
-    envId: smartUnion([
-      types.string(),
-      UserEventEnvIdPayload3202$inboundSchema,
-    ]),
-    passive: types.boolean(),
-    updatedAt: types.number(),
-  })
-);
-
-export function oldConnectConfigurationsFromJSON(
-  jsonString: string,
-): SafeParseResult<OldConnectConfigurations, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => OldConnectConfigurations$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'OldConnectConfigurations' from JSON`,
-  );
-}
-
-/** @internal */
-export const UserEventPayload320Project$inboundSchema: z.ZodType<
-  UserEventPayload320Project,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    id: types.string(),
-    name: types.optional(types.string()),
-    newConnectConfigurations: types.nullable(
-      z.array(z.lazy(() => NewConnectConfigurations$inboundSchema)),
-    ),
-    oldConnectConfigurations: types.nullable(
-      z.array(z.lazy(() => OldConnectConfigurations$inboundSchema)),
-    ),
-  })
-);
-
-export function userEventPayload320ProjectFromJSON(
-  jsonString: string,
-): SafeParseResult<UserEventPayload320Project, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => UserEventPayload320Project$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload320Project' from JSON`,
-  );
-}
-
-/** @internal */
-export const UserEventPayload320Team$inboundSchema: z.ZodType<
-  UserEventPayload320Team,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    id: types.string(),
-    name: types.string(),
-  })
-);
-
-export function userEventPayload320TeamFromJSON(
-  jsonString: string,
-): SafeParseResult<UserEventPayload320Team, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => UserEventPayload320Team$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload320Team' from JSON`,
-  );
-}
-
-/** @internal */
 export const ThreeHundredAndTwenty$inboundSchema: z.ZodType<
   ThreeHundredAndTwenty,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    project: z.lazy(() => UserEventPayload320Project$inboundSchema),
-    team: z.lazy(() => UserEventPayload320Team$inboundSchema),
+    endpointOrigin: types.string(),
   })
 );
 
@@ -2164,16 +2363,19 @@ export function threeHundredAndTwentyFromJSON(
 }
 
 /** @internal */
+export const UserEventPayload319Mode$inboundSchema: z.ZodNativeEnum<
+  typeof UserEventPayload319Mode
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventPayload319Mode));
+
+/** @internal */
 export const ThreeHundredAndNineteen$inboundSchema: z.ZodType<
   ThreeHundredAndNineteen,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    projectId: types.optional(types.string()),
-    projectName: types.optional(types.string()),
-    target: types.optional(z.array(types.string())),
-    updated: types.optional(types.boolean()),
+    enabled: types.boolean(),
+    mode: UserEventPayload319Mode$inboundSchema,
   })
 );
 
@@ -2194,10 +2396,7 @@ export const ThreeHundredAndEighteen$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    certId: types.optional(types.string()),
-    origin: types.optional(types.string()),
-    projectId: types.optional(types.string()),
-    projectName: types.optional(types.string()),
+    countries: z.array(types.string()),
   })
 );
 
@@ -2212,8 +2411,26 @@ export function threeHundredAndEighteenFromJSON(
 }
 
 /** @internal */
-export const Widget$inboundSchema: z.ZodNativeEnum<typeof Widget> =
-  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Widget));
+export const PiiRedaction$inboundSchema: z.ZodType<
+  PiiRedaction,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    from: types.boolean(),
+    to: types.boolean(),
+  })
+);
+
+export function piiRedactionFromJSON(
+  jsonString: string,
+): SafeParseResult<PiiRedaction, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PiiRedaction$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PiiRedaction' from JSON`,
+  );
+}
 
 /** @internal */
 export const ThreeHundredAndSeventeen$inboundSchema: z.ZodType<
@@ -2222,9 +2439,11 @@ export const ThreeHundredAndSeventeen$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    projectId: types.string(),
-    projectName: types.string(),
-    widget: types.nullable(Widget$inboundSchema),
+    moderationPolicyCount: types.number(),
+    piiRedaction: z.lazy(() => PiiRedaction$inboundSchema),
+    policiesAdded: z.array(types.string()),
+    policiesModified: z.array(types.string()),
+    policiesRemoved: z.array(types.string()),
   })
 );
 
@@ -2245,15 +2464,8 @@ export const ThreeHundredAndSixteen$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    deploymentId: types.optional(types.string()),
-    isSystemInitiated: types.optional(types.boolean()),
-    nextBuildMachineSelection: types.string(),
-    nextBuildMachineType: types.string(),
-    previousBuildMachineSelection: types.string(),
-    previousBuildMachineType: types.optional(types.string()),
-    projectId: types.optional(types.string()),
-    projectName: types.string(),
-    reason: types.optional(types.string()),
+    amount: types.string(),
+    purchaseIntentId: types.string(),
   })
 );
 
@@ -2274,9 +2486,7 @@ export const ThreeHundredAndFifteen$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    projectId: types.string(),
-    projectName: types.string(),
-    sourceFilesOutsideRootDirectory: types.boolean(),
+    enabled: types.boolean(),
   })
 );
 
@@ -2291,15 +2501,39 @@ export function threeHundredAndFifteenFromJSON(
 }
 
 /** @internal */
+export const UserEventPayloadCredential$inboundSchema: z.ZodType<
+  UserEventPayloadCredential,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: types.string(),
+    name: types.string(),
+    providerSlug: types.string(),
+  })
+);
+
+export function userEventPayloadCredentialFromJSON(
+  jsonString: string,
+): SafeParseResult<UserEventPayloadCredential, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UserEventPayloadCredential$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayloadCredential' from JSON`,
+  );
+}
+
+/** @internal */
 export const ThreeHundredAndFourteen$inboundSchema: z.ZodType<
   ThreeHundredAndFourteen,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    productionDeploymentsFastLane: types.boolean(),
-    projectId: types.string(),
-    projectName: types.string(),
+    added: z.array(types.string()),
+    changed: z.array(types.string()),
+    credential: z.lazy(() => UserEventPayloadCredential$inboundSchema),
+    removed: z.array(types.string()),
   })
 );
 
@@ -2314,36 +2548,46 @@ export function threeHundredAndFourteenFromJSON(
 }
 
 /** @internal */
-export const UserEventPayload313Next$inboundSchema: z.ZodType<
-  UserEventPayload313Next,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+export const Changes$inboundSchema: z.ZodType<Changes, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      active: types.optional(types.boolean()),
+      keyReplaced: types.optional(types.boolean()),
+      previousName: types.optional(types.string()),
+      zeroDataRetention: types.optional(types.boolean()),
+    })
+  );
 
-export function userEventPayload313NextFromJSON(
+export function changesFromJSON(
   jsonString: string,
-): SafeParseResult<UserEventPayload313Next, SDKValidationError> {
+): SafeParseResult<Changes, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => UserEventPayload313Next$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload313Next' from JSON`,
+    (x) => Changes$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'Changes' from JSON`,
   );
 }
 
 /** @internal */
-export const UserEventPayload313Previous$inboundSchema: z.ZodType<
-  UserEventPayload313Previous,
+export const PayloadCredential$inboundSchema: z.ZodType<
+  PayloadCredential,
   z.ZodTypeDef,
   unknown
-> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: types.string(),
+    name: types.string(),
+    providerSlug: types.string(),
+  })
+);
 
-export function userEventPayload313PreviousFromJSON(
+export function payloadCredentialFromJSON(
   jsonString: string,
-): SafeParseResult<UserEventPayload313Previous, SDKValidationError> {
+): SafeParseResult<PayloadCredential, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => UserEventPayload313Previous$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload313Previous' from JSON`,
+    (x) => PayloadCredential$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PayloadCredential' from JSON`,
   );
 }
 
@@ -2354,10 +2598,8 @@ export const ThreeHundredAndThirteen$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    next: z.lazy(() => UserEventPayload313Next$inboundSchema),
-    previous: z.lazy(() => UserEventPayload313Previous$inboundSchema),
-    projectId: types.string(),
-    projectName: types.string(),
+    changes: types.optional(z.lazy(() => Changes$inboundSchema)),
+    credential: z.lazy(() => PayloadCredential$inboundSchema),
   })
 );
 
@@ -2372,15 +2614,36 @@ export function threeHundredAndThirteenFromJSON(
 }
 
 /** @internal */
+export const Credential$inboundSchema: z.ZodType<
+  Credential,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: types.string(),
+    name: types.string(),
+    providerSlug: types.string(),
+  })
+);
+
+export function credentialFromJSON(
+  jsonString: string,
+): SafeParseResult<Credential, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => Credential$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'Credential' from JSON`,
+  );
+}
+
+/** @internal */
 export const ThreeHundredAndTwelve$inboundSchema: z.ZodType<
   ThreeHundredAndTwelve,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    enableExternalRewriteCaching: types.boolean(),
-    projectId: types.string(),
-    projectName: types.string(),
+    credential: z.lazy(() => Credential$inboundSchema),
   })
 );
 
@@ -2395,15 +2658,104 @@ export function threeHundredAndTwelveFromJSON(
 }
 
 /** @internal */
+export const UserEventPayload311RefreshPeriod$inboundSchema: z.ZodNativeEnum<
+  typeof UserEventPayload311RefreshPeriod
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(UserEventPayload311RefreshPeriod)
+);
+
+/** @internal */
+export const PayloadAppliesTo$inboundSchema: z.ZodNativeEnum<
+  typeof PayloadAppliesTo
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PayloadAppliesTo));
+
+/** @internal */
+export const UserEventPayloadBudget$inboundSchema: z.ZodType<
+  UserEventPayloadBudget,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    alertThresholds: types.optional(z.array(types.number())),
+    expiresAt: types.optional(types.number()),
+    limitAmount: types.number(),
+    refreshPeriod: UserEventPayload311RefreshPeriod$inboundSchema,
+    appliesTo: types.optional(z.array(PayloadAppliesTo$inboundSchema)),
+  })
+);
+
+export function userEventPayloadBudgetFromJSON(
+  jsonString: string,
+): SafeParseResult<UserEventPayloadBudget, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UserEventPayloadBudget$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayloadBudget' from JSON`,
+  );
+}
+
+/** @internal */
+export const UserEventPayloadChange$inboundSchema: z.ZodNativeEnum<
+  typeof UserEventPayloadChange
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventPayloadChange));
+
+/** @internal */
+export const UserEventPayload311PreviousBudgetRefreshPeriod$inboundSchema:
+  z.ZodNativeEnum<typeof UserEventPayload311PreviousBudgetRefreshPeriod> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(UserEventPayload311PreviousBudgetRefreshPeriod)
+    );
+
+/** @internal */
+export const UserEventPayloadAppliesTo$inboundSchema: z.ZodNativeEnum<
+  typeof UserEventPayloadAppliesTo
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventPayloadAppliesTo));
+
+/** @internal */
+export const PayloadPreviousBudget$inboundSchema: z.ZodType<
+  PayloadPreviousBudget,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    alertThresholds: types.optional(z.array(types.number())),
+    expiresAt: types.optional(types.number()),
+    limitAmount: types.number(),
+    refreshPeriod: UserEventPayload311PreviousBudgetRefreshPeriod$inboundSchema,
+    appliesTo: types.optional(z.array(UserEventPayloadAppliesTo$inboundSchema)),
+  })
+);
+
+export function payloadPreviousBudgetFromJSON(
+  jsonString: string,
+): SafeParseResult<PayloadPreviousBudget, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PayloadPreviousBudget$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PayloadPreviousBudget' from JSON`,
+  );
+}
+
+/** @internal */
+export const PayloadScopeType$inboundSchema: z.ZodNativeEnum<
+  typeof PayloadScopeType
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PayloadScopeType));
+
+/** @internal */
 export const ThreeHundredAndEleven$inboundSchema: z.ZodType<
   ThreeHundredAndEleven,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    enableAffectedProjectsDeployments: types.boolean(),
-    projectId: types.string(),
-    projectName: types.string(),
+    budget: z.nullable(z.lazy(() => UserEventPayloadBudget$inboundSchema))
+      .optional(),
+    change: UserEventPayloadChange$inboundSchema,
+    justification: types.optional(types.string()),
+    previousBudget: z.nullable(
+      z.lazy(() => PayloadPreviousBudget$inboundSchema),
+    ).optional(),
+    scopeType: PayloadScopeType$inboundSchema,
   })
 );
 
@@ -2418,15 +2770,138 @@ export function threeHundredAndElevenFromJSON(
 }
 
 /** @internal */
+export const PayloadChange$inboundSchema: z.ZodNativeEnum<
+  typeof PayloadChange
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PayloadChange));
+
+/** @internal */
+export const Commitment$inboundSchema: z.ZodType<
+  Commitment,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    deferredInvoiceTargetBalance: types.string(),
+    maximumMonthlySpend: types.nullable(types.string()),
+  })
+);
+
+export function commitmentFromJSON(
+  jsonString: string,
+): SafeParseResult<Commitment, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => Commitment$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'Commitment' from JSON`,
+  );
+}
+
+/** @internal */
+export const UserEventPrevious2$inboundSchema: z.ZodType<
+  UserEventPrevious2,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    deferredInvoiceTargetBalance: types.string(),
+    maximumMonthlySpend: types.nullable(types.string()),
+  })
+);
+
+export function userEventPrevious2FromJSON(
+  jsonString: string,
+): SafeParseResult<UserEventPrevious2, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UserEventPrevious2$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPrevious2' from JSON`,
+  );
+}
+
+/** @internal */
+export const UserEventPrevious1$inboundSchema: z.ZodType<
+  UserEventPrevious1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    maximumMonthlySpend: types.nullable(types.string()),
+    minimumBalance: types.string(),
+    targetBalance: types.string(),
+  })
+);
+
+export function userEventPrevious1FromJSON(
+  jsonString: string,
+): SafeParseResult<UserEventPrevious1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UserEventPrevious1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPrevious1' from JSON`,
+  );
+}
+
+/** @internal */
+export const UserEventPayload310Previous$inboundSchema: z.ZodType<
+  UserEventPayload310Previous,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([
+    z.lazy(() => UserEventPrevious1$inboundSchema),
+    z.lazy(() => UserEventPrevious2$inboundSchema),
+  ])
+);
+
+export function userEventPayload310PreviousFromJSON(
+  jsonString: string,
+): SafeParseResult<UserEventPayload310Previous, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UserEventPayload310Previous$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayload310Previous' from JSON`,
+  );
+}
+
+/** @internal */
+export const Settings$inboundSchema: z.ZodType<
+  Settings,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    maximumMonthlySpend: types.nullable(types.string()),
+    minimumBalance: types.string(),
+    targetBalance: types.string(),
+  })
+);
+
+export function settingsFromJSON(
+  jsonString: string,
+): SafeParseResult<Settings, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => Settings$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'Settings' from JSON`,
+  );
+}
+
+/** @internal */
 export const ThreeHundredAndTen$inboundSchema: z.ZodType<
   ThreeHundredAndTen,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    avatarDarkMode: z.nullable(types.string()).optional(),
-    projectId: types.string(),
-    projectName: types.string(),
+    change: PayloadChange$inboundSchema,
+    commitment: types.optional(z.lazy(() => Commitment$inboundSchema)),
+    previous: types.optional(smartUnion([
+      z.lazy(() => UserEventPrevious1$inboundSchema),
+      z.lazy(() => UserEventPrevious2$inboundSchema),
+    ])),
+    settings: types.optional(z.lazy(() =>
+      Settings$inboundSchema
+    )),
   })
 );
 
@@ -2441,15 +2916,106 @@ export function threeHundredAndTenFromJSON(
 }
 
 /** @internal */
+export const UserEventPayloadApiKey$inboundSchema: z.ZodType<
+  UserEventPayloadApiKey,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: types.string(),
+    name: types.string(),
+  })
+);
+
+export function userEventPayloadApiKeyFromJSON(
+  jsonString: string,
+): SafeParseResult<UserEventPayloadApiKey, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UserEventPayloadApiKey$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayloadApiKey' from JSON`,
+  );
+}
+
+/** @internal */
+export const UserEventPayloadRefreshPeriod$inboundSchema: z.ZodNativeEnum<
+  typeof UserEventPayloadRefreshPeriod
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(UserEventPayloadRefreshPeriod)
+);
+
+/** @internal */
+export const PayloadBudget$inboundSchema: z.ZodType<
+  PayloadBudget,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    alertThresholds: types.optional(z.array(types.number())),
+    expiresAt: types.optional(types.number()),
+    limitAmount: types.number(),
+    refreshPeriod: UserEventPayloadRefreshPeriod$inboundSchema,
+  })
+);
+
+export function payloadBudgetFromJSON(
+  jsonString: string,
+): SafeParseResult<PayloadBudget, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PayloadBudget$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PayloadBudget' from JSON`,
+  );
+}
+
+/** @internal */
+export const Change$inboundSchema: z.ZodNativeEnum<typeof Change> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Change));
+
+/** @internal */
+export const UserEventPayload309RefreshPeriod$inboundSchema: z.ZodNativeEnum<
+  typeof UserEventPayload309RefreshPeriod
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(UserEventPayload309RefreshPeriod)
+);
+
+/** @internal */
+export const PreviousBudget$inboundSchema: z.ZodType<
+  PreviousBudget,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    alertThresholds: types.optional(z.array(types.number())),
+    expiresAt: types.optional(types.number()),
+    limitAmount: types.number(),
+    refreshPeriod: UserEventPayload309RefreshPeriod$inboundSchema,
+  })
+);
+
+export function previousBudgetFromJSON(
+  jsonString: string,
+): SafeParseResult<PreviousBudget, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PreviousBudget$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PreviousBudget' from JSON`,
+  );
+}
+
+/** @internal */
 export const ThreeHundredAndNine$inboundSchema: z.ZodType<
   ThreeHundredAndNine,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    avatar: z.nullable(types.string()).optional(),
-    projectId: types.string(),
-    projectName: types.string(),
+    apiKey: z.lazy(() => UserEventPayloadApiKey$inboundSchema),
+    budget: z.nullable(z.lazy(() => PayloadBudget$inboundSchema)).optional(),
+    change: Change$inboundSchema,
+    justification: types.optional(types.string()),
+    previousBudget: z.nullable(z.lazy(() => PreviousBudget$inboundSchema))
+      .optional(),
   })
 );
 
@@ -2464,9 +3030,26 @@ export function threeHundredAndNineFromJSON(
 }
 
 /** @internal */
-export const UserEventPayload308Action$inboundSchema: z.ZodNativeEnum<
-  typeof UserEventPayload308Action
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventPayload308Action));
+export const PayloadApiKey$inboundSchema: z.ZodType<
+  PayloadApiKey,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: types.string(),
+    name: types.string(),
+  })
+);
+
+export function payloadApiKeyFromJSON(
+  jsonString: string,
+): SafeParseResult<PayloadApiKey, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PayloadApiKey$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PayloadApiKey' from JSON`,
+  );
+}
 
 /** @internal */
 export const ThreeHundredAndEight$inboundSchema: z.ZodType<
@@ -2475,11 +3058,7 @@ export const ThreeHundredAndEight$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    action: UserEventPayload308Action$inboundSchema,
-    isEnvVar: types.optional(types.boolean()),
-    note: types.optional(types.string()),
-    projectId: types.string(),
-    projectName: types.string(),
+    apiKey: z.lazy(() => PayloadApiKey$inboundSchema),
   })
 );
 
@@ -2494,16 +3073,64 @@ export function threeHundredAndEightFromJSON(
 }
 
 /** @internal */
+export const UserEventPayload307ApiKey$inboundSchema: z.ZodType<
+  UserEventPayload307ApiKey,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: types.string(),
+    name: types.string(),
+  })
+);
+
+export function userEventPayload307ApiKeyFromJSON(
+  jsonString: string,
+): SafeParseResult<UserEventPayload307ApiKey, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UserEventPayload307ApiKey$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayload307ApiKey' from JSON`,
+  );
+}
+
+/** @internal */
+export const PayloadRefreshPeriod$inboundSchema: z.ZodNativeEnum<
+  typeof PayloadRefreshPeriod
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PayloadRefreshPeriod));
+
+/** @internal */
+export const Budget$inboundSchema: z.ZodType<Budget, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      alertThresholds: types.optional(z.array(types.number())),
+      expiresAt: types.optional(types.number()),
+      limitAmount: types.number(),
+      refreshPeriod: PayloadRefreshPeriod$inboundSchema,
+    })
+  );
+
+export function budgetFromJSON(
+  jsonString: string,
+): SafeParseResult<Budget, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => Budget$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'Budget' from JSON`,
+  );
+}
+
+/** @internal */
 export const ThreeHundredAndSeven$inboundSchema: z.ZodType<
   ThreeHundredAndSeven,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    prevProjectAnalytics: z.nullable(z.record(z.any())).optional(),
-    projectAnalytics: types.optional(z.record(z.any())),
-    projectId: types.string(),
-    projectName: types.optional(types.string()),
+    apiKey: z.lazy(() => UserEventPayload307ApiKey$inboundSchema),
+    budget: z.nullable(z.lazy(() => Budget$inboundSchema)).optional(),
+    bypassAll: types.optional(types.boolean()),
+    zdrExemption: types.optional(types.boolean()),
   })
 );
 
@@ -2518,56 +3145,49 @@ export function threeHundredAndSevenFromJSON(
 }
 
 /** @internal */
-export const PrevProjectAnalytics$inboundSchema: z.ZodType<
-  PrevProjectAnalytics,
+export const UserEventPayload306AccessPolicy$inboundSchema: z.ZodType<
+  UserEventPayload306AccessPolicy,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    canceledAt: z.nullable(types.number()).optional(),
-    disabledAt: types.number(),
-    enabledAt: types.number(),
     id: types.string(),
-    paidAt: types.optional(types.number()),
-    sampleRatePercent: z.nullable(types.number()).optional(),
-    spendLimitInDollars: z.nullable(types.number()).optional(),
+    name: types.string(),
   })
 );
 
-export function prevProjectAnalyticsFromJSON(
+export function userEventPayload306AccessPolicyFromJSON(
   jsonString: string,
-): SafeParseResult<PrevProjectAnalytics, SDKValidationError> {
+): SafeParseResult<UserEventPayload306AccessPolicy, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => PrevProjectAnalytics$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'PrevProjectAnalytics' from JSON`,
+    (x) => UserEventPayload306AccessPolicy$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayload306AccessPolicy' from JSON`,
   );
 }
 
 /** @internal */
-export const ProjectAnalytics$inboundSchema: z.ZodType<
-  ProjectAnalytics,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    canceledAt: z.nullable(types.number()).optional(),
-    disabledAt: types.number(),
-    enabledAt: types.number(),
-    id: types.string(),
-    paidAt: types.optional(types.number()),
-    sampleRatePercent: z.nullable(types.number()).optional(),
-    spendLimitInDollars: z.nullable(types.number()).optional(),
-  })
-);
+export const UserEventPayload306Kind$inboundSchema: z.ZodNativeEnum<
+  typeof UserEventPayload306Kind
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventPayload306Kind));
 
-export function projectAnalyticsFromJSON(
+/** @internal */
+export const Member$inboundSchema: z.ZodType<Member, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      id: types.string(),
+      kind: UserEventPayload306Kind$inboundSchema,
+      name: types.optional(types.string()),
+    })
+  );
+
+export function memberFromJSON(
   jsonString: string,
-): SafeParseResult<ProjectAnalytics, SDKValidationError> {
+): SafeParseResult<Member, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => ProjectAnalytics$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'ProjectAnalytics' from JSON`,
+    (x) => Member$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'Member' from JSON`,
   );
 }
 
@@ -2578,14 +3198,8 @@ export const ThreeHundredAndSix$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    prevProjectAnalytics: types.nullable(
-      z.lazy(() => PrevProjectAnalytics$inboundSchema),
-    ),
-    projectAnalytics: types.nullable(
-      z.lazy(() => ProjectAnalytics$inboundSchema),
-    ),
-    projectId: types.string(),
-    projectName: types.optional(types.string()),
+    accessPolicy: z.lazy(() => UserEventPayload306AccessPolicy$inboundSchema),
+    member: z.lazy(() => Member$inboundSchema),
   })
 );
 
@@ -2600,15 +3214,35 @@ export function threeHundredAndSixFromJSON(
 }
 
 /** @internal */
+export const UserEventPayloadAccessPolicy$inboundSchema: z.ZodType<
+  UserEventPayloadAccessPolicy,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: types.string(),
+    name: types.string(),
+  })
+);
+
+export function userEventPayloadAccessPolicyFromJSON(
+  jsonString: string,
+): SafeParseResult<UserEventPayloadAccessPolicy, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UserEventPayloadAccessPolicy$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayloadAccessPolicy' from JSON`,
+  );
+}
+
+/** @internal */
 export const ThreeHundredAndFive$inboundSchema: z.ZodType<
   ThreeHundredAndFive,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    directoryListing: types.boolean(),
-    projectId: types.string(),
-    projectName: types.string(),
+    accessPolicy: z.lazy(() => UserEventPayloadAccessPolicy$inboundSchema),
   })
 );
 
@@ -2623,15 +3257,86 @@ export function threeHundredAndFiveFromJSON(
 }
 
 /** @internal */
+export const PayloadAccessPolicy$inboundSchema: z.ZodType<
+  PayloadAccessPolicy,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: types.string(),
+    name: types.string(),
+  })
+);
+
+export function payloadAccessPolicyFromJSON(
+  jsonString: string,
+): SafeParseResult<PayloadAccessPolicy, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PayloadAccessPolicy$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PayloadAccessPolicy' from JSON`,
+  );
+}
+
+/** @internal */
+export const PayloadParentAccessPolicy$inboundSchema: z.ZodType<
+  PayloadParentAccessPolicy,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: types.string(),
+    name: types.string(),
+  })
+);
+
+export function payloadParentAccessPolicyFromJSON(
+  jsonString: string,
+): SafeParseResult<PayloadParentAccessPolicy, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PayloadParentAccessPolicy$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PayloadParentAccessPolicy' from JSON`,
+  );
+}
+
+/** @internal */
+export const PreviousParentAccessPolicy$inboundSchema: z.ZodType<
+  PreviousParentAccessPolicy,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: types.string(),
+    name: types.string(),
+  })
+);
+
+export function previousParentAccessPolicyFromJSON(
+  jsonString: string,
+): SafeParseResult<PreviousParentAccessPolicy, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PreviousParentAccessPolicy$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PreviousParentAccessPolicy' from JSON`,
+  );
+}
+
+/** @internal */
 export const ThreeHundredAndFour$inboundSchema: z.ZodType<
   ThreeHundredAndFour,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    branch: types.string(),
-    projectId: types.optional(types.string()),
-    projectName: types.string(),
+    accessPolicy: z.lazy(() => PayloadAccessPolicy$inboundSchema),
+    parentAccessPolicy: z.nullable(
+      z.lazy(() => PayloadParentAccessPolicy$inboundSchema),
+    ).optional(),
+    previousName: types.optional(types.string()),
+    previousParentAccessPolicy: types.optional(
+      z.lazy(() => PreviousParentAccessPolicy$inboundSchema),
+    ),
   })
 );
 
@@ -2646,57 +3351,48 @@ export function threeHundredAndFourFromJSON(
 }
 
 /** @internal */
-export const PreviousEndpoint$inboundSchema: z.ZodType<
-  PreviousEndpoint,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    environmentIds: types.optional(z.array(types.string())),
-    name: types.string(),
-    privateDnsNames: types.optional(z.array(types.string())),
-  })
-);
-
-export function previousEndpointFromJSON(
-  jsonString: string,
-): SafeParseResult<PreviousEndpoint, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => PreviousEndpoint$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'PreviousEndpoint' from JSON`,
-  );
-}
-
-/** @internal */
-export const UserEventPayloadPrivateLinkEndpoint$inboundSchema: z.ZodType<
-  UserEventPayloadPrivateLinkEndpoint,
+export const AccessPolicy$inboundSchema: z.ZodType<
+  AccessPolicy,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     id: types.string(),
-    environmentIds: types.optional(z.array(types.string())),
     name: types.string(),
-    privateDnsNames: types.optional(z.array(types.string())),
   })
 );
 
-export function userEventPayloadPrivateLinkEndpointFromJSON(
+export function accessPolicyFromJSON(
   jsonString: string,
-): SafeParseResult<UserEventPayloadPrivateLinkEndpoint, SDKValidationError> {
+): SafeParseResult<AccessPolicy, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) =>
-      UserEventPayloadPrivateLinkEndpoint$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayloadPrivateLinkEndpoint' from JSON`,
+    (x) => AccessPolicy$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccessPolicy' from JSON`,
   );
 }
 
 /** @internal */
-export const UserEventPayload303Scope$inboundSchema: z.ZodNativeEnum<
-  typeof UserEventPayload303Scope
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventPayload303Scope));
+export const ParentAccessPolicy$inboundSchema: z.ZodType<
+  ParentAccessPolicy,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: types.string(),
+    name: types.string(),
+  })
+);
+
+export function parentAccessPolicyFromJSON(
+  jsonString: string,
+): SafeParseResult<ParentAccessPolicy, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ParentAccessPolicy$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ParentAccessPolicy' from JSON`,
+  );
+}
 
 /** @internal */
 export const ThreeHundredAndThree$inboundSchema: z.ZodType<
@@ -2705,13 +3401,10 @@ export const ThreeHundredAndThree$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    previousEndpoint: z.lazy(() => PreviousEndpoint$inboundSchema),
-    privateLinkEndpoint: z.lazy(() =>
-      UserEventPayloadPrivateLinkEndpoint$inboundSchema
+    accessPolicy: z.lazy(() => AccessPolicy$inboundSchema),
+    parentAccessPolicy: types.optional(
+      z.lazy(() => ParentAccessPolicy$inboundSchema),
     ),
-    projectId: types.string(),
-    projectName: types.optional(types.string()),
-    scope: types.optional(UserEventPayload303Scope$inboundSchema),
   })
 );
 
@@ -2726,73 +3419,14 @@ export function threeHundredAndThreeFromJSON(
 }
 
 /** @internal */
-export const PayloadCurrent$inboundSchema: z.ZodType<
-  PayloadCurrent,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    awsServiceName: types.string(),
-    id: types.string(),
-    name: types.string(),
-    privateDnsNames: types.optional(z.array(types.string())),
-    projectId: types.string(),
-    vercelRegion: types.string(),
-  })
-);
-
-export function payloadCurrentFromJSON(
-  jsonString: string,
-): SafeParseResult<PayloadCurrent, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => PayloadCurrent$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'PayloadCurrent' from JSON`,
-  );
-}
-
-/** @internal */
-export const UserEventPayload302Prev$inboundSchema: z.ZodType<
-  UserEventPayload302Prev,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    awsServiceName: types.string(),
-    id: types.string(),
-    name: types.string(),
-    privateDnsNames: types.optional(z.array(types.string())),
-    projectId: types.string(),
-    vercelRegion: types.string(),
-  })
-);
-
-export function userEventPayload302PrevFromJSON(
-  jsonString: string,
-): SafeParseResult<UserEventPayload302Prev, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => UserEventPayload302Prev$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload302Prev' from JSON`,
-  );
-}
-
-/** @internal */
-export const UserEventPayload302Scope$inboundSchema: z.ZodNativeEnum<
-  typeof UserEventPayload302Scope
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventPayload302Scope));
-
-/** @internal */
 export const ThreeHundredAndTwo$inboundSchema: z.ZodType<
   ThreeHundredAndTwo,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    current: z.lazy(() => PayloadCurrent$inboundSchema),
-    prev: z.lazy(() => UserEventPayload302Prev$inboundSchema),
-    projectName: types.optional(types.string()),
-    scope: types.optional(UserEventPayload302Scope$inboundSchema),
+    operationId: types.string(),
+    schemaId: types.string(),
   })
 );
 
@@ -2807,70 +3441,15 @@ export function threeHundredAndTwoFromJSON(
 }
 
 /** @internal */
-export const Current$inboundSchema: z.ZodType<Current, z.ZodTypeDef, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.object({
-      awsServiceName: types.string(),
-      configurationId: types.string(),
-      id: types.string(),
-      name: types.string(),
-      privateDnsNames: types.optional(z.array(types.string())),
-      vercelRegion: types.string(),
-    })
-  );
-
-export function currentFromJSON(
-  jsonString: string,
-): SafeParseResult<Current, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => Current$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'Current' from JSON`,
-  );
-}
-
-/** @internal */
-export const UserEventPayloadPrev$inboundSchema: z.ZodType<
-  UserEventPayloadPrev,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    awsServiceName: types.string(),
-    configurationId: types.string(),
-    id: types.string(),
-    name: types.string(),
-    privateDnsNames: types.optional(z.array(types.string())),
-    vercelRegion: types.string(),
-  })
-);
-
-export function userEventPayloadPrevFromJSON(
-  jsonString: string,
-): SafeParseResult<UserEventPayloadPrev, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => UserEventPayloadPrev$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayloadPrev' from JSON`,
-  );
-}
-
-/** @internal */
-export const UserEventPayload301Scope$inboundSchema: z.ZodNativeEnum<
-  typeof UserEventPayload301Scope
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventPayload301Scope));
-
-/** @internal */
 export const ThreeHundredAndOne$inboundSchema: z.ZodType<
   ThreeHundredAndOne,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    current: z.lazy(() => Current$inboundSchema),
-    networkName: types.optional(types.string()),
-    prev: z.lazy(() => UserEventPayloadPrev$inboundSchema),
-    scope: UserEventPayload301Scope$inboundSchema,
+    boardId: types.string(),
+    operationId: types.string(),
+    projectId: types.string(),
   })
 );
 
@@ -2885,43 +3464,16 @@ export function threeHundredAndOneFromJSON(
 }
 
 /** @internal */
-export const PayloadPrivateLinkEndpoint$inboundSchema: z.ZodType<
-  PayloadPrivateLinkEndpoint,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    id: types.string(),
-    name: types.string(),
-  })
-);
-
-export function payloadPrivateLinkEndpointFromJSON(
-  jsonString: string,
-): SafeParseResult<PayloadPrivateLinkEndpoint, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => PayloadPrivateLinkEndpoint$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'PayloadPrivateLinkEndpoint' from JSON`,
-  );
-}
-
-/** @internal */
-export const UserEventPayload300Scope$inboundSchema: z.ZodNativeEnum<
-  typeof UserEventPayload300Scope
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventPayload300Scope));
-
-/** @internal */
 export const ThreeHundred$inboundSchema: z.ZodType<
   ThreeHundred,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    privateLinkEndpoint: z.lazy(() => PayloadPrivateLinkEndpoint$inboundSchema),
+    boardId: types.string(),
+    environments: z.array(types.string()),
+    operationId: types.string(),
     projectId: types.string(),
-    projectName: types.optional(types.string()),
-    scope: types.optional(UserEventPayload300Scope$inboundSchema),
   })
 );
 
@@ -2936,35 +3488,9 @@ export function threeHundredFromJSON(
 }
 
 /** @internal */
-export const PayloadEndpoint$inboundSchema: z.ZodType<
-  PayloadEndpoint,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    awsServiceName: types.string(),
-    id: types.string(),
-    name: types.string(),
-    privateDnsNames: types.optional(z.array(types.string())),
-    projectId: types.string(),
-    vercelRegion: types.string(),
-  })
-);
-
-export function payloadEndpointFromJSON(
-  jsonString: string,
-): SafeParseResult<PayloadEndpoint, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => PayloadEndpoint$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'PayloadEndpoint' from JSON`,
-  );
-}
-
-/** @internal */
-export const UserEventPayload299Scope$inboundSchema: z.ZodNativeEnum<
-  typeof UserEventPayload299Scope
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventPayload299Scope));
+export const PayloadVisibility$inboundSchema: z.ZodNativeEnum<
+  typeof PayloadVisibility
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PayloadVisibility));
 
 /** @internal */
 export const TwoHundredAndNinetyNine$inboundSchema: z.ZodType<
@@ -2973,9 +3499,9 @@ export const TwoHundredAndNinetyNine$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    endpoint: z.lazy(() => PayloadEndpoint$inboundSchema),
-    projectName: types.optional(types.string()),
-    scope: types.optional(UserEventPayload299Scope$inboundSchema),
+    boardId: types.string(),
+    operationId: types.string(),
+    visibility: PayloadVisibility$inboundSchema,
   })
 );
 
@@ -2990,46 +3516,19 @@ export function twoHundredAndNinetyNineFromJSON(
 }
 
 /** @internal */
-export const Endpoint$inboundSchema: z.ZodType<
-  Endpoint,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    awsServiceName: types.string(),
-    configurationId: types.string(),
-    id: types.string(),
-    name: types.string(),
-    privateDnsNames: types.optional(z.array(types.string())),
-    vercelRegion: types.string(),
-  })
-);
-
-export function endpointFromJSON(
-  jsonString: string,
-): SafeParseResult<Endpoint, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => Endpoint$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'Endpoint' from JSON`,
-  );
-}
-
-/** @internal */
-export const UserEventPayload298Scope$inboundSchema: z.ZodNativeEnum<
-  typeof UserEventPayload298Scope
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventPayload298Scope));
-
-/** @internal */
 export const TwoHundredAndNinetyEight$inboundSchema: z.ZodType<
   TwoHundredAndNinetyEight,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    endpoint: z.lazy(() => Endpoint$inboundSchema),
-    networkName: types.optional(types.string()),
-    scope: UserEventPayload298Scope$inboundSchema,
+    boardId: types.string(),
+    channelId: types.string(),
+    environment: types.optional(types.string()),
+    operationId: types.string(),
+    projectId: types.optional(types.string()),
+    source: types.string(),
+    syncId: types.string(),
   })
 );
 
@@ -3044,25 +3543,16 @@ export function twoHundredAndNinetyEightFromJSON(
 }
 
 /** @internal */
-export const UserEventPayload297ActorType$inboundSchema: z.ZodNativeEnum<
-  typeof UserEventPayload297ActorType
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.nativeEnum(UserEventPayload297ActorType)
-);
-
-/** @internal */
 export const TwoHundredAndNinetySeven$inboundSchema: z.ZodType<
   TwoHundredAndNinetySeven,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    previousTeamSuffix: types.nullable(types.string()),
-    projectCount: types.number(),
-    reason: types.string(),
-    actorId: types.string(),
-    actorName: types.optional(types.string()),
-    actorType: UserEventPayload297ActorType$inboundSchema,
+    boardId: types.string(),
+    channelId: types.string(),
+    fields: z.array(types.string()),
+    operationId: types.string(),
   })
 );
 
@@ -3083,8 +3573,13 @@ export const TwoHundredAndNinetySix$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    previewDeploymentSuffix: z.nullable(types.string()).optional(),
-    previousPreviewDeploymentSuffix: z.nullable(types.string()).optional(),
+    boardId: types.string(),
+    channelId: types.string(),
+    environment: types.string(),
+    name: types.optional(types.string()),
+    operationId: types.string(),
+    projectId: types.string(),
+    userId: types.optional(types.string()),
   })
 );
 
@@ -3105,9 +3600,9 @@ export const TwoHundredAndNinetyFive$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    currency: types.optional(types.string()),
-    enabled: types.optional(types.boolean()),
-    price: types.optional(types.number()),
+    boardId: types.string(),
+    channelId: types.string(),
+    operationId: types.string(),
   })
 );
 
@@ -3122,119 +3617,18 @@ export function twoHundredAndNinetyFiveFromJSON(
 }
 
 /** @internal */
-export const PayloadGitUserId$inboundSchema: z.ZodType<
-  PayloadGitUserId,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  smartUnion([types.string(), types.number()])
-);
-
-export function payloadGitUserIdFromJSON(
-  jsonString: string,
-): SafeParseResult<PayloadGitUserId, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => PayloadGitUserId$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'PayloadGitUserId' from JSON`,
-  );
-}
-
-/** @internal */
-export const UserEventPayload294Origin$inboundSchema: z.ZodNativeEnum<
-  typeof UserEventPayload294Origin
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventPayload294Origin));
-
-/** @internal */
-export const PayloadJoinedFrom$inboundSchema: z.ZodType<
-  PayloadJoinedFrom,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    commitId: types.optional(types.string()),
-    dsyncConnectedAt: types.optional(types.number()),
-    dsyncUserId: types.optional(types.string()),
-    gitUserId: types.optional(smartUnion([types.string(), types.number()])),
-    gitUserLogin: types.optional(types.string()),
-    idpUserId: types.optional(types.string()),
-    origin: UserEventPayload294Origin$inboundSchema,
-    repoId: types.optional(types.string()),
-    repoPath: types.optional(types.string()),
-    ssoConnectedAt: types.optional(types.number()),
-    ssoIdFingerprint: types.optional(types.string()),
-    ssoUserId: types.optional(types.string()),
-  })
-);
-
-export function payloadJoinedFromFromJSON(
-  jsonString: string,
-): SafeParseResult<PayloadJoinedFrom, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => PayloadJoinedFrom$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'PayloadJoinedFrom' from JSON`,
-  );
-}
-
-/** @internal */
-export const UserEventPayload294Role$inboundSchema: z.ZodNativeEnum<
-  typeof UserEventPayload294Role
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventPayload294Role));
-
-/** @internal */
-export const PayloadRemovedUsers$inboundSchema: z.ZodType<
-  PayloadRemovedUsers,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    confirmed: types.boolean(),
-    confirmedAt: types.optional(types.number()),
-    joinedFrom: types.optional(z.lazy(() => PayloadJoinedFrom$inboundSchema)),
-    role: UserEventPayload294Role$inboundSchema,
-  })
-);
-
-export function payloadRemovedUsersFromJSON(
-  jsonString: string,
-): SafeParseResult<PayloadRemovedUsers, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => PayloadRemovedUsers$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'PayloadRemovedUsers' from JSON`,
-  );
-}
-
-/** @internal */
-export const UserEventPayloadActorType$inboundSchema: z.ZodNativeEnum<
-  typeof UserEventPayloadActorType
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventPayloadActorType));
-
-/** @internal */
 export const TwoHundredAndNinetyFour$inboundSchema: z.ZodType<
   TwoHundredAndNinetyFour,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    automated: types.optional(types.boolean()),
-    isDowngrade: types.optional(types.boolean()),
-    isReactivate: types.optional(types.boolean()),
-    isTrialUpgrade: types.optional(types.boolean()),
-    plan: types.string(),
-    prevPlan: types.optional(types.string()),
-    priorPlan: types.optional(types.string()),
-    reason: types.optional(types.string()),
-    removedMemberCount: types.optional(types.number()),
-    removedUsers: types.optional(
-      z.record(z.lazy(() => PayloadRemovedUsers$inboundSchema)),
-    ),
-    timestamp: types.optional(types.number()),
-    userAgent: types.optional(types.string()),
-    actorId: types.string(),
-    actorName: types.optional(types.string()),
-    actorType: UserEventPayloadActorType$inboundSchema,
+    boardId: types.string(),
+    environment: types.string(),
+    name: types.string(),
+    operationId: types.string(),
+    projectId: types.string(),
+    userId: types.optional(types.string()),
   })
 );
 
@@ -3249,113 +3643,17 @@ export function twoHundredAndNinetyFourFromJSON(
 }
 
 /** @internal */
-export const UserEventPayloadGitUserId$inboundSchema: z.ZodType<
-  UserEventPayloadGitUserId,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  smartUnion([types.string(), types.number()])
-);
-
-export function userEventPayloadGitUserIdFromJSON(
-  jsonString: string,
-): SafeParseResult<UserEventPayloadGitUserId, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => UserEventPayloadGitUserId$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayloadGitUserId' from JSON`,
-  );
-}
-
-/** @internal */
-export const UserEventPayload293Origin$inboundSchema: z.ZodNativeEnum<
-  typeof UserEventPayload293Origin
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventPayload293Origin));
-
-/** @internal */
-export const UserEventPayloadJoinedFrom$inboundSchema: z.ZodType<
-  UserEventPayloadJoinedFrom,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    commitId: types.optional(types.string()),
-    dsyncConnectedAt: types.optional(types.number()),
-    dsyncUserId: types.optional(types.string()),
-    gitUserId: types.optional(smartUnion([types.string(), types.number()])),
-    gitUserLogin: types.optional(types.string()),
-    idpUserId: types.optional(types.string()),
-    origin: UserEventPayload293Origin$inboundSchema,
-    repoId: types.optional(types.string()),
-    repoPath: types.optional(types.string()),
-    ssoConnectedAt: types.optional(types.number()),
-    ssoIdFingerprint: types.optional(types.string()),
-    ssoUserId: types.optional(types.string()),
-  })
-);
-
-export function userEventPayloadJoinedFromFromJSON(
-  jsonString: string,
-): SafeParseResult<UserEventPayloadJoinedFrom, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => UserEventPayloadJoinedFrom$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayloadJoinedFrom' from JSON`,
-  );
-}
-
-/** @internal */
-export const UserEventPayload293Role$inboundSchema: z.ZodNativeEnum<
-  typeof UserEventPayload293Role
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventPayload293Role));
-
-/** @internal */
-export const RemovedUsers$inboundSchema: z.ZodType<
-  RemovedUsers,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    confirmed: types.boolean(),
-    confirmedAt: types.optional(types.number()),
-    joinedFrom: types.optional(
-      z.lazy(() => UserEventPayloadJoinedFrom$inboundSchema),
-    ),
-    role: UserEventPayload293Role$inboundSchema,
-  })
-);
-
-export function removedUsersFromJSON(
-  jsonString: string,
-): SafeParseResult<RemovedUsers, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => RemovedUsers$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'RemovedUsers' from JSON`,
-  );
-}
-
-/** @internal */
 export const TwoHundredAndNinetyThree$inboundSchema: z.ZodType<
   TwoHundredAndNinetyThree,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    automated: types.optional(types.boolean()),
-    isDowngrade: types.optional(types.boolean()),
-    isReactivate: types.optional(types.boolean()),
-    isTrialUpgrade: types.optional(types.boolean()),
-    plan: types.string(),
-    prevPlan: types.optional(types.string()),
-    priorPlan: types.optional(types.string()),
-    reason: types.optional(types.string()),
-    removedMemberCount: types.optional(types.number()),
-    removedUsers: types.optional(
-      z.record(z.lazy(() => RemovedUsers$inboundSchema)),
-    ),
-    timestamp: types.optional(types.number()),
-    userAgent: types.optional(types.string()),
+    boardId: types.string(),
+    fields: z.array(types.string()),
+    name: types.string(),
+    operationId: types.string(),
+    previousName: types.string(),
   })
 );
 
@@ -3370,96 +3668,11 @@ export function twoHundredAndNinetyThreeFromJSON(
 }
 
 /** @internal */
-export const EnvId2$inboundSchema: z.ZodNativeEnum<typeof EnvId2> =
-  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(EnvId2));
-
-/** @internal */
-export const EnvId$inboundSchema: z.ZodType<EnvId, z.ZodTypeDef, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    smartUnion([types.string(), EnvId2$inboundSchema])
-  );
-
-export function envIdFromJSON(
-  jsonString: string,
-): SafeParseResult<EnvId, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => EnvId$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'EnvId' from JSON`,
-  );
-}
-
-/** @internal */
-export const UserEventPayload292Next$inboundSchema: z.ZodType<
-  UserEventPayload292Next,
-  z.ZodTypeDef,
-  unknown
+export const UserEventPayload292ActorType$inboundSchema: z.ZodNativeEnum<
+  typeof UserEventPayload292ActorType
 > = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    enableBuilds: types.optional(types.boolean()),
-    enableFunctions: types.optional(types.boolean()),
-    envId: smartUnion([types.string(), EnvId2$inboundSchema]),
-    perimeterId: types.string(),
-  })
+  z.nativeEnum(UserEventPayload292ActorType)
 );
-
-export function userEventPayload292NextFromJSON(
-  jsonString: string,
-): SafeParseResult<UserEventPayload292Next, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => UserEventPayload292Next$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload292Next' from JSON`,
-  );
-}
-
-/** @internal */
-export const UserEventEnvId2$inboundSchema: z.ZodNativeEnum<
-  typeof UserEventEnvId2
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventEnvId2));
-
-/** @internal */
-export const PayloadEnvId$inboundSchema: z.ZodType<
-  PayloadEnvId,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  smartUnion([types.string(), UserEventEnvId2$inboundSchema])
-);
-
-export function payloadEnvIdFromJSON(
-  jsonString: string,
-): SafeParseResult<PayloadEnvId, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => PayloadEnvId$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'PayloadEnvId' from JSON`,
-  );
-}
-
-/** @internal */
-export const UserEventPayload292Previous$inboundSchema: z.ZodType<
-  UserEventPayload292Previous,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    enableBuilds: types.optional(types.boolean()),
-    enableFunctions: types.optional(types.boolean()),
-    envId: smartUnion([types.string(), UserEventEnvId2$inboundSchema]),
-    perimeterId: types.string(),
-  })
-);
-
-export function userEventPayload292PreviousFromJSON(
-  jsonString: string,
-): SafeParseResult<UserEventPayload292Previous, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => UserEventPayload292Previous$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload292Previous' from JSON`,
-  );
-}
 
 /** @internal */
 export const TwoHundredAndNinetyTwo$inboundSchema: z.ZodType<
@@ -3468,10 +3681,10 @@ export const TwoHundredAndNinetyTwo$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    next: z.array(z.lazy(() => UserEventPayload292Next$inboundSchema)),
-    previous: z.array(z.lazy(() => UserEventPayload292Previous$inboundSchema)),
-    projectId: types.string(),
-    projectName: types.string(),
+    boardId: types.optional(types.string()),
+    name: types.optional(types.string()),
+    actorName: types.optional(types.string()),
+    actorType: types.optional(UserEventPayload292ActorType$inboundSchema),
   })
 );
 
@@ -3486,37 +3699,14 @@ export function twoHundredAndNinetyTwoFromJSON(
 }
 
 /** @internal */
-export const PayloadPerimeter$inboundSchema: z.ZodType<
-  PayloadPerimeter,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    id: types.string(),
-    name: types.string(),
-    version: types.number(),
-  })
-);
-
-export function payloadPerimeterFromJSON(
-  jsonString: string,
-): SafeParseResult<PayloadPerimeter, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => PayloadPerimeter$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'PayloadPerimeter' from JSON`,
-  );
-}
-
-/** @internal */
 export const TwoHundredAndNinetyOne$inboundSchema: z.ZodType<
   TwoHundredAndNinetyOne,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    perimeter: z.lazy(() => PayloadPerimeter$inboundSchema),
-    sourceVersion: types.number(),
+    boardId: types.string(),
+    operationId: types.string(),
   })
 );
 
@@ -3531,36 +3721,15 @@ export function twoHundredAndNinetyOneFromJSON(
 }
 
 /** @internal */
-export const Perimeter$inboundSchema: z.ZodType<
-  Perimeter,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    id: types.string(),
-    name: types.string(),
-    version: types.number(),
-  })
-);
-
-export function perimeterFromJSON(
-  jsonString: string,
-): SafeParseResult<Perimeter, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => Perimeter$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'Perimeter' from JSON`,
-  );
-}
-
-/** @internal */
 export const TwoHundredAndNinety$inboundSchema: z.ZodType<
   TwoHundredAndNinety,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    perimeter: z.lazy(() => Perimeter$inboundSchema),
+    boardId: types.string(),
+    grantId: types.string(),
+    operationId: types.string(),
   })
 );
 
@@ -3575,43 +3744,14 @@ export function twoHundredAndNinetyFromJSON(
 }
 
 /** @internal */
-export const UserEventPayload289DeploymentType$inboundSchema: z.ZodNativeEnum<
-  typeof UserEventPayload289DeploymentType
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.nativeEnum(UserEventPayload289DeploymentType)
-);
-
-/** @internal */
-export const UserEventPayloadPassport$inboundSchema: z.ZodType<
-  UserEventPayloadPassport,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    connectorId: types.string(),
-    deploymentType: UserEventPayload289DeploymentType$inboundSchema,
-  })
-);
-
-export function userEventPayloadPassportFromJSON(
-  jsonString: string,
-): SafeParseResult<UserEventPayloadPassport, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => UserEventPayloadPassport$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayloadPassport' from JSON`,
-  );
-}
-
-/** @internal */
 export const UserEventPayload289Next$inboundSchema: z.ZodType<
   UserEventPayload289Next,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    passport: z.nullable(z.lazy(() => UserEventPayloadPassport$inboundSchema))
-      .optional(),
+    autoAddReviewers: types.boolean(),
+    enabled: types.boolean(),
   })
 );
 
@@ -3626,44 +3766,14 @@ export function userEventPayload289NextFromJSON(
 }
 
 /** @internal */
-export const UserEventPayload289PreviousDeploymentType$inboundSchema:
-  z.ZodNativeEnum<typeof UserEventPayload289PreviousDeploymentType> =
-    /* @__PURE__ */ lazySchema$(() =>
-      z.nativeEnum(UserEventPayload289PreviousDeploymentType)
-    );
-
-/** @internal */
-export const UserEventPayload289Passport$inboundSchema: z.ZodType<
-  UserEventPayload289Passport,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    connectorId: types.string(),
-    deploymentType: UserEventPayload289PreviousDeploymentType$inboundSchema,
-  })
-);
-
-export function userEventPayload289PassportFromJSON(
-  jsonString: string,
-): SafeParseResult<UserEventPayload289Passport, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => UserEventPayload289Passport$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload289Passport' from JSON`,
-  );
-}
-
-/** @internal */
 export const UserEventPayload289Previous$inboundSchema: z.ZodType<
   UserEventPayload289Previous,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    passport: z.nullable(
-      z.lazy(() => UserEventPayload289Passport$inboundSchema),
-    ).optional(),
+    autoAddReviewers: types.boolean(),
+    enabled: types.boolean(),
   })
 );
 
@@ -3678,20 +3788,16 @@ export function userEventPayload289PreviousFromJSON(
 }
 
 /** @internal */
-export const UserEventPayload289Scope$inboundSchema: z.ZodNativeEnum<
-  typeof UserEventPayload289Scope
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventPayload289Scope));
-
-/** @internal */
 export const TwoHundredAndEightyNine$inboundSchema: z.ZodType<
   TwoHundredAndEightyNine,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    gitOwnerName: types.string(),
+    gitRepositoryName: types.string(),
     next: z.lazy(() => UserEventPayload289Next$inboundSchema),
     previous: z.lazy(() => UserEventPayload289Previous$inboundSchema),
-    scope: types.optional(UserEventPayload289Scope$inboundSchema),
   })
 );
 
@@ -3706,117 +3812,21 @@ export function twoHundredAndEightyNineFromJSON(
 }
 
 /** @internal */
-export const UserEventPayload288DeploymentType$inboundSchema: z.ZodNativeEnum<
-  typeof UserEventPayload288DeploymentType
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.nativeEnum(UserEventPayload288DeploymentType)
-);
-
-/** @internal */
-export const Passport$inboundSchema: z.ZodType<
-  Passport,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    connectorId: types.string(),
-    deploymentType: UserEventPayload288DeploymentType$inboundSchema,
-  })
-);
-
-export function passportFromJSON(
-  jsonString: string,
-): SafeParseResult<Passport, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => Passport$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'Passport' from JSON`,
-  );
-}
-
-/** @internal */
-export const UserEventPayload288Next$inboundSchema: z.ZodType<
-  UserEventPayload288Next,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    passport: z.nullable(z.lazy(() => Passport$inboundSchema)).optional(),
-  })
-);
-
-export function userEventPayload288NextFromJSON(
-  jsonString: string,
-): SafeParseResult<UserEventPayload288Next, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => UserEventPayload288Next$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload288Next' from JSON`,
-  );
-}
-
-/** @internal */
-export const UserEventPayload288PreviousDeploymentType$inboundSchema:
-  z.ZodNativeEnum<typeof UserEventPayload288PreviousDeploymentType> =
-    /* @__PURE__ */ lazySchema$(() =>
-      z.nativeEnum(UserEventPayload288PreviousDeploymentType)
-    );
-
-/** @internal */
-export const PayloadPassport$inboundSchema: z.ZodType<
-  PayloadPassport,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    connectorId: types.string(),
-    deploymentType: UserEventPayload288PreviousDeploymentType$inboundSchema,
-  })
-);
-
-export function payloadPassportFromJSON(
-  jsonString: string,
-): SafeParseResult<PayloadPassport, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => PayloadPassport$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'PayloadPassport' from JSON`,
-  );
-}
-
-/** @internal */
-export const UserEventPayload288Previous$inboundSchema: z.ZodType<
-  UserEventPayload288Previous,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    passport: z.nullable(z.lazy(() => PayloadPassport$inboundSchema))
-      .optional(),
-  })
-);
-
-export function userEventPayload288PreviousFromJSON(
-  jsonString: string,
-): SafeParseResult<UserEventPayload288Previous, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => UserEventPayload288Previous$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload288Previous' from JSON`,
-  );
-}
-
-/** @internal */
 export const TwoHundredAndEightyEight$inboundSchema: z.ZodType<
   TwoHundredAndEightyEight,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    next: z.lazy(() => UserEventPayload288Next$inboundSchema),
-    previous: z.lazy(() => UserEventPayload288Previous$inboundSchema),
-    projectId: types.string(),
-    projectName: types.string(),
+    actorAccountId: types.nullable(types.number()),
+    actorLogin: types.string(),
+    gitOwnerName: types.string(),
+    gitRepositoryName: types.string(),
+    headSha: types.string(),
+    isAuthor: types.optional(types.boolean()),
+    prNumber: types.number(),
+    reviewUrl: types.string(),
+    team: types.string(),
   })
 );
 
@@ -3837,18 +3847,10 @@ export const TwoHundredAndEightySeven$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    connectorId: types.string(),
-    connectorService: types.string(),
-    connectorType: types.string(),
-    emailVerified: types.optional(types.boolean()),
-    environment: types.string(),
-    externalIssuer: types.string(),
-    externalSubject: types.string(),
-    host: types.string(),
-    installationId: types.optional(types.string()),
-    projectId: types.string(),
-    sessionId: types.string(),
-    tenantId: types.optional(types.string()),
+    analysisId: types.string(),
+    commitSha: types.string(),
+    organizationId: types.string(),
+    repository: types.string(),
   })
 );
 
@@ -3869,8 +3871,11 @@ export const TwoHundredAndEightySix$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    newName: types.string(),
-    oldName: types.string(),
+    commitSha: types.string(),
+    invocationId: types.string(),
+    organizationId: types.string(),
+    pullRequestNumber: types.number(),
+    repository: types.string(),
   })
 );
 
@@ -3890,16 +3895,12 @@ export const TwoHundredAndEightyFive$inboundSchema: z.ZodType<
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
-  collectExtraKeys$(
-    z.object({
-      justification: types.string(),
-      pattern: types.string(),
-      projectId: types.string(),
-      projectName: types.string(),
-    }).catchall(z.any()),
-    "additionalProperties",
-    true,
-  )
+  z.object({
+    enabled: types.boolean(),
+    organizationId: types.optional(types.string()),
+    repository: types.optional(types.string()),
+    repositoryId: types.string(),
+  })
 );
 
 export function twoHundredAndEightyFiveFromJSON(
@@ -3913,8 +3914,20 @@ export function twoHundredAndEightyFiveFromJSON(
 }
 
 /** @internal */
-export const PayloadKind$inboundSchema: z.ZodNativeEnum<typeof PayloadKind> =
-  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PayloadKind));
+export const FailureStage$inboundSchema: z.ZodNativeEnum<typeof FailureStage> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(FailureStage));
+
+/** @internal */
+export const PayloadOutcome$inboundSchema: z.ZodNativeEnum<
+  typeof PayloadOutcome
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PayloadOutcome));
+
+/** @internal */
+export const UserEventPayload284Provider$inboundSchema: z.ZodNativeEnum<
+  typeof UserEventPayload284Provider
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(UserEventPayload284Provider)
+);
 
 /** @internal */
 export const TwoHundredAndEightyFour$inboundSchema: z.ZodType<
@@ -3923,12 +3936,19 @@ export const TwoHundredAndEightyFour$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    headerName: types.optional(types.string()),
-    justification: types.nullable(types.string()),
-    kind: types.optional(PayloadKind$inboundSchema),
-    previousStatus: types.string(),
-    projectId: types.string(),
-    url: types.optional(types.string()),
+    actorAccountId: types.nullable(types.string()),
+    actorLogin: types.nullable(types.string()),
+    destinationBranch: types.nullable(types.string()),
+    destinationRepo: types.string(),
+    failureCode: types.optional(types.string()),
+    failureStage: types.optional(FailureStage$inboundSchema),
+    installationId: types.nullable(types.string()),
+    outcome: PayloadOutcome$inboundSchema,
+    provider: UserEventPayload284Provider$inboundSchema,
+    resultCommitSha: types.nullable(types.string()),
+    sourceCommitSha: types.nullable(types.string()),
+    sourceRepo: types.nullable(types.string()),
+    usedAppToken: types.boolean(),
   })
 );
 
@@ -3943,9 +3963,28 @@ export function twoHundredAndEightyFourFromJSON(
 }
 
 /** @internal */
-export const UserEventPayload283Type$inboundSchema: z.ZodNativeEnum<
-  typeof UserEventPayload283Type
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventPayload283Type));
+export const UserEventPayload283Deployment$inboundSchema: z.ZodType<
+  UserEventPayload283Deployment,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: types.string(),
+    meta: z.record(types.string()),
+    name: types.string(),
+    url: types.string(),
+  })
+);
+
+export function userEventPayload283DeploymentFromJSON(
+  jsonString: string,
+): SafeParseResult<UserEventPayload283Deployment, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UserEventPayload283Deployment$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayload283Deployment' from JSON`,
+  );
+}
 
 /** @internal */
 export const TwoHundredAndEightyThree$inboundSchema: z.ZodType<
@@ -3954,9 +3993,10 @@ export const TwoHundredAndEightyThree$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    projectId: types.string(),
-    resourceUrl: types.string(),
-    type: UserEventPayload283Type$inboundSchema,
+    deployment: z.lazy(() => UserEventPayload283Deployment$inboundSchema),
+    deploymentId: types.string(),
+    projectId: types.optional(types.string()),
+    url: types.string(),
   })
 );
 
@@ -3971,48 +4011,16 @@ export function twoHundredAndEightyThreeFromJSON(
 }
 
 /** @internal */
-export const UserEventPayload282Type$inboundSchema: z.ZodNativeEnum<
-  typeof UserEventPayload282Type
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventPayload282Type));
-
-/** @internal */
-export const TwoHundredAndEightyTwo$inboundSchema: z.ZodType<
-  TwoHundredAndEightyTwo,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    headerName: types.string(),
-    projectId: types.string(),
-    type: UserEventPayload282Type$inboundSchema,
-  })
-);
-
-export function twoHundredAndEightyTwoFromJSON(
-  jsonString: string,
-): SafeParseResult<TwoHundredAndEightyTwo, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => TwoHundredAndEightyTwo$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'TwoHundredAndEightyTwo' from JSON`,
-  );
-}
-
-/** @internal */
-export const UserEventPayloadType$inboundSchema: z.ZodNativeEnum<
-  typeof UserEventPayloadType
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventPayloadType));
-
-/** @internal */
 export const TwoHundredAndEightyOne$inboundSchema: z.ZodType<
   TwoHundredAndEightyOne,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    checkId: types.string(),
+    checkName: types.string(),
     projectId: types.string(),
-    resourceUrl: types.string(),
-    type: UserEventPayloadType$inboundSchema,
+    projectName: types.string(),
   })
 );
 
@@ -4027,14 +4035,53 @@ export function twoHundredAndEightyOneFromJSON(
 }
 
 /** @internal */
-export const ApprovalScope$inboundSchema: z.ZodNativeEnum<
-  typeof ApprovalScope
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ApprovalScope));
+export const UserEventPayload280Next$inboundSchema: z.ZodType<
+  UserEventPayload280Next,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    enabled: types.boolean(),
+    issuerUrls: z.array(types.string()),
+  })
+);
+
+export function userEventPayload280NextFromJSON(
+  jsonString: string,
+): SafeParseResult<UserEventPayload280Next, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UserEventPayload280Next$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayload280Next' from JSON`,
+  );
+}
 
 /** @internal */
-export const UserEventPayloadKind$inboundSchema: z.ZodNativeEnum<
-  typeof UserEventPayloadKind
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventPayloadKind));
+export const UserEventPayload280Previous$inboundSchema: z.ZodType<
+  UserEventPayload280Previous,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    enabled: types.boolean(),
+    issuerUrls: z.array(types.string()),
+  })
+);
+
+export function userEventPayload280PreviousFromJSON(
+  jsonString: string,
+): SafeParseResult<UserEventPayload280Previous, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UserEventPayload280Previous$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayload280Previous' from JSON`,
+  );
+}
+
+/** @internal */
+export const UserEventPayload280Scope$inboundSchema: z.ZodNativeEnum<
+  typeof UserEventPayload280Scope
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventPayload280Scope));
 
 /** @internal */
 export const TwoHundredAndEighty$inboundSchema: z.ZodType<
@@ -4043,12 +4090,9 @@ export const TwoHundredAndEighty$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    approvalScope: types.optional(ApprovalScope$inboundSchema),
-    justification: types.string(),
-    kind: types.optional(UserEventPayloadKind$inboundSchema),
-    previousStatus: types.string(),
-    projectId: types.string(),
-    url: types.string(),
+    next: z.lazy(() => UserEventPayload280Next$inboundSchema),
+    previous: z.lazy(() => UserEventPayload280Previous$inboundSchema),
+    scope: UserEventPayload280Scope$inboundSchema,
   })
 );
 
@@ -4063,21 +4107,47 @@ export function twoHundredAndEightyFromJSON(
 }
 
 /** @internal */
+export const Cadence$inboundSchema: z.ZodNativeEnum<typeof Cadence> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Cadence));
+
+/** @internal */
+export const UserEventPayload279Scope$inboundSchema: z.ZodNativeEnum<
+  typeof UserEventPayload279Scope
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventPayload279Scope));
+
+/** @internal */
+export const UserEventPayload279Team$inboundSchema: z.ZodType<
+  UserEventPayload279Team,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: types.string(),
+    name: types.optional(types.string()),
+  })
+);
+
+export function userEventPayload279TeamFromJSON(
+  jsonString: string,
+): SafeParseResult<UserEventPayload279Team, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UserEventPayload279Team$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UserEventPayload279Team' from JSON`,
+  );
+}
+
+/** @internal */
 export const TwoHundredAndSeventyNine$inboundSchema: z.ZodType<
   TwoHundredAndSeventyNine,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    connectSrcCount: types.number(),
-    connectSrcNormalizationRulesCleared: types.optional(types.boolean()),
-    connectSrcOriginCount: types.number(),
-    connectSrcUserNormalizationRuleCount: types.optional(types.number()),
-    deletedCount: types.number(),
-    headerCount: types.number(),
-    projectId: types.string(),
-    projectName: types.string(),
-    scriptCount: types.number(),
+    cadence: Cadence$inboundSchema,
+    projectIds: z.array(types.string()),
+    scope: types.optional(UserEventPayload279Scope$inboundSchema),
+    team: z.lazy(() => UserEventPayload279Team$inboundSchema),
   })
 );
 
@@ -4098,10 +4168,7 @@ export const TwoHundredAndSeventyEight$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    headerName: types.string(),
-    justification: types.nullable(types.string()),
-    previousStatus: types.string(),
-    projectId: types.string(),
+    blockedUntil: types.number(),
   })
 );
 
@@ -4122,10 +4189,9 @@ export const TwoHundredAndSeventySeven$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    headerName: types.string(),
-    justification: types.string(),
-    previousStatus: types.string(),
-    projectId: types.string(),
+    ciEnabled: types.boolean(),
+    organizationId: types.string(),
+    repository: types.string(),
   })
 );
 
@@ -4140,90 +4206,11 @@ export function twoHundredAndSeventySevenFromJSON(
 }
 
 /** @internal */
-export const EnforcementScope$inboundSchema: z.ZodNativeEnum<
-  typeof EnforcementScope
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(EnforcementScope));
-
-/** @internal */
-export const NewResourceBlockingPolicy$inboundSchema: z.ZodNativeEnum<
-  typeof NewResourceBlockingPolicy
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(NewResourceBlockingPolicy));
-
-/** @internal */
-export const UserEventPayload276Next$inboundSchema: z.ZodType<
-  UserEventPayload276Next,
-  z.ZodTypeDef,
-  unknown
+export const UserEventPayload276ActorType$inboundSchema: z.ZodNativeEnum<
+  typeof UserEventPayload276ActorType
 > = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    allowUnsafeScriptSrcKeywords: types.boolean(),
-    computedConnectSrc: types.optional(types.string()),
-    computedConnectSrcPreview: types.optional(types.string()),
-    computedScriptSrc: types.optional(types.string()),
-    computedScriptSrcPreview: types.optional(types.string()),
-    connectSrcNotificationsEnabled: types.optional(types.boolean()),
-    enabled: types.boolean(),
-    enforcementScope: types.optional(EnforcementScope$inboundSchema),
-    enforcePercentage: types.number(),
-    mode: types.string(),
-    newResourceBlockingPolicy: NewResourceBlockingPolicy$inboundSchema,
-    omitScriptNonce: types.optional(types.boolean()),
-  })
+  z.nativeEnum(UserEventPayload276ActorType)
 );
-
-export function userEventPayload276NextFromJSON(
-  jsonString: string,
-): SafeParseResult<UserEventPayload276Next, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => UserEventPayload276Next$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload276Next' from JSON`,
-  );
-}
-
-/** @internal */
-export const PayloadEnforcementScope$inboundSchema: z.ZodNativeEnum<
-  typeof PayloadEnforcementScope
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PayloadEnforcementScope));
-
-/** @internal */
-export const PayloadNewResourceBlockingPolicy$inboundSchema: z.ZodNativeEnum<
-  typeof PayloadNewResourceBlockingPolicy
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.nativeEnum(PayloadNewResourceBlockingPolicy)
-);
-
-/** @internal */
-export const UserEventPayload276Previous$inboundSchema: z.ZodType<
-  UserEventPayload276Previous,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    allowUnsafeScriptSrcKeywords: types.boolean(),
-    computedConnectSrc: types.optional(types.string()),
-    computedConnectSrcPreview: types.optional(types.string()),
-    computedScriptSrc: types.optional(types.string()),
-    computedScriptSrcPreview: types.optional(types.string()),
-    connectSrcNotificationsEnabled: types.optional(types.boolean()),
-    enabled: types.boolean(),
-    enforcementScope: types.optional(PayloadEnforcementScope$inboundSchema),
-    enforcePercentage: types.number(),
-    mode: types.string(),
-    newResourceBlockingPolicy: PayloadNewResourceBlockingPolicy$inboundSchema,
-    omitScriptNonce: types.optional(types.boolean()),
-  })
-);
-
-export function userEventPayload276PreviousFromJSON(
-  jsonString: string,
-): SafeParseResult<UserEventPayload276Previous, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => UserEventPayload276Previous$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UserEventPayload276Previous' from JSON`,
-  );
-}
 
 /** @internal */
 export const TwoHundredAndSeventySix$inboundSchema: z.ZodType<
@@ -4232,11 +4219,10 @@ export const TwoHundredAndSeventySix$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    next: z.lazy(() => UserEventPayload276Next$inboundSchema),
-    previous: types.nullable(
-      z.lazy(() => UserEventPayload276Previous$inboundSchema),
-    ),
-    projectId: types.string(),
+    username: types.string(),
+    actorId: types.string(),
+    actorName: types.optional(types.string()),
+    actorType: UserEventPayload276ActorType$inboundSchema,
   })
 );
 

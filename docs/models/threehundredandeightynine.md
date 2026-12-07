@@ -5,33 +5,20 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndEightyNine } from "@vercel/sdk/models/threehundredandthirtyfive.js";
+import { ThreeHundredAndEightyNine } from "@vercel/sdk/models/usereventpayload346action.js";
 
 let value: ThreeHundredAndEightyNine = {
-  next: {
-    project: {
-      staticIps: {
-        enabled: true,
-      },
-    },
-  },
-  previous: {
-    project: {
-      staticIps: {
-        enabled: true,
-      },
-    },
-  },
-  projectId: "<id>",
-  projectName: "<value>",
+  expiresAt: 7883.28,
+  originSessionId: "<id>",
+  sessionId: "<id>",
 };
 ```
 
 ## Fields
 
-| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
-| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| `next`                                                                         | [models.UserEventPayload389Next](../models/usereventpayload389next.md)         | :heavy_check_mark:                                                             | N/A                                                                            |
-| `previous`                                                                     | [models.UserEventPayload389Previous](../models/usereventpayload389previous.md) | :heavy_check_mark:                                                             | N/A                                                                            |
-| `projectId`                                                                    | *string*                                                                       | :heavy_check_mark:                                                             | N/A                                                                            |
-| `projectName`                                                                  | *string*                                                                       | :heavy_check_mark:                                                             | N/A                                                                            |
+| Field                            | Type                             | Required                         | Description                      |
+| -------------------------------- | -------------------------------- | -------------------------------- | -------------------------------- |
+| `expiresAt`                      | *number*                         | :heavy_check_mark:               | UNIX timestamp in milliseconds.  |
+| `name`                           | *string*                         | :heavy_minus_sign:               | N/A                              |
+| `originSessionId`                | *string*                         | :heavy_check_mark:               | The session it was started from. |
+| `sessionId`                      | *string*                         | :heavy_check_mark:               | N/A                              |

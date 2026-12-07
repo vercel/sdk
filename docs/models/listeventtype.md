@@ -12,7 +12,7 @@ let value: ListEventType = {
     "deployment",
   ],
   description: "mummify medium whirlwind vanish via glaring yum",
-  name: "project-automation-bypass",
+  name: "project-auto-assign-custom-production-domains-updated",
 };
 ```
 

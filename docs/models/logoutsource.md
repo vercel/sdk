@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { LogoutSource } from "@vercel/sdk/models/fivehundredandthirtyone.js";
+import { LogoutSource } from "@vercel/sdk/models/fivehundredandthirtytwo.js";
 
 let value: LogoutSource = "vercel";
 ```

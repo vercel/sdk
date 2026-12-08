@@ -5,7 +5,7 @@
 ```typescript
 import {
   GetMicrofrontendsInGroupLinkMicrofrontendsResponse200ApplicationJSONResponseBodyProjectsDeployHooks,
-} from "@vercel/sdk/models/getmicrofrontendsingrouptomicrofrontendsresponse200preset.js";
+} from "@vercel/sdk/models/getmicrofrontendsingrouplink1.js";
 
 let value:
   GetMicrofrontendsInGroupLinkMicrofrontendsResponse200ApplicationJSONResponseBodyProjectsDeployHooks =

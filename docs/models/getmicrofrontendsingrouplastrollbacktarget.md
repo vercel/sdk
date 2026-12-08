@@ -5,7 +5,7 @@ Legacy mirror of `lastAliasRequest` without `type`, kept for CLI compatibility. 
 ## Example Usage
 
 ```typescript
-import { GetMicrofrontendsInGroupLastRollbackTarget } from "@vercel/sdk/models/getmicrofrontendsingroupchecksconclusion.js";
+import { GetMicrofrontendsInGroupLastRollbackTarget } from "@vercel/sdk/models/getmicrofrontendsingrouplink1.js";
 
 let value: GetMicrofrontendsInGroupLastRollbackTarget = {};
 ```

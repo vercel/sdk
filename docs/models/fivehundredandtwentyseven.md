@@ -5,15 +5,17 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndTwentySeven } from "@vercel/sdk/models/usereventpayload468action.js";
+import { FiveHundredAndTwentySeven } from "@vercel/sdk/models/usereventpayload469action.js";
 
 let value: FiveHundredAndTwentySeven = {
-  customAlertTitle: "<value>",
+  nextProjectCount: 5116.86,
+  previousProjectCount: null,
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `customAlertTitle` | *string*           | :heavy_check_mark: | N/A                |
+| Field                  | Type                   | Required               | Description            |
+| ---------------------- | ---------------------- | ---------------------- | ---------------------- |
+| `nextProjectCount`     | *number*               | :heavy_check_mark:     | N/A                    |
+| `previousProjectCount` | *number*               | :heavy_check_mark:     | N/A                    |

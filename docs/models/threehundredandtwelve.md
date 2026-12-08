@@ -5,19 +5,20 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndTwelve } from "@vercel/sdk/models/twohundredandseventysix.js";
+import { ThreeHundredAndTwelve } from "@vercel/sdk/models/twohundredandseventyseven.js";
 
 let value: ThreeHundredAndTwelve = {
-  credential: {
-    id: "<id>",
-    name: "<value>",
-    providerSlug: "<value>",
-  },
+  change: "enable",
+  scopeType: "team",
 };
 ```
 
 ## Fields
 
-| Field                                        | Type                                         | Required                                     | Description                                  |
-| -------------------------------------------- | -------------------------------------------- | -------------------------------------------- | -------------------------------------------- |
-| `credential`                                 | [models.Credential](../models/credential.md) | :heavy_check_mark:                           | N/A                                          |
+| Field                                                                | Type                                                                 | Required                                                             | Description                                                          |
+| -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `budget`                                                             | [models.UserEventPayloadBudget](../models/usereventpayloadbudget.md) | :heavy_minus_sign:                                                   | `api-key` defaults may cover only some key spend attributions.       |
+| `change`                                                             | [models.UserEventPayloadChange](../models/usereventpayloadchange.md) | :heavy_check_mark:                                                   | N/A                                                                  |
+| `justification`                                                      | *string*                                                             | :heavy_minus_sign:                                                   | N/A                                                                  |
+| `previousBudget`                                                     | [models.PayloadPreviousBudget](../models/payloadpreviousbudget.md)   | :heavy_minus_sign:                                                   | `api-key` defaults may cover only some key spend attributions.       |
+| `scopeType`                                                          | [models.PayloadScopeType](../models/payloadscopetype.md)             | :heavy_check_mark:                                                   | N/A                                                                  |

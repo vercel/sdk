@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { UserEventPayloadDsyncMode } from "@vercel/sdk/models/threehundredandninetyeight.js";
+import { UserEventPayloadDsyncMode } from "@vercel/sdk/models/threehundredandninetynine.js";
 
 let value: UserEventPayloadDsyncMode = "organization";
 ```

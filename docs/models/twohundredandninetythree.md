@@ -5,26 +5,16 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { TwoHundredAndNinetyThree } from "@vercel/sdk/models/twohundredandseventysix.js";
+import { TwoHundredAndNinetyThree } from "@vercel/sdk/models/twohundredandseventyseven.js";
 
-let value: TwoHundredAndNinetyThree = {
-  boardId: "<id>",
-  fields: [
-    "<value 1>",
-    "<value 2>",
-  ],
-  name: "<value>",
-  operationId: "<id>",
-  previousName: "<value>",
-};
+let value: TwoHundredAndNinetyThree = {};
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `boardId`          | *string*           | :heavy_check_mark: | N/A                |
-| `fields`           | *string*[]         | :heavy_check_mark: | N/A                |
-| `name`             | *string*           | :heavy_check_mark: | N/A                |
-| `operationId`      | *string*           | :heavy_check_mark: | N/A                |
-| `previousName`     | *string*           | :heavy_check_mark: | N/A                |
+| Field                                                                            | Type                                                                             | Required                                                                         | Description                                                                      |
+| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `boardId`                                                                        | *string*                                                                         | :heavy_minus_sign:                                                               | N/A                                                                              |
+| `name`                                                                           | *string*                                                                         | :heavy_minus_sign:                                                               | N/A                                                                              |
+| `actorName`                                                                      | *string*                                                                         | :heavy_minus_sign:                                                               | N/A                                                                              |
+| `actorType`                                                                      | [models.UserEventPayload293ActorType](../models/usereventpayload293actortype.md) | :heavy_minus_sign:                                                               | N/A                                                                              |

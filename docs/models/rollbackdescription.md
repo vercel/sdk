@@ -5,7 +5,7 @@ Description of why a project was rolled back, and by whom. Note that lastAliasRe
 ## Example Usage
 
 ```typescript
-import { RollbackDescription } from "@vercel/sdk/models/aws.js";
+import { RollbackDescription } from "@vercel/sdk/models/onehundredandfortyseven.js";
 
 let value: RollbackDescription = {
   createdAt: 6896.2,

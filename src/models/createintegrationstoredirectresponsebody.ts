@@ -73,6 +73,7 @@ export type CreateIntegrationStoreDirectIntegrationsCapabilities = {
   mcp?: boolean | undefined;
   mcpConfiguration?: boolean | undefined;
   mcpReadonly?: boolean | undefined;
+  multipleConnectedAccounts?: boolean | undefined;
   nativeImportResource?: boolean | undefined;
   provisioning?: boolean | undefined;
   requiresBrowserInstall?: boolean | undefined;
@@ -366,6 +367,7 @@ export const CreateIntegrationStoreDirectIntegrationsCapabilities$inboundSchema:
       mcp: types.optional(types.boolean()),
       mcpConfiguration: types.optional(types.boolean()),
       mcpReadonly: types.optional(types.boolean()),
+      multipleConnectedAccounts: types.optional(types.boolean()),
       nativeImportResource: types.optional(types.boolean()),
       provisioning: types.optional(types.boolean()),
       requiresBrowserInstall: types.optional(types.boolean()),

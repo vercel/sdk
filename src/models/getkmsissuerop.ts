@@ -90,6 +90,13 @@ export type GetKmsIssuerPolicies =
   | GetKmsIssuerPolicies2
   | GetKmsIssuerPolicies3;
 
+export type GetKmsIssuerRotationPolicy = {
+  activationDelayHours: number;
+  intervalHours: number;
+  nextRotationAt: string;
+  revokePreviousAfterHours: number;
+};
+
 export type GetKmsIssuerPublicKey = {
   alg?: string | undefined;
   keyOps?: Array<string> | undefined;
@@ -158,6 +165,7 @@ export type GetKmsIssuerResponseBody = {
   policies: Array<
     GetKmsIssuerPolicies1 | GetKmsIssuerPolicies2 | GetKmsIssuerPolicies3
   >;
+  rotationPolicy?: GetKmsIssuerRotationPolicy | undefined;
   signingKeys: Array<GetKmsIssuerSigningKeys>;
   updatedAt: string;
 };
@@ -308,6 +316,30 @@ export function getKmsIssuerPoliciesFromJSON(
 }
 
 /** @internal */
+export const GetKmsIssuerRotationPolicy$inboundSchema: z.ZodType<
+  GetKmsIssuerRotationPolicy,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    activationDelayHours: types.number(),
+    intervalHours: types.number(),
+    nextRotationAt: types.string(),
+    revokePreviousAfterHours: types.number(),
+  })
+);
+
+export function getKmsIssuerRotationPolicyFromJSON(
+  jsonString: string,
+): SafeParseResult<GetKmsIssuerRotationPolicy, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetKmsIssuerRotationPolicy$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetKmsIssuerRotationPolicy' from JSON`,
+  );
+}
+
+/** @internal */
 export const GetKmsIssuerPublicKey$inboundSchema: z.ZodType<
   GetKmsIssuerPublicKey,
   z.ZodTypeDef,
@@ -401,6 +433,9 @@ export const GetKmsIssuerResponseBody$inboundSchema: z.ZodType<
       z.lazy(() => GetKmsIssuerPolicies2$inboundSchema),
       z.lazy(() => GetKmsIssuerPolicies3$inboundSchema),
     ])),
+    rotationPolicy: types.optional(z.lazy(() =>
+      GetKmsIssuerRotationPolicy$inboundSchema
+    )),
     signingKeys: z.array(z.lazy(() =>
       GetKmsIssuerSigningKeys$inboundSchema
     )),

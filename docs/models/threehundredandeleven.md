@@ -5,20 +5,18 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndEleven } from "@vercel/sdk/models/twohundredandseventysix.js";
+import { ThreeHundredAndEleven } from "@vercel/sdk/models/twohundredandseventyseven.js";
 
 let value: ThreeHundredAndEleven = {
-  change: "set",
-  scopeType: "app",
+  change: "update-commitment",
 };
 ```
 
 ## Fields
 
-| Field                                                                | Type                                                                 | Required                                                             | Description                                                          |
-| -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `budget`                                                             | [models.UserEventPayloadBudget](../models/usereventpayloadbudget.md) | :heavy_minus_sign:                                                   | `api-key` defaults may cover only some key spend attributions.       |
-| `change`                                                             | [models.UserEventPayloadChange](../models/usereventpayloadchange.md) | :heavy_check_mark:                                                   | N/A                                                                  |
-| `justification`                                                      | *string*                                                             | :heavy_minus_sign:                                                   | N/A                                                                  |
-| `previousBudget`                                                     | [models.PayloadPreviousBudget](../models/payloadpreviousbudget.md)   | :heavy_minus_sign:                                                   | `api-key` defaults may cover only some key spend attributions.       |
-| `scopeType`                                                          | [models.PayloadScopeType](../models/payloadscopetype.md)             | :heavy_check_mark:                                                   | N/A                                                                  |
+| Field                                              | Type                                               | Required                                           | Description                                        |
+| -------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- |
+| `change`                                           | [models.PayloadChange](../models/payloadchange.md) | :heavy_check_mark:                                 | N/A                                                |
+| `commitment`                                       | [models.Commitment](../models/commitment.md)       | :heavy_minus_sign:                                 | N/A                                                |
+| `previous`                                         | *models.UserEventPayload311Previous*               | :heavy_minus_sign:                                 | N/A                                                |
+| `settings`                                         | [models.Settings](../models/settings.md)           | :heavy_minus_sign:                                 | N/A                                                |

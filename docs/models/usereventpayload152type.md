@@ -5,7 +5,7 @@ The type of matching to perform
 ## Example Usage
 
 ```typescript
-import { UserEventPayload152Type } from "@vercel/sdk/models/aws.js";
+import { UserEventPayload152Type } from "@vercel/sdk/models/onehundredandfortyseven.js";
 
 let value: UserEventPayload152Type = "endsWith";
 ```

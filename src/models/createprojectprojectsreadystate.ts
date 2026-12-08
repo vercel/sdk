@@ -1989,6 +1989,7 @@ export const CreateProjectProjectsBuildMachineElasticReason = {
   HighPeakDisk: "high-peak-disk",
   HighPeakMemory: "high-peak-memory",
   LongBuildDuration: "long-build-duration",
+  LowUtilization: "low-utilization",
   OomFailure: "oom-failure",
   ShortBuildDuration: "short-build-duration",
   SustainedHighCpu: "sustained-high-cpu",

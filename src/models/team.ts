@@ -355,7 +355,10 @@ export const Cohort = {
   High: "high",
   Low: "low",
   Medium: "medium",
+  MediumNoBillingHistory: "medium_no_billing_history",
   MediumPlus: "medium_plus",
+  MediumUnder50g: "medium_under_50g",
+  MediumUnder5Percent: "medium_under_5_percent",
   MeteredOptIn: "metered_opt_in",
 } as const;
 export type Cohort = ClosedEnum<typeof Cohort>;

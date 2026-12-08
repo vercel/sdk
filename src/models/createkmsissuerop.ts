@@ -173,6 +173,13 @@ export type Policies1 = {
 
 export type Policies = Policies1 | Policies2 | Policies3;
 
+export type RotationPolicy = {
+  activationDelayHours: number;
+  intervalHours: number;
+  nextRotationAt: string;
+  revokePreviousAfterHours: number;
+};
+
 export type CreateKmsIssuerPublicKey = {
   alg?: string | undefined;
   keyOps?: Array<string> | undefined;
@@ -239,6 +246,7 @@ export type CreateKmsIssuerResponseBody = {
   origin: CreateKmsIssuerOrigin;
   ownerId: string;
   policies: Array<Policies1 | Policies2 | Policies3>;
+  rotationPolicy?: RotationPolicy | undefined;
   signingKeys: Array<SigningKeys>;
   updatedAt: string;
 };
@@ -537,6 +545,30 @@ export function policiesFromJSON(
 }
 
 /** @internal */
+export const RotationPolicy$inboundSchema: z.ZodType<
+  RotationPolicy,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    activationDelayHours: types.number(),
+    intervalHours: types.number(),
+    nextRotationAt: types.string(),
+    revokePreviousAfterHours: types.number(),
+  })
+);
+
+export function rotationPolicyFromJSON(
+  jsonString: string,
+): SafeParseResult<RotationPolicy, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => RotationPolicy$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'RotationPolicy' from JSON`,
+  );
+}
+
+/** @internal */
 export const CreateKmsIssuerPublicKey$inboundSchema: z.ZodType<
   CreateKmsIssuerPublicKey,
   z.ZodTypeDef,
@@ -630,9 +662,10 @@ export const CreateKmsIssuerResponseBody$inboundSchema: z.ZodType<
       z.lazy(() => Policies2$inboundSchema),
       z.lazy(() => Policies3$inboundSchema),
     ])),
-    signingKeys: z.array(z.lazy(() =>
-      SigningKeys$inboundSchema
+    rotationPolicy: types.optional(z.lazy(() =>
+      RotationPolicy$inboundSchema
     )),
+    signingKeys: z.array(z.lazy(() => SigningKeys$inboundSchema)),
     updatedAt: types.string(),
   })
 );

@@ -5,20 +5,31 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndFiftyOne } from "@vercel/sdk/models/usereventpayload346action.js";
+import { ThreeHundredAndFiftyOne } from "@vercel/sdk/models/usereventpayload347action.js";
 
 let value: ThreeHundredAndFiftyOne = {
-  newOwnerId: "<id>",
-  previousOwnerId: "<id>",
+  environment: "<value>",
+  expiresIn: 3379.77,
+  flags: [
+    "<value 1>",
+    "<value 2>",
+  ],
   projectId: "<id>",
+  projectIds: [
+    "<value 1>",
+    "<value 2>",
+    "<value 3>",
+  ],
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `newOwnerId`       | *string*           | :heavy_check_mark: | N/A                |
-| `previousOwnerId`  | *string*           | :heavy_check_mark: | N/A                |
-| `projectId`        | *string*           | :heavy_check_mark: | N/A                |
-| `projectName`      | *string*           | :heavy_minus_sign: | N/A                |
+| Field                                                                 | Type                                                                  | Required                                                              | Description                                                           |
+| --------------------------------------------------------------------- | --------------------------------------------------------------------- | --------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `environment`                                                         | *string*                                                              | :heavy_check_mark:                                                    | N/A                                                                   |
+| `expiresIn`                                                           | *number*                                                              | :heavy_check_mark:                                                    | Seconds until the overrides expire.                                   |
+| `flags`                                                               | *string*[]                                                            | :heavy_check_mark:                                                    | The keys of the overridden flags, never their values.                 |
+| `projectId`                                                           | *string*                                                              | :heavy_check_mark:                                                    | N/A                                                                   |
+| `projectIds`                                                          | *string*[]                                                            | :heavy_check_mark:                                                    | The projects that accept the overrides: a whole microfrontends group. |
+| `projectName`                                                         | *string*                                                              | :heavy_minus_sign:                                                    | N/A                                                                   |

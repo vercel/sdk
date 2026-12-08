@@ -5,22 +5,15 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndNinetyNine } from "@vercel/sdk/models/threehundredandninetyeight.js";
+import { ThreeHundredAndNinetyNine } from "@vercel/sdk/models/threehundredandninetynine.js";
 
-let value: ThreeHundredAndNinetyNine = {
-  algorithm: "<value>",
-  issuerId: "<id>",
-  issuerName: "<value>",
-  origin: "<value>",
-};
+let value: ThreeHundredAndNinetyNine = {};
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `algorithm`        | *string*           | :heavy_check_mark: | N/A                |
-| `issuerId`         | *string*           | :heavy_check_mark: | N/A                |
-| `issuerName`       | *string*           | :heavy_check_mark: | N/A                |
-| `managedBy`        | *string*           | :heavy_minus_sign: | N/A                |
-| `origin`           | *string*           | :heavy_check_mark: | N/A                |
+| Field                                                        | Type                                                         | Required                                                     | Description                                                  |
+| ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| `deletedUid`                                                 | *string*                                                     | :heavy_minus_sign:                                           | N/A                                                          |
+| `deletedUser`                                                | [models.PayloadDeletedUser](../models/payloaddeleteduser.md) | :heavy_minus_sign:                                           | N/A                                                          |
+| `emailDomain`                                                | *string*                                                     | :heavy_minus_sign:                                           | N/A                                                          |

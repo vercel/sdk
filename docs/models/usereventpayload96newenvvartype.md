@@ -5,7 +5,7 @@ The type of this cosmos doc instance, if blank, assume secret.
 ## Example Usage
 
 ```typescript
-import { UserEventPayload96NewEnvVarType } from "@vercel/sdk/models/eightyfive.js";
+import { UserEventPayload96NewEnvVarType } from "@vercel/sdk/models/eightyseven.js";
 
 let value: UserEventPayload96NewEnvVarType = "encrypted";
 ```

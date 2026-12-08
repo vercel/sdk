@@ -100,6 +100,13 @@ export type ListKmsIssuersPolicies =
   | ListKmsIssuersPolicies2
   | ListKmsIssuersPolicies3;
 
+export type ListKmsIssuersRotationPolicy = {
+  activationDelayHours: number;
+  intervalHours: number;
+  nextRotationAt: string;
+  revokePreviousAfterHours: number;
+};
+
 export type ListKmsIssuersPublicKey = {
   alg?: string | undefined;
   keyOps?: Array<string> | undefined;
@@ -168,6 +175,7 @@ export type Issuers = {
   policies: Array<
     ListKmsIssuersPolicies1 | ListKmsIssuersPolicies2 | ListKmsIssuersPolicies3
   >;
+  rotationPolicy?: ListKmsIssuersRotationPolicy | undefined;
   signingKeys: Array<ListKmsIssuersSigningKeys>;
   updatedAt: string;
 };
@@ -334,6 +342,30 @@ export function listKmsIssuersPoliciesFromJSON(
 }
 
 /** @internal */
+export const ListKmsIssuersRotationPolicy$inboundSchema: z.ZodType<
+  ListKmsIssuersRotationPolicy,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    activationDelayHours: types.number(),
+    intervalHours: types.number(),
+    nextRotationAt: types.string(),
+    revokePreviousAfterHours: types.number(),
+  })
+);
+
+export function listKmsIssuersRotationPolicyFromJSON(
+  jsonString: string,
+): SafeParseResult<ListKmsIssuersRotationPolicy, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ListKmsIssuersRotationPolicy$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ListKmsIssuersRotationPolicy' from JSON`,
+  );
+}
+
+/** @internal */
 export const ListKmsIssuersPublicKey$inboundSchema: z.ZodType<
   ListKmsIssuersPublicKey,
   z.ZodTypeDef,
@@ -424,6 +456,9 @@ export const Issuers$inboundSchema: z.ZodType<Issuers, z.ZodTypeDef, unknown> =
         z.lazy(() => ListKmsIssuersPolicies2$inboundSchema),
         z.lazy(() => ListKmsIssuersPolicies3$inboundSchema),
       ])),
+      rotationPolicy: types.optional(z.lazy(() =>
+        ListKmsIssuersRotationPolicy$inboundSchema
+      )),
       signingKeys: z.array(z.lazy(() =>
         ListKmsIssuersSigningKeys$inboundSchema
       )),

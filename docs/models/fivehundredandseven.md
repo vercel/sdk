@@ -5,11 +5,13 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndSeven } from "@vercel/sdk/models/usereventpayload468action.js";
+import { FiveHundredAndSeven } from "@vercel/sdk/models/usereventpayload469action.js";
 
 let value: FiveHundredAndSeven = {
-  action: "mutate",
-  data: {},
+  action: "resume_plan",
+  data: {
+    planSlug: "v0_business",
+  },
 };
 ```
 
@@ -19,4 +21,4 @@ let value: FiveHundredAndSeven = {
 | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
 | `subscriptionId`                                                           | *string*                                                                   | :heavy_minus_sign:                                                         | N/A                                                                        |
 | `action`                                                                   | [models.UserEventPayload507Action](../models/usereventpayload507action.md) | :heavy_check_mark:                                                         | N/A                                                                        |
-| `data`                                                                     | Record<string, *any*>                                                      | :heavy_check_mark:                                                         | N/A                                                                        |
+| `data`                                                                     | [models.PayloadData](../models/payloaddata.md)                             | :heavy_check_mark:                                                         | N/A                                                                        |

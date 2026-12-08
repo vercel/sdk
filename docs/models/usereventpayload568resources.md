@@ -5,7 +5,7 @@ Resource boundary, or `null` when the policy has none.
 ## Example Usage
 
 ```typescript
-import { UserEventPayload568Resources } from "@vercel/sdk/models/fivehundredandthirtyone.js";
+import { UserEventPayload568Resources } from "@vercel/sdk/models/fivehundredandthirtytwo.js";
 
 let value: UserEventPayload568Resources = {
   projectIds: [

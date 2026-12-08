@@ -5,11 +5,12 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { TwoHundredAndEightySeven } from "@vercel/sdk/models/twohundredandseventysix.js";
+import { TwoHundredAndEightySeven } from "@vercel/sdk/models/twohundredandseventyseven.js";
 
 let value: TwoHundredAndEightySeven = {
-  analysisId: "<id>",
-  commitSha: "<value>",
+  attempt: 104.44,
+  invocationId: "<id>",
+  mode: "cancel",
   organizationId: "<id>",
   repository: "<value>",
 };
@@ -17,9 +18,10 @@ let value: TwoHundredAndEightySeven = {
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `analysisId`       | *string*           | :heavy_check_mark: | N/A                |
-| `commitSha`        | *string*           | :heavy_check_mark: | N/A                |
-| `organizationId`   | *string*           | :heavy_check_mark: | N/A                |
-| `repository`       | *string*           | :heavy_check_mark: | N/A                |
+| Field                                                                  | Type                                                                   | Required                                                               | Description                                                            |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `attempt`                                                              | *number*                                                               | :heavy_check_mark:                                                     | N/A                                                                    |
+| `invocationId`                                                         | *string*                                                               | :heavy_check_mark:                                                     | N/A                                                                    |
+| `mode`                                                                 | [models.UserEventPayload287Mode](../models/usereventpayload287mode.md) | :heavy_check_mark:                                                     | N/A                                                                    |
+| `organizationId`                                                       | *string*                                                               | :heavy_check_mark:                                                     | N/A                                                                    |
+| `repository`                                                           | *string*                                                               | :heavy_check_mark:                                                     | N/A                                                                    |

@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { PayloadOldSsoProtection } from "@vercel/sdk/models/usereventpayload346action.js";
+import { PayloadOldSsoProtection } from "@vercel/sdk/models/usereventpayload347action.js";
 
 let value: PayloadOldSsoProtection = {
   deploymentType: "all_except_custom_domains",

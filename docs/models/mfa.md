@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { Mfa } from "@vercel/sdk/models/usereventpayload468action.js";
+import { Mfa } from "@vercel/sdk/models/usereventpayload469action.js";
 
 let value: Mfa = {
   enabled: true,

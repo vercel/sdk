@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { OomReport } from "@vercel/sdk/models/canceldeploymentproject.js";
+import { OomReport } from "@vercel/sdk/models/canceldeploymentdeploymentsresponsetype.js";
 
 let value: OomReport = "out-of-memory";
 ```

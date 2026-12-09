@@ -5,7 +5,7 @@ The build ran on an elastic machine. Drives billing.
 ## Example Usage
 
 ```typescript
-import { CreateDeploymentBuildMachineMachineSelectionType } from "@vercel/sdk/models/createdeploymenthasdeployments2.js";
+import { CreateDeploymentBuildMachineMachineSelectionType } from "@vercel/sdk/models/createdeploymentservicesexperimentaltriggers.js";
 
 let value: CreateDeploymentBuildMachineMachineSelectionType = "elastic";
 ```

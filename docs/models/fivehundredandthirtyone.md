@@ -5,27 +5,17 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndThirtyOne } from "@vercel/sdk/models/fivehundredandthirtyone.js";
+import { FiveHundredAndThirtyOne } from "@vercel/sdk/models/usereventpayload473action.js";
 
 let value: FiveHundredAndThirtyOne = {
-  alertType: "<value>",
-  groupId: "<id>",
-  projectId: "<id>",
-  alertId: "<id>",
-  startedAt: 2918.23,
-  title: "<value>",
+  nextProjectCount: 7965.53,
+  previousProjectCount: 9821.59,
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `alertType`        | *string*           | :heavy_check_mark: | N/A                |
-| `groupId`          | *string*           | :heavy_check_mark: | N/A                |
-| `projectId`        | *string*           | :heavy_check_mark: | N/A                |
-| `severity`         | *string*           | :heavy_minus_sign: | N/A                |
-| `alertId`          | *string*           | :heavy_check_mark: | N/A                |
-| `resolvedAt`       | *number*           | :heavy_minus_sign: | N/A                |
-| `startedAt`        | *number*           | :heavy_check_mark: | N/A                |
-| `title`            | *string*           | :heavy_check_mark: | N/A                |
+| Field                  | Type                   | Required               | Description            |
+| ---------------------- | ---------------------- | ---------------------- | ---------------------- |
+| `nextProjectCount`     | *number*               | :heavy_check_mark:     | N/A                    |
+| `previousProjectCount` | *number*               | :heavy_check_mark:     | N/A                    |

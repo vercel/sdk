@@ -5,22 +5,13 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndTwentyFive } from "@vercel/sdk/models/twohundredandseventysix.js";
+import { ThreeHundredAndTwentyFive } from "@vercel/sdk/models/usereventpayload287mode.js";
 
-let value: ThreeHundredAndTwentyFive = {
-  added: [
-    "<value 1>",
-    "<value 2>",
-  ],
-  removed: [
-    "<value 1>",
-  ],
-};
+let value: ThreeHundredAndTwentyFive = {};
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `added`            | *string*[]         | :heavy_check_mark: | N/A                |
-| `removed`          | *string*[]         | :heavy_check_mark: | N/A                |
+| Field                            | Type                             | Required                         | Description                      |
+| -------------------------------- | -------------------------------- | -------------------------------- | -------------------------------- |
+| `previousSecretGracePeriodHours` | *number*                         | :heavy_minus_sign:               | N/A                              |

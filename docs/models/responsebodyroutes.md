@@ -3,28 +3,28 @@
 
 ## Supported Types
 
-### `models.CreateDeploymentRoutes1`
+### `models.GetDeploymentRoutes1`
 
 ```typescript
-const value: models.CreateDeploymentRoutes1 = {
+const value: models.GetDeploymentRoutes1 = {
   src: "<value>",
 };
 ```
 
-### `models.CreateDeploymentRoutes2`
+### `models.GetDeploymentRoutes2`
 
 ```typescript
-const value: models.CreateDeploymentRoutes2 = {
-  handle: "miss",
+const value: models.GetDeploymentRoutes2 = {
+  handle: "rewrite",
 };
 ```
 
-### `models.CreateDeploymentRoutes3`
+### `models.GetDeploymentRoutes3`
 
 ```typescript
-const value: models.CreateDeploymentRoutes3 = {
+const value: models.GetDeploymentRoutes3 = {
   continue: true,
-  middleware: 9033.5,
+  middleware: 4978.31,
   src: "<value>",
 };
 ```

@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetDeploymentResponseBodyOomReport } from "@vercel/sdk/models/getdeploymentresponsebodygituserid.js";
+import { GetDeploymentResponseBodyOomReport } from "@vercel/sdk/models/getdeploymentroutes1.js";
 
 let value: GetDeploymentResponseBodyOomReport = "out-of-memory";
 ```

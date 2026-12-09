@@ -93,9 +93,18 @@ import {
   UpdateProjectProtectionConfig$inboundSchema,
   UpdateProjectViaProjects2,
   UpdateProjectViaProjects2$inboundSchema,
-  UpdateProjectViaProjectsApp,
-  UpdateProjectViaProjectsApp$inboundSchema,
-} from "./updateprojectviaprojectsapp.js";
+} from "./updateprojectviaprojects2.js";
+
+export type UpdateProjectViaProjectsApp = {
+  /**
+   * The protocol-facing OAuth client ID. This may differ from {@link id} when Client ID Metadata Documents (CIMD) are used.
+   */
+  clientId?: string | undefined;
+  /**
+   * The internal ID of the Vercel App backing this principal.
+   */
+  id: string;
+};
 
 /**
  * Set when a Vercel App or Integration acts on behalf of a {@link User}. Captures user-consented OAuth delegation that the ACL layer may inspect to evaluate scope restrictions. This is NOT for impersonation or token-exchange provenance — those live on `auth.token`, not on the principal.
@@ -1228,13 +1237,35 @@ export type UpdateProjectResponseBody = {
 };
 
 /** @internal */
+export const UpdateProjectViaProjectsApp$inboundSchema: z.ZodType<
+  UpdateProjectViaProjectsApp,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    clientId: types.optional(types.string()),
+    id: types.string(),
+  })
+);
+
+export function updateProjectViaProjectsAppFromJSON(
+  jsonString: string,
+): SafeParseResult<UpdateProjectViaProjectsApp, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UpdateProjectViaProjectsApp$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UpdateProjectViaProjectsApp' from JSON`,
+  );
+}
+
+/** @internal */
 export const UpdateProjectViaProjects1$inboundSchema: z.ZodType<
   UpdateProjectViaProjects1,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    app: UpdateProjectViaProjectsApp$inboundSchema,
+    app: z.lazy(() => UpdateProjectViaProjectsApp$inboundSchema),
     type: types.literal("app"),
   })
 );

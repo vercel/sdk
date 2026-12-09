@@ -97,6 +97,7 @@ export type CountEventsData1 = {
   eventName: string;
   flags: string;
   groupId: string;
+  isBot: string;
   osName: string;
   projectId: string;
   projectName: string;
@@ -239,6 +240,7 @@ export const CountEventsData1$inboundSchema: z.ZodType<
       eventName: types.string(),
       flags: types.string(),
       groupId: types.string(),
+      isBot: types.string(),
       osName: types.string(),
       projectId: types.string(),
       projectName: types.string(),

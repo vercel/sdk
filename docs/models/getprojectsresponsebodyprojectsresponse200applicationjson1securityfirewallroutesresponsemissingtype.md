@@ -5,7 +5,7 @@
 ```typescript
 import {
   GetProjectsResponseBodyProjectsResponse200ApplicationJson1SecurityFirewallRoutesResponseMissingType,
-} from "@vercel/sdk/models/getprojectsresponsebodybranchmatcher.js";
+} from "@vercel/sdk/models/getprojectsresponsebodyprojectsresponse200applicationjson1type.js";
 
 let value:
   GetProjectsResponseBodyProjectsResponse200ApplicationJson1SecurityFirewallRoutesResponseMissingType =

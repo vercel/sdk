@@ -5,27 +5,27 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndTwentyTwo } from "@vercel/sdk/models/threehundredandninetyeight.js";
+import { FourHundredAndTwentyTwo } from "@vercel/sdk/models/usereventpayloadnames.js";
 
 let value: FourHundredAndTwentyTwo = {
-  next: {
-    dsyncMode: "organization",
-  },
+  enabled: true,
+  enforcedTeamIds: [],
   organizationId: "<id>",
-  previous: {
-    dsyncMode: "organization",
-  },
-  teamId: "<id>",
-  teamName: "<value>",
+  previousEnabled: false,
+  trigger: "domain_verified",
+  unenforcedTeamIds: [
+    "<value 1>",
+  ],
 };
 ```
 
 ## Fields
 
-| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
-| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| `next`                                                                         | [models.UserEventPayload422Next](../models/usereventpayload422next.md)         | :heavy_check_mark:                                                             | N/A                                                                            |
-| `organizationId`                                                               | *string*                                                                       | :heavy_check_mark:                                                             | N/A                                                                            |
-| `previous`                                                                     | [models.UserEventPayload422Previous](../models/usereventpayload422previous.md) | :heavy_check_mark:                                                             | N/A                                                                            |
-| `teamId`                                                                       | *string*                                                                       | :heavy_check_mark:                                                             | N/A                                                                            |
-| `teamName`                                                                     | *string*                                                                       | :heavy_check_mark:                                                             | N/A                                                                            |
+| Field                                  | Type                                   | Required                               | Description                            |
+| -------------------------------------- | -------------------------------------- | -------------------------------------- | -------------------------------------- |
+| `enabled`                              | *boolean*                              | :heavy_check_mark:                     | N/A                                    |
+| `enforcedTeamIds`                      | *string*[]                             | :heavy_check_mark:                     | N/A                                    |
+| `organizationId`                       | *string*                               | :heavy_check_mark:                     | N/A                                    |
+| `previousEnabled`                      | *boolean*                              | :heavy_check_mark:                     | N/A                                    |
+| `trigger`                              | [models.Trigger](../models/trigger.md) | :heavy_check_mark:                     | N/A                                    |
+| `unenforcedTeamIds`                    | *string*[]                             | :heavy_check_mark:                     | N/A                                    |

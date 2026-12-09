@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { CreateIntegrationStoreDirectPropertiesIntegrationsResponse200Type } from "@vercel/sdk/models/credentialtypescreate.js";
+import { CreateIntegrationStoreDirectPropertiesIntegrationsResponse200Type } from "@vercel/sdk/models/steps.js";
 
 let value: CreateIntegrationStoreDirectPropertiesIntegrationsResponse200Type =
   "array";

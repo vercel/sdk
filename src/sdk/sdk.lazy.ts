@@ -65,6 +65,7 @@ import { Microfrontends } from "./microfrontends.lazy.js";
 import { Networking } from "./networking.lazy.js";
 import { Observability } from "./observability.lazy.js";
 import { Organizations } from "./organizations.lazy.js";
+import { Perimeters } from "./perimeters.lazy.js";
 import { ProjectMembers } from "./projectmembers.lazy.js";
 import { ProjectRoutes } from "./projectroutes.lazy.js";
 import { Projects } from "./projects.lazy.js";
@@ -233,6 +234,11 @@ const createWebInsightsToggle =
     )) as typeof import("../funcs/createWebInsightsToggle.js").createWebInsightsToggle;
 
 export class Vercel extends ClientSDK {
+  private _perimeters?: Perimeters;
+  get perimeters(): Perimeters {
+    return (this._perimeters ??= new Perimeters(this._options));
+  }
+
   private _accessGroups?: AccessGroups;
   get accessGroups(): AccessGroups {
     return (this._accessGroups ??= new AccessGroups(this._options));

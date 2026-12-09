@@ -5,7 +5,7 @@ An object that will contain a `code` and a `message` when the aliasing fails, ot
 ## Example Usage
 
 ```typescript
-import { GetDeploymentResponseBodyAliasError } from "@vercel/sdk/models/getdeploymentgitrepo3.js";
+import { GetDeploymentResponseBodyAliasError } from "@vercel/sdk/models/getdeploymentgitrepo5.js";
 
 let value: GetDeploymentResponseBodyAliasError = {
   code: "<value>",

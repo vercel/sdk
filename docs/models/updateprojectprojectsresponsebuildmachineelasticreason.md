@@ -3,14 +3,14 @@
 ## Example Usage
 
 ```typescript
-import { UpdateProjectProjectsResponseBuildMachineElasticReason } from "@vercel/sdk/models/updateprojectviaprojectsapp.js";
+import { UpdateProjectProjectsResponseBuildMachineElasticReason } from "@vercel/sdk/models/updateprojectviaprojects2.js";
 
 let value: UpdateProjectProjectsResponseBuildMachineElasticReason =
-  "enterprise-floor";
+  "high-peak-disk";
 ```
 
 ## Values
 
 ```typescript
-"basic-floor" | "build-timeout-failure" | "enospc-failure" | "enterprise-floor" | "high-peak-disk" | "high-peak-memory" | "long-build-duration" | "oom-failure" | "short-build-duration" | "sustained-high-cpu"
+"basic-floor" | "build-timeout-failure" | "enospc-failure" | "enterprise-floor" | "high-peak-disk" | "high-peak-memory" | "long-build-duration" | "low-utilization" | "oom-failure" | "short-build-duration" | "sustained-high-cpu"
 ```

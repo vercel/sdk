@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { SecretRotation1 } from "@vercel/sdk/models/createintegrationstoredirecthiddenintegrationsresponse2003.js";
+import { SecretRotation1 } from "@vercel/sdk/models/createintegrationstoredirectuioptionsdisabled.js";
 
 let value: SecretRotation1 = {
   maxDelayHours: 6492.13,

@@ -5,7 +5,7 @@ Present when deployment was created with manual provisioning enabled, either exp
 ## Example Usage
 
 ```typescript
-import { ResponseBodyManualProvisioning } from "@vercel/sdk/models/getdeploymentgitrepo3.js";
+import { ResponseBodyManualProvisioning } from "@vercel/sdk/models/getdeploymentgitrepo5.js";
 
 let value: ResponseBodyManualProvisioning = {
   state: "COMPLETE",

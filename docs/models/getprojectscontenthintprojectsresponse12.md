@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetProjectsContentHintProjectsResponse12 } from "@vercel/sdk/models/responsebodylastrollbacktarget.js";
+import { GetProjectsContentHintProjectsResponse12 } from "@vercel/sdk/models/getprojectselasticbuildmachineprojects3.js";
 
 let value: GetProjectsContentHintProjectsResponse12 = {
   storeId: "<id>",

@@ -5,25 +5,24 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndThirtyThree } from "@vercel/sdk/models/fivehundredandthirtyone.js";
+import { FiveHundredAndThirtyThree } from "@vercel/sdk/models/usereventpayload473action.js";
 
 let value: FiveHundredAndThirtyThree = {
-  driveName: "<value>",
+  alertType: "<value>",
+  groupId: "<id>",
   projectId: "<id>",
-  projectName: "<value>",
-  region: "<value>",
-  snapshotId: "<id>",
-  snapshotName: "<value>",
+  detectionCount: 6880.92,
+  detections: [],
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `driveName`        | *string*           | :heavy_check_mark: | N/A                |
-| `projectId`        | *string*           | :heavy_check_mark: | N/A                |
-| `projectName`      | *string*           | :heavy_check_mark: | N/A                |
-| `region`           | *string*           | :heavy_check_mark: | N/A                |
-| `snapshotId`       | *string*           | :heavy_check_mark: | N/A                |
-| `snapshotName`     | *string*           | :heavy_check_mark: | N/A                |
+| Field                                          | Type                                           | Required                                       | Description                                    |
+| ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- |
+| `alertType`                                    | *string*                                       | :heavy_check_mark:                             | N/A                                            |
+| `groupId`                                      | *string*                                       | :heavy_check_mark:                             | N/A                                            |
+| `projectId`                                    | *string*                                       | :heavy_check_mark:                             | N/A                                            |
+| `severity`                                     | *string*                                       | :heavy_minus_sign:                             | N/A                                            |
+| `detectionCount`                               | *number*                                       | :heavy_check_mark:                             | N/A                                            |
+| `detections`                                   | [models.Detections](../models/detections.md)[] | :heavy_check_mark:                             | N/A                                            |

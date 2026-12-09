@@ -5,23 +5,21 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndFiftyFive } from "@vercel/sdk/models/fivehundredandthirtyone.js";
+import { FiveHundredAndFiftyFive } from "@vercel/sdk/models/fivehundredandthirtysix.js";
 
 let value: FiveHundredAndFiftyFive = {
   next: {
-    enabled: false,
-    projectScope: "none",
+    access: "unlimited",
   },
   previous: {
-    enabled: false,
-    projectScope: "selected",
+    access: "none",
   },
 };
 ```
 
 ## Fields
 
-| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
-| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| `next`                                                                         | [models.UserEventPayload555Next](../models/usereventpayload555next.md)         | :heavy_check_mark:                                                             | Mirrors the `security-review` setting value in `@api/api-settings`.            |
-| `previous`                                                                     | [models.UserEventPayload555Previous](../models/usereventpayload555previous.md) | :heavy_check_mark:                                                             | Mirrors the `security-review` setting value in `@api/api-settings`.            |
+| Field                                | Type                                 | Required                             | Description                          |
+| ------------------------------------ | ------------------------------------ | ------------------------------------ | ------------------------------------ |
+| `next`                               | *models.UserEventPayload555Next*     | :heavy_check_mark:                   | N/A                                  |
+| `previous`                           | *models.UserEventPayload555Previous* | :heavy_check_mark:                   | N/A                                  |

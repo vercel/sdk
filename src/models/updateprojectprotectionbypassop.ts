@@ -86,7 +86,7 @@ export type UpdateProjectProtectionBypassRequest = {
   requestBody: UpdateProjectProtectionBypassRequestBody;
 };
 
-export type UpdateProjectProtectionBypassProtectionBypass2 = {
+export type UpdateProjectProtectionBypassProtectionBypass3 = {
   createdAt: number;
   createdBy: string;
   /**
@@ -100,6 +100,16 @@ export type UpdateProjectProtectionBypassProtectionBypass2 = {
   scope: "automation-bypass";
 };
 
+/**
+ * A bypass a first-party Vercel App holds for itself, when it acts as itself rather than for a user. Vercel Apps have no installation to key the bypass to, as integrations do, so the app is the owner.
+ */
+export type UpdateProjectProtectionBypassProtectionBypass2 = {
+  appId: string;
+  createdAt: number;
+  createdBy: string;
+  scope: "app-automation-bypass";
+};
+
 export type UpdateProjectProtectionBypassProtectionBypass1 = {
   configurationId: string;
   createdAt: number;
@@ -110,13 +120,15 @@ export type UpdateProjectProtectionBypassProtectionBypass1 = {
 
 export type UpdateProjectProtectionBypassProtectionBypass =
   | UpdateProjectProtectionBypassProtectionBypass1
-  | UpdateProjectProtectionBypassProtectionBypass2;
+  | UpdateProjectProtectionBypassProtectionBypass2
+  | UpdateProjectProtectionBypassProtectionBypass3;
 
 export type UpdateProjectProtectionBypassResponseBody = {
   protectionBypass?: {
     [k: string]:
       | UpdateProjectProtectionBypassProtectionBypass1
-      | UpdateProjectProtectionBypassProtectionBypass2;
+      | UpdateProjectProtectionBypassProtectionBypass2
+      | UpdateProjectProtectionBypassProtectionBypass3;
   } | undefined;
 };
 
@@ -258,9 +270,9 @@ export function updateProjectProtectionBypassRequestToJSON(
 }
 
 /** @internal */
-export const UpdateProjectProtectionBypassProtectionBypass2$inboundSchema:
+export const UpdateProjectProtectionBypassProtectionBypass3$inboundSchema:
   z.ZodType<
-    UpdateProjectProtectionBypassProtectionBypass2,
+    UpdateProjectProtectionBypassProtectionBypass3,
     z.ZodTypeDef,
     unknown
   > = /* @__PURE__ */ lazySchema$(() =>
@@ -270,6 +282,37 @@ export const UpdateProjectProtectionBypassProtectionBypass2$inboundSchema:
       isEnvVar: types.optional(types.boolean()),
       note: types.optional(types.string()),
       scope: types.literal("automation-bypass"),
+    })
+  );
+
+export function updateProjectProtectionBypassProtectionBypass3FromJSON(
+  jsonString: string,
+): SafeParseResult<
+  UpdateProjectProtectionBypassProtectionBypass3,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      UpdateProjectProtectionBypassProtectionBypass3$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'UpdateProjectProtectionBypassProtectionBypass3' from JSON`,
+  );
+}
+
+/** @internal */
+export const UpdateProjectProtectionBypassProtectionBypass2$inboundSchema:
+  z.ZodType<
+    UpdateProjectProtectionBypassProtectionBypass2,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      appId: types.string(),
+      createdAt: types.number(),
+      createdBy: types.string(),
+      scope: types.literal("app-automation-bypass"),
     })
   );
 
@@ -335,6 +378,9 @@ export const UpdateProjectProtectionBypassProtectionBypass$inboundSchema:
       z.lazy(() =>
         UpdateProjectProtectionBypassProtectionBypass2$inboundSchema
       ),
+      z.lazy(() =>
+        UpdateProjectProtectionBypassProtectionBypass3$inboundSchema
+      ),
     ])
   );
 
@@ -367,6 +413,9 @@ export const UpdateProjectProtectionBypassResponseBody$inboundSchema: z.ZodType<
       ),
       z.lazy(() =>
         UpdateProjectProtectionBypassProtectionBypass2$inboundSchema
+      ),
+      z.lazy(() =>
+        UpdateProjectProtectionBypassProtectionBypass3$inboundSchema
       ),
     ]))),
   })

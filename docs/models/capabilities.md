@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { Capabilities } from "@vercel/sdk/models/createintegrationstoredirecthiddenintegrationsresponse2003.js";
+import { Capabilities } from "@vercel/sdk/models/createintegrationstoredirectuioptionsdisabled.js";
 
 let value: Capabilities = {};
 ```
@@ -14,6 +14,7 @@ let value: Capabilities = {};
 | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
 | `agentTools`                                                                     | *boolean*                                                                        | :heavy_minus_sign:                                                               | N/A                                                                              |
 | `autoSensitive`                                                                  | *boolean*                                                                        | :heavy_minus_sign:                                                               | N/A                                                                              |
+| `availableCredentialTypes`                                                       | [models.AvailableCredentialTypes](../models/availablecredentialtypes.md)[]       | :heavy_minus_sign:                                                               | N/A                                                                              |
 | `billable`                                                                       | *boolean*                                                                        | :heavy_minus_sign:                                                               | N/A                                                                              |
 | `credentialTypesTransitions`                                                     | [models.CredentialTypesTransitions](../models/credentialtypestransitions.md)[][] | :heavy_minus_sign:                                                               | N/A                                                                              |
 | `mcp`                                                                            | *boolean*                                                                        | :heavy_minus_sign:                                                               | N/A                                                                              |

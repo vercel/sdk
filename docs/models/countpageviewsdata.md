@@ -16,6 +16,7 @@ const value: models.CountPageviewsData1 = {
   environment: "<value>",
   flags: "<value>",
   groupId: "<id>",
+  isBot: "<value>",
   osName: "<value>",
   projectId: "<id>",
   projectName: "<value>",

@@ -20,20 +20,20 @@ import {
   ResponseBodyAnalytics$inboundSchema,
   ResponseBodyDeploymentExpiration,
   ResponseBodyDeploymentExpiration$inboundSchema,
-} from "./getprojectscontenthint5.js";
+} from "./getprojectscontenthint6.js";
 import {
   GetProjectsResponseBody3,
   GetProjectsResponseBody3$inboundSchema,
-} from "./getprojectselasticbuildmachineprojects2.js";
+} from "./getprojectselasticbuildmachineprojects3.js";
 import {
   GetProjectsResponseBodyAliasAssigned,
   GetProjectsResponseBodyAliasAssigned$inboundSchema,
-  GetProjectsResponseBodyBranchMatcher,
-  GetProjectsResponseBodyBranchMatcher$inboundSchema,
   GetProjectsResponseBodyNodeVersion,
   GetProjectsResponseBodyNodeVersion$inboundSchema,
   GetProjectsResponseBodyProjectsAliasError,
   GetProjectsResponseBodyProjectsAliasError$inboundSchema,
+  GetProjectsResponseBodyProjectsResponse200ApplicationJson1Type,
+  GetProjectsResponseBodyProjectsResponse200ApplicationJson1Type$inboundSchema,
   GetProjectsResponseBodyResourceConfig,
   GetProjectsResponseBodyResourceConfig$inboundSchema,
   ResponseBodyEnv,
@@ -68,8 +68,19 @@ import {
   ResponseBodySpeedInsights$inboundSchema,
   ResponseBodySsoProtection,
   ResponseBodySsoProtection$inboundSchema,
-} from "./getprojectsresponsebodybranchmatcher.js";
+} from "./getprojectsresponsebodyprojectsresponse200applicationjson1type.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
+
+export type GetProjectsResponseBodyBranchMatcher = {
+  /**
+   * The pattern to match against branch names
+   */
+  pattern: string;
+  /**
+   * The type of matching to perform
+   */
+  type: GetProjectsResponseBodyProjectsResponse200ApplicationJson1Type;
+};
 
 export type GetProjectsResponseBodyProjectsBuilds = {
   dest?: string | undefined;
@@ -437,6 +448,30 @@ export type GetProjectsResponseBody =
   | Array<GetProjectsResponseBody1>;
 
 /** @internal */
+export const GetProjectsResponseBodyBranchMatcher$inboundSchema: z.ZodType<
+  GetProjectsResponseBodyBranchMatcher,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    pattern: types.string(),
+    type:
+      GetProjectsResponseBodyProjectsResponse200ApplicationJson1Type$inboundSchema,
+  })
+);
+
+export function getProjectsResponseBodyBranchMatcherFromJSON(
+  jsonString: string,
+): SafeParseResult<GetProjectsResponseBodyBranchMatcher, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetProjectsResponseBodyBranchMatcher$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetProjectsResponseBodyBranchMatcher' from JSON`,
+  );
+}
+
+/** @internal */
 export const GetProjectsResponseBodyProjectsBuilds$inboundSchema: z.ZodType<
   GetProjectsResponseBodyProjectsBuilds,
   z.ZodTypeDef,
@@ -599,7 +634,7 @@ export const ResponseBodyTargets$inboundSchema: z.ZodType<
     aliasFinal: z.nullable(types.string()).optional(),
     automaticAliases: types.optional(z.array(types.string())),
     branchMatcher: types.optional(
-      GetProjectsResponseBodyBranchMatcher$inboundSchema,
+      z.lazy(() => GetProjectsResponseBodyBranchMatcher$inboundSchema),
     ),
     buildingAt: types.optional(types.number()),
     builds: types.optional(

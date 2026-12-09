@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { FunctionMemoryType } from "@vercel/sdk/models/canceldeploymentproject.js";
+import { FunctionMemoryType } from "@vercel/sdk/models/canceldeploymentdeploymentsresponsetype.js";
 
 let value: FunctionMemoryType = "standard";
 ```

@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ServicesMemory } from "@vercel/sdk/models/canceldeploymentvaluedeploymentsresponse200applicationjsonresponsebodyservices2redirectsmissing2.js";
+import { ServicesMemory } from "@vercel/sdk/models/canceldeploymenthasdeployments2.js";
 
 let value: ServicesMemory = "2Gi";
 ```

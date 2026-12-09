@@ -45,7 +45,7 @@ import {
   ResponseBodyFunctions$inboundSchema,
   ResponseBodyGitRepo,
   ResponseBodyGitRepo$inboundSchema,
-} from "./createdeploymentgitsource4.js";
+} from "./createdeploymentgitsourcedeploymentsresponserepoid.js";
 import {
   CreateDeploymentResponseBodyDeploymentsReadyState,
   CreateDeploymentResponseBodyDeploymentsReadyState$inboundSchema,
@@ -67,6 +67,8 @@ import {
   CreateDeploymentResponseBodyProjectSettings$inboundSchema,
   CreateDeploymentResponseBodyReadySubstate,
   CreateDeploymentResponseBodyReadySubstate$inboundSchema,
+  CreateDeploymentResponseBodyRoutes,
+  CreateDeploymentResponseBodyRoutes$inboundSchema,
   ResponseBodyImages,
   ResponseBodyImages$inboundSchema,
   ResponseBodyIntegrations,
@@ -79,18 +81,216 @@ import {
   ResponseBodyPlatform$inboundSchema,
   ResponseBodyResourceConfig,
   ResponseBodyResourceConfig$inboundSchema,
-  ResponseBodyRoutes,
-  ResponseBodyRoutes$inboundSchema,
   ResponseBodySeatBlock,
   ResponseBodySeatBlock$inboundSchema,
-} from "./createdeploymenthasdeployments2.js";
+} from "./createdeploymentservicesexperimentaltriggers.js";
 import {
-  CreateDeploymentResponseBodySource,
-  CreateDeploymentResponseBodySource$inboundSchema,
-  ResponseBodyServices,
-  ResponseBodyServices$inboundSchema,
-} from "./createdeploymentresponsebodysource.js";
+  CreateDeploymentServices2,
+  CreateDeploymentServices2$inboundSchema,
+  CreateDeploymentServicesDaemon,
+  CreateDeploymentServicesDaemon$inboundSchema,
+  CreateDeploymentServicesDeploymentsResponseFunctions,
+  CreateDeploymentServicesDeploymentsResponseFunctions$inboundSchema,
+  CreateDeploymentServicesExcludeFiles,
+  CreateDeploymentServicesExcludeFiles$inboundSchema,
+  CreateDeploymentServicesIncludeFiles,
+  CreateDeploymentServicesIncludeFiles$inboundSchema,
+  CreateDeploymentServicesMiddlewareMatcher,
+  CreateDeploymentServicesMiddlewareMatcher$inboundSchema,
+  CreateDeploymentServicesMiddlewareRuntime,
+  CreateDeploymentServicesMiddlewareRuntime$inboundSchema,
+} from "./createdeploymentservicesmiddlewareruntime.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
+
+export type CreateDeploymentServicesVercelFlags = {
+  enabledAt?: number | undefined;
+};
+
+export type CreateDeploymentServicesProjectSettings = {
+  autoExposeSystemEnvs?: boolean | undefined;
+  buildCommand?: string | null | undefined;
+  commandForIgnoringBuildStep?: string | null | undefined;
+  createdAt?: number | undefined;
+  devCommand?: string | null | undefined;
+  directoryListing?: boolean | undefined;
+  framework?: string | null | undefined;
+  gitForkProtection?: boolean | undefined;
+  installCommand?: string | null | undefined;
+  monorepoManager?: string | null | undefined;
+  nodeVersion?: string | undefined;
+  outputDirectory?: string | null | undefined;
+  rootDirectory?: string | null | undefined;
+  sourceFilesOutsideRootDirectory?: boolean | undefined;
+  vercelFlags?: CreateDeploymentServicesVercelFlags | undefined;
+};
+
+/**
+ * Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers.
+ */
+export type CreateDeploymentServicesSchedulesModule = {
+  module: string;
+};
+
+export type CreateDeploymentServicesConfig = {
+  buildCommand?: string | undefined;
+  /**
+   * Buildpack runtime slug (e.g. "ruby").
+   */
+  buildpack?: string | undefined;
+  bundle?: boolean | undefined;
+  bunVersion?: string | undefined;
+  /**
+   * Set when this build produces the named daemon.
+   */
+  daemon?: CreateDeploymentServicesDaemon | undefined;
+  debug?: boolean | undefined;
+  devCommand?: string | undefined;
+  excludeFiles?: CreateDeploymentServicesExcludeFiles | undefined;
+  framework?: string | null | undefined;
+  functions?: {
+    [k: string]: CreateDeploymentServicesDeploymentsResponseFunctions;
+  } | undefined;
+  helpers?: boolean | undefined;
+  import?: { [k: string]: string } | undefined;
+  includeFiles?: CreateDeploymentServicesIncludeFiles | undefined;
+  installCommand?: string | undefined;
+  ldsflags?: string | undefined;
+  maxLambdaSize?: string | undefined;
+  middleware?: boolean | undefined;
+  middlewareMatcher?: CreateDeploymentServicesMiddlewareMatcher | undefined;
+  /**
+   * Enforced runtime for explicitly configured Routing Middleware.
+   */
+  middlewareRuntime?: CreateDeploymentServicesMiddlewareRuntime | undefined;
+  nodeVersion?: string | undefined;
+  outputDirectory?: string | undefined;
+  projectSettings?: CreateDeploymentServicesProjectSettings | undefined;
+  /**
+   * When `true`, pushes container images built from Dockerfiles and Next.js `route.go` handlers to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.
+   */
+  publishContainerImages?: boolean | undefined;
+  rust?: string | undefined;
+  /**
+   * Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule.
+   */
+  schedulesEntrypoint?: boolean | undefined;
+  /**
+   * Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers.
+   */
+  schedulesModule?: CreateDeploymentServicesSchedulesModule | undefined;
+  /**
+   * Owning service name; scopes per-function config such as the v2beta consumer.
+   */
+  serviceName?: string | undefined;
+  zeroConfig?: boolean | undefined;
+};
+
+export type CreateDeploymentServicesBuilder = {
+  config?: CreateDeploymentServicesConfig | undefined;
+  src?: string | undefined;
+  use: string;
+};
+
+export const CreateDeploymentServicesDeploymentsType = {
+  ServiceRef: "service-ref",
+} as const;
+export type CreateDeploymentServicesDeploymentsType = ClosedEnum<
+  typeof CreateDeploymentServicesDeploymentsType
+>;
+
+export type CreateDeploymentServicesEnv = {
+  service: string;
+  type: CreateDeploymentServicesDeploymentsType;
+};
+
+export const ServicesRoutePrefixSource = {
+  Configured: "configured",
+  Generated: "generated",
+} as const;
+export type ServicesRoutePrefixSource = ClosedEnum<
+  typeof ServicesRoutePrefixSource
+>;
+
+export type ServicesSchedule = string | Array<string>;
+
+export type CreateDeploymentTopics2 = {
+  initialDelaySeconds?: number | undefined;
+  retryAfterSeconds?: number | undefined;
+  topic: string;
+};
+
+export type ServicesTopics = Array<string> | Array<CreateDeploymentTopics2>;
+
+export const CreateDeploymentServicesTrigger = {
+  Queue: "queue",
+  Schedule: "schedule",
+  Workflow: "workflow",
+} as const;
+export type CreateDeploymentServicesTrigger = ClosedEnum<
+  typeof CreateDeploymentServicesTrigger
+>;
+
+export const CreateDeploymentServicesType = {
+  Cron: "cron",
+  Job: "job",
+  Web: "web",
+  Worker: "worker",
+} as const;
+export type CreateDeploymentServicesType = ClosedEnum<
+  typeof CreateDeploymentServicesType
+>;
+
+/**
+ * Services detected during build from vercel.json experimentalServices or auto-detected from project structure. Used to inject service URLs as environment variables at runtime.
+ */
+export type CreateDeploymentServices1 = {
+  buildCommand?: string | undefined;
+  builder: CreateDeploymentServicesBuilder;
+  entrypoint?: string | undefined;
+  env?: { [k: string]: CreateDeploymentServicesEnv } | undefined;
+  framework?: string | undefined;
+  group?: string | undefined;
+  handlerFunction?: string | undefined;
+  installCommand?: string | undefined;
+  name: string;
+  preDeployCommand?: string | undefined;
+  routePrefix?: string | undefined;
+  routePrefixSource?: ServicesRoutePrefixSource | undefined;
+  runtime?: string | undefined;
+  schedule?: string | Array<string> | undefined;
+  schema: "experimentalServices";
+  subdomain?: string | undefined;
+  topics?: Array<string> | Array<CreateDeploymentTopics2> | undefined;
+  trigger?: CreateDeploymentServicesTrigger | undefined;
+  type: CreateDeploymentServicesType;
+  workspace: string;
+};
+
+export type ResponseBodyServices =
+  | CreateDeploymentServices1
+  | CreateDeploymentServices2;
+
+/**
+ * Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior on it.
+ */
+export const CreateDeploymentResponseBodySource = {
+  ApiTriggerGitDeploy: "api-trigger-git-deploy",
+  Cli: "cli",
+  CloneRepo: "clone/repo",
+  Drop: "drop",
+  Git: "git",
+  GitDeployHook: "git-deploy-hook",
+  Import: "import",
+  ImportRepo: "import/repo",
+  Redeploy: "redeploy",
+  V0Web: "v0-web",
+} as const;
+/**
+ * Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior on it.
+ */
+export type CreateDeploymentResponseBodySource = ClosedEnum<
+  typeof CreateDeploymentResponseBodySource
+>;
 
 export const CreateDeploymentResponseBodyStatus = {
   Blocked: "BLOCKED",
@@ -302,7 +502,7 @@ export type CreateDeploymentResponseBody2 = {
    */
   regions: Array<string>;
   resourceConfig?: ResponseBodyResourceConfig | undefined;
-  routes: Array<ResponseBodyRoutes> | null;
+  routes: Array<CreateDeploymentResponseBodyRoutes> | null;
   /**
    * NSNB Blocked metadata
    */
@@ -310,7 +510,9 @@ export type CreateDeploymentResponseBody2 = {
   /**
    * Services detected during build from vercel.json experimentalServices or auto-detected from project structure. Used to inject service URLs as environment variables at runtime.
    */
-  services?: Array<ResponseBodyServices> | undefined;
+  services?:
+    | Array<CreateDeploymentServices1 | CreateDeploymentServices2>
+    | undefined;
   /**
    * flag to indicate if the deployment was deleted by retention policy
    */
@@ -469,6 +671,377 @@ export type CreateDeploymentResponseBody =
   | CreateDeploymentResponseBody1;
 
 /** @internal */
+export const CreateDeploymentServicesVercelFlags$inboundSchema: z.ZodType<
+  CreateDeploymentServicesVercelFlags,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    enabledAt: types.optional(types.number()),
+  })
+);
+
+export function createDeploymentServicesVercelFlagsFromJSON(
+  jsonString: string,
+): SafeParseResult<CreateDeploymentServicesVercelFlags, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      CreateDeploymentServicesVercelFlags$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CreateDeploymentServicesVercelFlags' from JSON`,
+  );
+}
+
+/** @internal */
+export const CreateDeploymentServicesProjectSettings$inboundSchema: z.ZodType<
+  CreateDeploymentServicesProjectSettings,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    autoExposeSystemEnvs: types.optional(types.boolean()),
+    buildCommand: z.nullable(types.string()).optional(),
+    commandForIgnoringBuildStep: z.nullable(types.string()).optional(),
+    createdAt: types.optional(types.number()),
+    devCommand: z.nullable(types.string()).optional(),
+    directoryListing: types.optional(types.boolean()),
+    framework: z.nullable(types.string()).optional(),
+    gitForkProtection: types.optional(types.boolean()),
+    installCommand: z.nullable(types.string()).optional(),
+    monorepoManager: z.nullable(types.string()).optional(),
+    nodeVersion: types.optional(types.string()),
+    outputDirectory: z.nullable(types.string()).optional(),
+    rootDirectory: z.nullable(types.string()).optional(),
+    sourceFilesOutsideRootDirectory: types.optional(types.boolean()),
+    vercelFlags: types.optional(
+      z.lazy(() => CreateDeploymentServicesVercelFlags$inboundSchema),
+    ),
+  })
+);
+
+export function createDeploymentServicesProjectSettingsFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  CreateDeploymentServicesProjectSettings,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      CreateDeploymentServicesProjectSettings$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'CreateDeploymentServicesProjectSettings' from JSON`,
+  );
+}
+
+/** @internal */
+export const CreateDeploymentServicesSchedulesModule$inboundSchema: z.ZodType<
+  CreateDeploymentServicesSchedulesModule,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    module: types.string(),
+  })
+);
+
+export function createDeploymentServicesSchedulesModuleFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  CreateDeploymentServicesSchedulesModule,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      CreateDeploymentServicesSchedulesModule$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'CreateDeploymentServicesSchedulesModule' from JSON`,
+  );
+}
+
+/** @internal */
+export const CreateDeploymentServicesConfig$inboundSchema: z.ZodType<
+  CreateDeploymentServicesConfig,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    buildCommand: types.optional(types.string()),
+    buildpack: types.optional(types.string()),
+    bundle: types.optional(types.boolean()),
+    bunVersion: types.optional(types.string()),
+    daemon: types.optional(CreateDeploymentServicesDaemon$inboundSchema),
+    debug: types.optional(types.boolean()),
+    devCommand: types.optional(types.string()),
+    excludeFiles: types.optional(
+      CreateDeploymentServicesExcludeFiles$inboundSchema,
+    ),
+    framework: z.nullable(types.string()).optional(),
+    functions: types.optional(
+      z.record(
+        CreateDeploymentServicesDeploymentsResponseFunctions$inboundSchema,
+      ),
+    ),
+    helpers: types.optional(types.boolean()),
+    import: types.optional(z.record(types.string())),
+    includeFiles: types.optional(
+      CreateDeploymentServicesIncludeFiles$inboundSchema,
+    ),
+    installCommand: types.optional(types.string()),
+    ldsflags: types.optional(types.string()),
+    maxLambdaSize: types.optional(types.string()),
+    middleware: types.optional(types.boolean()),
+    middlewareMatcher: types.optional(
+      CreateDeploymentServicesMiddlewareMatcher$inboundSchema,
+    ),
+    middlewareRuntime: types.optional(
+      CreateDeploymentServicesMiddlewareRuntime$inboundSchema,
+    ),
+    nodeVersion: types.optional(types.string()),
+    outputDirectory: types.optional(types.string()),
+    projectSettings: types.optional(
+      z.lazy(() => CreateDeploymentServicesProjectSettings$inboundSchema),
+    ),
+    publishContainerImages: types.optional(types.boolean()),
+    rust: types.optional(types.string()),
+    schedulesEntrypoint: types.optional(types.boolean()),
+    schedulesModule: types.optional(
+      z.lazy(() => CreateDeploymentServicesSchedulesModule$inboundSchema),
+    ),
+    serviceName: types.optional(types.string()),
+    zeroConfig: types.optional(types.boolean()),
+  })
+);
+
+export function createDeploymentServicesConfigFromJSON(
+  jsonString: string,
+): SafeParseResult<CreateDeploymentServicesConfig, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CreateDeploymentServicesConfig$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CreateDeploymentServicesConfig' from JSON`,
+  );
+}
+
+/** @internal */
+export const CreateDeploymentServicesBuilder$inboundSchema: z.ZodType<
+  CreateDeploymentServicesBuilder,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    config: types.optional(
+      z.lazy(() => CreateDeploymentServicesConfig$inboundSchema),
+    ),
+    src: types.optional(types.string()),
+    use: types.string(),
+  })
+);
+
+export function createDeploymentServicesBuilderFromJSON(
+  jsonString: string,
+): SafeParseResult<CreateDeploymentServicesBuilder, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CreateDeploymentServicesBuilder$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CreateDeploymentServicesBuilder' from JSON`,
+  );
+}
+
+/** @internal */
+export const CreateDeploymentServicesDeploymentsType$inboundSchema:
+  z.ZodNativeEnum<typeof CreateDeploymentServicesDeploymentsType> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(CreateDeploymentServicesDeploymentsType)
+    );
+
+/** @internal */
+export const CreateDeploymentServicesEnv$inboundSchema: z.ZodType<
+  CreateDeploymentServicesEnv,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    service: types.string(),
+    type: CreateDeploymentServicesDeploymentsType$inboundSchema,
+  })
+);
+
+export function createDeploymentServicesEnvFromJSON(
+  jsonString: string,
+): SafeParseResult<CreateDeploymentServicesEnv, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CreateDeploymentServicesEnv$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CreateDeploymentServicesEnv' from JSON`,
+  );
+}
+
+/** @internal */
+export const ServicesRoutePrefixSource$inboundSchema: z.ZodNativeEnum<
+  typeof ServicesRoutePrefixSource
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ServicesRoutePrefixSource));
+
+/** @internal */
+export const ServicesSchedule$inboundSchema: z.ZodType<
+  ServicesSchedule,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([types.string(), z.array(types.string())])
+);
+
+export function servicesScheduleFromJSON(
+  jsonString: string,
+): SafeParseResult<ServicesSchedule, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ServicesSchedule$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ServicesSchedule' from JSON`,
+  );
+}
+
+/** @internal */
+export const CreateDeploymentTopics2$inboundSchema: z.ZodType<
+  CreateDeploymentTopics2,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    initialDelaySeconds: types.optional(types.number()),
+    retryAfterSeconds: types.optional(types.number()),
+    topic: types.string(),
+  })
+);
+
+export function createDeploymentTopics2FromJSON(
+  jsonString: string,
+): SafeParseResult<CreateDeploymentTopics2, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CreateDeploymentTopics2$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CreateDeploymentTopics2' from JSON`,
+  );
+}
+
+/** @internal */
+export const ServicesTopics$inboundSchema: z.ZodType<
+  ServicesTopics,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([
+    z.array(types.string()),
+    z.array(z.lazy(() => CreateDeploymentTopics2$inboundSchema)),
+  ])
+);
+
+export function servicesTopicsFromJSON(
+  jsonString: string,
+): SafeParseResult<ServicesTopics, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ServicesTopics$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ServicesTopics' from JSON`,
+  );
+}
+
+/** @internal */
+export const CreateDeploymentServicesTrigger$inboundSchema: z.ZodNativeEnum<
+  typeof CreateDeploymentServicesTrigger
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(CreateDeploymentServicesTrigger)
+);
+
+/** @internal */
+export const CreateDeploymentServicesType$inboundSchema: z.ZodNativeEnum<
+  typeof CreateDeploymentServicesType
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(CreateDeploymentServicesType)
+);
+
+/** @internal */
+export const CreateDeploymentServices1$inboundSchema: z.ZodType<
+  CreateDeploymentServices1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    buildCommand: types.optional(types.string()),
+    builder: z.lazy(() => CreateDeploymentServicesBuilder$inboundSchema),
+    entrypoint: types.optional(types.string()),
+    env: types.optional(
+      z.record(z.lazy(() => CreateDeploymentServicesEnv$inboundSchema)),
+    ),
+    framework: types.optional(types.string()),
+    group: types.optional(types.string()),
+    handlerFunction: types.optional(types.string()),
+    installCommand: types.optional(types.string()),
+    name: types.string(),
+    preDeployCommand: types.optional(types.string()),
+    routePrefix: types.optional(types.string()),
+    routePrefixSource: types.optional(ServicesRoutePrefixSource$inboundSchema),
+    runtime: types.optional(types.string()),
+    schedule: types.optional(
+      smartUnion([types.string(), z.array(types.string())]),
+    ),
+    schema: types.literal("experimentalServices"),
+    subdomain: types.optional(types.string()),
+    topics: types.optional(
+      smartUnion([
+        z.array(types.string()),
+        z.array(z.lazy(() => CreateDeploymentTopics2$inboundSchema)),
+      ]),
+    ),
+    trigger: types.optional(CreateDeploymentServicesTrigger$inboundSchema),
+    type: CreateDeploymentServicesType$inboundSchema,
+    workspace: types.string(),
+  })
+);
+
+export function createDeploymentServices1FromJSON(
+  jsonString: string,
+): SafeParseResult<CreateDeploymentServices1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CreateDeploymentServices1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CreateDeploymentServices1' from JSON`,
+  );
+}
+
+/** @internal */
+export const ResponseBodyServices$inboundSchema: z.ZodType<
+  ResponseBodyServices,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CreateDeploymentServices1$inboundSchema),
+    CreateDeploymentServices2$inboundSchema,
+  ])
+);
+
+export function responseBodyServicesFromJSON(
+  jsonString: string,
+): SafeParseResult<ResponseBodyServices, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ResponseBodyServices$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ResponseBodyServices' from JSON`,
+  );
+}
+
+/** @internal */
+export const CreateDeploymentResponseBodySource$inboundSchema: z.ZodNativeEnum<
+  typeof CreateDeploymentResponseBodySource
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(CreateDeploymentResponseBodySource)
+);
+
+/** @internal */
 export const CreateDeploymentResponseBodyStatus$inboundSchema: z.ZodNativeEnum<
   typeof CreateDeploymentResponseBodyStatus
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -625,18 +1198,23 @@ export const CreateDeploymentResponseBody2$inboundSchema: z.ZodType<
     ),
     regions: z.array(types.string()),
     resourceConfig: types.optional(ResponseBodyResourceConfig$inboundSchema),
-    routes: types.nullable(z.array(ResponseBodyRoutes$inboundSchema)),
+    routes: types.nullable(
+      z.array(CreateDeploymentResponseBodyRoutes$inboundSchema),
+    ),
     seatBlock: types.optional(ResponseBodySeatBlock$inboundSchema),
-    services: types.optional(z.array(ResponseBodyServices$inboundSchema)),
+    services: types.optional(z.array(z.union([
+      z.lazy(() => CreateDeploymentServices1$inboundSchema),
+      CreateDeploymentServices2$inboundSchema,
+    ]))),
     softDeletedByRetention: types.optional(types.boolean()),
     source: types.optional(CreateDeploymentResponseBodySource$inboundSchema),
     status: CreateDeploymentResponseBodyStatus$inboundSchema,
     target: z.nullable(
       CreateDeploymentResponseBodyDeploymentsTarget$inboundSchema,
     ).optional(),
-    team: types.optional(
-      z.lazy(() => CreateDeploymentResponseBodyTeam$inboundSchema),
-    ),
+    team: types.optional(z.lazy(() =>
+      CreateDeploymentResponseBodyTeam$inboundSchema
+    )),
     type: CreateDeploymentResponseBodyType$inboundSchema,
     undeletedAt: types.optional(types.number()),
     url: types.string(),

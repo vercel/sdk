@@ -334,7 +334,7 @@ export type GetRoutesResponseBodyProjectRoutesTransforms =
 /**
  * The route definition from @vercel/routing-utils.
  */
-export type GetRoutesResponseBodyRoute = {
+export type GetRoutesResponseBodyProjectRoutesRoute = {
   caseSensitive?: boolean | undefined;
   check?: boolean | undefined;
   continue?: boolean | undefined;
@@ -459,7 +459,7 @@ export type GetRoutesResponseBodyProjectRoutesResponseRoutes = {
   /**
    * The route definition from @vercel/routing-utils.
    */
-  route: GetRoutesResponseBodyRoute;
+  route: GetRoutesResponseBodyProjectRoutesRoute;
   /**
    * Computed route type based on the route configuration. Only present in API responses, not stored in S3.
    */
@@ -796,7 +796,7 @@ export type GetRoutesResponseBodyTransforms =
 /**
  * The route definition from @vercel/routing-utils.
  */
-export type ResponseBodyRoute = {
+export type GetRoutesResponseBodyRoute = {
   caseSensitive?: boolean | undefined;
   check?: boolean | undefined;
   continue?: boolean | undefined;
@@ -913,7 +913,7 @@ export type GetRoutesResponseBodyProjectRoutesRoutes = {
   /**
    * The route definition from @vercel/routing-utils.
    */
-  route: ResponseBodyRoute;
+  route: GetRoutesResponseBodyRoute;
   /**
    * Computed route type based on the route configuration. Only present in API responses, not stored in S3.
    */
@@ -1222,7 +1222,7 @@ export type ResponseBodyTransforms =
 /**
  * The route definition from @vercel/routing-utils.
  */
-export type GetRoutesResponseBodyProjectRoutesRoute = {
+export type ResponseBodyRoute = {
   caseSensitive?: boolean | undefined;
   check?: boolean | undefined;
   continue?: boolean | undefined;
@@ -1343,7 +1343,7 @@ export type GetRoutesResponseBodyRoutes = {
   /**
    * The route definition from @vercel/routing-utils.
    */
-  route: GetRoutesResponseBodyProjectRoutesRoute;
+  route: ResponseBodyRoute;
   /**
    * Computed route type based on the route configuration. Only present in API responses, not stored in S3.
    */
@@ -2461,8 +2461,8 @@ export function getRoutesResponseBodyProjectRoutesTransformsFromJSON(
 }
 
 /** @internal */
-export const GetRoutesResponseBodyRoute$inboundSchema: z.ZodType<
-  GetRoutesResponseBodyRoute,
+export const GetRoutesResponseBodyProjectRoutesRoute$inboundSchema: z.ZodType<
+  GetRoutesResponseBodyProjectRoutesRoute,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -2533,13 +2533,19 @@ export const GetRoutesResponseBodyRoute$inboundSchema: z.ZodType<
   })
 );
 
-export function getRoutesResponseBodyRouteFromJSON(
+export function getRoutesResponseBodyProjectRoutesRouteFromJSON(
   jsonString: string,
-): SafeParseResult<GetRoutesResponseBodyRoute, SDKValidationError> {
+): SafeParseResult<
+  GetRoutesResponseBodyProjectRoutesRoute,
+  SDKValidationError
+> {
   return safeParse(
     jsonString,
-    (x) => GetRoutesResponseBodyRoute$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'GetRoutesResponseBodyRoute' from JSON`,
+    (x) =>
+      GetRoutesResponseBodyProjectRoutesRoute$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'GetRoutesResponseBodyProjectRoutesRoute' from JSON`,
   );
 }
 
@@ -2571,7 +2577,9 @@ export const GetRoutesResponseBodyProjectRoutesResponseRoutes$inboundSchema:
       name: types.string(),
       rawDest: types.optional(types.string()),
       rawSrc: types.optional(types.string()),
-      route: z.lazy(() => GetRoutesResponseBodyRoute$inboundSchema),
+      route: z.lazy(() =>
+        GetRoutesResponseBodyProjectRoutesRoute$inboundSchema
+      ),
       routeType: types.optional(GetRoutesResponseBodyRouteType$inboundSchema),
       srcSyntax: types.optional(GetRoutesResponseBodySrcSyntax$inboundSchema),
       staged: types.optional(types.boolean()),
@@ -3524,8 +3532,8 @@ export function getRoutesResponseBodyTransformsFromJSON(
 }
 
 /** @internal */
-export const ResponseBodyRoute$inboundSchema: z.ZodType<
-  ResponseBodyRoute,
+export const GetRoutesResponseBodyRoute$inboundSchema: z.ZodType<
+  GetRoutesResponseBodyRoute,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -3596,13 +3604,13 @@ export const ResponseBodyRoute$inboundSchema: z.ZodType<
   })
 );
 
-export function responseBodyRouteFromJSON(
+export function getRoutesResponseBodyRouteFromJSON(
   jsonString: string,
-): SafeParseResult<ResponseBodyRoute, SDKValidationError> {
+): SafeParseResult<GetRoutesResponseBodyRoute, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => ResponseBodyRoute$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'ResponseBodyRoute' from JSON`,
+    (x) => GetRoutesResponseBodyRoute$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetRoutesResponseBodyRoute' from JSON`,
   );
 }
 
@@ -3629,7 +3637,7 @@ export const GetRoutesResponseBodyProjectRoutesRoutes$inboundSchema: z.ZodType<
     name: types.string(),
     rawDest: types.optional(types.string()),
     rawSrc: types.optional(types.string()),
-    route: z.lazy(() => ResponseBodyRoute$inboundSchema),
+    route: z.lazy(() => GetRoutesResponseBodyRoute$inboundSchema),
     routeType: types.optional(ResponseBodyRouteType$inboundSchema),
     srcSyntax: types.optional(ResponseBodySrcSyntax$inboundSchema),
     staged: types.optional(types.boolean()),
@@ -4497,8 +4505,8 @@ export function responseBodyTransformsFromJSON(
 }
 
 /** @internal */
-export const GetRoutesResponseBodyProjectRoutesRoute$inboundSchema: z.ZodType<
-  GetRoutesResponseBodyProjectRoutesRoute,
+export const ResponseBodyRoute$inboundSchema: z.ZodType<
+  ResponseBodyRoute,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -4569,19 +4577,13 @@ export const GetRoutesResponseBodyProjectRoutesRoute$inboundSchema: z.ZodType<
   })
 );
 
-export function getRoutesResponseBodyProjectRoutesRouteFromJSON(
+export function responseBodyRouteFromJSON(
   jsonString: string,
-): SafeParseResult<
-  GetRoutesResponseBodyProjectRoutesRoute,
-  SDKValidationError
-> {
+): SafeParseResult<ResponseBodyRoute, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) =>
-      GetRoutesResponseBodyProjectRoutesRoute$inboundSchema.parse(
-        JSON.parse(x),
-      ),
-    `Failed to parse 'GetRoutesResponseBodyProjectRoutesRoute' from JSON`,
+    (x) => ResponseBodyRoute$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ResponseBodyRoute' from JSON`,
   );
 }
 
@@ -4612,7 +4614,7 @@ export const GetRoutesResponseBodyRoutes$inboundSchema: z.ZodType<
     name: types.string(),
     rawDest: types.optional(types.string()),
     rawSrc: types.optional(types.string()),
-    route: z.lazy(() => GetRoutesResponseBodyProjectRoutesRoute$inboundSchema),
+    route: z.lazy(() => ResponseBodyRoute$inboundSchema),
     routeType: types.optional(
       GetRoutesResponseBodyProjectRoutesRouteType$inboundSchema,
     ),

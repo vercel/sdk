@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { UpdateProjectProtectionBypass1 } from "@vercel/sdk/models/updateprojectviaprojectsapp.js";
+import { UpdateProjectProtectionBypass1 } from "@vercel/sdk/models/updateprojectviaprojects2.js";
 
 let value: UpdateProjectProtectionBypass1 = {
   configurationId: "<id>",

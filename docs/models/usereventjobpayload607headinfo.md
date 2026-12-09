@@ -5,7 +5,7 @@ GitLab
 ## Example Usage
 
 ```typescript
-import { UserEventJobPayload607HeadInfo } from "@vercel/sdk/models/usereventpayloadteam.js";
+import { UserEventJobPayload607HeadInfo } from "@vercel/sdk/models/usereventpayloaddeployment.js";
 
 let value: UserEventJobPayload607HeadInfo = {
   project: {

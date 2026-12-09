@@ -1,17 +1,15 @@
 # Operation
 
-Docker/OCI build instruction associated with an image layer.
-
 ## Example Usage
 
 ```typescript
-import { Operation } from "@vercel/sdk/models/vcrimagelayer.js";
+import { Operation } from "@vercel/sdk/models/perimeterversion.js";
 
-let value: Operation = "RUN";
+let value: Operation = "rename";
 ```
 
 ## Values
 
 ```typescript
-"ADD" | "ARG" | "CMD" | "COPY" | "ENTRYPOINT" | "ENV" | "EXPOSE" | "FROM" | "HEALTHCHECK" | "LABEL" | "ONBUILD" | "RUN" | "SHELL" | "STOPSIGNAL" | "UNKNOWN" | "USER" | "VOLUME" | "WORKDIR"
+"create" | "put" | "rename" | "rollback"
 ```

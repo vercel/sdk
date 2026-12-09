@@ -43,14 +43,14 @@ export type ResponseBodyBackup = {
   updatedAt: number;
 };
 
-export type ResponseBodyMetadata = {
+export type GetEdgeConfigBackupResponseBodyMetadata = {
   itemsBytes?: number | undefined;
   itemsCount?: number | undefined;
   updatedAt?: string | undefined;
   updatedBy?: string | undefined;
 };
 
-export type ResponseBodyUser = {
+export type GetEdgeConfigBackupResponseBodyUser = {
   avatar?: string | undefined;
   email: string;
   id: string;
@@ -62,8 +62,8 @@ export type GetEdgeConfigBackupResponseBody2 = {
   backup: ResponseBodyBackup;
   id: string;
   lastModified: number;
-  metadata: ResponseBodyMetadata;
-  user: ResponseBodyUser;
+  metadata: GetEdgeConfigBackupResponseBodyMetadata;
+  user: GetEdgeConfigBackupResponseBodyUser;
 };
 
 export type ResponseBodyItems = {
@@ -83,7 +83,7 @@ export type Backup = {
   updatedAt: number;
 };
 
-export type GetEdgeConfigBackupResponseBodyMetadata = {
+export type ResponseBodyMetadata = {
   itemsBytes?: number | undefined;
   itemsCount?: number | undefined;
   updatedAt?: string | undefined;
@@ -93,7 +93,7 @@ export type GetEdgeConfigBackupResponseBodyMetadata = {
 /**
  * Omitted when the caller cannot list team members.
  */
-export type GetEdgeConfigBackupResponseBodyUser = {
+export type ResponseBodyUser = {
   avatar?: string | undefined;
   email: string;
   id: string;
@@ -108,11 +108,11 @@ export type GetEdgeConfigBackupResponseBody1 = {
   backup: Backup;
   id: string;
   lastModified: number;
-  metadata: GetEdgeConfigBackupResponseBodyMetadata;
+  metadata: ResponseBodyMetadata;
   /**
    * Omitted when the caller cannot list team members.
    */
-  user?: GetEdgeConfigBackupResponseBodyUser | undefined;
+  user?: ResponseBodyUser | undefined;
 };
 
 export type GetEdgeConfigBackupResponseBody =
@@ -201,8 +201,8 @@ export function responseBodyBackupFromJSON(
 }
 
 /** @internal */
-export const ResponseBodyMetadata$inboundSchema: z.ZodType<
-  ResponseBodyMetadata,
+export const GetEdgeConfigBackupResponseBodyMetadata$inboundSchema: z.ZodType<
+  GetEdgeConfigBackupResponseBodyMetadata,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -214,19 +214,25 @@ export const ResponseBodyMetadata$inboundSchema: z.ZodType<
   })
 );
 
-export function responseBodyMetadataFromJSON(
+export function getEdgeConfigBackupResponseBodyMetadataFromJSON(
   jsonString: string,
-): SafeParseResult<ResponseBodyMetadata, SDKValidationError> {
+): SafeParseResult<
+  GetEdgeConfigBackupResponseBodyMetadata,
+  SDKValidationError
+> {
   return safeParse(
     jsonString,
-    (x) => ResponseBodyMetadata$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'ResponseBodyMetadata' from JSON`,
+    (x) =>
+      GetEdgeConfigBackupResponseBodyMetadata$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'GetEdgeConfigBackupResponseBodyMetadata' from JSON`,
   );
 }
 
 /** @internal */
-export const ResponseBodyUser$inboundSchema: z.ZodType<
-  ResponseBodyUser,
+export const GetEdgeConfigBackupResponseBodyUser$inboundSchema: z.ZodType<
+  GetEdgeConfigBackupResponseBodyUser,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -239,13 +245,14 @@ export const ResponseBodyUser$inboundSchema: z.ZodType<
   })
 );
 
-export function responseBodyUserFromJSON(
+export function getEdgeConfigBackupResponseBodyUserFromJSON(
   jsonString: string,
-): SafeParseResult<ResponseBodyUser, SDKValidationError> {
+): SafeParseResult<GetEdgeConfigBackupResponseBodyUser, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => ResponseBodyUser$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'ResponseBodyUser' from JSON`,
+    (x) =>
+      GetEdgeConfigBackupResponseBodyUser$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetEdgeConfigBackupResponseBodyUser' from JSON`,
   );
 }
 
@@ -259,8 +266,10 @@ export const GetEdgeConfigBackupResponseBody2$inboundSchema: z.ZodType<
     backup: z.lazy(() => ResponseBodyBackup$inboundSchema),
     id: types.string(),
     lastModified: types.number(),
-    metadata: z.lazy(() => ResponseBodyMetadata$inboundSchema),
-    user: z.lazy(() => ResponseBodyUser$inboundSchema),
+    metadata: z.lazy(() =>
+      GetEdgeConfigBackupResponseBodyMetadata$inboundSchema
+    ),
+    user: z.lazy(() => GetEdgeConfigBackupResponseBodyUser$inboundSchema),
   })
 );
 
@@ -320,8 +329,8 @@ export function backupFromJSON(
 }
 
 /** @internal */
-export const GetEdgeConfigBackupResponseBodyMetadata$inboundSchema: z.ZodType<
-  GetEdgeConfigBackupResponseBodyMetadata,
+export const ResponseBodyMetadata$inboundSchema: z.ZodType<
+  ResponseBodyMetadata,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -333,25 +342,19 @@ export const GetEdgeConfigBackupResponseBodyMetadata$inboundSchema: z.ZodType<
   })
 );
 
-export function getEdgeConfigBackupResponseBodyMetadataFromJSON(
+export function responseBodyMetadataFromJSON(
   jsonString: string,
-): SafeParseResult<
-  GetEdgeConfigBackupResponseBodyMetadata,
-  SDKValidationError
-> {
+): SafeParseResult<ResponseBodyMetadata, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) =>
-      GetEdgeConfigBackupResponseBodyMetadata$inboundSchema.parse(
-        JSON.parse(x),
-      ),
-    `Failed to parse 'GetEdgeConfigBackupResponseBodyMetadata' from JSON`,
+    (x) => ResponseBodyMetadata$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ResponseBodyMetadata' from JSON`,
   );
 }
 
 /** @internal */
-export const GetEdgeConfigBackupResponseBodyUser$inboundSchema: z.ZodType<
-  GetEdgeConfigBackupResponseBodyUser,
+export const ResponseBodyUser$inboundSchema: z.ZodType<
+  ResponseBodyUser,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -364,14 +367,13 @@ export const GetEdgeConfigBackupResponseBodyUser$inboundSchema: z.ZodType<
   })
 );
 
-export function getEdgeConfigBackupResponseBodyUserFromJSON(
+export function responseBodyUserFromJSON(
   jsonString: string,
-): SafeParseResult<GetEdgeConfigBackupResponseBodyUser, SDKValidationError> {
+): SafeParseResult<ResponseBodyUser, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) =>
-      GetEdgeConfigBackupResponseBodyUser$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'GetEdgeConfigBackupResponseBodyUser' from JSON`,
+    (x) => ResponseBodyUser$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ResponseBodyUser' from JSON`,
   );
 }
 
@@ -385,12 +387,8 @@ export const GetEdgeConfigBackupResponseBody1$inboundSchema: z.ZodType<
     backup: z.lazy(() => Backup$inboundSchema),
     id: types.string(),
     lastModified: types.number(),
-    metadata: z.lazy(() =>
-      GetEdgeConfigBackupResponseBodyMetadata$inboundSchema
-    ),
-    user: types.optional(
-      z.lazy(() => GetEdgeConfigBackupResponseBodyUser$inboundSchema),
-    ),
+    metadata: z.lazy(() => ResponseBodyMetadata$inboundSchema),
+    user: types.optional(z.lazy(() => ResponseBodyUser$inboundSchema)),
   })
 );
 

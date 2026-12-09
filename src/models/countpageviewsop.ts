@@ -95,6 +95,7 @@ export type CountPageviewsData1 = {
   environment: string;
   flags: string;
   groupId: string;
+  isBot: string;
   osName: string;
   projectId: string;
   projectName: string;
@@ -239,6 +240,7 @@ export const CountPageviewsData1$inboundSchema: z.ZodType<
       environment: types.string(),
       flags: types.string(),
       groupId: types.string(),
+      isBot: types.string(),
       osName: types.string(),
       projectId: types.string(),
       projectName: types.string(),

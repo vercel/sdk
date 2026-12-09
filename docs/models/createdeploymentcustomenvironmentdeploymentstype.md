@@ -5,7 +5,7 @@ The type of matching to perform
 ## Example Usage
 
 ```typescript
-import { CreateDeploymentCustomEnvironmentDeploymentsType } from "@vercel/sdk/models/createdeploymentgitsource4.js";
+import { CreateDeploymentCustomEnvironmentDeploymentsType } from "@vercel/sdk/models/createdeploymentgitsourcedeploymentsresponserepoid.js";
 
 let value: CreateDeploymentCustomEnvironmentDeploymentsType = "equals";
 ```

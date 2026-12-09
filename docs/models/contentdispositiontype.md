@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ContentDispositionType } from "@vercel/sdk/models/canceldeploymentproject.js";
+import { ContentDispositionType } from "@vercel/sdk/models/canceldeploymentdeploymentsresponsetype.js";
 
 let value: ContentDispositionType = "inline";
 ```

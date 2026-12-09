@@ -45,45 +45,7 @@ import {
   ResponseBodyCustomEnvironment$inboundSchema,
   ResponseBodyDuration,
   ResponseBodyDuration$inboundSchema,
-} from "./getdeploymentgitrepo3.js";
-import {
-  GetDeploymentKeyDeployments2,
-  GetDeploymentKeyDeployments2$inboundSchema,
-  GetDeploymentResponseBodySeatBlock,
-  GetDeploymentResponseBodySeatBlock$inboundSchema,
-  GetDeploymentRoutesDeployments2,
-  GetDeploymentRoutesDeployments2$inboundSchema,
-  GetDeploymentRoutesDeploymentsDestination,
-  GetDeploymentRoutesDeploymentsDestination$inboundSchema,
-  GetDeploymentRoutesDeploymentsHas,
-  GetDeploymentRoutesDeploymentsHas$inboundSchema,
-  GetDeploymentRoutesDeploymentsLocale,
-  GetDeploymentRoutesDeploymentsLocale$inboundSchema,
-  GetDeploymentRoutesDeploymentsMissing,
-  GetDeploymentRoutesDeploymentsMissing$inboundSchema,
-  GetDeploymentRoutesDeploymentsMitigate,
-  GetDeploymentRoutesDeploymentsMitigate$inboundSchema,
-  GetDeploymentServicesBindings,
-  GetDeploymentServicesBindings$inboundSchema,
-  GetDeploymentServicesDeploymentsBuilder,
-  GetDeploymentServicesDeploymentsBuilder$inboundSchema,
-  GetDeploymentServicesFunctions,
-  GetDeploymentServicesFunctions$inboundSchema,
-  GetDeploymentServicesHeaders,
-  GetDeploymentServicesHeaders$inboundSchema,
-  GetDeploymentServicesProxy,
-  GetDeploymentServicesProxy$inboundSchema,
-  GetDeploymentServicesRedirects,
-  GetDeploymentServicesRedirects$inboundSchema,
-  GetDeploymentServicesRewrites,
-  GetDeploymentServicesRewrites$inboundSchema,
-  GetDeploymentTransformsDeployments2,
-  GetDeploymentTransformsDeployments2$inboundSchema,
-  GetDeploymentTransformsDeploymentsArgs,
-  GetDeploymentTransformsDeploymentsArgs$inboundSchema,
-  GetDeploymentTransformsDeploymentsResponseOp,
-  GetDeploymentTransformsDeploymentsResponseOp$inboundSchema,
-} from "./getdeploymentkeydeployments2.js";
+} from "./getdeploymentgitrepo5.js";
 import {
   GetDeploymentResponseBodyGitRepo,
   GetDeploymentResponseBodyGitRepo$inboundSchema,
@@ -113,16 +75,142 @@ import {
   GetDeploymentResponseBodyReadySubstate$inboundSchema,
   GetDeploymentResponseBodyResourceConfig,
   GetDeploymentResponseBodyResourceConfig$inboundSchema,
-  GetDeploymentResponseBodyRoutes,
-  GetDeploymentResponseBodyRoutes$inboundSchema,
   ResponseBodyProject,
   ResponseBodyProject$inboundSchema,
   ResponseBodyProjectSettings,
   ResponseBodyProjectSettings$inboundSchema,
   ResponseBodyReadyState,
   ResponseBodyReadyState$inboundSchema,
-} from "./getdeploymentresponsebodygituserid.js";
+} from "./getdeploymentroutes1.js";
+import {
+  GetDeploymentMissingDeploymentsResponse200ApplicationJson2,
+  GetDeploymentMissingDeploymentsResponse200ApplicationJson2$inboundSchema,
+  GetDeploymentResponseBodySeatBlock,
+  GetDeploymentResponseBodySeatBlock$inboundSchema,
+  GetDeploymentRoutesDeployments2,
+  GetDeploymentRoutesDeployments2$inboundSchema,
+  GetDeploymentRoutesDeploymentsDestination,
+  GetDeploymentRoutesDeploymentsDestination$inboundSchema,
+  GetDeploymentRoutesDeploymentsHas,
+  GetDeploymentRoutesDeploymentsHas$inboundSchema,
+  GetDeploymentRoutesDeploymentsLocale,
+  GetDeploymentRoutesDeploymentsLocale$inboundSchema,
+  GetDeploymentServicesBindings,
+  GetDeploymentServicesBindings$inboundSchema,
+  GetDeploymentServicesDeploymentsBuilder,
+  GetDeploymentServicesDeploymentsBuilder$inboundSchema,
+  GetDeploymentServicesFunctions,
+  GetDeploymentServicesFunctions$inboundSchema,
+  GetDeploymentServicesHeaders,
+  GetDeploymentServicesHeaders$inboundSchema,
+  GetDeploymentServicesProxy,
+  GetDeploymentServicesProxy$inboundSchema,
+  GetDeploymentServicesRedirects,
+  GetDeploymentServicesRedirects$inboundSchema,
+  GetDeploymentServicesRewrites,
+  GetDeploymentServicesRewrites$inboundSchema,
+  GetDeploymentValueDeploymentsResponse200ApplicationJSONResponseBody2Services2Routes1MissingEq,
+  GetDeploymentValueDeploymentsResponse200ApplicationJSONResponseBody2Services2Routes1MissingEq$inboundSchema,
+  ResponseBodyRoutes,
+  ResponseBodyRoutes$inboundSchema,
+} from "./getdeploymentvaluedeploymentsresponse200applicationjsonresponsebody2services2routes1missingeq.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
+
+export type GetDeploymentValueDeploymentsResponse200ApplicationJSONResponseBody2Services2Routes1Missing2 =
+  {
+    eq?:
+      | GetDeploymentValueDeploymentsResponse200ApplicationJSONResponseBody2Services2Routes1MissingEq
+      | undefined;
+    gt?: number | undefined;
+    gte?: number | undefined;
+    inc?: Array<string> | undefined;
+    lt?: number | undefined;
+    lte?: number | undefined;
+    neq?: string | undefined;
+    ninc?: Array<string> | undefined;
+    pre?: string | undefined;
+    re?: string | undefined;
+    suf?: string | undefined;
+  };
+
+export type GetDeploymentMissingDeploymentsResponse200ApplicationJSONResponseBody2Services2RoutesValue =
+  | string
+  | GetDeploymentValueDeploymentsResponse200ApplicationJSONResponseBody2Services2Routes1Missing2;
+
+export type GetDeploymentMissingDeploymentsResponse200ApplicationJson1 = {
+  type: "host";
+  value:
+    | string
+    | GetDeploymentValueDeploymentsResponse200ApplicationJSONResponseBody2Services2Routes1Missing2;
+};
+
+export type GetDeploymentRoutesDeploymentsMissing =
+  | GetDeploymentMissingDeploymentsResponse200ApplicationJson1
+  | (GetDeploymentMissingDeploymentsResponse200ApplicationJson2 & {
+    type: "cookie";
+  })
+  | (GetDeploymentMissingDeploymentsResponse200ApplicationJson2 & {
+    type: "header";
+  })
+  | (GetDeploymentMissingDeploymentsResponse200ApplicationJson2 & {
+    type: "query";
+  });
+
+export const GetDeploymentRoutesDeploymentsAction = {
+  Challenge: "challenge",
+  Deny: "deny",
+} as const;
+export type GetDeploymentRoutesDeploymentsAction = ClosedEnum<
+  typeof GetDeploymentRoutesDeploymentsAction
+>;
+
+export type GetDeploymentRoutesDeploymentsMitigate = {
+  action: GetDeploymentRoutesDeploymentsAction;
+};
+
+export const GetDeploymentTransformsDeploymentsResponse200Op = {
+  Set: "set",
+} as const;
+export type GetDeploymentTransformsDeploymentsResponse200Op = ClosedEnum<
+  typeof GetDeploymentTransformsDeploymentsResponse200Op
+>;
+
+export type GetDeploymentTransformsDeployments2 = {
+  args: string;
+  env?: Array<string> | undefined;
+  /**
+   * Keep an earlier request.path value. Builders use this for fallback routes.
+   */
+  fallback?: boolean | undefined;
+  op: GetDeploymentTransformsDeploymentsResponse200Op;
+  type: "request.path";
+};
+
+export type GetDeploymentTransformsDeploymentsArgs = string | Array<string>;
+
+export const GetDeploymentTransformsDeploymentsResponseOp = {
+  Append: "append",
+  Delete: "delete",
+  Set: "set",
+} as const;
+export type GetDeploymentTransformsDeploymentsResponseOp = ClosedEnum<
+  typeof GetDeploymentTransformsDeploymentsResponseOp
+>;
+
+export type GetDeploymentKeyDeploymentsEq = string | number;
+
+export type GetDeploymentKeyDeployments2 = {
+  eq?: string | number | undefined;
+  gt?: number | undefined;
+  gte?: number | undefined;
+  inc?: Array<string> | undefined;
+  lt?: number | undefined;
+  lte?: number | undefined;
+  neq?: string | undefined;
+  ninc?: Array<string> | undefined;
+  pre?: string | undefined;
+  suf?: string | undefined;
+};
 
 export type GetDeploymentTransformsDeploymentsKey =
   | string
@@ -142,7 +230,7 @@ export type GetDeploymentTransformsDeploymentsResponse200Type = ClosedEnum<
 >;
 
 export type GetDeploymentTransformsDeployments1 = {
-  args?: GetDeploymentTransformsDeploymentsArgs | undefined;
+  args?: string | Array<string> | undefined;
   env?: Array<string> | undefined;
   op: GetDeploymentTransformsDeploymentsResponseOp;
   target: GetDeploymentTransformsDeploymentsTarget;
@@ -179,7 +267,20 @@ export type GetDeploymentRoutesDeployments1 = {
    * The original middleware matchers.
    */
   middlewareRawSrc?: Array<string> | undefined;
-  missing?: Array<GetDeploymentRoutesDeploymentsMissing> | undefined;
+  missing?:
+    | Array<
+      | GetDeploymentMissingDeploymentsResponse200ApplicationJson1
+      | (GetDeploymentMissingDeploymentsResponse200ApplicationJson2 & {
+        type: "cookie";
+      })
+      | (GetDeploymentMissingDeploymentsResponse200ApplicationJson2 & {
+        type: "header";
+      })
+      | (GetDeploymentMissingDeploymentsResponse200ApplicationJson2 & {
+        type: "query";
+      })
+    >
+    | undefined;
   mitigate?: GetDeploymentRoutesDeploymentsMitigate | undefined;
   override?: boolean | undefined;
   respectOriginCacheControl?: boolean | undefined;
@@ -418,6 +519,9 @@ export type GetDeploymentServicesDeploymentsArchitecture = ClosedEnum<
   typeof GetDeploymentServicesDeploymentsArchitecture
 >;
 
+/**
+ * Deprecated alias of `triggers`.
+ */
 export type GetDeploymentExperimentalTriggersDeploymentsResponse3 = {
   /**
    * Event type - must be "schedule/v1beta" (REQUIRED)
@@ -426,7 +530,7 @@ export type GetDeploymentExperimentalTriggersDeploymentsResponse3 = {
 };
 
 /**
- * Queue trigger input event for v2beta (from vercel.json config). Consumer name is implicitly derived from the function path. Only one trigger per function is allowed.
+ * Deprecated alias of `triggers`.
  */
 export type GetDeploymentExperimentalTriggersDeploymentsResponse2 = {
   /**
@@ -456,7 +560,7 @@ export type GetDeploymentExperimentalTriggersDeploymentsResponse2 = {
 };
 
 /**
- * Queue trigger input event for v1beta (from vercel.json config). Requires explicit consumer name.
+ * Deprecated alias of `triggers`.
  */
 export type GetDeploymentExperimentalTriggersDeploymentsResponse1 = {
   /**
@@ -505,10 +609,89 @@ export type GetDeploymentServicesDeploymentsMaxDuration =
   | number
   | GetDeploymentMaxDurationDeploymentsResponse2;
 
+export type GetDeploymentTriggersDeploymentsResponse3 = {
+  /**
+   * Event type - must be "schedule/v1beta" (REQUIRED)
+   */
+  type: "schedule/v1beta";
+};
+
+/**
+ * Queue trigger input event for v2beta (from vercel.json config). Consumer name is implicitly derived from the function path. Only one trigger per function is allowed.
+ */
+export type GetDeploymentTriggersDeploymentsResponse2 = {
+  /**
+   * Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+   */
+  initialDelaySeconds?: number | undefined;
+  /**
+   * Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+   */
+  maxConcurrency?: number | undefined;
+  /**
+   * Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+   */
+  maxDeliveries?: number | undefined;
+  /**
+   * Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+   */
+  retryAfterSeconds?: number | undefined;
+  /**
+   * Name of the queue topic to consume from (REQUIRED)
+   */
+  topic: string;
+  /**
+   * Event type - must be "queue/v2beta" (REQUIRED)
+   */
+  type: "queue/v2beta";
+};
+
+/**
+ * Queue trigger input event for v1beta (from vercel.json config). Requires explicit consumer name.
+ */
+export type GetDeploymentTriggersDeploymentsResponse1 = {
+  /**
+   * Name of the consumer group for this trigger (REQUIRED)
+   */
+  consumer: string;
+  /**
+   * Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+   */
+  initialDelaySeconds?: number | undefined;
+  /**
+   * Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+   */
+  maxConcurrency?: number | undefined;
+  /**
+   * Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+   */
+  maxDeliveries?: number | undefined;
+  /**
+   * Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+   */
+  retryAfterSeconds?: number | undefined;
+  /**
+   * Name of the queue topic to consume from (REQUIRED)
+   */
+  topic: string;
+  /**
+   * Event type - must be "queue/v1beta" (REQUIRED)
+   */
+  type: "queue/v1beta";
+};
+
+export type GetDeploymentServicesDeploymentsTriggers =
+  | GetDeploymentTriggersDeploymentsResponse1
+  | GetDeploymentTriggersDeploymentsResponse2
+  | GetDeploymentTriggersDeploymentsResponse3;
+
 export type GetDeploymentServicesDeploymentsFunctions = {
   affinity?: GetDeploymentServicesDeploymentsAffinity | undefined;
   architecture?: GetDeploymentServicesDeploymentsArchitecture | undefined;
   excludeFiles?: string | undefined;
+  /**
+   * Deprecated alias of `triggers`.
+   */
   experimentalTriggers?:
     | Array<
       | GetDeploymentExperimentalTriggersDeploymentsResponse1
@@ -532,6 +715,13 @@ export type GetDeploymentServicesDeploymentsFunctions = {
   regions?: Array<string> | undefined;
   runtime?: string | undefined;
   supportsCancellation?: boolean | undefined;
+  triggers?:
+    | Array<
+      | GetDeploymentTriggersDeploymentsResponse1
+      | GetDeploymentTriggersDeploymentsResponse2
+      | GetDeploymentTriggersDeploymentsResponse3
+    >
+    | undefined;
 };
 
 export type GetDeploymentServicesIncludeFiles = string | Array<string>;
@@ -615,7 +805,7 @@ export type GetDeploymentServicesDeploymentsConfig = {
   outputDirectory?: string | undefined;
   projectSettings?: GetDeploymentServicesDeploymentsProjectSettings | undefined;
   /**
-   * When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.
+   * When `true`, pushes container images built from Dockerfiles and Next.js `route.go` handlers to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.
    */
   publishContainerImages?: boolean | undefined;
   rust?: string | undefined;
@@ -945,7 +1135,7 @@ export type GetDeploymentResponseBody2 = {
    */
   regions: Array<string>;
   resourceConfig?: GetDeploymentResponseBodyResourceConfig | undefined;
-  routes: Array<GetDeploymentResponseBodyRoutes> | null;
+  routes: Array<ResponseBodyRoutes> | null;
   /**
    * NSNB Blocked metadata
    */
@@ -1117,12 +1307,285 @@ export type GetDeploymentResponseBody =
   | GetDeploymentResponseBody1;
 
 /** @internal */
+export const GetDeploymentValueDeploymentsResponse200ApplicationJSONResponseBody2Services2Routes1Missing2$inboundSchema:
+  z.ZodType<
+    GetDeploymentValueDeploymentsResponse200ApplicationJSONResponseBody2Services2Routes1Missing2,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      eq: types.optional(
+        GetDeploymentValueDeploymentsResponse200ApplicationJSONResponseBody2Services2Routes1MissingEq$inboundSchema,
+      ),
+      gt: types.optional(types.number()),
+      gte: types.optional(types.number()),
+      inc: types.optional(z.array(types.string())),
+      lt: types.optional(types.number()),
+      lte: types.optional(types.number()),
+      neq: types.optional(types.string()),
+      ninc: types.optional(z.array(types.string())),
+      pre: types.optional(types.string()),
+      re: types.optional(types.string()),
+      suf: types.optional(types.string()),
+    })
+  );
+
+export function getDeploymentValueDeploymentsResponse200ApplicationJSONResponseBody2Services2Routes1Missing2FromJSON(
+  jsonString: string,
+): SafeParseResult<
+  GetDeploymentValueDeploymentsResponse200ApplicationJSONResponseBody2Services2Routes1Missing2,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetDeploymentValueDeploymentsResponse200ApplicationJSONResponseBody2Services2Routes1Missing2$inboundSchema
+        .parse(JSON.parse(x)),
+    `Failed to parse 'GetDeploymentValueDeploymentsResponse200ApplicationJSONResponseBody2Services2Routes1Missing2' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentMissingDeploymentsResponse200ApplicationJSONResponseBody2Services2RoutesValue$inboundSchema:
+  z.ZodType<
+    GetDeploymentMissingDeploymentsResponse200ApplicationJSONResponseBody2Services2RoutesValue,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    smartUnion([
+      types.string(),
+      z.lazy(() =>
+        GetDeploymentValueDeploymentsResponse200ApplicationJSONResponseBody2Services2Routes1Missing2$inboundSchema
+      ),
+    ])
+  );
+
+export function getDeploymentMissingDeploymentsResponse200ApplicationJSONResponseBody2Services2RoutesValueFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  GetDeploymentMissingDeploymentsResponse200ApplicationJSONResponseBody2Services2RoutesValue,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetDeploymentMissingDeploymentsResponse200ApplicationJSONResponseBody2Services2RoutesValue$inboundSchema
+        .parse(JSON.parse(x)),
+    `Failed to parse 'GetDeploymentMissingDeploymentsResponse200ApplicationJSONResponseBody2Services2RoutesValue' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentMissingDeploymentsResponse200ApplicationJson1$inboundSchema:
+  z.ZodType<
+    GetDeploymentMissingDeploymentsResponse200ApplicationJson1,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      type: types.literal("host"),
+      value: smartUnion([
+        types.string(),
+        z.lazy(() =>
+          GetDeploymentValueDeploymentsResponse200ApplicationJSONResponseBody2Services2Routes1Missing2$inboundSchema
+        ),
+      ]),
+    })
+  );
+
+export function getDeploymentMissingDeploymentsResponse200ApplicationJSON1FromJSON(
+  jsonString: string,
+): SafeParseResult<
+  GetDeploymentMissingDeploymentsResponse200ApplicationJson1,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetDeploymentMissingDeploymentsResponse200ApplicationJson1$inboundSchema
+        .parse(JSON.parse(x)),
+    `Failed to parse 'GetDeploymentMissingDeploymentsResponse200ApplicationJson1' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentRoutesDeploymentsMissing$inboundSchema: z.ZodType<
+  GetDeploymentRoutesDeploymentsMissing,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() =>
+      GetDeploymentMissingDeploymentsResponse200ApplicationJson1$inboundSchema
+    ),
+    GetDeploymentMissingDeploymentsResponse200ApplicationJson2$inboundSchema
+      .and(z.object({ type: z.literal("cookie") })),
+    GetDeploymentMissingDeploymentsResponse200ApplicationJson2$inboundSchema
+      .and(z.object({ type: z.literal("header") })),
+    GetDeploymentMissingDeploymentsResponse200ApplicationJson2$inboundSchema
+      .and(z.object({ type: z.literal("query") })),
+  ])
+);
+
+export function getDeploymentRoutesDeploymentsMissingFromJSON(
+  jsonString: string,
+): SafeParseResult<GetDeploymentRoutesDeploymentsMissing, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetDeploymentRoutesDeploymentsMissing$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDeploymentRoutesDeploymentsMissing' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentRoutesDeploymentsAction$inboundSchema:
+  z.ZodNativeEnum<typeof GetDeploymentRoutesDeploymentsAction> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetDeploymentRoutesDeploymentsAction)
+    );
+
+/** @internal */
+export const GetDeploymentRoutesDeploymentsMitigate$inboundSchema: z.ZodType<
+  GetDeploymentRoutesDeploymentsMitigate,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    action: GetDeploymentRoutesDeploymentsAction$inboundSchema,
+  })
+);
+
+export function getDeploymentRoutesDeploymentsMitigateFromJSON(
+  jsonString: string,
+): SafeParseResult<GetDeploymentRoutesDeploymentsMitigate, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetDeploymentRoutesDeploymentsMitigate$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDeploymentRoutesDeploymentsMitigate' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentTransformsDeploymentsResponse200Op$inboundSchema:
+  z.ZodNativeEnum<typeof GetDeploymentTransformsDeploymentsResponse200Op> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetDeploymentTransformsDeploymentsResponse200Op)
+    );
+
+/** @internal */
+export const GetDeploymentTransformsDeployments2$inboundSchema: z.ZodType<
+  GetDeploymentTransformsDeployments2,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    args: types.string(),
+    env: types.optional(z.array(types.string())),
+    fallback: types.optional(types.boolean()),
+    op: GetDeploymentTransformsDeploymentsResponse200Op$inboundSchema,
+    type: types.literal("request.path"),
+  })
+);
+
+export function getDeploymentTransformsDeployments2FromJSON(
+  jsonString: string,
+): SafeParseResult<GetDeploymentTransformsDeployments2, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetDeploymentTransformsDeployments2$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDeploymentTransformsDeployments2' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentTransformsDeploymentsArgs$inboundSchema: z.ZodType<
+  GetDeploymentTransformsDeploymentsArgs,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([types.string(), z.array(types.string())])
+);
+
+export function getDeploymentTransformsDeploymentsArgsFromJSON(
+  jsonString: string,
+): SafeParseResult<GetDeploymentTransformsDeploymentsArgs, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetDeploymentTransformsDeploymentsArgs$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDeploymentTransformsDeploymentsArgs' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentTransformsDeploymentsResponseOp$inboundSchema:
+  z.ZodNativeEnum<typeof GetDeploymentTransformsDeploymentsResponseOp> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetDeploymentTransformsDeploymentsResponseOp)
+    );
+
+/** @internal */
+export const GetDeploymentKeyDeploymentsEq$inboundSchema: z.ZodType<
+  GetDeploymentKeyDeploymentsEq,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([types.string(), types.number()])
+);
+
+export function getDeploymentKeyDeploymentsEqFromJSON(
+  jsonString: string,
+): SafeParseResult<GetDeploymentKeyDeploymentsEq, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetDeploymentKeyDeploymentsEq$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDeploymentKeyDeploymentsEq' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentKeyDeployments2$inboundSchema: z.ZodType<
+  GetDeploymentKeyDeployments2,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    eq: types.optional(smartUnion([types.string(), types.number()])),
+    gt: types.optional(types.number()),
+    gte: types.optional(types.number()),
+    inc: types.optional(z.array(types.string())),
+    lt: types.optional(types.number()),
+    lte: types.optional(types.number()),
+    neq: types.optional(types.string()),
+    ninc: types.optional(z.array(types.string())),
+    pre: types.optional(types.string()),
+    suf: types.optional(types.string()),
+  })
+);
+
+export function getDeploymentKeyDeployments2FromJSON(
+  jsonString: string,
+): SafeParseResult<GetDeploymentKeyDeployments2, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetDeploymentKeyDeployments2$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDeploymentKeyDeployments2' from JSON`,
+  );
+}
+
+/** @internal */
 export const GetDeploymentTransformsDeploymentsKey$inboundSchema: z.ZodType<
   GetDeploymentTransformsDeploymentsKey,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
-  smartUnion([types.string(), GetDeploymentKeyDeployments2$inboundSchema])
+  smartUnion([
+    types.string(),
+    z.lazy(() => GetDeploymentKeyDeployments2$inboundSchema),
+  ])
 );
 
 export function getDeploymentTransformsDeploymentsKeyFromJSON(
@@ -1145,7 +1608,7 @@ export const GetDeploymentTransformsDeploymentsTarget$inboundSchema: z.ZodType<
   z.object({
     key: smartUnion([
       types.string(),
-      GetDeploymentKeyDeployments2$inboundSchema,
+      z.lazy(() => GetDeploymentKeyDeployments2$inboundSchema),
     ]),
   })
 );
@@ -1180,7 +1643,7 @@ export const GetDeploymentTransformsDeployments1$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    args: types.optional(GetDeploymentTransformsDeploymentsArgs$inboundSchema),
+    args: types.optional(smartUnion([types.string(), z.array(types.string())])),
     env: types.optional(z.array(types.string())),
     op: GetDeploymentTransformsDeploymentsResponseOp$inboundSchema,
     target: z.lazy(() =>
@@ -1217,7 +1680,7 @@ export const GetDeploymentRoutesDeploymentsTransforms$inboundSchema: z.ZodType<
     z.lazy(() => GetDeploymentTransformsDeployments1$inboundSchema).and(
       z.object({ type: z.literal("response.headers") }),
     ),
-    GetDeploymentTransformsDeployments2$inboundSchema,
+    z.lazy(() => GetDeploymentTransformsDeployments2$inboundSchema),
   ])
 );
 
@@ -1263,10 +1726,20 @@ export const GetDeploymentRoutesDeployments1$inboundSchema: z.ZodType<
     middlewarePath: types.optional(types.string()),
     middlewareRawSrc: types.optional(z.array(types.string())),
     missing: types.optional(
-      z.array(GetDeploymentRoutesDeploymentsMissing$inboundSchema),
+      z.array(z.union([
+        z.lazy(() =>
+          GetDeploymentMissingDeploymentsResponse200ApplicationJson1$inboundSchema
+        ),
+        GetDeploymentMissingDeploymentsResponse200ApplicationJson2$inboundSchema
+          .and(z.object({ type: z.literal("cookie") })),
+        GetDeploymentMissingDeploymentsResponse200ApplicationJson2$inboundSchema
+          .and(z.object({ type: z.literal("header") })),
+        GetDeploymentMissingDeploymentsResponse200ApplicationJson2$inboundSchema
+          .and(z.object({ type: z.literal("query") })),
+      ])),
     ),
     mitigate: types.optional(
-      GetDeploymentRoutesDeploymentsMitigate$inboundSchema,
+      z.lazy(() => GetDeploymentRoutesDeploymentsMitigate$inboundSchema),
     ),
     override: types.optional(types.boolean()),
     respectOriginCacheControl: types.optional(types.boolean()),
@@ -1285,7 +1758,7 @@ export const GetDeploymentRoutesDeployments1$inboundSchema: z.ZodType<
         z.lazy(() => GetDeploymentTransformsDeployments1$inboundSchema).and(
           z.object({ type: z.literal("response.headers") }),
         ),
-        GetDeploymentTransformsDeployments2$inboundSchema,
+        z.lazy(() => GetDeploymentTransformsDeployments2$inboundSchema),
       ])),
     ),
   })
@@ -1863,6 +2336,127 @@ export function getDeploymentServicesDeploymentsMaxDurationFromJSON(
 }
 
 /** @internal */
+export const GetDeploymentTriggersDeploymentsResponse3$inboundSchema: z.ZodType<
+  GetDeploymentTriggersDeploymentsResponse3,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: types.literal("schedule/v1beta"),
+  })
+);
+
+export function getDeploymentTriggersDeploymentsResponse3FromJSON(
+  jsonString: string,
+): SafeParseResult<
+  GetDeploymentTriggersDeploymentsResponse3,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetDeploymentTriggersDeploymentsResponse3$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'GetDeploymentTriggersDeploymentsResponse3' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentTriggersDeploymentsResponse2$inboundSchema: z.ZodType<
+  GetDeploymentTriggersDeploymentsResponse2,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    initialDelaySeconds: types.optional(types.number()),
+    maxConcurrency: types.optional(types.number()),
+    maxDeliveries: types.optional(types.number()),
+    retryAfterSeconds: types.optional(types.number()),
+    topic: types.string(),
+    type: types.literal("queue/v2beta"),
+  })
+);
+
+export function getDeploymentTriggersDeploymentsResponse2FromJSON(
+  jsonString: string,
+): SafeParseResult<
+  GetDeploymentTriggersDeploymentsResponse2,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetDeploymentTriggersDeploymentsResponse2$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'GetDeploymentTriggersDeploymentsResponse2' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentTriggersDeploymentsResponse1$inboundSchema: z.ZodType<
+  GetDeploymentTriggersDeploymentsResponse1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    consumer: types.string(),
+    initialDelaySeconds: types.optional(types.number()),
+    maxConcurrency: types.optional(types.number()),
+    maxDeliveries: types.optional(types.number()),
+    retryAfterSeconds: types.optional(types.number()),
+    topic: types.string(),
+    type: types.literal("queue/v1beta"),
+  })
+);
+
+export function getDeploymentTriggersDeploymentsResponse1FromJSON(
+  jsonString: string,
+): SafeParseResult<
+  GetDeploymentTriggersDeploymentsResponse1,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetDeploymentTriggersDeploymentsResponse1$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'GetDeploymentTriggersDeploymentsResponse1' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentServicesDeploymentsTriggers$inboundSchema: z.ZodType<
+  GetDeploymentServicesDeploymentsTriggers,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => GetDeploymentTriggersDeploymentsResponse1$inboundSchema),
+    z.lazy(() => GetDeploymentTriggersDeploymentsResponse2$inboundSchema),
+    z.lazy(() => GetDeploymentTriggersDeploymentsResponse3$inboundSchema),
+  ])
+);
+
+export function getDeploymentServicesDeploymentsTriggersFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  GetDeploymentServicesDeploymentsTriggers,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetDeploymentServicesDeploymentsTriggers$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'GetDeploymentServicesDeploymentsTriggers' from JSON`,
+  );
+}
+
+/** @internal */
 export const GetDeploymentServicesDeploymentsFunctions$inboundSchema: z.ZodType<
   GetDeploymentServicesDeploymentsFunctions,
   z.ZodTypeDef,
@@ -1902,6 +2496,13 @@ export const GetDeploymentServicesDeploymentsFunctions$inboundSchema: z.ZodType<
     regions: types.optional(z.array(types.string())),
     runtime: types.optional(types.string()),
     supportsCancellation: types.optional(types.boolean()),
+    triggers: types.optional(z.array(z.union([
+      z.lazy(() => GetDeploymentTriggersDeploymentsResponse1$inboundSchema),
+      z.lazy(() =>
+        GetDeploymentTriggersDeploymentsResponse2$inboundSchema
+      ),
+      z.lazy(() => GetDeploymentTriggersDeploymentsResponse3$inboundSchema),
+    ]))),
   })
 );
 
@@ -2507,9 +3108,7 @@ export const GetDeploymentResponseBody2$inboundSchema: z.ZodType<
     resourceConfig: types.optional(
       GetDeploymentResponseBodyResourceConfig$inboundSchema,
     ),
-    routes: types.nullable(
-      z.array(GetDeploymentResponseBodyRoutes$inboundSchema),
-    ),
+    routes: types.nullable(z.array(ResponseBodyRoutes$inboundSchema)),
     seatBlock: types.optional(GetDeploymentResponseBodySeatBlock$inboundSchema),
     services: types.optional(
       z.array(z.union([

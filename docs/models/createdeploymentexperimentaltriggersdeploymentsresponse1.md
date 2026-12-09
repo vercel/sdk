@@ -1,11 +1,11 @@
 # CreateDeploymentExperimentalTriggersDeploymentsResponse1
 
-Queue trigger input event for v1beta (from vercel.json config). Requires explicit consumer name.
+Deprecated alias of `triggers`.
 
 ## Example Usage
 
 ```typescript
-import { CreateDeploymentExperimentalTriggersDeploymentsResponse1 } from "@vercel/sdk/models/createdeploymenthasdeployments2.js";
+import { CreateDeploymentExperimentalTriggersDeploymentsResponse1 } from "@vercel/sdk/models/createdeploymentservicesexperimentaltriggers.js";
 
 let value: CreateDeploymentExperimentalTriggersDeploymentsResponse1 = {
   consumer: "<value>",

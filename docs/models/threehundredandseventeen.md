@@ -5,36 +5,28 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndSeventeen } from "@vercel/sdk/models/twohundredandseventysix.js";
+import { ThreeHundredAndSeventeen } from "@vercel/sdk/models/usereventpayload287mode.js";
 
 let value: ThreeHundredAndSeventeen = {
-  moderationPolicyCount: 1573.36,
-  piiRedaction: {
-    from: true,
-    to: false,
+  added: [],
+  changed: [],
+  credential: {
+    id: "<id>",
+    name: "<value>",
+    providerSlug: "<value>",
   },
-  policiesAdded: [
+  removed: [
     "<value 1>",
     "<value 2>",
-    "<value 3>",
-  ],
-  policiesModified: [
-    "<value 1>",
-    "<value 2>",
-    "<value 3>",
-  ],
-  policiesRemoved: [
-    "<value 1>",
   ],
 };
 ```
 
 ## Fields
 
-| Field                                            | Type                                             | Required                                         | Description                                      |
-| ------------------------------------------------ | ------------------------------------------------ | ------------------------------------------------ | ------------------------------------------------ |
-| `moderationPolicyCount`                          | *number*                                         | :heavy_check_mark:                               | N/A                                              |
-| `piiRedaction`                                   | [models.PiiRedaction](../models/piiredaction.md) | :heavy_check_mark:                               | N/A                                              |
-| `policiesAdded`                                  | *string*[]                                       | :heavy_check_mark:                               | N/A                                              |
-| `policiesModified`                               | *string*[]                                       | :heavy_check_mark:                               | N/A                                              |
-| `policiesRemoved`                                | *string*[]                                       | :heavy_check_mark:                               | N/A                                              |
+| Field                                                                        | Type                                                                         | Required                                                                     | Description                                                                  |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `added`                                                                      | *string*[]                                                                   | :heavy_check_mark:                                                           | N/A                                                                          |
+| `changed`                                                                    | *string*[]                                                                   | :heavy_check_mark:                                                           | N/A                                                                          |
+| `credential`                                                                 | [models.UserEventPayloadCredential](../models/usereventpayloadcredential.md) | :heavy_check_mark:                                                           | N/A                                                                          |
+| `removed`                                                                    | *string*[]                                                                   | :heavy_check_mark:                                                           | N/A                                                                          |

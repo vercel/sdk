@@ -1,24 +1,38 @@
 # UserEventPayload554Previous
 
-Automatic code review settings
 
-## Example Usage
+## Supported Types
+
+### `models.UserEventPreviousPayload1`
 
 ```typescript
-import { UserEventPayload554Previous } from "@vercel/sdk/models/fivehundredandthirtyone.js";
-
-let value: UserEventPayload554Previous = {
-  enabled: false,
-  includeDrafts: false,
-  scope: "public",
+const value: models.UserEventPreviousPayload1 = {
+  access: "default",
 };
 ```
 
-## Fields
+### `models.UserEventPreviousPayload1`
 
-| Field                                                                                                                | Type                                                                                                                 | Required                                                                                                             | Description                                                                                                          |
-| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `enabled`                                                                                                            | *boolean*                                                                                                            | :heavy_check_mark:                                                                                                   | Whether automatic code reviews are enabled                                                                           |
-| `includeDrafts`                                                                                                      | *boolean*                                                                                                            | :heavy_check_mark:                                                                                                   | Whether to include draft pull requests in automatic reviews                                                          |
-| `scope`                                                                                                              | [models.UserEventPayload554PreviousScope](../models/usereventpayload554previousscope.md)                             | :heavy_check_mark:                                                                                                   | Which repository visibilities get automatic reviews                                                                  |
-| `selectedRepos`                                                                                                      | *string*[]                                                                                                           | :heavy_minus_sign:                                                                                                   | GitHub repos to scope automatic reviews to. Format: "owner/repo" (lowercase). Only used when scope='selected_repos'. |
+```typescript
+const value: models.UserEventPreviousPayload1 = {
+  access: "default",
+};
+```
+
+### `models.UserEventPreviousPayload1`
+
+```typescript
+const value: models.UserEventPreviousPayload1 = {
+  access: "default",
+};
+```
+
+### `models.UserEventPreviousPayload2`
+
+```typescript
+const value: models.UserEventPreviousPayload2 = {
+  access: "limited",
+  limit: "<value>",
+};
+```
+

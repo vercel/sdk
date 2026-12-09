@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetDeploymentFlagsOptions } from "@vercel/sdk/models/getdeploymentgitrepo3.js";
+import { GetDeploymentFlagsOptions } from "@vercel/sdk/models/getdeploymentgitrepo5.js";
 
 let value: GetDeploymentFlagsOptions = {
   value: false,

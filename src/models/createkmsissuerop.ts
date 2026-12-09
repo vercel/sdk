@@ -41,7 +41,7 @@ export type Policy3 = {
   tokenClaims?: { [k: string]: any } | undefined;
 };
 
-export type Policy2 = {
+export type CreateKmsIssuerPolicy2 = {
   kind: "connex-grant";
   /**
    * The Connex client ID for the Connex grant policy.
@@ -53,7 +53,7 @@ export type Policy2 = {
   tokenClaims?: { [k: string]: any } | undefined;
 };
 
-export type Policy1 = {
+export type CreateKmsIssuerPolicy1 = {
   kind: "project-grant";
   /**
    * The team ID for the project grant policy.
@@ -73,7 +73,10 @@ export type Policy1 = {
   tokenClaims?: { [k: string]: any } | undefined;
 };
 
-export type CreateKmsIssuerPolicy = Policy1 | Policy2 | Policy3;
+export type CreateKmsIssuerPolicy =
+  | CreateKmsIssuerPolicy1
+  | CreateKmsIssuerPolicy2
+  | Policy3;
 
 export type CreateKmsIssuerRequestBody = {
   /**
@@ -88,7 +91,11 @@ export type CreateKmsIssuerRequestBody = {
    * A JSON Schema used to validate the resolved token claims when signing tokens for this issuer.
    */
   claimsSchema?: { [k: string]: any } | undefined;
-  policy?: Policy1 | Policy2 | Policy3 | undefined;
+  policy?:
+    | CreateKmsIssuerPolicy1
+    | CreateKmsIssuerPolicy2
+    | Policy3
+    | undefined;
   /**
    * The PEM-encoded private key to use for the issuer.
    */
@@ -173,6 +180,13 @@ export type Policies1 = {
 
 export type Policies = Policies1 | Policies2 | Policies3;
 
+export type RotationPolicy = {
+  activationDelayHours: number;
+  intervalHours: number;
+  nextRotationAt: string;
+  revokePreviousAfterHours: number;
+};
+
 export type CreateKmsIssuerPublicKey = {
   alg?: string | undefined;
   keyOps?: Array<string> | undefined;
@@ -239,6 +253,7 @@ export type CreateKmsIssuerResponseBody = {
   origin: CreateKmsIssuerOrigin;
   ownerId: string;
   policies: Array<Policies1 | Policies2 | Policies3>;
+  rotationPolicy?: RotationPolicy | undefined;
   signingKeys: Array<SigningKeys>;
   updatedAt: string;
 };
@@ -272,17 +287,17 @@ export function policy3ToJSON(policy3: Policy3): string {
 }
 
 /** @internal */
-export type Policy2$Outbound = {
+export type CreateKmsIssuerPolicy2$Outbound = {
   kind: "connex-grant";
   clientId: string;
   tokenClaims?: { [k: string]: any } | undefined;
 };
 
 /** @internal */
-export const Policy2$outboundSchema: z.ZodType<
-  Policy2$Outbound,
+export const CreateKmsIssuerPolicy2$outboundSchema: z.ZodType<
+  CreateKmsIssuerPolicy2$Outbound,
   z.ZodTypeDef,
-  Policy2
+  CreateKmsIssuerPolicy2
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     kind: z.literal("connex-grant"),
@@ -291,12 +306,16 @@ export const Policy2$outboundSchema: z.ZodType<
   })
 );
 
-export function policy2ToJSON(policy2: Policy2): string {
-  return JSON.stringify(Policy2$outboundSchema.parse(policy2));
+export function createKmsIssuerPolicy2ToJSON(
+  createKmsIssuerPolicy2: CreateKmsIssuerPolicy2,
+): string {
+  return JSON.stringify(
+    CreateKmsIssuerPolicy2$outboundSchema.parse(createKmsIssuerPolicy2),
+  );
 }
 
 /** @internal */
-export type Policy1$Outbound = {
+export type CreateKmsIssuerPolicy1$Outbound = {
   kind: "project-grant";
   teamId: string;
   projectId: string;
@@ -305,10 +324,10 @@ export type Policy1$Outbound = {
 };
 
 /** @internal */
-export const Policy1$outboundSchema: z.ZodType<
-  Policy1$Outbound,
+export const CreateKmsIssuerPolicy1$outboundSchema: z.ZodType<
+  CreateKmsIssuerPolicy1$Outbound,
   z.ZodTypeDef,
-  Policy1
+  CreateKmsIssuerPolicy1
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     kind: z.literal("project-grant"),
@@ -319,14 +338,18 @@ export const Policy1$outboundSchema: z.ZodType<
   })
 );
 
-export function policy1ToJSON(policy1: Policy1): string {
-  return JSON.stringify(Policy1$outboundSchema.parse(policy1));
+export function createKmsIssuerPolicy1ToJSON(
+  createKmsIssuerPolicy1: CreateKmsIssuerPolicy1,
+): string {
+  return JSON.stringify(
+    CreateKmsIssuerPolicy1$outboundSchema.parse(createKmsIssuerPolicy1),
+  );
 }
 
 /** @internal */
 export type CreateKmsIssuerPolicy$Outbound =
-  | Policy1$Outbound
-  | Policy2$Outbound
+  | CreateKmsIssuerPolicy1$Outbound
+  | CreateKmsIssuerPolicy2$Outbound
   | Policy3$Outbound;
 
 /** @internal */
@@ -336,8 +359,8 @@ export const CreateKmsIssuerPolicy$outboundSchema: z.ZodType<
   CreateKmsIssuerPolicy
 > = /* @__PURE__ */ lazySchema$(() =>
   z.union([
-    z.lazy(() => Policy1$outboundSchema),
-    z.lazy(() => Policy2$outboundSchema),
+    z.lazy(() => CreateKmsIssuerPolicy1$outboundSchema),
+    z.lazy(() => CreateKmsIssuerPolicy2$outboundSchema),
     z.lazy(() => Policy3$outboundSchema),
   ])
 );
@@ -355,7 +378,11 @@ export type CreateKmsIssuerRequestBody$Outbound = {
   name: string;
   algorithm: string;
   claimsSchema?: { [k: string]: any } | undefined;
-  policy?: Policy1$Outbound | Policy2$Outbound | Policy3$Outbound | undefined;
+  policy?:
+    | CreateKmsIssuerPolicy1$Outbound
+    | CreateKmsIssuerPolicy2$Outbound
+    | Policy3$Outbound
+    | undefined;
   importKey?: string | undefined;
   importKeyId?: string | undefined;
 };
@@ -371,8 +398,8 @@ export const CreateKmsIssuerRequestBody$outboundSchema: z.ZodType<
     algorithm: Algorithm$outboundSchema.default("RS512"),
     claimsSchema: z.record(z.any()).optional(),
     policy: z.union([
-      z.lazy(() => Policy1$outboundSchema),
-      z.lazy(() => Policy2$outboundSchema),
+      z.lazy(() => CreateKmsIssuerPolicy1$outboundSchema),
+      z.lazy(() => CreateKmsIssuerPolicy2$outboundSchema),
       z.lazy(() => Policy3$outboundSchema),
     ]).optional(),
     importKey: z.string().optional(),
@@ -537,6 +564,30 @@ export function policiesFromJSON(
 }
 
 /** @internal */
+export const RotationPolicy$inboundSchema: z.ZodType<
+  RotationPolicy,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    activationDelayHours: types.number(),
+    intervalHours: types.number(),
+    nextRotationAt: types.string(),
+    revokePreviousAfterHours: types.number(),
+  })
+);
+
+export function rotationPolicyFromJSON(
+  jsonString: string,
+): SafeParseResult<RotationPolicy, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => RotationPolicy$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'RotationPolicy' from JSON`,
+  );
+}
+
+/** @internal */
 export const CreateKmsIssuerPublicKey$inboundSchema: z.ZodType<
   CreateKmsIssuerPublicKey,
   z.ZodTypeDef,
@@ -630,9 +681,10 @@ export const CreateKmsIssuerResponseBody$inboundSchema: z.ZodType<
       z.lazy(() => Policies2$inboundSchema),
       z.lazy(() => Policies3$inboundSchema),
     ])),
-    signingKeys: z.array(z.lazy(() =>
-      SigningKeys$inboundSchema
+    rotationPolicy: types.optional(z.lazy(() =>
+      RotationPolicy$inboundSchema
     )),
+    signingKeys: z.array(z.lazy(() => SigningKeys$inboundSchema)),
     updatedAt: types.string(),
   })
 );

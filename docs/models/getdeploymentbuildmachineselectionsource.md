@@ -5,7 +5,7 @@ The setting which selected the build machine when the deployment was created. Fr
 ## Example Usage
 
 ```typescript
-import { GetDeploymentBuildMachineSelectionSource } from "@vercel/sdk/models/getdeploymentresponsebodygituserid.js";
+import { GetDeploymentBuildMachineSelectionSource } from "@vercel/sdk/models/getdeploymentroutes1.js";
 
 let value: GetDeploymentBuildMachineSelectionSource = "plan-default";
 ```

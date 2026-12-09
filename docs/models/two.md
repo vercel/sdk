@@ -1,21 +1,24 @@
 # Two
 
-For kind=router: ordered candidates, bare slugs/references or `{ slug, ...attributes }`. For kind=alias: ordered fallback model slugs, optionally led by one conditional `{ model, when }` entry, used when the primary model's answers match `when`.
-
 ## Example Usage
 
 ```typescript
-import { Two } from "@vercel/sdk/models/aigatewayvirtualmodelconfig.js";
+import { Two } from "@vercel/sdk/models/perimeter.js";
 
 let value: Two = {
-  slug: "<value>",
+  secureCompute: {
+    networks: [
+      {
+        networkId: "<id>",
+        region: "iad1",
+      },
+    ],
+  },
 };
 ```
 
 ## Fields
 
-| Field                                                                                | Type                                                                                 | Required                                                                             | Description                                                                          |
-| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
-| `effort`                                                                             | [models.Effort](../models/effort.md)                                                 | :heavy_minus_sign:                                                                   | N/A                                                                                  |
-| `intelligence`                                                                       | *number*                                                                             | :heavy_minus_sign:                                                                   | Highest task level the member handles, in [0, 1]. Read by the intelligence selector. |
-| `slug`                                                                               | *string*                                                                             | :heavy_check_mark:                                                                   | N/A                                                                                  |
+| Field                                              | Type                                               | Required                                           | Description                                        |
+| -------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- |
+| `secureCompute`                                    | [models.SecureCompute](../models/securecompute.md) | :heavy_check_mark:                                 | N/A                                                |

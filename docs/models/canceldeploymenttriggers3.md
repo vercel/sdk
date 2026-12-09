@@ -1,0 +1,17 @@
+# CancelDeploymentTriggers3
+
+## Example Usage
+
+```typescript
+import { CancelDeploymentTriggers3 } from "@vercel/sdk/models/canceldeploymenthasdeployments2.js";
+
+let value: CancelDeploymentTriggers3 = {
+  type: "schedule/v1beta",
+};
+```
+
+## Fields
+
+| Field                                             | Type                                              | Required                                          | Description                                       |
+| ------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------- |
+| `type`                                            | *"schedule/v1beta"*                               | :heavy_check_mark:                                | Event type - must be "schedule/v1beta" (REQUIRED) |

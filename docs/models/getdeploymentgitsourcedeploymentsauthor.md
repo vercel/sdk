@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetDeploymentGitSourceDeploymentsAuthor } from "@vercel/sdk/models/getdeploymentgitrepo3.js";
+import { GetDeploymentGitSourceDeploymentsAuthor } from "@vercel/sdk/models/getdeploymentgitrepo5.js";
 
 let value: GetDeploymentGitSourceDeploymentsAuthor = {
   date: "2024-10-01",

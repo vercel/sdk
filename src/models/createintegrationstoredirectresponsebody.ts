@@ -33,24 +33,39 @@ import {
   CredentialTypesTransition$inboundSchema,
   ExternalResourceStatus,
   ExternalResourceStatus$inboundSchema,
-} from "./createintegrationstoredirecthiddenintegrationsresponse2003.js";
+} from "./createintegrationstoredirectuioptionsdisabled.js";
+import { SDKValidationError } from "./sdkvalidationerror.js";
 import {
+  CreateIntegrationStoreDirectIntegrationsCredentialTypes,
+  CreateIntegrationStoreDirectIntegrationsCredentialTypes$inboundSchema,
   CreateIntegrationStoreDirectMetadataSchema,
   CreateIntegrationStoreDirectMetadataSchema$inboundSchema,
   CreateIntegrationStoreDirectTags,
   CreateIntegrationStoreDirectTags$inboundSchema,
-  CredentialTypesCreate,
-  CredentialTypesCreate$inboundSchema,
-  Guides,
-  Guides$inboundSchema,
   ProjectConnectionScopes,
   ProjectConnectionScopes$inboundSchema,
   Repl,
   Repl$inboundSchema,
   ResourceLinks,
   ResourceLinks$inboundSchema,
-} from "./credentialtypescreate.js";
-import { SDKValidationError } from "./sdkvalidationerror.js";
+  Steps,
+  Steps$inboundSchema,
+} from "./steps.js";
+
+export type Guides = {
+  credentialTypes?:
+    | Array<Array<CreateIntegrationStoreDirectIntegrationsCredentialTypes>>
+    | undefined;
+  framework: string;
+  steps: Array<Steps>;
+  title: string;
+};
+
+export const CredentialTypesCreate = {
+  Oidc: "oidc",
+  Static: "static",
+} as const;
+export type CredentialTypesCreate = ClosedEnum<typeof CredentialTypesCreate>;
 
 export type CreateIntegrationStoreDirectSecretRotationIntegrations1 = {
   customRotationWarning?: string | undefined;
@@ -73,6 +88,7 @@ export type CreateIntegrationStoreDirectIntegrationsCapabilities = {
   mcp?: boolean | undefined;
   mcpConfiguration?: boolean | undefined;
   mcpReadonly?: boolean | undefined;
+  multipleConnectedAccounts?: boolean | undefined;
   nativeImportResource?: boolean | undefined;
   provisioning?: boolean | undefined;
   requiresBrowserInstall?: boolean | undefined;
@@ -288,6 +304,38 @@ export type CreateIntegrationStoreDirectResponseBody = {
 };
 
 /** @internal */
+export const Guides$inboundSchema: z.ZodType<Guides, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      credentialTypes: types.optional(
+        z.array(
+          z.array(
+            CreateIntegrationStoreDirectIntegrationsCredentialTypes$inboundSchema,
+          ),
+        ),
+      ),
+      framework: types.string(),
+      steps: z.array(Steps$inboundSchema),
+      title: types.string(),
+    })
+  );
+
+export function guidesFromJSON(
+  jsonString: string,
+): SafeParseResult<Guides, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => Guides$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'Guides' from JSON`,
+  );
+}
+
+/** @internal */
+export const CredentialTypesCreate$inboundSchema: z.ZodNativeEnum<
+  typeof CredentialTypesCreate
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(CredentialTypesCreate));
+
+/** @internal */
 export const CreateIntegrationStoreDirectSecretRotationIntegrations1$inboundSchema:
   z.ZodType<
     CreateIntegrationStoreDirectSecretRotationIntegrations1,
@@ -366,6 +414,7 @@ export const CreateIntegrationStoreDirectIntegrationsCapabilities$inboundSchema:
       mcp: types.optional(types.boolean()),
       mcpConfiguration: types.optional(types.boolean()),
       mcpReadonly: types.optional(types.boolean()),
+      multipleConnectedAccounts: types.optional(types.boolean()),
       nativeImportResource: types.optional(types.boolean()),
       provisioning: types.optional(types.boolean()),
       requiresBrowserInstall: types.optional(types.boolean()),
@@ -478,7 +527,7 @@ export const Product$inboundSchema: z.ZodType<Product, z.ZodTypeDef, unknown> =
         z.array(CreateIntegrationStoreDirectTags$inboundSchema),
       ),
       repl: types.optional(Repl$inboundSchema),
-      guides: types.optional(z.array(Guides$inboundSchema)),
+      guides: types.optional(z.array(z.lazy(() => Guides$inboundSchema))),
       aliases: types.optional(z.array(types.string())),
       integration: z.lazy(() =>
         CreateIntegrationStoreDirectIntegration$inboundSchema

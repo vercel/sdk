@@ -5,18 +5,17 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndThirtyTwo } from "@vercel/sdk/models/twohundredandseventysix.js";
+import { ThreeHundredAndThirtyTwo } from "@vercel/sdk/models/usereventpayload287mode.js";
 
 let value: ThreeHundredAndThirtyTwo = {
-  retention: {
-    ceilingMode: "days",
-    defaultMode: "days",
+  router: {
+    id: "<id>",
   },
 };
 ```
 
 ## Fields
 
-| Field                                      | Type                                       | Required                                   | Description                                |
-| ------------------------------------------ | ------------------------------------------ | ------------------------------------------ | ------------------------------------------ |
-| `retention`                                | [models.Retention](../models/retention.md) | :heavy_check_mark:                         | N/A                                        |
+| Field                                | Type                                 | Required                             | Description                          |
+| ------------------------------------ | ------------------------------------ | ------------------------------------ | ------------------------------------ |
+| `router`                             | [models.Router](../models/router.md) | :heavy_check_mark:                   | N/A                                  |

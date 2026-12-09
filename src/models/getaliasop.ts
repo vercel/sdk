@@ -169,7 +169,7 @@ export type ProtectionBypass4 = {
 /**
  * The protection bypass for the alias
  */
-export type ProtectionBypass3 = {
+export type GetAliasProtectionBypass3 = {
   createdAt: number;
   createdBy: string;
   scope: "alias-protection-override";
@@ -205,7 +205,7 @@ export type GetAliasProtectionBypass1 = {
 export type GetAliasProtectionBypass =
   | GetAliasProtectionBypass1
   | GetAliasProtectionBypass2
-  | ProtectionBypass3
+  | GetAliasProtectionBypass3
   | ProtectionBypass4;
 
 /**
@@ -255,7 +255,7 @@ export type GetAliasResponseBody = {
     [k: string]:
       | GetAliasProtectionBypass1
       | GetAliasProtectionBypass2
-      | ProtectionBypass3
+      | GetAliasProtectionBypass3
       | ProtectionBypass4;
   } | undefined;
   /**
@@ -522,8 +522,8 @@ export function protectionBypass4FromJSON(
 }
 
 /** @internal */
-export const ProtectionBypass3$inboundSchema: z.ZodType<
-  ProtectionBypass3,
+export const GetAliasProtectionBypass3$inboundSchema: z.ZodType<
+  GetAliasProtectionBypass3,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -534,13 +534,13 @@ export const ProtectionBypass3$inboundSchema: z.ZodType<
   })
 );
 
-export function protectionBypass3FromJSON(
+export function getAliasProtectionBypass3FromJSON(
   jsonString: string,
-): SafeParseResult<ProtectionBypass3, SDKValidationError> {
+): SafeParseResult<GetAliasProtectionBypass3, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => ProtectionBypass3$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'ProtectionBypass3' from JSON`,
+    (x) => GetAliasProtectionBypass3$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetAliasProtectionBypass3' from JSON`,
   );
 }
 
@@ -607,7 +607,7 @@ export const GetAliasProtectionBypass$inboundSchema: z.ZodType<
   z.union([
     z.lazy(() => GetAliasProtectionBypass1$inboundSchema),
     z.lazy(() => GetAliasProtectionBypass2$inboundSchema),
-    z.lazy(() => ProtectionBypass3$inboundSchema),
+    z.lazy(() => GetAliasProtectionBypass3$inboundSchema),
     z.lazy(() => ProtectionBypass4$inboundSchema),
   ])
 );
@@ -645,7 +645,7 @@ export const GetAliasResponseBody$inboundSchema: z.ZodType<
       z.lazy(() =>
         GetAliasProtectionBypass2$inboundSchema
       ),
-      z.lazy(() => ProtectionBypass3$inboundSchema),
+      z.lazy(() => GetAliasProtectionBypass3$inboundSchema),
       z.lazy(() => ProtectionBypass4$inboundSchema),
     ]))),
     redirect: z.nullable(types.string()).optional(),

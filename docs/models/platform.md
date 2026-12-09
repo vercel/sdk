@@ -5,7 +5,7 @@ Metadata about the source platform that triggered the deployment. Allows us to m
 ## Example Usage
 
 ```typescript
-import { Platform } from "@vercel/sdk/models/canceldeploymentproject.js";
+import { Platform } from "@vercel/sdk/models/canceldeploymenthasdeployments2.js";
 
 let value: Platform = {
   creator: {

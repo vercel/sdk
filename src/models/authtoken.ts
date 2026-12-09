@@ -94,6 +94,10 @@ export const AuthTokenScopes1Origin = {
 export type AuthTokenScopes1Origin = ClosedEnum<typeof AuthTokenScopes1Origin>;
 
 export type Sudo = {
+  /**
+   * The address an `email-otp` sudo code was sent to.
+   */
+  email?: string | undefined;
   expiresAt: number;
   /**
    * Possible step-up auth origins
@@ -222,6 +226,7 @@ export const AuthTokenScopes1Origin$inboundSchema: z.ZodNativeEnum<
 export const Sudo$inboundSchema: z.ZodType<Sudo, z.ZodTypeDef, unknown> =
   /* @__PURE__ */ lazySchema$(() =>
     z.object({
+      email: types.optional(types.string()),
       expiresAt: types.number(),
       origin: AuthTokenScopes1Origin$inboundSchema,
       verifiedAt: types.optional(types.number()),

@@ -10,7 +10,7 @@ let value: StageRoutesRequestBody = {};
 
 ## Fields
 
-| Field                                  | Type                                   | Required                               | Description                            |
-| -------------------------------------- | -------------------------------------- | -------------------------------------- | -------------------------------------- |
-| `overwrite`                            | *boolean*                              | :heavy_minus_sign:                     | N/A                                    |
-| `routes`                               | [models.Routes](../models/routes.md)[] | :heavy_minus_sign:                     | N/A                                    |
+| Field                                                        | Type                                                         | Required                                                     | Description                                                  |
+| ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| `overwrite`                                                  | *boolean*                                                    | :heavy_minus_sign:                                           | N/A                                                          |
+| `routes`                                                     | [models.StageRoutesRoutes](../models/stageroutesroutes.md)[] | :heavy_minus_sign:                                           | N/A                                                          |

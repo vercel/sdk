@@ -13,5 +13,5 @@ let value: CreateProjectProjectsType = "bitbucket";
 ## Values
 
 ```typescript
-"github" | "github-limited" | "gitlab" | "bitbucket" | "vercel" | "cursor-origin"
+"github" | "github-limited" | "gitlab" | "bitbucket" | "vercel" | "cursor-origin" | "entire"
 ```

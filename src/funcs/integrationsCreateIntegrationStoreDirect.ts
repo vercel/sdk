@@ -12,13 +12,13 @@ import { RequestOptions } from "../lib/sdks.js";
 import { extractSecurity, resolveGlobalSecurity } from "../lib/security.js";
 import { pathToFunc } from "../lib/url.js";
 import {
-  CreateIntegrationStoreDirectRequest,
-  CreateIntegrationStoreDirectRequest$outboundSchema,
-} from "../models/createintegrationstoredirecthiddenintegrationsresponse2003.js";
-import {
   CreateIntegrationStoreDirectResponseBody,
   CreateIntegrationStoreDirectResponseBody$inboundSchema,
 } from "../models/createintegrationstoredirectresponsebody.js";
+import {
+  CreateIntegrationStoreDirectRequest,
+  CreateIntegrationStoreDirectRequest$outboundSchema,
+} from "../models/createintegrationstoredirectuioptionsdisabled.js";
 import {
   ConnectionError,
   InvalidRequestError,

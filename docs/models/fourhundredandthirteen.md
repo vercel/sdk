@@ -5,11 +5,12 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndThirteen } from "@vercel/sdk/models/threehundredandninetyeight.js";
+import { FourHundredAndThirteen } from "@vercel/sdk/models/usereventpayloadnames.js";
 
 let value: FourHundredAndThirteen = {
-  directoryId: "<id>",
   organizationId: "<id>",
+  organizationSlug: "<value>",
+  targetUser: "<value>",
 };
 ```
 
@@ -17,5 +18,6 @@ let value: FourHundredAndThirteen = {
 
 | Field              | Type               | Required           | Description        |
 | ------------------ | ------------------ | ------------------ | ------------------ |
-| `directoryId`      | *string*           | :heavy_check_mark: | N/A                |
 | `organizationId`   | *string*           | :heavy_check_mark: | N/A                |
+| `organizationSlug` | *string*           | :heavy_check_mark: | N/A                |
+| `targetUser`       | *string*           | :heavy_check_mark: | N/A                |

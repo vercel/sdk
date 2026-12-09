@@ -5,7 +5,7 @@ Deploys from the Entire repository linked to the target project. The repository 
 ## Example Usage
 
 ```typescript
-import { GitSource10 } from "@vercel/sdk/models/createdeploymentgitsource4.js";
+import { GitSource10 } from "@vercel/sdk/models/createdeploymentgitsourcedeploymentsresponserepoid.js";
 
 let value: GitSource10 = {
   owner: "bitbucket_user",

@@ -1,35 +1,19 @@
 # CreatedBy
 
-Principal that created the connector.
+Present when a user authored the version.
 
-
-## Supported Types
-
-### `models.One`
+## Example Usage
 
 ```typescript
-const value: models.One = {
-  id: "<id>",
-  type: "app",
+import { CreatedBy } from "@vercel/sdk/models/perimeterversion.js";
+
+let value: CreatedBy = {
+  userId: "<id>",
 };
 ```
 
-### `models.CreatedBy2`
+## Fields
 
-```typescript
-const value: models.CreatedBy2 = {
-  id: "<id>",
-  type: "user",
-};
-```
-
-### `models.CreatedBy3`
-
-```typescript
-const value: models.CreatedBy3 = {
-  environment: "<value>",
-  id: "<id>",
-  type: "project",
-};
-```
-
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `userId`           | *string*           | :heavy_check_mark: | N/A                |

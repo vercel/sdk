@@ -1,5 +1,7 @@
 # GetDeploymentExperimentalTriggersDeploymentsResponse3
 
+Deprecated alias of `triggers`.
+
 ## Example Usage
 
 ```typescript

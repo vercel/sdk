@@ -77,8 +77,6 @@ import {
   CreateProjectProjectsOidcTokenClaims$inboundSchema,
   CreateProjectProjectsPlan,
   CreateProjectProjectsPlan$inboundSchema,
-  CreateProjectProjectsReadyState,
-  CreateProjectProjectsReadyState$inboundSchema,
   CreateProjectProjectsResourceConfig,
   CreateProjectProjectsResourceConfig$inboundSchema,
   CreateProjectProjectsResponseBranchMatcher,
@@ -117,8 +115,21 @@ import {
   RollingRelease$inboundSchema,
   SpeedInsights,
   SpeedInsights$inboundSchema,
-} from "./createprojectprojectsreadystate.js";
+} from "./createprojectprojectsplan.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
+
+export const CreateProjectProjectsReadyState = {
+  Blocked: "BLOCKED",
+  Building: "BUILDING",
+  Canceled: "CANCELED",
+  Error: "ERROR",
+  Initializing: "INITIALIZING",
+  Queued: "QUEUED",
+  Ready: "READY",
+} as const;
+export type CreateProjectProjectsReadyState = ClosedEnum<
+  typeof CreateProjectProjectsReadyState
+>;
 
 export const CreateProjectProjectsReadySubstate = {
   Promoted: "PROMOTED",
@@ -604,6 +615,13 @@ export type CreateProjectResponseBody = {
   vercelFlags?: VercelFlags | undefined;
   webAnalytics?: CreateProjectWebAnalytics | undefined;
 };
+
+/** @internal */
+export const CreateProjectProjectsReadyState$inboundSchema: z.ZodNativeEnum<
+  typeof CreateProjectProjectsReadyState
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(CreateProjectProjectsReadyState)
+);
 
 /** @internal */
 export const CreateProjectProjectsReadySubstate$inboundSchema: z.ZodNativeEnum<

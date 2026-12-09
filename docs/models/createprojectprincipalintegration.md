@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { CreateProjectPrincipalIntegration } from "@vercel/sdk/models/createprojectprojectsreadystate.js";
+import { CreateProjectPrincipalIntegration } from "@vercel/sdk/models/createprojectprojectsplan.js";
 
 let value: CreateProjectPrincipalIntegration = {
   configurationId: "<id>",

@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetDeploymentHasType } from "@vercel/sdk/models/getdeploymentresponsebodygituserid.js";
+import { GetDeploymentHasType } from "@vercel/sdk/models/getdeploymentroutes1.js";
 
 let value: GetDeploymentHasType = "header";
 ```

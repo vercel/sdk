@@ -5,7 +5,7 @@ The target envs on the current project that may be accessed.
 ## Example Usage
 
 ```typescript
-import { GetProjectTo1 } from "@vercel/sdk/models/getprojectfrom1.js";
+import { GetProjectTo1 } from "@vercel/sdk/models/getprojectfrompreset.js";
 
 let value: GetProjectTo1 = {
   slugs: [

@@ -161,6 +161,7 @@ export const UpdateProjectBuildMachineElasticReason = {
   HighPeakDisk: "high-peak-disk",
   LongBuildDuration: "long-build-duration",
   ShortBuildDuration: "short-build-duration",
+  LowUtilization: "low-utilization",
   EnterpriseFloor: "enterprise-floor",
 } as const;
 export type UpdateProjectBuildMachineElasticReason = ClosedEnum<
@@ -1577,6 +1578,7 @@ export const UpdateProjectProjectsBuildMachineElasticReason = {
   HighPeakDisk: "high-peak-disk",
   HighPeakMemory: "high-peak-memory",
   LongBuildDuration: "long-build-duration",
+  LowUtilization: "low-utilization",
   OomFailure: "oom-failure",
   ShortBuildDuration: "short-build-duration",
   SustainedHighCpu: "sustained-high-cpu",

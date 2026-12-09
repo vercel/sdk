@@ -5,15 +5,16 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndTwentyFour } from "@vercel/sdk/models/twohundredandseventysix.js";
+import { ThreeHundredAndTwentyFour } from "@vercel/sdk/models/usereventpayload287mode.js";
 
-let value: ThreeHundredAndTwentyFour = {
-  regions: [],
-};
+let value: ThreeHundredAndTwentyFour = {};
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `regions`          | *string*[]         | :heavy_check_mark: | N/A                |
+| Field                                                            | Type                                                             | Required                                                         | Description                                                      |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
+| `failureMode`                                                    | [models.FailureMode](../models/failuremode.md)                   | :heavy_minus_sign:                                               | N/A                                                              |
+| `mode`                                                           | [models.UserEventPayloadMode](../models/usereventpayloadmode.md) | :heavy_minus_sign:                                               | N/A                                                              |
+| `rolloutPercent`                                                 | *number*                                                         | :heavy_minus_sign:                                               | N/A                                                              |
+| `timeoutMs`                                                      | *number*                                                         | :heavy_minus_sign:                                               | N/A                                                              |

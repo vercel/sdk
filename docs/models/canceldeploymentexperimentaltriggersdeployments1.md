@@ -1,11 +1,11 @@
 # CancelDeploymentExperimentalTriggersDeployments1
 
-Queue trigger input event for v1beta (from vercel.json config). Requires explicit consumer name.
+Deprecated alias of `triggers`.
 
 ## Example Usage
 
 ```typescript
-import { CancelDeploymentExperimentalTriggersDeployments1 } from "@vercel/sdk/models/canceldeploymentvaluedeploymentsresponse200applicationjsonresponsebodyservices2redirectsmissing2.js";
+import { CancelDeploymentExperimentalTriggersDeployments1 } from "@vercel/sdk/models/canceldeploymenthasdeployments2.js";
 
 let value: CancelDeploymentExperimentalTriggersDeployments1 = {
   consumer: "<value>",

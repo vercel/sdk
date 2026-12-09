@@ -3,18 +3,18 @@
 
 ## Supported Types
 
-### `models.Routes1`
+### `models.CancelDeploymentRoutes1`
 
 ```typescript
-const value: models.Routes1 = {
+const value: models.CancelDeploymentRoutes1 = {
   src: "<value>",
 };
 ```
 
-### `models.Routes2`
+### `models.CancelDeploymentRoutes2`
 
 ```typescript
-const value: models.Routes2 = {
+const value: models.CancelDeploymentRoutes2 = {
   handle: "rewrite",
 };
 ```

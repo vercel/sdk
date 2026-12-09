@@ -5,7 +5,7 @@ NSNB Blocked metadata
 ## Example Usage
 
 ```typescript
-import { ResponseBodySeatBlock } from "@vercel/sdk/models/createdeploymenthasdeployments2.js";
+import { ResponseBodySeatBlock } from "@vercel/sdk/models/createdeploymentservicesexperimentaltriggers.js";
 
 let value: ResponseBodySeatBlock = {
   blockCode: "COMMIT_AUTHOR_REQUIRED",

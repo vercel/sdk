@@ -738,6 +738,7 @@ export const GetProjectsResponseBodyProjectsBuildMachineElasticReason = {
   HighPeakDisk: "high-peak-disk",
   HighPeakMemory: "high-peak-memory",
   LongBuildDuration: "long-build-duration",
+  LowUtilization: "low-utilization",
   OomFailure: "oom-failure",
   ShortBuildDuration: "short-build-duration",
   SustainedHighCpu: "sustained-high-cpu",
@@ -1055,12 +1056,12 @@ export type ResponseBodyDismissedToasts = {
   value: GetProjectsValue3 | string | number | boolean | null;
 };
 
-export type GetProjectsContentHintProjectsResponse17 = {
+export type GetProjectsContentHintProjects17 = {
   projectId: string;
   type: "flags-connection-string";
 };
 
-export type GetProjectsContentHintProjectsResponse16 = {
+export type GetProjectsContentHintProjects16 = {
   integrationConfigurationId: string;
   integrationId: string;
   integrationProductId: string;
@@ -1068,99 +1069,99 @@ export type GetProjectsContentHintProjectsResponse16 = {
   type: "integration-store-secret";
 };
 
-export type GetProjectsContentHintProjectsResponse15 = {
+export type GetProjectsContentHintProjects15 = {
   storeId: string;
   type: "postgres-url-no-ssl";
 };
 
-export type GetProjectsContentHintProjectsResponse14 = {
+export type GetProjectsContentHintProjects14 = {
   storeId: string;
   type: "postgres-database";
 };
 
-export type GetProjectsContentHintProjectsResponse13 = {
+export type GetProjectsContentHintProjects13 = {
   storeId: string;
   type: "postgres-password";
 };
 
-export type GetProjectsContentHintProjectsResponse12 = {
+export type GetProjectsContentHintProjects12 = {
   storeId: string;
   type: "postgres-host";
 };
 
-export type GetProjectsContentHintProjectsResponse11 = {
+export type GetProjectsContentHintProjects11 = {
   storeId: string;
   type: "postgres-user";
 };
 
-export type GetProjectsContentHintProjectsResponse10 = {
+export type GetProjectsContentHintProjects10 = {
   storeId: string;
   type: "postgres-prisma-url";
 };
 
-export type GetProjectsContentHintProjectsResponse9 = {
+export type GetProjectsContentHintProjects9 = {
   storeId: string;
   type: "postgres-url-non-pooling";
 };
 
-export type GetProjectsContentHintProjectsResponse8 = {
+export type GetProjectsContentHintProjects8 = {
   storeId: string;
   type: "postgres-url";
 };
 
-export type GetProjectsContentHintProjectsResponse7 = {
+export type GetProjectsContentHintProjects7 = {
   storeId: string;
   type: "blob-webhook-public-key";
 };
 
-export type GetProjectsContentHintProjectsResponse6 = {
+export type GetProjectsContentHintProjects6 = {
   storeId: string;
   type: "blob-store-id";
 };
 
-export type GetProjectsContentHintProjectsResponse5 = {
+export type GetProjectsContentHintProjects5 = {
   storeId: string;
   type: "blob-read-write-token";
 };
 
-export type GetProjectsContentHintProjectsResponse4 = {
+export type GetProjectsContentHintProjects4 = {
   storeId: string;
   type: "redis-rest-api-read-only-token";
 };
 
-export type GetProjectsContentHintProjectsResponse3 = {
+export type GetProjectsContentHintProjects3 = {
   storeId: string;
   type: "redis-rest-api-token";
 };
 
-export type GetProjectsContentHintProjectsResponse2 = {
+export type GetProjectsContentHintProjects2 = {
   storeId: string;
   type: "redis-rest-api-url";
 };
 
-export type GetProjectsContentHintProjectsResponse1 = {
+export type GetProjectsContentHintProjects1 = {
   storeId: string;
   type: "redis-url";
 };
 
-export type GetProjectsResponseBodyProjectsContentHint =
-  | GetProjectsContentHintProjectsResponse1
-  | GetProjectsContentHintProjectsResponse2
-  | GetProjectsContentHintProjectsResponse3
-  | GetProjectsContentHintProjectsResponse4
-  | GetProjectsContentHintProjectsResponse5
-  | GetProjectsContentHintProjectsResponse6
-  | GetProjectsContentHintProjectsResponse7
-  | GetProjectsContentHintProjectsResponse8
-  | GetProjectsContentHintProjectsResponse9
-  | GetProjectsContentHintProjectsResponse10
-  | GetProjectsContentHintProjectsResponse11
-  | GetProjectsContentHintProjectsResponse12
-  | GetProjectsContentHintProjectsResponse13
-  | GetProjectsContentHintProjectsResponse14
-  | GetProjectsContentHintProjectsResponse15
-  | GetProjectsContentHintProjectsResponse16
-  | GetProjectsContentHintProjectsResponse17;
+export type GetProjectsResponseBodyProjectsResponseContentHint =
+  | GetProjectsContentHintProjects1
+  | GetProjectsContentHintProjects2
+  | GetProjectsContentHintProjects3
+  | GetProjectsContentHintProjects4
+  | GetProjectsContentHintProjects5
+  | GetProjectsContentHintProjects6
+  | GetProjectsContentHintProjects7
+  | GetProjectsContentHintProjects8
+  | GetProjectsContentHintProjects9
+  | GetProjectsContentHintProjects10
+  | GetProjectsContentHintProjects11
+  | GetProjectsContentHintProjects12
+  | GetProjectsContentHintProjects13
+  | GetProjectsContentHintProjects14
+  | GetProjectsContentHintProjects15
+  | GetProjectsContentHintProjects16
+  | GetProjectsContentHintProjects17;
 
 export const GetProjectsResponseBodyProjectsResponse200ApplicationJson3ProjectsEnvType =
   {
@@ -1174,7 +1175,7 @@ export type GetProjectsResponseBodyProjectsResponse200ApplicationJson3ProjectsEn
 /**
  * Similar to `contentHints`, but should not be exposed to the user.
  */
-export type GetProjectsResponseBodyProjectsInternalContentHint = {
+export type GetProjectsResponseBodyProjectsResponseInternalContentHint = {
   /**
    * Contains the `value` of the env variable, encrypted with a special key to make decryption possible in the subscriber Lambda.
    */
@@ -1236,23 +1237,23 @@ export type GetProjectsResponseBodyProjectsEnv = {
   comment?: string | undefined;
   configurationId?: string | null | undefined;
   contentHint?:
-    | GetProjectsContentHintProjectsResponse1
-    | GetProjectsContentHintProjectsResponse2
-    | GetProjectsContentHintProjectsResponse3
-    | GetProjectsContentHintProjectsResponse4
-    | GetProjectsContentHintProjectsResponse5
-    | GetProjectsContentHintProjectsResponse6
-    | GetProjectsContentHintProjectsResponse7
-    | GetProjectsContentHintProjectsResponse8
-    | GetProjectsContentHintProjectsResponse9
-    | GetProjectsContentHintProjectsResponse10
-    | GetProjectsContentHintProjectsResponse11
-    | GetProjectsContentHintProjectsResponse12
-    | GetProjectsContentHintProjectsResponse13
-    | GetProjectsContentHintProjectsResponse14
-    | GetProjectsContentHintProjectsResponse15
-    | GetProjectsContentHintProjectsResponse16
-    | GetProjectsContentHintProjectsResponse17
+    | GetProjectsContentHintProjects1
+    | GetProjectsContentHintProjects2
+    | GetProjectsContentHintProjects3
+    | GetProjectsContentHintProjects4
+    | GetProjectsContentHintProjects5
+    | GetProjectsContentHintProjects6
+    | GetProjectsContentHintProjects7
+    | GetProjectsContentHintProjects8
+    | GetProjectsContentHintProjects9
+    | GetProjectsContentHintProjects10
+    | GetProjectsContentHintProjects11
+    | GetProjectsContentHintProjects12
+    | GetProjectsContentHintProjects13
+    | GetProjectsContentHintProjects14
+    | GetProjectsContentHintProjects15
+    | GetProjectsContentHintProjects16
+    | GetProjectsContentHintProjects17
     | null
     | undefined;
   createdAt?: number | undefined;
@@ -1267,7 +1268,7 @@ export type GetProjectsResponseBodyProjectsEnv = {
    * Similar to `contentHints`, but should not be exposed to the user.
    */
   internalContentHint?:
-    | GetProjectsResponseBodyProjectsInternalContentHint
+    | GetProjectsResponseBodyProjectsResponseInternalContentHint
     | null
     | undefined;
   key: string;
@@ -3648,8 +3649,8 @@ export function responseBodyDismissedToastsFromJSON(
 }
 
 /** @internal */
-export const GetProjectsContentHintProjectsResponse17$inboundSchema: z.ZodType<
-  GetProjectsContentHintProjectsResponse17,
+export const GetProjectsContentHintProjects17$inboundSchema: z.ZodType<
+  GetProjectsContentHintProjects17,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -3659,25 +3660,19 @@ export const GetProjectsContentHintProjectsResponse17$inboundSchema: z.ZodType<
   })
 );
 
-export function getProjectsContentHintProjectsResponse17FromJSON(
+export function getProjectsContentHintProjects17FromJSON(
   jsonString: string,
-): SafeParseResult<
-  GetProjectsContentHintProjectsResponse17,
-  SDKValidationError
-> {
+): SafeParseResult<GetProjectsContentHintProjects17, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) =>
-      GetProjectsContentHintProjectsResponse17$inboundSchema.parse(
-        JSON.parse(x),
-      ),
-    `Failed to parse 'GetProjectsContentHintProjectsResponse17' from JSON`,
+    (x) => GetProjectsContentHintProjects17$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetProjectsContentHintProjects17' from JSON`,
   );
 }
 
 /** @internal */
-export const GetProjectsContentHintProjectsResponse16$inboundSchema: z.ZodType<
-  GetProjectsContentHintProjectsResponse16,
+export const GetProjectsContentHintProjects16$inboundSchema: z.ZodType<
+  GetProjectsContentHintProjects16,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -3690,25 +3685,19 @@ export const GetProjectsContentHintProjectsResponse16$inboundSchema: z.ZodType<
   })
 );
 
-export function getProjectsContentHintProjectsResponse16FromJSON(
+export function getProjectsContentHintProjects16FromJSON(
   jsonString: string,
-): SafeParseResult<
-  GetProjectsContentHintProjectsResponse16,
-  SDKValidationError
-> {
+): SafeParseResult<GetProjectsContentHintProjects16, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) =>
-      GetProjectsContentHintProjectsResponse16$inboundSchema.parse(
-        JSON.parse(x),
-      ),
-    `Failed to parse 'GetProjectsContentHintProjectsResponse16' from JSON`,
+    (x) => GetProjectsContentHintProjects16$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetProjectsContentHintProjects16' from JSON`,
   );
 }
 
 /** @internal */
-export const GetProjectsContentHintProjectsResponse15$inboundSchema: z.ZodType<
-  GetProjectsContentHintProjectsResponse15,
+export const GetProjectsContentHintProjects15$inboundSchema: z.ZodType<
+  GetProjectsContentHintProjects15,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -3718,25 +3707,19 @@ export const GetProjectsContentHintProjectsResponse15$inboundSchema: z.ZodType<
   })
 );
 
-export function getProjectsContentHintProjectsResponse15FromJSON(
+export function getProjectsContentHintProjects15FromJSON(
   jsonString: string,
-): SafeParseResult<
-  GetProjectsContentHintProjectsResponse15,
-  SDKValidationError
-> {
+): SafeParseResult<GetProjectsContentHintProjects15, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) =>
-      GetProjectsContentHintProjectsResponse15$inboundSchema.parse(
-        JSON.parse(x),
-      ),
-    `Failed to parse 'GetProjectsContentHintProjectsResponse15' from JSON`,
+    (x) => GetProjectsContentHintProjects15$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetProjectsContentHintProjects15' from JSON`,
   );
 }
 
 /** @internal */
-export const GetProjectsContentHintProjectsResponse14$inboundSchema: z.ZodType<
-  GetProjectsContentHintProjectsResponse14,
+export const GetProjectsContentHintProjects14$inboundSchema: z.ZodType<
+  GetProjectsContentHintProjects14,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -3746,25 +3729,19 @@ export const GetProjectsContentHintProjectsResponse14$inboundSchema: z.ZodType<
   })
 );
 
-export function getProjectsContentHintProjectsResponse14FromJSON(
+export function getProjectsContentHintProjects14FromJSON(
   jsonString: string,
-): SafeParseResult<
-  GetProjectsContentHintProjectsResponse14,
-  SDKValidationError
-> {
+): SafeParseResult<GetProjectsContentHintProjects14, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) =>
-      GetProjectsContentHintProjectsResponse14$inboundSchema.parse(
-        JSON.parse(x),
-      ),
-    `Failed to parse 'GetProjectsContentHintProjectsResponse14' from JSON`,
+    (x) => GetProjectsContentHintProjects14$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetProjectsContentHintProjects14' from JSON`,
   );
 }
 
 /** @internal */
-export const GetProjectsContentHintProjectsResponse13$inboundSchema: z.ZodType<
-  GetProjectsContentHintProjectsResponse13,
+export const GetProjectsContentHintProjects13$inboundSchema: z.ZodType<
+  GetProjectsContentHintProjects13,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -3774,25 +3751,19 @@ export const GetProjectsContentHintProjectsResponse13$inboundSchema: z.ZodType<
   })
 );
 
-export function getProjectsContentHintProjectsResponse13FromJSON(
+export function getProjectsContentHintProjects13FromJSON(
   jsonString: string,
-): SafeParseResult<
-  GetProjectsContentHintProjectsResponse13,
-  SDKValidationError
-> {
+): SafeParseResult<GetProjectsContentHintProjects13, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) =>
-      GetProjectsContentHintProjectsResponse13$inboundSchema.parse(
-        JSON.parse(x),
-      ),
-    `Failed to parse 'GetProjectsContentHintProjectsResponse13' from JSON`,
+    (x) => GetProjectsContentHintProjects13$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetProjectsContentHintProjects13' from JSON`,
   );
 }
 
 /** @internal */
-export const GetProjectsContentHintProjectsResponse12$inboundSchema: z.ZodType<
-  GetProjectsContentHintProjectsResponse12,
+export const GetProjectsContentHintProjects12$inboundSchema: z.ZodType<
+  GetProjectsContentHintProjects12,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -3802,25 +3773,19 @@ export const GetProjectsContentHintProjectsResponse12$inboundSchema: z.ZodType<
   })
 );
 
-export function getProjectsContentHintProjectsResponse12FromJSON(
+export function getProjectsContentHintProjects12FromJSON(
   jsonString: string,
-): SafeParseResult<
-  GetProjectsContentHintProjectsResponse12,
-  SDKValidationError
-> {
+): SafeParseResult<GetProjectsContentHintProjects12, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) =>
-      GetProjectsContentHintProjectsResponse12$inboundSchema.parse(
-        JSON.parse(x),
-      ),
-    `Failed to parse 'GetProjectsContentHintProjectsResponse12' from JSON`,
+    (x) => GetProjectsContentHintProjects12$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetProjectsContentHintProjects12' from JSON`,
   );
 }
 
 /** @internal */
-export const GetProjectsContentHintProjectsResponse11$inboundSchema: z.ZodType<
-  GetProjectsContentHintProjectsResponse11,
+export const GetProjectsContentHintProjects11$inboundSchema: z.ZodType<
+  GetProjectsContentHintProjects11,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -3830,25 +3795,19 @@ export const GetProjectsContentHintProjectsResponse11$inboundSchema: z.ZodType<
   })
 );
 
-export function getProjectsContentHintProjectsResponse11FromJSON(
+export function getProjectsContentHintProjects11FromJSON(
   jsonString: string,
-): SafeParseResult<
-  GetProjectsContentHintProjectsResponse11,
-  SDKValidationError
-> {
+): SafeParseResult<GetProjectsContentHintProjects11, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) =>
-      GetProjectsContentHintProjectsResponse11$inboundSchema.parse(
-        JSON.parse(x),
-      ),
-    `Failed to parse 'GetProjectsContentHintProjectsResponse11' from JSON`,
+    (x) => GetProjectsContentHintProjects11$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetProjectsContentHintProjects11' from JSON`,
   );
 }
 
 /** @internal */
-export const GetProjectsContentHintProjectsResponse10$inboundSchema: z.ZodType<
-  GetProjectsContentHintProjectsResponse10,
+export const GetProjectsContentHintProjects10$inboundSchema: z.ZodType<
+  GetProjectsContentHintProjects10,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -3858,25 +3817,19 @@ export const GetProjectsContentHintProjectsResponse10$inboundSchema: z.ZodType<
   })
 );
 
-export function getProjectsContentHintProjectsResponse10FromJSON(
+export function getProjectsContentHintProjects10FromJSON(
   jsonString: string,
-): SafeParseResult<
-  GetProjectsContentHintProjectsResponse10,
-  SDKValidationError
-> {
+): SafeParseResult<GetProjectsContentHintProjects10, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) =>
-      GetProjectsContentHintProjectsResponse10$inboundSchema.parse(
-        JSON.parse(x),
-      ),
-    `Failed to parse 'GetProjectsContentHintProjectsResponse10' from JSON`,
+    (x) => GetProjectsContentHintProjects10$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetProjectsContentHintProjects10' from JSON`,
   );
 }
 
 /** @internal */
-export const GetProjectsContentHintProjectsResponse9$inboundSchema: z.ZodType<
-  GetProjectsContentHintProjectsResponse9,
+export const GetProjectsContentHintProjects9$inboundSchema: z.ZodType<
+  GetProjectsContentHintProjects9,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -3886,25 +3839,19 @@ export const GetProjectsContentHintProjectsResponse9$inboundSchema: z.ZodType<
   })
 );
 
-export function getProjectsContentHintProjectsResponse9FromJSON(
+export function getProjectsContentHintProjects9FromJSON(
   jsonString: string,
-): SafeParseResult<
-  GetProjectsContentHintProjectsResponse9,
-  SDKValidationError
-> {
+): SafeParseResult<GetProjectsContentHintProjects9, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) =>
-      GetProjectsContentHintProjectsResponse9$inboundSchema.parse(
-        JSON.parse(x),
-      ),
-    `Failed to parse 'GetProjectsContentHintProjectsResponse9' from JSON`,
+    (x) => GetProjectsContentHintProjects9$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetProjectsContentHintProjects9' from JSON`,
   );
 }
 
 /** @internal */
-export const GetProjectsContentHintProjectsResponse8$inboundSchema: z.ZodType<
-  GetProjectsContentHintProjectsResponse8,
+export const GetProjectsContentHintProjects8$inboundSchema: z.ZodType<
+  GetProjectsContentHintProjects8,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -3914,25 +3861,19 @@ export const GetProjectsContentHintProjectsResponse8$inboundSchema: z.ZodType<
   })
 );
 
-export function getProjectsContentHintProjectsResponse8FromJSON(
+export function getProjectsContentHintProjects8FromJSON(
   jsonString: string,
-): SafeParseResult<
-  GetProjectsContentHintProjectsResponse8,
-  SDKValidationError
-> {
+): SafeParseResult<GetProjectsContentHintProjects8, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) =>
-      GetProjectsContentHintProjectsResponse8$inboundSchema.parse(
-        JSON.parse(x),
-      ),
-    `Failed to parse 'GetProjectsContentHintProjectsResponse8' from JSON`,
+    (x) => GetProjectsContentHintProjects8$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetProjectsContentHintProjects8' from JSON`,
   );
 }
 
 /** @internal */
-export const GetProjectsContentHintProjectsResponse7$inboundSchema: z.ZodType<
-  GetProjectsContentHintProjectsResponse7,
+export const GetProjectsContentHintProjects7$inboundSchema: z.ZodType<
+  GetProjectsContentHintProjects7,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -3942,25 +3883,19 @@ export const GetProjectsContentHintProjectsResponse7$inboundSchema: z.ZodType<
   })
 );
 
-export function getProjectsContentHintProjectsResponse7FromJSON(
+export function getProjectsContentHintProjects7FromJSON(
   jsonString: string,
-): SafeParseResult<
-  GetProjectsContentHintProjectsResponse7,
-  SDKValidationError
-> {
+): SafeParseResult<GetProjectsContentHintProjects7, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) =>
-      GetProjectsContentHintProjectsResponse7$inboundSchema.parse(
-        JSON.parse(x),
-      ),
-    `Failed to parse 'GetProjectsContentHintProjectsResponse7' from JSON`,
+    (x) => GetProjectsContentHintProjects7$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetProjectsContentHintProjects7' from JSON`,
   );
 }
 
 /** @internal */
-export const GetProjectsContentHintProjectsResponse6$inboundSchema: z.ZodType<
-  GetProjectsContentHintProjectsResponse6,
+export const GetProjectsContentHintProjects6$inboundSchema: z.ZodType<
+  GetProjectsContentHintProjects6,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -3970,25 +3905,19 @@ export const GetProjectsContentHintProjectsResponse6$inboundSchema: z.ZodType<
   })
 );
 
-export function getProjectsContentHintProjectsResponse6FromJSON(
+export function getProjectsContentHintProjects6FromJSON(
   jsonString: string,
-): SafeParseResult<
-  GetProjectsContentHintProjectsResponse6,
-  SDKValidationError
-> {
+): SafeParseResult<GetProjectsContentHintProjects6, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) =>
-      GetProjectsContentHintProjectsResponse6$inboundSchema.parse(
-        JSON.parse(x),
-      ),
-    `Failed to parse 'GetProjectsContentHintProjectsResponse6' from JSON`,
+    (x) => GetProjectsContentHintProjects6$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetProjectsContentHintProjects6' from JSON`,
   );
 }
 
 /** @internal */
-export const GetProjectsContentHintProjectsResponse5$inboundSchema: z.ZodType<
-  GetProjectsContentHintProjectsResponse5,
+export const GetProjectsContentHintProjects5$inboundSchema: z.ZodType<
+  GetProjectsContentHintProjects5,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -3998,25 +3927,19 @@ export const GetProjectsContentHintProjectsResponse5$inboundSchema: z.ZodType<
   })
 );
 
-export function getProjectsContentHintProjectsResponse5FromJSON(
+export function getProjectsContentHintProjects5FromJSON(
   jsonString: string,
-): SafeParseResult<
-  GetProjectsContentHintProjectsResponse5,
-  SDKValidationError
-> {
+): SafeParseResult<GetProjectsContentHintProjects5, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) =>
-      GetProjectsContentHintProjectsResponse5$inboundSchema.parse(
-        JSON.parse(x),
-      ),
-    `Failed to parse 'GetProjectsContentHintProjectsResponse5' from JSON`,
+    (x) => GetProjectsContentHintProjects5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetProjectsContentHintProjects5' from JSON`,
   );
 }
 
 /** @internal */
-export const GetProjectsContentHintProjectsResponse4$inboundSchema: z.ZodType<
-  GetProjectsContentHintProjectsResponse4,
+export const GetProjectsContentHintProjects4$inboundSchema: z.ZodType<
+  GetProjectsContentHintProjects4,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -4026,25 +3949,19 @@ export const GetProjectsContentHintProjectsResponse4$inboundSchema: z.ZodType<
   })
 );
 
-export function getProjectsContentHintProjectsResponse4FromJSON(
+export function getProjectsContentHintProjects4FromJSON(
   jsonString: string,
-): SafeParseResult<
-  GetProjectsContentHintProjectsResponse4,
-  SDKValidationError
-> {
+): SafeParseResult<GetProjectsContentHintProjects4, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) =>
-      GetProjectsContentHintProjectsResponse4$inboundSchema.parse(
-        JSON.parse(x),
-      ),
-    `Failed to parse 'GetProjectsContentHintProjectsResponse4' from JSON`,
+    (x) => GetProjectsContentHintProjects4$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetProjectsContentHintProjects4' from JSON`,
   );
 }
 
 /** @internal */
-export const GetProjectsContentHintProjectsResponse3$inboundSchema: z.ZodType<
-  GetProjectsContentHintProjectsResponse3,
+export const GetProjectsContentHintProjects3$inboundSchema: z.ZodType<
+  GetProjectsContentHintProjects3,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -4054,25 +3971,19 @@ export const GetProjectsContentHintProjectsResponse3$inboundSchema: z.ZodType<
   })
 );
 
-export function getProjectsContentHintProjectsResponse3FromJSON(
+export function getProjectsContentHintProjects3FromJSON(
   jsonString: string,
-): SafeParseResult<
-  GetProjectsContentHintProjectsResponse3,
-  SDKValidationError
-> {
+): SafeParseResult<GetProjectsContentHintProjects3, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) =>
-      GetProjectsContentHintProjectsResponse3$inboundSchema.parse(
-        JSON.parse(x),
-      ),
-    `Failed to parse 'GetProjectsContentHintProjectsResponse3' from JSON`,
+    (x) => GetProjectsContentHintProjects3$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetProjectsContentHintProjects3' from JSON`,
   );
 }
 
 /** @internal */
-export const GetProjectsContentHintProjectsResponse2$inboundSchema: z.ZodType<
-  GetProjectsContentHintProjectsResponse2,
+export const GetProjectsContentHintProjects2$inboundSchema: z.ZodType<
+  GetProjectsContentHintProjects2,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -4082,25 +3993,19 @@ export const GetProjectsContentHintProjectsResponse2$inboundSchema: z.ZodType<
   })
 );
 
-export function getProjectsContentHintProjectsResponse2FromJSON(
+export function getProjectsContentHintProjects2FromJSON(
   jsonString: string,
-): SafeParseResult<
-  GetProjectsContentHintProjectsResponse2,
-  SDKValidationError
-> {
+): SafeParseResult<GetProjectsContentHintProjects2, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) =>
-      GetProjectsContentHintProjectsResponse2$inboundSchema.parse(
-        JSON.parse(x),
-      ),
-    `Failed to parse 'GetProjectsContentHintProjectsResponse2' from JSON`,
+    (x) => GetProjectsContentHintProjects2$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetProjectsContentHintProjects2' from JSON`,
   );
 }
 
 /** @internal */
-export const GetProjectsContentHintProjectsResponse1$inboundSchema: z.ZodType<
-  GetProjectsContentHintProjectsResponse1,
+export const GetProjectsContentHintProjects1$inboundSchema: z.ZodType<
+  GetProjectsContentHintProjects1,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -4110,60 +4015,57 @@ export const GetProjectsContentHintProjectsResponse1$inboundSchema: z.ZodType<
   })
 );
 
-export function getProjectsContentHintProjectsResponse1FromJSON(
+export function getProjectsContentHintProjects1FromJSON(
   jsonString: string,
-): SafeParseResult<
-  GetProjectsContentHintProjectsResponse1,
-  SDKValidationError
-> {
+): SafeParseResult<GetProjectsContentHintProjects1, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) =>
-      GetProjectsContentHintProjectsResponse1$inboundSchema.parse(
-        JSON.parse(x),
-      ),
-    `Failed to parse 'GetProjectsContentHintProjectsResponse1' from JSON`,
+    (x) => GetProjectsContentHintProjects1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetProjectsContentHintProjects1' from JSON`,
   );
 }
 
 /** @internal */
-export const GetProjectsResponseBodyProjectsContentHint$inboundSchema:
-  z.ZodType<GetProjectsResponseBodyProjectsContentHint, z.ZodTypeDef, unknown> =
-    /* @__PURE__ */ lazySchema$(() =>
-      z.union([
-        z.lazy(() => GetProjectsContentHintProjectsResponse1$inboundSchema),
-        z.lazy(() => GetProjectsContentHintProjectsResponse2$inboundSchema),
-        z.lazy(() => GetProjectsContentHintProjectsResponse3$inboundSchema),
-        z.lazy(() => GetProjectsContentHintProjectsResponse4$inboundSchema),
-        z.lazy(() => GetProjectsContentHintProjectsResponse5$inboundSchema),
-        z.lazy(() => GetProjectsContentHintProjectsResponse6$inboundSchema),
-        z.lazy(() => GetProjectsContentHintProjectsResponse7$inboundSchema),
-        z.lazy(() => GetProjectsContentHintProjectsResponse8$inboundSchema),
-        z.lazy(() => GetProjectsContentHintProjectsResponse9$inboundSchema),
-        z.lazy(() => GetProjectsContentHintProjectsResponse10$inboundSchema),
-        z.lazy(() => GetProjectsContentHintProjectsResponse11$inboundSchema),
-        z.lazy(() => GetProjectsContentHintProjectsResponse12$inboundSchema),
-        z.lazy(() => GetProjectsContentHintProjectsResponse13$inboundSchema),
-        z.lazy(() => GetProjectsContentHintProjectsResponse14$inboundSchema),
-        z.lazy(() => GetProjectsContentHintProjectsResponse15$inboundSchema),
-        z.lazy(() => GetProjectsContentHintProjectsResponse16$inboundSchema),
-        z.lazy(() => GetProjectsContentHintProjectsResponse17$inboundSchema),
-      ])
-    );
+export const GetProjectsResponseBodyProjectsResponseContentHint$inboundSchema:
+  z.ZodType<
+    GetProjectsResponseBodyProjectsResponseContentHint,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.lazy(() => GetProjectsContentHintProjects1$inboundSchema),
+      z.lazy(() => GetProjectsContentHintProjects2$inboundSchema),
+      z.lazy(() => GetProjectsContentHintProjects3$inboundSchema),
+      z.lazy(() => GetProjectsContentHintProjects4$inboundSchema),
+      z.lazy(() => GetProjectsContentHintProjects5$inboundSchema),
+      z.lazy(() => GetProjectsContentHintProjects6$inboundSchema),
+      z.lazy(() => GetProjectsContentHintProjects7$inboundSchema),
+      z.lazy(() => GetProjectsContentHintProjects8$inboundSchema),
+      z.lazy(() => GetProjectsContentHintProjects9$inboundSchema),
+      z.lazy(() => GetProjectsContentHintProjects10$inboundSchema),
+      z.lazy(() => GetProjectsContentHintProjects11$inboundSchema),
+      z.lazy(() => GetProjectsContentHintProjects12$inboundSchema),
+      z.lazy(() => GetProjectsContentHintProjects13$inboundSchema),
+      z.lazy(() => GetProjectsContentHintProjects14$inboundSchema),
+      z.lazy(() => GetProjectsContentHintProjects15$inboundSchema),
+      z.lazy(() => GetProjectsContentHintProjects16$inboundSchema),
+      z.lazy(() => GetProjectsContentHintProjects17$inboundSchema),
+    ])
+  );
 
-export function getProjectsResponseBodyProjectsContentHintFromJSON(
+export function getProjectsResponseBodyProjectsResponseContentHintFromJSON(
   jsonString: string,
 ): SafeParseResult<
-  GetProjectsResponseBodyProjectsContentHint,
+  GetProjectsResponseBodyProjectsResponseContentHint,
   SDKValidationError
 > {
   return safeParse(
     jsonString,
     (x) =>
-      GetProjectsResponseBodyProjectsContentHint$inboundSchema.parse(
+      GetProjectsResponseBodyProjectsResponseContentHint$inboundSchema.parse(
         JSON.parse(x),
       ),
-    `Failed to parse 'GetProjectsResponseBodyProjectsContentHint' from JSON`,
+    `Failed to parse 'GetProjectsResponseBodyProjectsResponseContentHint' from JSON`,
   );
 }
 
@@ -4178,9 +4080,9 @@ export const GetProjectsResponseBodyProjectsResponse200ApplicationJson3ProjectsE
   );
 
 /** @internal */
-export const GetProjectsResponseBodyProjectsInternalContentHint$inboundSchema:
+export const GetProjectsResponseBodyProjectsResponseInternalContentHint$inboundSchema:
   z.ZodType<
-    GetProjectsResponseBodyProjectsInternalContentHint,
+    GetProjectsResponseBodyProjectsResponseInternalContentHint,
     z.ZodTypeDef,
     unknown
   > = /* @__PURE__ */ lazySchema$(() =>
@@ -4191,19 +4093,18 @@ export const GetProjectsResponseBodyProjectsInternalContentHint$inboundSchema:
     })
   );
 
-export function getProjectsResponseBodyProjectsInternalContentHintFromJSON(
+export function getProjectsResponseBodyProjectsResponseInternalContentHintFromJSON(
   jsonString: string,
 ): SafeParseResult<
-  GetProjectsResponseBodyProjectsInternalContentHint,
+  GetProjectsResponseBodyProjectsResponseInternalContentHint,
   SDKValidationError
 > {
   return safeParse(
     jsonString,
     (x) =>
-      GetProjectsResponseBodyProjectsInternalContentHint$inboundSchema.parse(
-        JSON.parse(x),
-      ),
-    `Failed to parse 'GetProjectsResponseBodyProjectsInternalContentHint' from JSON`,
+      GetProjectsResponseBodyProjectsResponseInternalContentHint$inboundSchema
+        .parse(JSON.parse(x)),
+    `Failed to parse 'GetProjectsResponseBodyProjectsResponseInternalContentHint' from JSON`,
   );
 }
 
@@ -4276,23 +4177,23 @@ export const GetProjectsResponseBodyProjectsEnv$inboundSchema: z.ZodType<
     comment: types.optional(types.string()),
     configurationId: z.nullable(types.string()).optional(),
     contentHint: z.nullable(z.union([
-      z.lazy(() => GetProjectsContentHintProjectsResponse1$inboundSchema),
-      z.lazy(() => GetProjectsContentHintProjectsResponse2$inboundSchema),
-      z.lazy(() => GetProjectsContentHintProjectsResponse3$inboundSchema),
-      z.lazy(() => GetProjectsContentHintProjectsResponse4$inboundSchema),
-      z.lazy(() => GetProjectsContentHintProjectsResponse5$inboundSchema),
-      z.lazy(() => GetProjectsContentHintProjectsResponse6$inboundSchema),
-      z.lazy(() => GetProjectsContentHintProjectsResponse7$inboundSchema),
-      z.lazy(() => GetProjectsContentHintProjectsResponse8$inboundSchema),
-      z.lazy(() => GetProjectsContentHintProjectsResponse9$inboundSchema),
-      z.lazy(() => GetProjectsContentHintProjectsResponse10$inboundSchema),
-      z.lazy(() => GetProjectsContentHintProjectsResponse11$inboundSchema),
-      z.lazy(() => GetProjectsContentHintProjectsResponse12$inboundSchema),
-      z.lazy(() => GetProjectsContentHintProjectsResponse13$inboundSchema),
-      z.lazy(() => GetProjectsContentHintProjectsResponse14$inboundSchema),
-      z.lazy(() => GetProjectsContentHintProjectsResponse15$inboundSchema),
-      z.lazy(() => GetProjectsContentHintProjectsResponse16$inboundSchema),
-      z.lazy(() => GetProjectsContentHintProjectsResponse17$inboundSchema),
+      z.lazy(() => GetProjectsContentHintProjects1$inboundSchema),
+      z.lazy(() => GetProjectsContentHintProjects2$inboundSchema),
+      z.lazy(() => GetProjectsContentHintProjects3$inboundSchema),
+      z.lazy(() => GetProjectsContentHintProjects4$inboundSchema),
+      z.lazy(() => GetProjectsContentHintProjects5$inboundSchema),
+      z.lazy(() => GetProjectsContentHintProjects6$inboundSchema),
+      z.lazy(() => GetProjectsContentHintProjects7$inboundSchema),
+      z.lazy(() => GetProjectsContentHintProjects8$inboundSchema),
+      z.lazy(() => GetProjectsContentHintProjects9$inboundSchema),
+      z.lazy(() => GetProjectsContentHintProjects10$inboundSchema),
+      z.lazy(() => GetProjectsContentHintProjects11$inboundSchema),
+      z.lazy(() => GetProjectsContentHintProjects12$inboundSchema),
+      z.lazy(() => GetProjectsContentHintProjects13$inboundSchema),
+      z.lazy(() => GetProjectsContentHintProjects14$inboundSchema),
+      z.lazy(() => GetProjectsContentHintProjects15$inboundSchema),
+      z.lazy(() => GetProjectsContentHintProjects16$inboundSchema),
+      z.lazy(() => GetProjectsContentHintProjects17$inboundSchema),
     ])).optional(),
     createdAt: types.optional(types.number()),
     createdBy: z.nullable(types.string()).optional(),
@@ -4303,7 +4204,7 @@ export const GetProjectsResponseBodyProjectsEnv$inboundSchema: z.ZodType<
     gitBranch: types.optional(types.string()),
     id: types.optional(types.string()),
     internalContentHint: z.nullable(z.lazy(() =>
-      GetProjectsResponseBodyProjectsInternalContentHint$inboundSchema
+      GetProjectsResponseBodyProjectsResponseInternalContentHint$inboundSchema
     )).optional(),
     key: types.string(),
     legacyValue: types.optional(types.string()),

@@ -1,23 +1,38 @@
 # UserEventPayload555Next
 
-Mirrors the `security-review` setting value in `@api/api-settings`.
 
-## Example Usage
+## Supported Types
+
+### `models.UserEventNextPayload1`
 
 ```typescript
-import { UserEventPayload555Next } from "@vercel/sdk/models/fivehundredandthirtyone.js";
-
-let value: UserEventPayload555Next = {
-  enabled: true,
-  projectScope: "selected",
+const value: models.UserEventNextPayload1 = {
+  access: "none",
 };
 ```
 
-## Fields
+### `models.UserEventNextPayload1`
 
-| Field                                                                            | Type                                                                             | Required                                                                         | Description                                                                      |
-| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `enabled`                                                                        | *boolean*                                                                        | :heavy_check_mark:                                                               | N/A                                                                              |
-| `projectIds`                                                                     | *string*[]                                                                       | :heavy_minus_sign:                                                               | N/A                                                                              |
-| `projectScope`                                                                   | [models.UserEventPayloadProjectScope](../models/usereventpayloadprojectscope.md) | :heavy_check_mark:                                                               | N/A                                                                              |
-| `repositoryScope`                                                                | [models.RepositoryScope](../models/repositoryscope.md)                           | :heavy_minus_sign:                                                               | N/A                                                                              |
+```typescript
+const value: models.UserEventNextPayload1 = {
+  access: "none",
+};
+```
+
+### `models.UserEventNextPayload1`
+
+```typescript
+const value: models.UserEventNextPayload1 = {
+  access: "none",
+};
+```
+
+### `models.UserEventNextPayload2`
+
+```typescript
+const value: models.UserEventNextPayload2 = {
+  access: "limited",
+  limit: "<value>",
+};
+```
+

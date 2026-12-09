@@ -105,14 +105,19 @@ import {
   DeleteProjectAvatarTargets$inboundSchema,
   DeleteProjectAvatarTier,
   DeleteProjectAvatarTier$inboundSchema,
-  DeleteProjectAvatarToProjectsResponse200Preset,
-  DeleteProjectAvatarToProjectsResponse200Preset$inboundSchema,
   DeleteProjectAvatarTracing,
   DeleteProjectAvatarTracing$inboundSchema,
   DeleteProjectAvatarTrustedIps,
   DeleteProjectAvatarTrustedIps$inboundSchema,
-} from "./deleteprojectavatartoprojectsresponse200preset.js";
+} from "./deleteprojectavatarfrom.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
+
+export const DeleteProjectAvatarToProjectsResponse200Preset = {
+  AllCustom: "all-custom",
+} as const;
+export type DeleteProjectAvatarToProjectsResponse200Preset = ClosedEnum<
+  typeof DeleteProjectAvatarToProjectsResponse200Preset
+>;
 
 /**
  * The target envs on the current project that may be accessed.
@@ -360,6 +365,13 @@ export type DeleteProjectAvatarResponseBody = {
   vercelFlags?: DeleteProjectAvatarVercelFlags | undefined;
   webAnalytics?: DeleteProjectAvatarWebAnalytics | undefined;
 };
+
+/** @internal */
+export const DeleteProjectAvatarToProjectsResponse200Preset$inboundSchema:
+  z.ZodNativeEnum<typeof DeleteProjectAvatarToProjectsResponse200Preset> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(DeleteProjectAvatarToProjectsResponse200Preset)
+    );
 
 /** @internal */
 export const DeleteProjectAvatarToProjects2$inboundSchema: z.ZodType<

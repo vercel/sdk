@@ -5,7 +5,7 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { OneHundredAndSixtyNine } from "@vercel/sdk/models/aws.js";
+import { OneHundredAndSixtyNine } from "@vercel/sdk/models/onehundredandfiftysix.js";
 
 let value: OneHundredAndSixtyNine = {
   disableRepositoryDispatchEvents: false,

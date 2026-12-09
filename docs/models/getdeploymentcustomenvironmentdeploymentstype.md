@@ -5,7 +5,7 @@ The type of environment (production, preview, or development)
 ## Example Usage
 
 ```typescript
-import { GetDeploymentCustomEnvironmentDeploymentsType } from "@vercel/sdk/models/getdeploymentgitrepo3.js";
+import { GetDeploymentCustomEnvironmentDeploymentsType } from "@vercel/sdk/models/getdeploymentgitrepo5.js";
 
 let value: GetDeploymentCustomEnvironmentDeploymentsType = "development";
 ```

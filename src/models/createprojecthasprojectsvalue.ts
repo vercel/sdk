@@ -204,6 +204,10 @@ export type GitRepository = {
    */
   repo: string;
   /**
+   * Provider namespace ID to link through. For Entire, this is the Entire project ID.
+   */
+  namespaceId?: string | undefined;
+  /**
    * The Git Provider of the repository
    */
   type: CreateProjectProjectsType;
@@ -1875,6 +1879,7 @@ export const CreateProjectProjectsType$outboundSchema: z.ZodNativeEnum<
 /** @internal */
 export type GitRepository$Outbound = {
   repo: string;
+  namespaceId?: string | undefined;
   type: string;
 };
 
@@ -1886,6 +1891,7 @@ export const GitRepository$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     repo: z.string(),
+    namespaceId: z.string().optional(),
     type: CreateProjectProjectsType$outboundSchema,
   })
 );

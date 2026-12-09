@@ -9,13 +9,15 @@ import { GitRepository } from "@vercel/sdk/models/createprojecthasprojectsvalue.
 
 let value: GitRepository = {
   repo: "<value>",
+  namespaceId: "<id>",
   type: "gitlab",
 };
 ```
 
 ## Fields
 
-| Field                                                                      | Type                                                                       | Required                                                                   | Description                                                                |
-| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| `repo`                                                                     | *string*                                                                   | :heavy_check_mark:                                                         | The name of the git repository. For example: \"vercel/next.js\"            |
-| `type`                                                                     | [models.CreateProjectProjectsType](../models/createprojectprojectstype.md) | :heavy_check_mark:                                                         | The Git Provider of the repository                                         |
+| Field         | Type                                                                       | Required           | Description                                                                        |
+| ------------- | -------------------------------------------------------------------------- | ------------------ | ---------------------------------------------------------------------------------- |
+| `repo`        | *string*                                                                   | :heavy_check_mark: | The name of the git repository. For example: "vercel/next.js"                    |
+| `namespaceId` | *string*                                                                   | :heavy_minus_sign: | Provider namespace ID to link through. For Entire, this is the Entire project ID. |
+| `type`        | [models.CreateProjectProjectsType](../models/createprojectprojectstype.md) | :heavy_check_mark: | The Git Provider of the repository                                                 |

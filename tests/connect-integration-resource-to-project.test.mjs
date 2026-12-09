@@ -5,6 +5,10 @@ import {
   ConnectIntegrationResourceToProjectRequestBody$outboundSchema,
   EnvVarEnvironments,
 } from "../esm/models/connectintegrationresourcetoprojectop.js";
+import {
+  CreateProjectProjectsType,
+  GitRepository$outboundSchema,
+} from "../esm/models/createprojecthasprojectsvalue.js";
 
 test("keeps the named environment union on the Connect operation", async () => {
   const spec = JSON.parse(await readFile("vercel-spec.json", "utf8"));
@@ -31,6 +35,21 @@ test("preserves the focused test command during generation", async () => {
   assert.match(
     generatorConfig,
     /\s+test:connect-environments: npm run build && node --test tests\/connect-integration-resource-to-project\.test\.mjs/,
+  );
+});
+
+test("serializes Entire git repository namespace IDs", () => {
+  assert.deepEqual(
+    GitRepository$outboundSchema.parse({
+      repo: "vercel/cody-vercel",
+      namespaceId: "project_entire",
+      type: CreateProjectProjectsType.Entire,
+    }),
+    {
+      repo: "vercel/cody-vercel",
+      namespaceId: "project_entire",
+      type: "entire",
+    },
   );
 });
 

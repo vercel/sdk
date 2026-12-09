@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetDeploymentResponseBodyFormats } from "@vercel/sdk/models/getdeploymentresponsebodygituserid.js";
+import { GetDeploymentResponseBodyFormats } from "@vercel/sdk/models/getdeploymentroutes1.js";
 
 let value: GetDeploymentResponseBodyFormats = "image/webp";
 ```

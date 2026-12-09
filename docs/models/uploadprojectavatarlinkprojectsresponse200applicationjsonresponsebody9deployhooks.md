@@ -5,7 +5,7 @@
 ```typescript
 import {
   UploadProjectAvatarLinkProjectsResponse200ApplicationJSONResponseBody9DeployHooks,
-} from "@vercel/sdk/models/uploadprojectavatartoprojectsresponse200preset.js";
+} from "@vercel/sdk/models/uploadprojectavatarfrom.js";
 
 let value:
   UploadProjectAvatarLinkProjectsResponse200ApplicationJSONResponseBody9DeployHooks =

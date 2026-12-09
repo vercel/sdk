@@ -1,9 +1,11 @@
 # CreateDeploymentExperimentalTriggers3
 
+Deprecated alias of `triggers`.
+
 ## Example Usage
 
 ```typescript
-import { CreateDeploymentExperimentalTriggers3 } from "@vercel/sdk/models/createdeploymentgitsource4.js";
+import { CreateDeploymentExperimentalTriggers3 } from "@vercel/sdk/models/createdeploymentgitsourcedeploymentsresponserepoid.js";
 
 let value: CreateDeploymentExperimentalTriggers3 = {
   type: "schedule/v1beta",

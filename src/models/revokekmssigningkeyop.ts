@@ -98,6 +98,13 @@ export type RevokeKmsSigningKeyPolicies =
   | RevokeKmsSigningKeyPolicies2
   | RevokeKmsSigningKeyPolicies3;
 
+export type RevokeKmsSigningKeyRotationPolicy = {
+  activationDelayHours: number;
+  intervalHours: number;
+  nextRotationAt: string;
+  revokePreviousAfterHours: number;
+};
+
 export type RevokeKmsSigningKeyPublicKey = {
   alg?: string | undefined;
   keyOps?: Array<string> | undefined;
@@ -170,6 +177,7 @@ export type RevokeKmsSigningKeyResponseBody = {
     | RevokeKmsSigningKeyPolicies2
     | RevokeKmsSigningKeyPolicies3
   >;
+  rotationPolicy?: RevokeKmsSigningKeyRotationPolicy | undefined;
   signingKeys: Array<RevokeKmsSigningKeySigningKeys>;
   updatedAt: string;
 };
@@ -324,6 +332,30 @@ export function revokeKmsSigningKeyPoliciesFromJSON(
 }
 
 /** @internal */
+export const RevokeKmsSigningKeyRotationPolicy$inboundSchema: z.ZodType<
+  RevokeKmsSigningKeyRotationPolicy,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    activationDelayHours: types.number(),
+    intervalHours: types.number(),
+    nextRotationAt: types.string(),
+    revokePreviousAfterHours: types.number(),
+  })
+);
+
+export function revokeKmsSigningKeyRotationPolicyFromJSON(
+  jsonString: string,
+): SafeParseResult<RevokeKmsSigningKeyRotationPolicy, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => RevokeKmsSigningKeyRotationPolicy$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'RevokeKmsSigningKeyRotationPolicy' from JSON`,
+  );
+}
+
+/** @internal */
 export const RevokeKmsSigningKeyPublicKey$inboundSchema: z.ZodType<
   RevokeKmsSigningKeyPublicKey,
   z.ZodTypeDef,
@@ -417,6 +449,9 @@ export const RevokeKmsSigningKeyResponseBody$inboundSchema: z.ZodType<
       z.lazy(() => RevokeKmsSigningKeyPolicies2$inboundSchema),
       z.lazy(() => RevokeKmsSigningKeyPolicies3$inboundSchema),
     ])),
+    rotationPolicy: types.optional(z.lazy(() =>
+      RevokeKmsSigningKeyRotationPolicy$inboundSchema
+    )),
     signingKeys: z.array(z.lazy(() =>
       RevokeKmsSigningKeySigningKeys$inboundSchema
     )),

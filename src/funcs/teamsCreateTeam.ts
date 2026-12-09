@@ -34,7 +34,7 @@ import { Result } from "../types/fp.js";
  * Create a Team
  *
  * @remarks
- * Create a new Team under your account. You need to send a POST request with the desired Team slug, and optionally the Team name.
+ * Create a new Team under your account. You need to send a POST request with the desired Team slug, and optionally the Team name. To create a team in an organization, use `POST /v1/organizations/{organizationId}/teams`.
  *
  * If set, this operation will use {@link Security.bearerToken} from the global security.
  */

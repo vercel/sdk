@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { DeleteProjectAvatarProjectsBuildMachineType } from "@vercel/sdk/models/deleteprojectavatartoprojectsresponse200preset.js";
+import { DeleteProjectAvatarProjectsBuildMachineType } from "@vercel/sdk/models/deleteprojectavatarfrom.js";
 
 let value: DeleteProjectAvatarProjectsBuildMachineType = "elastic";
 ```

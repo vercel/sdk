@@ -5,7 +5,7 @@
 ```typescript
 import {
   CreateDeploymentGitSourceDeploymentsResponse200ApplicationJSONResponseBody219Type,
-} from "@vercel/sdk/models/createdeploymentgitsource4.js";
+} from "@vercel/sdk/models/createdeploymentgitsourcedeploymentsresponserepoid.js";
 
 let value:
   CreateDeploymentGitSourceDeploymentsResponse200ApplicationJSONResponseBody219Type =

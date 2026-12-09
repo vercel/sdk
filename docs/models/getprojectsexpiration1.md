@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetProjectsExpiration1 } from "@vercel/sdk/models/getprojectsresponsebodybranchmatcher.js";
+import { GetProjectsExpiration1 } from "@vercel/sdk/models/getprojectsresponsebodyprojectsresponse200applicationjson1type.js";
 
 let value: GetProjectsExpiration1 = {
   expiresAt: 5309.34,

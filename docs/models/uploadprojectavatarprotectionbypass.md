@@ -19,7 +19,18 @@ const value: models.UploadProjectAvatarProtectionBypass1 = {
 
 ```typescript
 const value: models.UploadProjectAvatarProtectionBypass2 = {
+  appId: "<id>",
   createdAt: 2903.86,
+  createdBy: "<value>",
+  scope: "app-automation-bypass",
+};
+```
+
+### `models.UploadProjectAvatarProtectionBypass3`
+
+```typescript
+const value: models.UploadProjectAvatarProtectionBypass3 = {
+  createdAt: 7421.45,
   createdBy: "<value>",
   scope: "automation-bypass",
 };

@@ -5,7 +5,7 @@ Commit metadata from the git commit author
 ## Example Usage
 
 ```typescript
-import { ResponseBodyCommitMeta } from "@vercel/sdk/models/createdeploymentgitsource4.js";
+import { ResponseBodyCommitMeta } from "@vercel/sdk/models/createdeploymentgitsourcedeploymentsresponserepoid.js";
 
 let value: ResponseBodyCommitMeta = {};
 ```

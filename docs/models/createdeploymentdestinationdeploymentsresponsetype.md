@@ -5,7 +5,7 @@ Optional explicit format marker. The destination is identified by the presence o
 ## Example Usage
 
 ```typescript
-import { CreateDeploymentDestinationDeploymentsResponseType } from "@vercel/sdk/models/createdeploymentresponsebodysource.js";
+import { CreateDeploymentDestinationDeploymentsResponseType } from "@vercel/sdk/models/createdeploymentservicesmiddlewareruntime.js";
 
 let value: CreateDeploymentDestinationDeploymentsResponseType = "service";
 ```

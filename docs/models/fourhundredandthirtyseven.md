@@ -5,26 +5,26 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndThirtySeven } from "@vercel/sdk/models/threehundredandninetyeight.js";
+import { FourHundredAndThirtySeven } from "@vercel/sdk/models/usereventpayloadnames.js";
 
 let value: FourHundredAndThirtySeven = {
-  certificateFingerprints: [
-    "<value 1>",
-  ],
-  created: true,
+  deliveryMode: "directed",
+  originAccountId: "<id>",
+  originAccountName: "<value>",
+  projectId: "<id>",
+  projectName: "<value>",
 };
 ```
 
 ## Fields
 
-| Field                                                                            | Type                                                                             | Required                                                                         | Description                                                                      |
-| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `connectionId`                                                                   | *string*                                                                         | :heavy_minus_sign:                                                               | N/A                                                                              |
-| `actorName`                                                                      | *string*                                                                         | :heavy_minus_sign:                                                               | N/A                                                                              |
-| `actorType`                                                                      | [models.UserEventPayload437ActorType](../models/usereventpayload437actortype.md) | :heavy_minus_sign:                                                               | N/A                                                                              |
-| `certificateFingerprints`                                                        | *string*[]                                                                       | :heavy_check_mark:                                                               | N/A                                                                              |
-| `attributeMappingChanged`                                                        | *true*                                                                           | :heavy_minus_sign:                                                               | N/A                                                                              |
-| `attributeMappingOnly`                                                           | *true*                                                                           | :heavy_minus_sign:                                                               | Only the attribute mapping changed; the IdP and its URLs are kept.               |
-| `created`                                                                        | *boolean*                                                                        | :heavy_check_mark:                                                               | N/A                                                                              |
-| `previousCertificateFingerprints`                                                | *string*[]                                                                       | :heavy_minus_sign:                                                               | N/A                                                                              |
-| `rebind`                                                                         | *true*                                                                           | :heavy_minus_sign:                                                               | The IdP or the user id rule changed, so members re-bind by email once.           |
+| Field                                            | Type                                             | Required                                         | Description                                      |
+| ------------------------------------------------ | ------------------------------------------------ | ------------------------------------------------ | ------------------------------------------------ |
+| `deliveryMode`                                   | [models.DeliveryMode](../models/deliverymode.md) | :heavy_check_mark:                               | N/A                                              |
+| `destinationAccountId`                           | *string*                                         | :heavy_minus_sign:                               | N/A                                              |
+| `destinationAccountName`                         | *string*                                         | :heavy_minus_sign:                               | N/A                                              |
+| `originAccountId`                                | *string*                                         | :heavy_check_mark:                               | N/A                                              |
+| `originAccountName`                              | *string*                                         | :heavy_check_mark:                               | N/A                                              |
+| `projectId`                                      | *string*                                         | :heavy_check_mark:                               | N/A                                              |
+| `projectName`                                    | *string*                                         | :heavy_check_mark:                               | N/A                                              |
+| `requestedByUserId`                              | *string*                                         | :heavy_minus_sign:                               | N/A                                              |

@@ -1,17 +1,19 @@
 # GetMicrofrontendsInGroupMicrofrontendsResponse200ApplicationJSONType
 
+The type of matching to perform
+
 ## Example Usage
 
 ```typescript
-import { GetMicrofrontendsInGroupMicrofrontendsResponse200ApplicationJSONType } from "@vercel/sdk/models/getmicrofrontendsingrouptomicrofrontendsresponse200preset.js";
+import { GetMicrofrontendsInGroupMicrofrontendsResponse200ApplicationJSONType } from "@vercel/sdk/models/getmicrofrontendsingrouplink1.js";
 
 let value:
   GetMicrofrontendsInGroupMicrofrontendsResponse200ApplicationJSONType =
-    "LAMBDAS";
+    "equals";
 ```
 
 ## Values
 
 ```typescript
-"LAMBDAS"
+"endsWith" | "equals" | "startsWith"
 ```

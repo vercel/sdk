@@ -19,7 +19,18 @@ const value: models.UpdateProjectProtectionBypass1 = {
 
 ```typescript
 const value: models.UpdateProjectProtectionBypass2 = {
+  appId: "<id>",
   createdAt: 3888.93,
+  createdBy: "<value>",
+  scope: "app-automation-bypass",
+};
+```
+
+### `models.UpdateProjectProtectionBypass3`
+
+```typescript
+const value: models.UpdateProjectProtectionBypass3 = {
+  createdAt: 6582.25,
   createdBy: "<value>",
   scope: "automation-bypass",
 };

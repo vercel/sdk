@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { Repl } from "@vercel/sdk/models/credentialtypescreate.js";
+import { Repl } from "@vercel/sdk/models/steps.js";
 
 let value: Repl = {
   enabled: true,

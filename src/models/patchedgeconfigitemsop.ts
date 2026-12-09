@@ -14,6 +14,23 @@ import * as types from "../types/primitives.js";
 import { smartUnion } from "../types/smartUnion.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
 
+export const PatchEdgeConfigItems1GlobalConfigRequestOperation = {
+  Create: "create",
+  Update: "update",
+  Upsert: "upsert",
+  Delete: "delete",
+} as const;
+export type PatchEdgeConfigItems1GlobalConfigRequestOperation = ClosedEnum<
+  typeof PatchEdgeConfigItems1GlobalConfigRequestOperation
+>;
+
+export type One4 = {
+  operation: PatchEdgeConfigItems1GlobalConfigRequestOperation;
+  key: string;
+  value?: any | undefined;
+  description?: string | null | undefined;
+};
+
 export const PatchEdgeConfigItems1GlobalConfigOperation = {
   Create: "create",
   Update: "update",
@@ -24,11 +41,11 @@ export type PatchEdgeConfigItems1GlobalConfigOperation = ClosedEnum<
   typeof PatchEdgeConfigItems1GlobalConfigOperation
 >;
 
-export type One4 = {
+export type PatchEdgeConfigItems13 = {
   operation: PatchEdgeConfigItems1GlobalConfigOperation;
   key: string;
   value?: any | undefined;
-  description?: string | null | undefined;
+  description: string | null;
 };
 
 export const PatchEdgeConfigItems1Operation = {
@@ -41,11 +58,11 @@ export type PatchEdgeConfigItems1Operation = ClosedEnum<
   typeof PatchEdgeConfigItems1Operation
 >;
 
-export type PatchEdgeConfigItems13 = {
+export type PatchEdgeConfigItems12 = {
   operation: PatchEdgeConfigItems1Operation;
   key: string;
   value?: any | undefined;
-  description: string | null;
+  description?: string | null | undefined;
 };
 
 export const OneOperation = {
@@ -56,25 +73,8 @@ export const OneOperation = {
 } as const;
 export type OneOperation = ClosedEnum<typeof OneOperation>;
 
-export type PatchEdgeConfigItems12 = {
-  operation: OneOperation;
-  key: string;
-  value?: any | undefined;
-  description?: string | null | undefined;
-};
-
-export const PatchEdgeConfigItems1GlobalConfigRequestOperation = {
-  Create: "create",
-  Update: "update",
-  Upsert: "upsert",
-  Delete: "delete",
-} as const;
-export type PatchEdgeConfigItems1GlobalConfigRequestOperation = ClosedEnum<
-  typeof PatchEdgeConfigItems1GlobalConfigRequestOperation
->;
-
 export type PatchEdgeConfigItems11 = {
-  operation: PatchEdgeConfigItems1GlobalConfigRequestOperation;
+  operation: OneOperation;
   key: string;
   value?: any | undefined;
   description?: string | null | undefined;
@@ -119,10 +119,10 @@ export type PatchEdgeConfigItemsResponseBody = {
 };
 
 /** @internal */
-export const PatchEdgeConfigItems1GlobalConfigOperation$outboundSchema:
-  z.ZodNativeEnum<typeof PatchEdgeConfigItems1GlobalConfigOperation> =
+export const PatchEdgeConfigItems1GlobalConfigRequestOperation$outboundSchema:
+  z.ZodNativeEnum<typeof PatchEdgeConfigItems1GlobalConfigRequestOperation> =
     /* @__PURE__ */ lazySchema$(() =>
-      z.nativeEnum(PatchEdgeConfigItems1GlobalConfigOperation)
+      z.nativeEnum(PatchEdgeConfigItems1GlobalConfigRequestOperation)
     );
 
 /** @internal */
@@ -137,7 +137,8 @@ export type One4$Outbound = {
 export const One4$outboundSchema: z.ZodType<One4$Outbound, z.ZodTypeDef, One4> =
   /* @__PURE__ */ lazySchema$(() =>
     z.object({
-      operation: PatchEdgeConfigItems1GlobalConfigOperation$outboundSchema,
+      operation:
+        PatchEdgeConfigItems1GlobalConfigRequestOperation$outboundSchema,
       key: z.string(),
       value: z.any().optional(),
       description: z.nullable(z.string()).optional(),
@@ -149,11 +150,11 @@ export function one4ToJSON(one4: One4): string {
 }
 
 /** @internal */
-export const PatchEdgeConfigItems1Operation$outboundSchema: z.ZodNativeEnum<
-  typeof PatchEdgeConfigItems1Operation
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.nativeEnum(PatchEdgeConfigItems1Operation)
-);
+export const PatchEdgeConfigItems1GlobalConfigOperation$outboundSchema:
+  z.ZodNativeEnum<typeof PatchEdgeConfigItems1GlobalConfigOperation> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PatchEdgeConfigItems1GlobalConfigOperation)
+    );
 
 /** @internal */
 export type PatchEdgeConfigItems13$Outbound = {
@@ -170,7 +171,7 @@ export const PatchEdgeConfigItems13$outboundSchema: z.ZodType<
   PatchEdgeConfigItems13
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    operation: PatchEdgeConfigItems1Operation$outboundSchema,
+    operation: PatchEdgeConfigItems1GlobalConfigOperation$outboundSchema,
     key: z.string(),
     value: z.any().optional(),
     description: z.nullable(z.string()),
@@ -186,8 +187,11 @@ export function patchEdgeConfigItems13ToJSON(
 }
 
 /** @internal */
-export const OneOperation$outboundSchema: z.ZodNativeEnum<typeof OneOperation> =
-  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(OneOperation));
+export const PatchEdgeConfigItems1Operation$outboundSchema: z.ZodNativeEnum<
+  typeof PatchEdgeConfigItems1Operation
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(PatchEdgeConfigItems1Operation)
+);
 
 /** @internal */
 export type PatchEdgeConfigItems12$Outbound = {
@@ -204,7 +208,7 @@ export const PatchEdgeConfigItems12$outboundSchema: z.ZodType<
   PatchEdgeConfigItems12
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    operation: OneOperation$outboundSchema,
+    operation: PatchEdgeConfigItems1Operation$outboundSchema,
     key: z.string(),
     value: z.any().optional(),
     description: z.nullable(z.string()).optional(),
@@ -220,11 +224,8 @@ export function patchEdgeConfigItems12ToJSON(
 }
 
 /** @internal */
-export const PatchEdgeConfigItems1GlobalConfigRequestOperation$outboundSchema:
-  z.ZodNativeEnum<typeof PatchEdgeConfigItems1GlobalConfigRequestOperation> =
-    /* @__PURE__ */ lazySchema$(() =>
-      z.nativeEnum(PatchEdgeConfigItems1GlobalConfigRequestOperation)
-    );
+export const OneOperation$outboundSchema: z.ZodNativeEnum<typeof OneOperation> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(OneOperation));
 
 /** @internal */
 export type PatchEdgeConfigItems11$Outbound = {
@@ -241,7 +242,7 @@ export const PatchEdgeConfigItems11$outboundSchema: z.ZodType<
   PatchEdgeConfigItems11
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    operation: PatchEdgeConfigItems1GlobalConfigRequestOperation$outboundSchema,
+    operation: OneOperation$outboundSchema,
     key: z.string(),
     value: z.any().optional(),
     description: z.nullable(z.string()).optional(),

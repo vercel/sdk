@@ -5,26 +5,23 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndThirtyTwo } from "@vercel/sdk/models/threehundredandninetyeight.js";
+import { FourHundredAndThirtyTwo } from "@vercel/sdk/models/usereventpayloadnames.js";
 
 let value: FourHundredAndThirtyTwo = {
-  deliveryMode: "link",
-  originAccountId: "<id>",
-  originAccountName: "<value>",
-  projectId: "<id>",
-  projectName: "<value>",
+  mode: "team",
+  organizationId: "<id>",
+  previousMode: "team",
+  teamId: "<id>",
+  teamName: "<value>",
 };
 ```
 
 ## Fields
 
-| Field                                            | Type                                             | Required                                         | Description                                      |
-| ------------------------------------------------ | ------------------------------------------------ | ------------------------------------------------ | ------------------------------------------------ |
-| `deliveryMode`                                   | [models.DeliveryMode](../models/deliverymode.md) | :heavy_check_mark:                               | N/A                                              |
-| `destinationAccountId`                           | *string*                                         | :heavy_minus_sign:                               | N/A                                              |
-| `destinationAccountName`                         | *string*                                         | :heavy_minus_sign:                               | N/A                                              |
-| `originAccountId`                                | *string*                                         | :heavy_check_mark:                               | N/A                                              |
-| `originAccountName`                              | *string*                                         | :heavy_check_mark:                               | N/A                                              |
-| `projectId`                                      | *string*                                         | :heavy_check_mark:                               | N/A                                              |
-| `projectName`                                    | *string*                                         | :heavy_check_mark:                               | N/A                                              |
-| `requestedByUserId`                              | *string*                                         | :heavy_minus_sign:                               | N/A                                              |
+| Field                                                                            | Type                                                                             | Required                                                                         | Description                                                                      |
+| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `mode`                                                                           | [models.UserEventPayload432Mode](../models/usereventpayload432mode.md)           | :heavy_check_mark:                                                               | N/A                                                                              |
+| `organizationId`                                                                 | *string*                                                                         | :heavy_check_mark:                                                               | N/A                                                                              |
+| `previousMode`                                                                   | [models.UserEventPayloadPreviousMode](../models/usereventpayloadpreviousmode.md) | :heavy_check_mark:                                                               | N/A                                                                              |
+| `teamId`                                                                         | *string*                                                                         | :heavy_check_mark:                                                               | N/A                                                                              |
+| `teamName`                                                                       | *string*                                                                         | :heavy_check_mark:                                                               | N/A                                                                              |

@@ -17,6 +17,7 @@ let value: AggregateEventsData2 = {
   eventName: "<value>",
   flags: "<value>",
   groupId: "<id>",
+  isBot: "<value>",
   osName: "<value>",
   projectId: "<id>",
   projectName: "<value>",
@@ -49,6 +50,7 @@ let value: AggregateEventsData2 = {
 | `eventName`              | *string*                 | :heavy_check_mark:       | N/A                      |
 | `flags`                  | *string*                 | :heavy_check_mark:       | N/A                      |
 | `groupId`                | *string*                 | :heavy_check_mark:       | N/A                      |
+| `isBot`                  | *string*                 | :heavy_check_mark:       | N/A                      |
 | `osName`                 | *string*                 | :heavy_check_mark:       | N/A                      |
 | `projectId`              | *string*                 | :heavy_check_mark:       | N/A                      |
 | `projectName`            | *string*                 | :heavy_check_mark:       | N/A                      |

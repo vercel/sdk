@@ -5,7 +5,7 @@ The type of matching to perform
 ## Example Usage
 
 ```typescript
-import { CancelDeploymentCustomEnvironmentType } from "@vercel/sdk/models/canceldeploymentproject.js";
+import { CancelDeploymentCustomEnvironmentType } from "@vercel/sdk/models/canceldeploymentdeploymentsresponsetype.js";
 
 let value: CancelDeploymentCustomEnvironmentType = "endsWith";
 ```

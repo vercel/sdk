@@ -1,11 +1,11 @@
 # CreateDeploymentExperimentalTriggersDeploymentsResponse2002
 
-Queue trigger input event for v2beta (from vercel.json config). Consumer name is implicitly derived from the function path. Only one trigger per function is allowed.
+Deprecated alias of `triggers`.
 
 ## Example Usage
 
 ```typescript
-import { CreateDeploymentExperimentalTriggersDeploymentsResponse2002 } from "@vercel/sdk/models/createdeploymentresponsebodysource.js";
+import { CreateDeploymentExperimentalTriggersDeploymentsResponse2002 } from "@vercel/sdk/models/createdeploymentservicesmiddlewareruntime.js";
 
 let value: CreateDeploymentExperimentalTriggersDeploymentsResponse2002 = {
   topic: "<value>",

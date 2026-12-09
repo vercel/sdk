@@ -5,7 +5,7 @@ Machine type purchased for this build. `basic` is the 2vCPU tier, recorded so th
 ## Example Usage
 
 ```typescript
-import { CreateDeploymentBuildMachinePurchaseType } from "@vercel/sdk/models/createdeploymenthasdeployments2.js";
+import { CreateDeploymentBuildMachinePurchaseType } from "@vercel/sdk/models/createdeploymentservicesexperimentaltriggers.js";
 
 let value: CreateDeploymentBuildMachinePurchaseType = "turbo";
 ```

@@ -8,7 +8,7 @@ Pro deployment-storage pricing rollout cohort and milestones. Absent when the te
 import { DeploymentStorageRollout } from "@vercel/sdk/models/team.js";
 
 let value: DeploymentStorageRollout = {
-  cohort: "medium",
+  cohort: "medium_plus",
 };
 ```
 

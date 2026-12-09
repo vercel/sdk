@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ResponseBodyBotFilter } from "@vercel/sdk/models/getprojectsresponsebodybranchmatcher.js";
+import { ResponseBodyBotFilter } from "@vercel/sdk/models/getprojectsresponsebodyprojectsresponse200applicationjson1type.js";
 
 let value: ResponseBodyBotFilter = {
   active: true,

@@ -5,13 +5,17 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndTwentyTwo } from "@vercel/sdk/models/twohundredandseventysix.js";
+import { ThreeHundredAndTwentyTwo } from "@vercel/sdk/models/usereventpayload287mode.js";
 
-let value: ThreeHundredAndTwentyTwo = {};
+let value: ThreeHundredAndTwentyTwo = {
+  enabled: false,
+  mode: "enforce",
+};
 ```
 
 ## Fields
 
-| Field                            | Type                             | Required                         | Description                      |
-| -------------------------------- | -------------------------------- | -------------------------------- | -------------------------------- |
-| `previousSecretGracePeriodHours` | *number*                         | :heavy_minus_sign:               | N/A                              |
+| Field                                          | Type                                           | Required                                       | Description                                    |
+| ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- |
+| `enabled`                                      | *boolean*                                      | :heavy_check_mark:                             | N/A                                            |
+| `mode`                                         | [models.PayloadMode](../models/payloadmode.md) | :heavy_check_mark:                             | N/A                                            |

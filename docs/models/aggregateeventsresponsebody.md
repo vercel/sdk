@@ -19,6 +19,7 @@ let value: AggregateEventsResponseBody = {
       eventName: "<value>",
       flags: "<value>",
       groupId: "<id>",
+      isBot: "<value>",
       osName: "<value>",
       projectId: "<id>",
       projectName: "<value>",

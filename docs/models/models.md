@@ -9,19 +9,19 @@
 const value: string = "<value>";
 ```
 
-### `models.Two`
+### `models.Models2`
 
 ```typescript
-const value: models.Two = {
+const value: models.Models2 = {
   slug: "<value>",
 };
 ```
 
-### `models.Three`
+### `models.Models3`
 
 ```typescript
-const value: models.Three = {
-  model: "Ranchero",
+const value: models.Models3 = {
+  model: "Explorer",
   when: {
     probabilityBetween: [],
   },

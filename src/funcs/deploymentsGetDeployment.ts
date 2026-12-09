@@ -13,7 +13,7 @@ import { extractSecurity, resolveGlobalSecurity } from "../lib/security.js";
 import {
   GetDeploymentRequest,
   GetDeploymentRequest$outboundSchema,
-} from "../models/getdeploymentgitrepo3.js";
+} from "../models/getdeploymentgitrepo5.js";
 import {
   GetDeploymentResponseBody,
   GetDeploymentResponseBody$inboundSchema,

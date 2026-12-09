@@ -5,7 +5,7 @@
 ```typescript
 import {
   CreateIntegrationStoreDirectUiDescriptionIntegrationsResponse200ApplicationJSONResponseBodyStoreProduct2,
-} from "@vercel/sdk/models/createintegrationstoredirecthiddenintegrationsresponse2003.js";
+} from "@vercel/sdk/models/createintegrationstoredirectuioptionsdisabled.js";
 
 let value:
   CreateIntegrationStoreDirectUiDescriptionIntegrationsResponse200ApplicationJSONResponseBodyStoreProduct2 =

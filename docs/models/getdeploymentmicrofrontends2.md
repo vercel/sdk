@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetDeploymentMicrofrontends2 } from "@vercel/sdk/models/getdeploymentresponsebodygituserid.js";
+import { GetDeploymentMicrofrontends2 } from "@vercel/sdk/models/getdeploymentroutes1.js";
 
 let value: GetDeploymentMicrofrontends2 = {
   defaultAppProjectName: "<value>",

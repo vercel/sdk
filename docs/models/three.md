@@ -1,23 +1,19 @@
 # Three
 
-For kind=router: ordered candidates, bare slugs/references or `{ slug, ...attributes }`. For kind=alias: ordered fallback model slugs, optionally led by one conditional `{ model, when }` entry, used when the primary model's answers match `when`.
+Domain and CIDR allow and deny lists.
 
 ## Example Usage
 
 ```typescript
-import { Three } from "@vercel/sdk/models/aigatewayvirtualmodelconfig.js";
+import { Three } from "@vercel/sdk/models/perimeter.js";
 
 let value: Three = {
-  model: "Ranchero",
-  when: {
-    probabilityBetween: [],
-  },
+  user: {},
 };
 ```
 
 ## Fields
 
-| Field                                         | Type                                          | Required                                      | Description                                   |
-| --------------------------------------------- | --------------------------------------------- | --------------------------------------------- | --------------------------------------------- |
-| `model`                                       | *string*                                      | :heavy_check_mark:                            | N/A                                           |
-| `when`                                        | *models.AiGatewayEvaluationFallbackCondition* | :heavy_check_mark:                            | N/A                                           |
+| Field                                        | Type                                         | Required                                     | Description                                  |
+| -------------------------------------------- | -------------------------------------------- | -------------------------------------------- | -------------------------------------------- |
+| `user`                                       | [models.PolicyUser](../models/policyuser.md) | :heavy_check_mark:                           | N/A                                          |

@@ -37,8 +37,6 @@ import {
   CancelDeploymentNodeVersion$inboundSchema,
   CancelDeploymentPlan,
   CancelDeploymentPlan$inboundSchema,
-  CancelDeploymentProject,
-  CancelDeploymentProject$inboundSchema,
   ChecksConclusion,
   ChecksConclusion$inboundSchema,
   ChecksState,
@@ -67,24 +65,22 @@ import {
   OidcTokenClaims$inboundSchema,
   OomReport,
   OomReport$inboundSchema,
-  Platform,
-  Platform$inboundSchema,
-} from "./canceldeploymentproject.js";
+} from "./canceldeploymentdeploymentsresponsetype.js";
 import {
   Bindings,
   Bindings$inboundSchema,
-  CancelDeploymentMissingDeployments2,
-  CancelDeploymentMissingDeployments2$inboundSchema,
+  CancelDeploymentHasDeployments2,
+  CancelDeploymentHasDeployments2$inboundSchema,
+  CancelDeploymentProject,
+  CancelDeploymentProject$inboundSchema,
   CancelDeploymentProjectSettings,
   CancelDeploymentProjectSettings$inboundSchema,
   CancelDeploymentResourceConfig,
   CancelDeploymentResourceConfig$inboundSchema,
   CancelDeploymentRoutes,
   CancelDeploymentRoutes$inboundSchema,
-  CancelDeploymentServicesHas,
-  CancelDeploymentServicesHas$inboundSchema,
-  CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsMissing2,
-  CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsMissing2$inboundSchema,
+  Platform,
+  Platform$inboundSchema,
   ReadyState,
   ReadyState$inboundSchema,
   ReadySubstate,
@@ -99,8 +95,106 @@ import {
   ServicesHeaders$inboundSchema,
   ServicesProxy,
   ServicesProxy$inboundSchema,
-} from "./canceldeploymentvaluedeploymentsresponse200applicationjsonresponsebodyservices2redirectsmissing2.js";
+} from "./canceldeploymenthasdeployments2.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
+
+export type CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServicesEq =
+  | string
+  | number;
+
+export type CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices22 =
+  {
+    eq?: string | number | undefined;
+    gt?: number | undefined;
+    gte?: number | undefined;
+    inc?: Array<string> | undefined;
+    lt?: number | undefined;
+    lte?: number | undefined;
+    neq?: string | undefined;
+    ninc?: Array<string> | undefined;
+    pre?: string | undefined;
+    re?: string | undefined;
+    suf?: string | undefined;
+  };
+
+export type CancelDeploymentHasDeploymentsResponse200Value =
+  | string
+  | CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices22;
+
+export type CancelDeploymentHasDeployments1 = {
+  type: "host";
+  value:
+    | string
+    | CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices22;
+};
+
+export type CancelDeploymentServicesHas =
+  | CancelDeploymentHasDeployments1
+  | (CancelDeploymentHasDeployments2 & { type: "cookie" })
+  | (CancelDeploymentHasDeployments2 & { type: "header" })
+  | (CancelDeploymentHasDeployments2 & { type: "query" });
+
+export const CancelDeploymentMissingDeploymentsResponse200ApplicationJSONType =
+  {
+    Cookie: "cookie",
+    Header: "header",
+    Query: "query",
+  } as const;
+export type CancelDeploymentMissingDeploymentsResponse200ApplicationJSONType =
+  ClosedEnum<
+    typeof CancelDeploymentMissingDeploymentsResponse200ApplicationJSONType
+  >;
+
+export type CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsMissingEq =
+  | string
+  | number;
+
+export type CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsMissing22 =
+  {
+    eq?: string | number | undefined;
+    gt?: number | undefined;
+    gte?: number | undefined;
+    inc?: Array<string> | undefined;
+    lt?: number | undefined;
+    lte?: number | undefined;
+    neq?: string | undefined;
+    ninc?: Array<string> | undefined;
+    pre?: string | undefined;
+    re?: string | undefined;
+    suf?: string | undefined;
+  };
+
+export type CancelDeploymentMissingDeploymentsResponse200ApplicationJSONValue =
+  | string
+  | CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsMissing22;
+
+export type CancelDeploymentMissingDeployments2 = {
+  key: string;
+  type: CancelDeploymentMissingDeploymentsResponse200ApplicationJSONType;
+  value?:
+    | string
+    | CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsMissing22
+    | undefined;
+};
+
+export type CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsEq =
+  | string
+  | number;
+
+export type CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsMissing2 =
+  {
+    eq?: string | number | undefined;
+    gt?: number | undefined;
+    gte?: number | undefined;
+    inc?: Array<string> | undefined;
+    lt?: number | undefined;
+    lte?: number | undefined;
+    neq?: string | undefined;
+    ninc?: Array<string> | undefined;
+    pre?: string | undefined;
+    re?: string | undefined;
+    suf?: string | undefined;
+  };
 
 export type CancelDeploymentMissingDeploymentsResponse200Value =
   | string
@@ -122,7 +216,14 @@ export type CancelDeploymentServicesMissing =
 export type ServicesRedirects = {
   destination: string;
   env?: Array<string> | undefined;
-  has?: Array<CancelDeploymentServicesHas> | undefined;
+  has?:
+    | Array<
+      | CancelDeploymentHasDeployments1
+      | (CancelDeploymentHasDeployments2 & { type: "cookie" })
+      | (CancelDeploymentHasDeployments2 & { type: "header" })
+      | (CancelDeploymentHasDeployments2 & { type: "query" })
+    >
+    | undefined;
   missing?:
     | Array<
       | CancelDeploymentMissingDeployments1
@@ -383,7 +484,7 @@ export type CancelDeploymentRoutesHandle = ClosedEnum<
   typeof CancelDeploymentRoutesHandle
 >;
 
-export type CancelDeploymentRoutes2 = {
+export type CancelDeploymentRoutesDeployments2 = {
   dest?: string | undefined;
   handle: CancelDeploymentRoutesHandle;
   src?: string | undefined;
@@ -671,7 +772,7 @@ export type CancelDeploymentRoutesTransforms =
   | (CancelDeploymentTransforms1 & { type: "response.headers" })
   | CancelDeploymentTransforms2;
 
-export type CancelDeploymentRoutes1 = {
+export type CancelDeploymentRoutesDeployments1 = {
   caseSensitive?: boolean | undefined;
   check?: boolean | undefined;
   continue?: boolean | undefined;
@@ -730,7 +831,9 @@ export type CancelDeploymentRoutes1 = {
     | undefined;
 };
 
-export type ServicesRoutes = CancelDeploymentRoutes1 | CancelDeploymentRoutes2;
+export type ServicesRoutes =
+  | CancelDeploymentRoutesDeployments1
+  | CancelDeploymentRoutesDeployments2;
 
 /**
  * Services detected during build from vercel.json experimentalServices or auto-detected from project structure. Used to inject service URLs as environment variables at runtime.
@@ -779,7 +882,11 @@ export type Services2 = {
    * Path to the service root, relative to the project root.
    */
   root: string;
-  routes?: Array<CancelDeploymentRoutes1 | CancelDeploymentRoutes2> | undefined;
+  routes?:
+    | Array<
+      CancelDeploymentRoutesDeployments1 | CancelDeploymentRoutesDeployments2
+    >
+    | undefined;
   runtime?: string | undefined;
   schema: "experimentalServicesV2";
   trailingSlash?: boolean | undefined;
@@ -941,6 +1048,9 @@ export type CancelDeploymentServicesArchitecture = ClosedEnum<
   typeof CancelDeploymentServicesArchitecture
 >;
 
+/**
+ * Deprecated alias of `triggers`.
+ */
 export type CancelDeploymentExperimentalTriggersDeploymentsResponse3 = {
   /**
    * Event type - must be "schedule/v1beta" (REQUIRED)
@@ -949,7 +1059,7 @@ export type CancelDeploymentExperimentalTriggersDeploymentsResponse3 = {
 };
 
 /**
- * Queue trigger input event for v2beta (from vercel.json config). Consumer name is implicitly derived from the function path. Only one trigger per function is allowed.
+ * Deprecated alias of `triggers`.
  */
 export type CancelDeploymentExperimentalTriggersDeploymentsResponse2 = {
   /**
@@ -979,7 +1089,7 @@ export type CancelDeploymentExperimentalTriggersDeploymentsResponse2 = {
 };
 
 /**
- * Queue trigger input event for v1beta (from vercel.json config). Requires explicit consumer name.
+ * Deprecated alias of `triggers`.
  */
 export type CancelDeploymentExperimentalTriggersDeploymentsResponse1 = {
   /**
@@ -1028,10 +1138,89 @@ export type CancelDeploymentServicesMaxDuration =
   | number
   | CancelDeploymentMaxDurationDeploymentsResponse2;
 
+export type CancelDeploymentTriggersDeploymentsResponse3 = {
+  /**
+   * Event type - must be "schedule/v1beta" (REQUIRED)
+   */
+  type: "schedule/v1beta";
+};
+
+/**
+ * Queue trigger input event for v2beta (from vercel.json config). Consumer name is implicitly derived from the function path. Only one trigger per function is allowed.
+ */
+export type CancelDeploymentTriggersDeploymentsResponse2 = {
+  /**
+   * Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+   */
+  initialDelaySeconds?: number | undefined;
+  /**
+   * Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+   */
+  maxConcurrency?: number | undefined;
+  /**
+   * Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+   */
+  maxDeliveries?: number | undefined;
+  /**
+   * Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+   */
+  retryAfterSeconds?: number | undefined;
+  /**
+   * Name of the queue topic to consume from (REQUIRED)
+   */
+  topic: string;
+  /**
+   * Event type - must be "queue/v2beta" (REQUIRED)
+   */
+  type: "queue/v2beta";
+};
+
+/**
+ * Queue trigger input event for v1beta (from vercel.json config). Requires explicit consumer name.
+ */
+export type CancelDeploymentTriggersDeploymentsResponse1 = {
+  /**
+   * Name of the consumer group for this trigger (REQUIRED)
+   */
+  consumer: string;
+  /**
+   * Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+   */
+  initialDelaySeconds?: number | undefined;
+  /**
+   * Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+   */
+  maxConcurrency?: number | undefined;
+  /**
+   * Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+   */
+  maxDeliveries?: number | undefined;
+  /**
+   * Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+   */
+  retryAfterSeconds?: number | undefined;
+  /**
+   * Name of the queue topic to consume from (REQUIRED)
+   */
+  topic: string;
+  /**
+   * Event type - must be "queue/v1beta" (REQUIRED)
+   */
+  type: "queue/v1beta";
+};
+
+export type CancelDeploymentServicesTriggers =
+  | CancelDeploymentTriggersDeploymentsResponse1
+  | CancelDeploymentTriggersDeploymentsResponse2
+  | CancelDeploymentTriggersDeploymentsResponse3;
+
 export type CancelDeploymentServicesFunctions = {
   affinity?: CancelDeploymentServicesAffinity | undefined;
   architecture?: CancelDeploymentServicesArchitecture | undefined;
   excludeFiles?: string | undefined;
+  /**
+   * Deprecated alias of `triggers`.
+   */
   experimentalTriggers?:
     | Array<
       | CancelDeploymentExperimentalTriggersDeploymentsResponse1
@@ -1055,6 +1244,13 @@ export type CancelDeploymentServicesFunctions = {
   regions?: Array<string> | undefined;
   runtime?: string | undefined;
   supportsCancellation?: boolean | undefined;
+  triggers?:
+    | Array<
+      | CancelDeploymentTriggersDeploymentsResponse1
+      | CancelDeploymentTriggersDeploymentsResponse2
+      | CancelDeploymentTriggersDeploymentsResponse3
+    >
+    | undefined;
 };
 
 export type IncludeFiles = string | Array<string>;
@@ -1134,7 +1330,7 @@ export type ServicesConfig = {
   outputDirectory?: string | undefined;
   projectSettings?: ServicesProjectSettings | undefined;
   /**
-   * When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.
+   * When `true`, pushes container images built from Dockerfiles and Next.js `route.go` handlers to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.
    */
   publishContainerImages?: boolean | undefined;
   rust?: string | undefined;
@@ -1496,6 +1692,350 @@ export type CancelDeploymentResponseBody = {
 };
 
 /** @internal */
+export const CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServicesEq$inboundSchema:
+  z.ZodType<
+    CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServicesEq,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    smartUnion([types.string(), types.number()])
+  );
+
+export function cancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServicesEqFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServicesEq,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServicesEq$inboundSchema
+        .parse(JSON.parse(x)),
+    `Failed to parse 'CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServicesEq' from JSON`,
+  );
+}
+
+/** @internal */
+export const CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices22$inboundSchema:
+  z.ZodType<
+    CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices22,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      eq: types.optional(smartUnion([types.string(), types.number()])),
+      gt: types.optional(types.number()),
+      gte: types.optional(types.number()),
+      inc: types.optional(z.array(types.string())),
+      lt: types.optional(types.number()),
+      lte: types.optional(types.number()),
+      neq: types.optional(types.string()),
+      ninc: types.optional(z.array(types.string())),
+      pre: types.optional(types.string()),
+      re: types.optional(types.string()),
+      suf: types.optional(types.string()),
+    })
+  );
+
+export function cancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices22FromJSON(
+  jsonString: string,
+): SafeParseResult<
+  CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices22,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices22$inboundSchema
+        .parse(JSON.parse(x)),
+    `Failed to parse 'CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices22' from JSON`,
+  );
+}
+
+/** @internal */
+export const CancelDeploymentHasDeploymentsResponse200Value$inboundSchema:
+  z.ZodType<
+    CancelDeploymentHasDeploymentsResponse200Value,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    smartUnion([
+      types.string(),
+      z.lazy(() =>
+        CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices22$inboundSchema
+      ),
+    ])
+  );
+
+export function cancelDeploymentHasDeploymentsResponse200ValueFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  CancelDeploymentHasDeploymentsResponse200Value,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      CancelDeploymentHasDeploymentsResponse200Value$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'CancelDeploymentHasDeploymentsResponse200Value' from JSON`,
+  );
+}
+
+/** @internal */
+export const CancelDeploymentHasDeployments1$inboundSchema: z.ZodType<
+  CancelDeploymentHasDeployments1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: types.literal("host"),
+    value: smartUnion([
+      types.string(),
+      z.lazy(() =>
+        CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices22$inboundSchema
+      ),
+    ]),
+  })
+);
+
+export function cancelDeploymentHasDeployments1FromJSON(
+  jsonString: string,
+): SafeParseResult<CancelDeploymentHasDeployments1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CancelDeploymentHasDeployments1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CancelDeploymentHasDeployments1' from JSON`,
+  );
+}
+
+/** @internal */
+export const CancelDeploymentServicesHas$inboundSchema: z.ZodType<
+  CancelDeploymentServicesHas,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CancelDeploymentHasDeployments1$inboundSchema),
+    CancelDeploymentHasDeployments2$inboundSchema.and(
+      z.object({ type: z.literal("cookie") }),
+    ),
+    CancelDeploymentHasDeployments2$inboundSchema.and(
+      z.object({ type: z.literal("header") }),
+    ),
+    CancelDeploymentHasDeployments2$inboundSchema.and(
+      z.object({ type: z.literal("query") }),
+    ),
+  ])
+);
+
+export function cancelDeploymentServicesHasFromJSON(
+  jsonString: string,
+): SafeParseResult<CancelDeploymentServicesHas, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CancelDeploymentServicesHas$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CancelDeploymentServicesHas' from JSON`,
+  );
+}
+
+/** @internal */
+export const CancelDeploymentMissingDeploymentsResponse200ApplicationJSONType$inboundSchema:
+  z.ZodNativeEnum<
+    typeof CancelDeploymentMissingDeploymentsResponse200ApplicationJSONType
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      CancelDeploymentMissingDeploymentsResponse200ApplicationJSONType,
+    )
+  );
+
+/** @internal */
+export const CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsMissingEq$inboundSchema:
+  z.ZodType<
+    CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsMissingEq,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    smartUnion([types.string(), types.number()])
+  );
+
+export function cancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsMissingEqFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsMissingEq,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsMissingEq$inboundSchema
+        .parse(JSON.parse(x)),
+    `Failed to parse 'CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsMissingEq' from JSON`,
+  );
+}
+
+/** @internal */
+export const CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsMissing22$inboundSchema:
+  z.ZodType<
+    CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsMissing22,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      eq: types.optional(smartUnion([types.string(), types.number()])),
+      gt: types.optional(types.number()),
+      gte: types.optional(types.number()),
+      inc: types.optional(z.array(types.string())),
+      lt: types.optional(types.number()),
+      lte: types.optional(types.number()),
+      neq: types.optional(types.string()),
+      ninc: types.optional(z.array(types.string())),
+      pre: types.optional(types.string()),
+      re: types.optional(types.string()),
+      suf: types.optional(types.string()),
+    })
+  );
+
+export function cancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsMissing22FromJSON(
+  jsonString: string,
+): SafeParseResult<
+  CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsMissing22,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsMissing22$inboundSchema
+        .parse(JSON.parse(x)),
+    `Failed to parse 'CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsMissing22' from JSON`,
+  );
+}
+
+/** @internal */
+export const CancelDeploymentMissingDeploymentsResponse200ApplicationJSONValue$inboundSchema:
+  z.ZodType<
+    CancelDeploymentMissingDeploymentsResponse200ApplicationJSONValue,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    smartUnion([
+      types.string(),
+      z.lazy(() =>
+        CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsMissing22$inboundSchema
+      ),
+    ])
+  );
+
+export function cancelDeploymentMissingDeploymentsResponse200ApplicationJSONValueFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  CancelDeploymentMissingDeploymentsResponse200ApplicationJSONValue,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      CancelDeploymentMissingDeploymentsResponse200ApplicationJSONValue$inboundSchema
+        .parse(JSON.parse(x)),
+    `Failed to parse 'CancelDeploymentMissingDeploymentsResponse200ApplicationJSONValue' from JSON`,
+  );
+}
+
+/** @internal */
+export const CancelDeploymentMissingDeployments2$inboundSchema: z.ZodType<
+  CancelDeploymentMissingDeployments2,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    key: types.string(),
+    type:
+      CancelDeploymentMissingDeploymentsResponse200ApplicationJSONType$inboundSchema,
+    value: types.optional(smartUnion([
+      types.string(),
+      z.lazy(() =>
+        CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsMissing22$inboundSchema
+      ),
+    ])),
+  })
+);
+
+export function cancelDeploymentMissingDeployments2FromJSON(
+  jsonString: string,
+): SafeParseResult<CancelDeploymentMissingDeployments2, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      CancelDeploymentMissingDeployments2$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CancelDeploymentMissingDeployments2' from JSON`,
+  );
+}
+
+/** @internal */
+export const CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsEq$inboundSchema:
+  z.ZodType<
+    CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsEq,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    smartUnion([types.string(), types.number()])
+  );
+
+export function cancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsEqFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsEq,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsEq$inboundSchema
+        .parse(JSON.parse(x)),
+    `Failed to parse 'CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsEq' from JSON`,
+  );
+}
+
+/** @internal */
+export const CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsMissing2$inboundSchema:
+  z.ZodType<
+    CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsMissing2,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      eq: types.optional(smartUnion([types.string(), types.number()])),
+      gt: types.optional(types.number()),
+      gte: types.optional(types.number()),
+      inc: types.optional(z.array(types.string())),
+      lt: types.optional(types.number()),
+      lte: types.optional(types.number()),
+      neq: types.optional(types.string()),
+      ninc: types.optional(z.array(types.string())),
+      pre: types.optional(types.string()),
+      re: types.optional(types.string()),
+      suf: types.optional(types.string()),
+    })
+  );
+
+export function cancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsMissing2FromJSON(
+  jsonString: string,
+): SafeParseResult<
+  CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsMissing2,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsMissing2$inboundSchema
+        .parse(JSON.parse(x)),
+    `Failed to parse 'CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsMissing2' from JSON`,
+  );
+}
+
+/** @internal */
 export const CancelDeploymentMissingDeploymentsResponse200Value$inboundSchema:
   z.ZodType<
     CancelDeploymentMissingDeploymentsResponse200Value,
@@ -1504,7 +2044,9 @@ export const CancelDeploymentMissingDeploymentsResponse200Value$inboundSchema:
   > = /* @__PURE__ */ lazySchema$(() =>
     smartUnion([
       types.string(),
-      CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsMissing2$inboundSchema,
+      z.lazy(() =>
+        CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsMissing2$inboundSchema
+      ),
     ])
   );
 
@@ -1534,7 +2076,9 @@ export const CancelDeploymentMissingDeployments1$inboundSchema: z.ZodType<
     type: types.literal("host"),
     value: smartUnion([
       types.string(),
-      CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsMissing2$inboundSchema,
+      z.lazy(() =>
+        CancelDeploymentValueDeploymentsResponse200ApplicationJSONResponseBodyServices2RedirectsMissing2$inboundSchema
+      ),
     ]),
   })
 );
@@ -1558,13 +2102,13 @@ export const CancelDeploymentServicesMissing$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.union([
     z.lazy(() => CancelDeploymentMissingDeployments1$inboundSchema),
-    CancelDeploymentMissingDeployments2$inboundSchema.and(
+    z.lazy(() => CancelDeploymentMissingDeployments2$inboundSchema).and(
       z.object({ type: z.literal("cookie") }),
     ),
-    CancelDeploymentMissingDeployments2$inboundSchema.and(
+    z.lazy(() => CancelDeploymentMissingDeployments2$inboundSchema).and(
       z.object({ type: z.literal("header") }),
     ),
-    CancelDeploymentMissingDeployments2$inboundSchema.and(
+    z.lazy(() => CancelDeploymentMissingDeployments2$inboundSchema).and(
       z.object({ type: z.literal("query") }),
     ),
   ])
@@ -1589,16 +2133,27 @@ export const ServicesRedirects$inboundSchema: z.ZodType<
   z.object({
     destination: types.string(),
     env: types.optional(z.array(types.string())),
-    has: types.optional(z.array(CancelDeploymentServicesHas$inboundSchema)),
-    missing: types.optional(z.array(z.union([
-      z.lazy(() => CancelDeploymentMissingDeployments1$inboundSchema),
-      CancelDeploymentMissingDeployments2$inboundSchema.and(
+    has: types.optional(z.array(z.union([
+      z.lazy(() => CancelDeploymentHasDeployments1$inboundSchema),
+      CancelDeploymentHasDeployments2$inboundSchema.and(
         z.object({ type: z.literal("cookie") }),
       ),
-      CancelDeploymentMissingDeployments2$inboundSchema.and(
+      CancelDeploymentHasDeployments2$inboundSchema.and(
         z.object({ type: z.literal("header") }),
       ),
-      CancelDeploymentMissingDeployments2$inboundSchema.and(
+      CancelDeploymentHasDeployments2$inboundSchema.and(
+        z.object({ type: z.literal("query") }),
+      ),
+    ]))),
+    missing: types.optional(z.array(z.union([
+      z.lazy(() => CancelDeploymentMissingDeployments1$inboundSchema),
+      z.lazy(() =>
+        CancelDeploymentMissingDeployments2$inboundSchema
+      ).and(z.object({ type: z.literal("cookie") })),
+      z.lazy(() => CancelDeploymentMissingDeployments2$inboundSchema).and(
+        z.object({ type: z.literal("header") }),
+      ),
+      z.lazy(() => CancelDeploymentMissingDeployments2$inboundSchema).and(
         z.object({ type: z.literal("query") }),
       ),
     ]))),
@@ -2355,8 +2910,8 @@ export const CancelDeploymentRoutesHandle$inboundSchema: z.ZodNativeEnum<
 );
 
 /** @internal */
-export const CancelDeploymentRoutes2$inboundSchema: z.ZodType<
-  CancelDeploymentRoutes2,
+export const CancelDeploymentRoutesDeployments2$inboundSchema: z.ZodType<
+  CancelDeploymentRoutesDeployments2,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -2368,13 +2923,14 @@ export const CancelDeploymentRoutes2$inboundSchema: z.ZodType<
   })
 );
 
-export function cancelDeploymentRoutes2FromJSON(
+export function cancelDeploymentRoutesDeployments2FromJSON(
   jsonString: string,
-): SafeParseResult<CancelDeploymentRoutes2, SDKValidationError> {
+): SafeParseResult<CancelDeploymentRoutesDeployments2, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => CancelDeploymentRoutes2$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'CancelDeploymentRoutes2' from JSON`,
+    (x) =>
+      CancelDeploymentRoutesDeployments2$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CancelDeploymentRoutesDeployments2' from JSON`,
   );
 }
 
@@ -3286,8 +3842,8 @@ export function cancelDeploymentRoutesTransformsFromJSON(
 }
 
 /** @internal */
-export const CancelDeploymentRoutes1$inboundSchema: z.ZodType<
-  CancelDeploymentRoutes1,
+export const CancelDeploymentRoutesDeployments1$inboundSchema: z.ZodType<
+  CancelDeploymentRoutesDeployments1,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -3355,13 +3911,14 @@ export const CancelDeploymentRoutes1$inboundSchema: z.ZodType<
   })
 );
 
-export function cancelDeploymentRoutes1FromJSON(
+export function cancelDeploymentRoutesDeployments1FromJSON(
   jsonString: string,
-): SafeParseResult<CancelDeploymentRoutes1, SDKValidationError> {
+): SafeParseResult<CancelDeploymentRoutesDeployments1, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => CancelDeploymentRoutes1$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'CancelDeploymentRoutes1' from JSON`,
+    (x) =>
+      CancelDeploymentRoutesDeployments1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CancelDeploymentRoutesDeployments1' from JSON`,
   );
 }
 
@@ -3372,8 +3929,8 @@ export const ServicesRoutes$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   smartUnion([
-    z.lazy(() => CancelDeploymentRoutes1$inboundSchema),
-    z.lazy(() => CancelDeploymentRoutes2$inboundSchema),
+    z.lazy(() => CancelDeploymentRoutesDeployments1$inboundSchema),
+    z.lazy(() => CancelDeploymentRoutesDeployments2$inboundSchema),
   ])
 );
 
@@ -3416,9 +3973,9 @@ export const Services2$inboundSchema: z.ZodType<
     rewrites: types.optional(z.array(z.lazy(() => Rewrites$inboundSchema))),
     root: types.string(),
     routes: types.optional(z.array(smartUnion([
-      z.lazy(() => CancelDeploymentRoutes1$inboundSchema),
+      z.lazy(() => CancelDeploymentRoutesDeployments1$inboundSchema),
       z.lazy(() =>
-        CancelDeploymentRoutes2$inboundSchema
+        CancelDeploymentRoutesDeployments2$inboundSchema
       ),
     ]))),
     runtime: types.optional(types.string()),
@@ -3852,6 +4409,124 @@ export function cancelDeploymentServicesMaxDurationFromJSON(
 }
 
 /** @internal */
+export const CancelDeploymentTriggersDeploymentsResponse3$inboundSchema:
+  z.ZodType<
+    CancelDeploymentTriggersDeploymentsResponse3,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      type: types.literal("schedule/v1beta"),
+    })
+  );
+
+export function cancelDeploymentTriggersDeploymentsResponse3FromJSON(
+  jsonString: string,
+): SafeParseResult<
+  CancelDeploymentTriggersDeploymentsResponse3,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      CancelDeploymentTriggersDeploymentsResponse3$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'CancelDeploymentTriggersDeploymentsResponse3' from JSON`,
+  );
+}
+
+/** @internal */
+export const CancelDeploymentTriggersDeploymentsResponse2$inboundSchema:
+  z.ZodType<
+    CancelDeploymentTriggersDeploymentsResponse2,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      initialDelaySeconds: types.optional(types.number()),
+      maxConcurrency: types.optional(types.number()),
+      maxDeliveries: types.optional(types.number()),
+      retryAfterSeconds: types.optional(types.number()),
+      topic: types.string(),
+      type: types.literal("queue/v2beta"),
+    })
+  );
+
+export function cancelDeploymentTriggersDeploymentsResponse2FromJSON(
+  jsonString: string,
+): SafeParseResult<
+  CancelDeploymentTriggersDeploymentsResponse2,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      CancelDeploymentTriggersDeploymentsResponse2$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'CancelDeploymentTriggersDeploymentsResponse2' from JSON`,
+  );
+}
+
+/** @internal */
+export const CancelDeploymentTriggersDeploymentsResponse1$inboundSchema:
+  z.ZodType<
+    CancelDeploymentTriggersDeploymentsResponse1,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      consumer: types.string(),
+      initialDelaySeconds: types.optional(types.number()),
+      maxConcurrency: types.optional(types.number()),
+      maxDeliveries: types.optional(types.number()),
+      retryAfterSeconds: types.optional(types.number()),
+      topic: types.string(),
+      type: types.literal("queue/v1beta"),
+    })
+  );
+
+export function cancelDeploymentTriggersDeploymentsResponse1FromJSON(
+  jsonString: string,
+): SafeParseResult<
+  CancelDeploymentTriggersDeploymentsResponse1,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      CancelDeploymentTriggersDeploymentsResponse1$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'CancelDeploymentTriggersDeploymentsResponse1' from JSON`,
+  );
+}
+
+/** @internal */
+export const CancelDeploymentServicesTriggers$inboundSchema: z.ZodType<
+  CancelDeploymentServicesTriggers,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CancelDeploymentTriggersDeploymentsResponse1$inboundSchema),
+    z.lazy(() => CancelDeploymentTriggersDeploymentsResponse2$inboundSchema),
+    z.lazy(() => CancelDeploymentTriggersDeploymentsResponse3$inboundSchema),
+  ])
+);
+
+export function cancelDeploymentServicesTriggersFromJSON(
+  jsonString: string,
+): SafeParseResult<CancelDeploymentServicesTriggers, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CancelDeploymentServicesTriggers$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CancelDeploymentServicesTriggers' from JSON`,
+  );
+}
+
+/** @internal */
 export const CancelDeploymentServicesFunctions$inboundSchema: z.ZodType<
   CancelDeploymentServicesFunctions,
   z.ZodTypeDef,
@@ -3891,6 +4566,13 @@ export const CancelDeploymentServicesFunctions$inboundSchema: z.ZodType<
     regions: types.optional(z.array(types.string())),
     runtime: types.optional(types.string()),
     supportsCancellation: types.optional(types.boolean()),
+    triggers: types.optional(z.array(z.union([
+      z.lazy(() => CancelDeploymentTriggersDeploymentsResponse1$inboundSchema),
+      z.lazy(() =>
+        CancelDeploymentTriggersDeploymentsResponse2$inboundSchema
+      ),
+      z.lazy(() => CancelDeploymentTriggersDeploymentsResponse3$inboundSchema),
+    ]))),
   })
 );
 

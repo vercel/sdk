@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { CreateIntegrationStoreDirectIntegrationsType } from "@vercel/sdk/models/credentialtypescreate.js";
+import { CreateIntegrationStoreDirectIntegrationsType } from "@vercel/sdk/models/steps.js";
 
 let value: CreateIntegrationStoreDirectIntegrationsType = "object";
 ```

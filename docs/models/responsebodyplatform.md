@@ -5,7 +5,7 @@ Metadata about the source platform that triggered the deployment. Allows us to m
 ## Example Usage
 
 ```typescript
-import { ResponseBodyPlatform } from "@vercel/sdk/models/createdeploymenthasdeployments2.js";
+import { ResponseBodyPlatform } from "@vercel/sdk/models/createdeploymentservicesexperimentaltriggers.js";
 
 let value: ResponseBodyPlatform = {
   creator: {

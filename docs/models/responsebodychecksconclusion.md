@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ResponseBodyChecksConclusion } from "@vercel/sdk/models/getdeploymentgitrepo3.js";
+import { ResponseBodyChecksConclusion } from "@vercel/sdk/models/getdeploymentgitrepo5.js";
 
 let value: ResponseBodyChecksConclusion = "skipped";
 ```

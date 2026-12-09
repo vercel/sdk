@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { UploadProjectAvatarPrincipalApp } from "@vercel/sdk/models/uploadprojectavatartoprojectsresponse200preset.js";
+import { UploadProjectAvatarPrincipalApp } from "@vercel/sdk/models/uploadprojectavatarfrom.js";
 
 let value: UploadProjectAvatarPrincipalApp = {
   id: "<id>",

@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { Subscription } from "@vercel/sdk/models/canceldeploymentproject.js";
+import { Subscription } from "@vercel/sdk/models/canceldeploymentdeploymentsresponsetype.js";
 
 let value: Subscription = {
   collections: [],

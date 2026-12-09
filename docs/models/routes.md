@@ -1,25 +1,29 @@
 # Routes
 
-## Example Usage
+
+## Supported Types
+
+### `models.Routes1`
 
 ```typescript
-import { Routes } from "@vercel/sdk/models/stageroutesop.js";
-
-let value: Routes = {
-  id: "<id>",
-  name: "<value>",
-  route: {
-    src: "<value>",
+const value: models.Routes1 = {
+  match: {},
+  useDefault: {
+    "key": "<value>",
   },
 };
 ```
 
-## Fields
+### `models.Routes2`
 
-| Field                              | Type                               | Required                           | Description                        |
-| ---------------------------------- | ---------------------------------- | ---------------------------------- | ---------------------------------- |
-| `id`                               | *string*                           | :heavy_check_mark:                 | N/A                                |
-| `name`                             | *string*                           | :heavy_check_mark:                 | N/A                                |
-| `description`                      | *string*                           | :heavy_minus_sign:                 | N/A                                |
-| `enabled`                          | *boolean*                          | :heavy_minus_sign:                 | N/A                                |
-| `route`                            | [models.Route](../models/route.md) | :heavy_check_mark:                 | N/A                                |
+```typescript
+const value: models.Routes2 = {
+  match: {},
+  route: {
+    secureCompute: {
+      networks: [],
+    },
+  },
+};
+```
+

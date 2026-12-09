@@ -72,6 +72,7 @@ import { Microfrontends } from "./microfrontends.js";
 import { Networking } from "./networking.js";
 import { Observability } from "./observability.js";
 import { Organizations } from "./organizations.js";
+import { Perimeters } from "./perimeters.js";
 import { ProjectMembers } from "./projectmembers.js";
 import { ProjectRoutes } from "./projectroutes.js";
 import { Projects } from "./projects.js";
@@ -88,6 +89,11 @@ import { WebAnalytics } from "./webanalytics.js";
 import { Webhooks } from "./webhooks.js";
 
 export class Vercel extends ClientSDK {
+  private _perimeters?: Perimeters;
+  get perimeters(): Perimeters {
+    return (this._perimeters ??= new Perimeters(this._options));
+  }
+
   private _accessGroups?: AccessGroups;
   get accessGroups(): AccessGroups {
     return (this._accessGroups ??= new AccessGroups(this._options));

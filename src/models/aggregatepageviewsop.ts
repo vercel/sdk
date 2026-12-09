@@ -132,6 +132,7 @@ export type AggregatePageviewsData2 = {
   environment: string;
   flags: string;
   groupId: string;
+  isBot: string;
   osName: string;
   projectId: string;
   projectName: string;
@@ -159,6 +160,7 @@ export type AggregatePageviewsData1 = {
   environment?: string | undefined;
   flags?: string | undefined;
   groupId?: string | undefined;
+  isBot?: string | undefined;
   osName?: string | undefined;
   projectId?: string | undefined;
   projectName?: string | undefined;
@@ -314,6 +316,7 @@ export const AggregatePageviewsData2$inboundSchema: z.ZodType<
       environment: types.string(),
       flags: types.string(),
       groupId: types.string(),
+      isBot: types.string(),
       osName: types.string(),
       projectId: types.string(),
       projectName: types.string(),
@@ -360,6 +363,7 @@ export const AggregatePageviewsData1$inboundSchema: z.ZodType<
     environment: types.optional(types.string()),
     flags: types.optional(types.string()),
     groupId: types.optional(types.string()),
+    isBot: types.optional(types.string()),
     osName: types.optional(types.string()),
     projectId: types.optional(types.string()),
     projectName: types.optional(types.string()),

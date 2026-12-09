@@ -106,13 +106,18 @@ import {
   UploadProjectAvatarTargets$inboundSchema,
   UploadProjectAvatarTier,
   UploadProjectAvatarTier$inboundSchema,
-  UploadProjectAvatarToProjectsResponse200Preset,
-  UploadProjectAvatarToProjectsResponse200Preset$inboundSchema,
   UploadProjectAvatarTracing,
   UploadProjectAvatarTracing$inboundSchema,
   UploadProjectAvatarTrustedIps,
   UploadProjectAvatarTrustedIps$inboundSchema,
-} from "./uploadprojectavatartoprojectsresponse200preset.js";
+} from "./uploadprojectavatarfrom.js";
+
+export const UploadProjectAvatarToProjectsResponse200Preset = {
+  AllCustom: "all-custom",
+} as const;
+export type UploadProjectAvatarToProjectsResponse200Preset = ClosedEnum<
+  typeof UploadProjectAvatarToProjectsResponse200Preset
+>;
 
 /**
  * The target envs on the current project that may be accessed.
@@ -360,6 +365,13 @@ export type UploadProjectAvatarResponseBody = {
   vercelFlags?: UploadProjectAvatarVercelFlags | undefined;
   webAnalytics?: UploadProjectAvatarWebAnalytics | undefined;
 };
+
+/** @internal */
+export const UploadProjectAvatarToProjectsResponse200Preset$inboundSchema:
+  z.ZodNativeEnum<typeof UploadProjectAvatarToProjectsResponse200Preset> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(UploadProjectAvatarToProjectsResponse200Preset)
+    );
 
 /** @internal */
 export const UploadProjectAvatarToProjects2$inboundSchema: z.ZodType<

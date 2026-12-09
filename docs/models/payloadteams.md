@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { PayloadTeams } from "@vercel/sdk/models/threehundredandninetyeight.js";
+import { PayloadTeams } from "@vercel/sdk/models/usereventpayloadnames.js";
 
 let value: PayloadTeams = {
   teamRoles: [
@@ -14,6 +14,6 @@ let value: PayloadTeams = {
 
 ## Fields
 
-| Field                                                                              | Type                                                                               | Required                                                                           | Description                                                                        |
-| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| `teamRoles`                                                                        | [models.UserEventPayload414TeamRoles](../models/usereventpayload414teamroles.md)[] | :heavy_check_mark:                                                                 | N/A                                                                                |
+| Field                                                                                                        | Type                                                                                                         | Required                                                                                                     | Description                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `teamRoles`                                                                                                  | [models.UserEventPayload419PreviousTeamsTeamRoles](../models/usereventpayload419previousteamsteamroles.md)[] | :heavy_check_mark:                                                                                           | N/A                                                                                                          |

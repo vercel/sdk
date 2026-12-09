@@ -136,6 +136,7 @@ export type AggregateEventsData2 = {
   eventName: string;
   flags: string;
   groupId: string;
+  isBot: string;
   osName: string;
   projectId: string;
   projectName: string;
@@ -165,6 +166,7 @@ export type AggregateEventsData1 = {
   eventName?: string | undefined;
   flags?: string | undefined;
   groupId?: string | undefined;
+  isBot?: string | undefined;
   osName?: string | undefined;
   projectId?: string | undefined;
   projectName?: string | undefined;
@@ -334,6 +336,7 @@ export const AggregateEventsData2$inboundSchema: z.ZodType<
       eventName: types.string(),
       flags: types.string(),
       groupId: types.string(),
+      isBot: types.string(),
       osName: types.string(),
       projectId: types.string(),
       projectName: types.string(),
@@ -382,6 +385,7 @@ export const AggregateEventsData1$inboundSchema: z.ZodType<
     eventName: types.optional(types.string()),
     flags: types.optional(types.string()),
     groupId: types.optional(types.string()),
+    isBot: types.optional(types.string()),
     osName: types.optional(types.string()),
     projectId: types.optional(types.string()),
     projectName: types.optional(types.string()),

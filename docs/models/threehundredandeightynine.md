@@ -5,20 +5,20 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndEightyNine } from "@vercel/sdk/models/usereventpayload346action.js";
+import { ThreeHundredAndEightyNine } from "@vercel/sdk/models/threehundredandfiftynine.js";
 
 let value: ThreeHundredAndEightyNine = {
-  expiresAt: 7883.28,
-  originSessionId: "<id>",
-  sessionId: "<id>",
+  appName: "<value>",
 };
 ```
 
 ## Fields
 
-| Field                            | Type                             | Required                         | Description                      |
-| -------------------------------- | -------------------------------- | -------------------------------- | -------------------------------- |
-| `expiresAt`                      | *number*                         | :heavy_check_mark:               | UNIX timestamp in milliseconds.  |
-| `name`                           | *string*                         | :heavy_minus_sign:               | N/A                              |
-| `originSessionId`                | *string*                         | :heavy_check_mark:               | The session it was started from. |
-| `sessionId`                      | *string*                         | :heavy_check_mark:               | N/A                              |
+| Field                                | Type                                 | Required                             | Description                          |
+| ------------------------------------ | ------------------------------------ | ------------------------------------ | ------------------------------------ |
+| `after`                              | [models.After](../models/after.md)   | :heavy_minus_sign:                   | N/A                                  |
+| `appId`                              | *string*                             | :heavy_minus_sign:                   | N/A                                  |
+| `appName`                            | *string*                             | :heavy_check_mark:                   | N/A                                  |
+| `before`                             | [models.Before](../models/before.md) | :heavy_minus_sign:                   | N/A                                  |
+| `installationId`                     | *string*                             | :heavy_minus_sign:                   | N/A                                  |
+| `organizationId`                     | *string*                             | :heavy_minus_sign:                   | N/A                                  |

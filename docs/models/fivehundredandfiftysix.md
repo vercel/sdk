@@ -5,21 +5,17 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndFiftySix } from "@vercel/sdk/models/fivehundredandthirtyone.js";
+import { FiveHundredAndFiftySix } from "@vercel/sdk/models/fivehundredandthirtysix.js";
 
 let value: FiveHundredAndFiftySix = {
-  next: {
-    enabled: true,
-  },
-  previous: {
-    enabled: true,
-  },
+  decision: "keep_on",
+  version: "<value>",
 };
 ```
 
 ## Fields
 
-| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
-| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| `next`                                                                         | [models.UserEventPayload556Next](../models/usereventpayload556next.md)         | :heavy_check_mark:                                                             | N/A                                                                            |
-| `previous`                                                                     | [models.UserEventPayload556Previous](../models/usereventpayload556previous.md) | :heavy_check_mark:                                                             | N/A                                                                            |
+| Field                                                  | Type                                                   | Required                                               | Description                                            |
+| ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------ |
+| `decision`                                             | [models.PayloadDecision](../models/payloaddecision.md) | :heavy_check_mark:                                     | N/A                                                    |
+| `version`                                              | *string*                                               | :heavy_check_mark:                                     | N/A                                                    |

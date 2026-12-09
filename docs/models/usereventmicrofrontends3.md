@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { UserEventMicrofrontends3 } from "@vercel/sdk/models/eightyfive.js";
+import { UserEventMicrofrontends3 } from "@vercel/sdk/models/ninetyfive.js";
 
 let value: UserEventMicrofrontends3 = {
   enabled: false,

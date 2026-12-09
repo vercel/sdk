@@ -29,6 +29,7 @@ const value: models.AggregateEventsData2[] = [
     eventName: "<value>",
     flags: "<value>",
     groupId: "<id>",
+    isBot: "<value>",
     osName: "<value>",
     projectId: "<id>",
     projectName: "<value>",

@@ -5,7 +5,7 @@
 ```typescript
 import {
   CreateProjectProjectsResponse200ApplicationJSONResponseBodySecurityRulesetsAction,
-} from "@vercel/sdk/models/createprojectprojectsreadystate.js";
+} from "@vercel/sdk/models/createprojectprojectsplan.js";
 
 let value:
   CreateProjectProjectsResponse200ApplicationJSONResponseBodySecurityRulesetsAction =

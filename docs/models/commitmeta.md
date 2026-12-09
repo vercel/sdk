@@ -5,7 +5,7 @@ Commit metadata from the git commit author
 ## Example Usage
 
 ```typescript
-import { CommitMeta } from "@vercel/sdk/models/canceldeploymentproject.js";
+import { CommitMeta } from "@vercel/sdk/models/canceldeploymentdeploymentsresponsetype.js";
 
 let value: CommitMeta = {};
 ```

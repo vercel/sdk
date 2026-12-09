@@ -104,6 +104,13 @@ export type UpdateKmsIssuerPolicies =
   | UpdateKmsIssuerPolicies2
   | UpdateKmsIssuerPolicies3;
 
+export type UpdateKmsIssuerRotationPolicy = {
+  activationDelayHours: number;
+  intervalHours: number;
+  nextRotationAt: string;
+  revokePreviousAfterHours: number;
+};
+
 export type UpdateKmsIssuerPublicKey = {
   alg?: string | undefined;
   keyOps?: Array<string> | undefined;
@@ -174,6 +181,7 @@ export type UpdateKmsIssuerResponseBody = {
     | UpdateKmsIssuerPolicies2
     | UpdateKmsIssuerPolicies3
   >;
+  rotationPolicy?: UpdateKmsIssuerRotationPolicy | undefined;
   signingKeys: Array<UpdateKmsIssuerSigningKeys>;
   updatedAt: string;
 };
@@ -357,6 +365,30 @@ export function updateKmsIssuerPoliciesFromJSON(
 }
 
 /** @internal */
+export const UpdateKmsIssuerRotationPolicy$inboundSchema: z.ZodType<
+  UpdateKmsIssuerRotationPolicy,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    activationDelayHours: types.number(),
+    intervalHours: types.number(),
+    nextRotationAt: types.string(),
+    revokePreviousAfterHours: types.number(),
+  })
+);
+
+export function updateKmsIssuerRotationPolicyFromJSON(
+  jsonString: string,
+): SafeParseResult<UpdateKmsIssuerRotationPolicy, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UpdateKmsIssuerRotationPolicy$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UpdateKmsIssuerRotationPolicy' from JSON`,
+  );
+}
+
+/** @internal */
 export const UpdateKmsIssuerPublicKey$inboundSchema: z.ZodType<
   UpdateKmsIssuerPublicKey,
   z.ZodTypeDef,
@@ -450,6 +482,9 @@ export const UpdateKmsIssuerResponseBody$inboundSchema: z.ZodType<
       z.lazy(() => UpdateKmsIssuerPolicies2$inboundSchema),
       z.lazy(() => UpdateKmsIssuerPolicies3$inboundSchema),
     ])),
+    rotationPolicy: types.optional(z.lazy(() =>
+      UpdateKmsIssuerRotationPolicy$inboundSchema
+    )),
     signingKeys: z.array(z.lazy(() =>
       UpdateKmsIssuerSigningKeys$inboundSchema
     )),

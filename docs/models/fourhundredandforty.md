@@ -5,21 +5,19 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndForty } from "@vercel/sdk/models/threehundredandninetyeight.js";
+import { FourHundredAndForty } from "@vercel/sdk/models/usereventpayloadnames.js";
 
 let value: FourHundredAndForty = {
-  certificateFingerprints: [
-    "<value 1>",
-    "<value 2>",
-    "<value 3>",
-  ],
-  connectionId: "<id>",
+  gitProvider: "<value>",
+  gitProviderGroupDescriptor: "<value>",
+  gitScope: "<value>",
 };
 ```
 
 ## Fields
 
-| Field                     | Type                      | Required                  | Description               |
-| ------------------------- | ------------------------- | ------------------------- | ------------------------- |
-| `certificateFingerprints` | *string*[]                | :heavy_check_mark:        | N/A                       |
-| `connectionId`            | *string*                  | :heavy_check_mark:        | N/A                       |
+| Field                        | Type                         | Required                     | Description                  |
+| ---------------------------- | ---------------------------- | ---------------------------- | ---------------------------- |
+| `gitProvider`                | *string*                     | :heavy_check_mark:           | N/A                          |
+| `gitProviderGroupDescriptor` | *string*                     | :heavy_check_mark:           | N/A                          |
+| `gitScope`                   | *string*                     | :heavy_check_mark:           | N/A                          |

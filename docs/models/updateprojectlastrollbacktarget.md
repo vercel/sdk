@@ -5,7 +5,7 @@ Legacy mirror of `lastAliasRequest` without `type`, kept for CLI compatibility. 
 ## Example Usage
 
 ```typescript
-import { UpdateProjectLastRollbackTarget } from "@vercel/sdk/models/updateprojectviaprojectsapp.js";
+import { UpdateProjectLastRollbackTarget } from "@vercel/sdk/models/updateprojectviaprojects2.js";
 
 let value: UpdateProjectLastRollbackTarget = {};
 ```

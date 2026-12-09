@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetProjectAiBots } from "@vercel/sdk/models/getprojectfrom1.js";
+import { GetProjectAiBots } from "@vercel/sdk/models/getprojectfrompreset.js";
 
 let value: GetProjectAiBots = {
   active: true,

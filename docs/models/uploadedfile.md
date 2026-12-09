@@ -5,7 +5,7 @@ Used in the case you want to reference a file that was already uploaded
 ## Example Usage
 
 ```typescript
-import { UploadedFile } from "@vercel/sdk/models/createdeploymentgitsource4.js";
+import { UploadedFile } from "@vercel/sdk/models/createdeploymentgitsourcedeploymentsresponserepoid.js";
 
 let value: UploadedFile = {
   file: "folder/file.js",

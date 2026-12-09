@@ -94,7 +94,7 @@ export type CreatedBy2 = {
 /**
  * Principal that originally created the connector — either a Vercel user (interactive dashboard / CLI flow) or a Vercel deployment (OIDC-authenticated project, used by runtime auto-provisioning). See {@link ConnexPrincipal}. Optional: pre-existing rows from before this shape was introduced may carry no attribution at all.
  */
-export type One = {
+export type CreatedBy1 = {
   id: string;
   type: "app";
 };
@@ -102,7 +102,7 @@ export type One = {
 /**
  * Principal that created the connector.
  */
-export type CreatedBy = One | CreatedBy2 | CreatedBy3;
+export type ConnectConnectorCreatedBy = CreatedBy1 | CreatedBy2 | CreatedBy3;
 
 /**
  * How the connector row was originally created. New create paths stamp this explicitly; older rows may omit it.
@@ -294,7 +294,7 @@ export type ConnectConnector = {
   /**
    * Principal that created the connector.
    */
-  createdBy?: One | CreatedBy2 | CreatedBy3 | undefined;
+  createdBy?: CreatedBy1 | CreatedBy2 | CreatedBy3 | undefined;
   /**
    * How the connector row was originally created. New create paths stamp this explicitly; older rows may omit it.
    */
@@ -530,44 +530,47 @@ export function createdBy2FromJSON(
 }
 
 /** @internal */
-export const One$inboundSchema: z.ZodType<One, z.ZodTypeDef, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.object({
-      id: types.string(),
-      type: types.literal("app"),
-    })
-  );
+export const CreatedBy1$inboundSchema: z.ZodType<
+  CreatedBy1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: types.string(),
+    type: types.literal("app"),
+  })
+);
 
-export function oneFromJSON(
+export function createdBy1FromJSON(
   jsonString: string,
-): SafeParseResult<One, SDKValidationError> {
+): SafeParseResult<CreatedBy1, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => One$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'One' from JSON`,
+    (x) => CreatedBy1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CreatedBy1' from JSON`,
   );
 }
 
 /** @internal */
-export const CreatedBy$inboundSchema: z.ZodType<
-  CreatedBy,
+export const ConnectConnectorCreatedBy$inboundSchema: z.ZodType<
+  ConnectConnectorCreatedBy,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.union([
-    z.lazy(() => One$inboundSchema),
+    z.lazy(() => CreatedBy1$inboundSchema),
     z.lazy(() => CreatedBy2$inboundSchema),
     z.lazy(() => CreatedBy3$inboundSchema),
   ])
 );
 
-export function createdByFromJSON(
+export function connectConnectorCreatedByFromJSON(
   jsonString: string,
-): SafeParseResult<CreatedBy, SDKValidationError> {
+): SafeParseResult<ConnectConnectorCreatedBy, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => CreatedBy$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'CreatedBy' from JSON`,
+    (x) => ConnectConnectorCreatedBy$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ConnectConnectorCreatedBy' from JSON`,
   );
 }
 
@@ -767,7 +770,7 @@ export const ConnectConnector$inboundSchema: z.ZodType<
     connectionMethod: types.optional(types.string()),
     createdAt: types.number(),
     createdBy: types.optional(z.union([
-      z.lazy(() => One$inboundSchema),
+      z.lazy(() => CreatedBy1$inboundSchema),
       z.lazy(() => CreatedBy2$inboundSchema),
       z.lazy(() => CreatedBy3$inboundSchema),
     ])),

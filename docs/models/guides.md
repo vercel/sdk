@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { Guides } from "@vercel/sdk/models/credentialtypescreate.js";
+import { Guides } from "@vercel/sdk/models/createintegrationstoredirectresponsebody.js";
 
 let value: Guides = {
   framework: "<value>",
@@ -14,8 +14,9 @@ let value: Guides = {
 
 ## Fields
 
-| Field                                | Type                                 | Required                             | Description                          |
-| ------------------------------------ | ------------------------------------ | ------------------------------------ | ------------------------------------ |
-| `framework`                          | *string*                             | :heavy_check_mark:                   | N/A                                  |
-| `steps`                              | [models.Steps](../models/steps.md)[] | :heavy_check_mark:                   | N/A                                  |
-| `title`                              | *string*                             | :heavy_check_mark:                   | N/A                                  |
+| Field                                                                                                                                      | Type                                                                                                                                       | Required                                                                                                                                   | Description                                                                                                                                |
+| ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `credentialTypes`                                                                                                                          | [models.CreateIntegrationStoreDirectIntegrationsCredentialTypes](../models/createintegrationstoredirectintegrationscredentialtypes.md)[][] | :heavy_minus_sign:                                                                                                                         | N/A                                                                                                                                        |
+| `framework`                                                                                                                                | *string*                                                                                                                                   | :heavy_check_mark:                                                                                                                         | N/A                                                                                                                                        |
+| `steps`                                                                                                                                    | [models.Steps](../models/steps.md)[]                                                                                                       | :heavy_check_mark:                                                                                                                         | N/A                                                                                                                                        |
+| `title`                                                                                                                                    | *string*                                                                                                                                   | :heavy_check_mark:                                                                                                                         | N/A                                                                                                                                        |

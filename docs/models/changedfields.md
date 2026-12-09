@@ -3,13 +3,13 @@
 ## Example Usage
 
 ```typescript
-import { ChangedFields } from "@vercel/sdk/models/twohundredandseventysix.js";
+import { ChangedFields } from "@vercel/sdk/models/usereventpayload287mode.js";
 
-let value: ChangedFields = "rewriteModel";
+let value: ChangedFields = "tierDescriptions";
 ```
 
 ## Values
 
 ```typescript
-"description" | "enabled" | "reason" | "rewriteModel"
+"decisionModel" | "models" | "preference" | "tierDescriptions"
 ```

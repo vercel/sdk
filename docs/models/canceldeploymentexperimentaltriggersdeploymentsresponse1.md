@@ -1,6 +1,6 @@
 # CancelDeploymentExperimentalTriggersDeploymentsResponse1
 
-Queue trigger input event for v1beta (from vercel.json config). Requires explicit consumer name.
+Deprecated alias of `triggers`.
 
 ## Example Usage
 

@@ -9,11 +9,11 @@
 const value: string = "<value>";
 ```
 
-### `models.Models2`
+### `models.CreateAiGatewayVirtualModelConfigModels2`
 
 ```typescript
-const value: models.Models2 = {
-  model: "PT Cruiser",
+const value: models.CreateAiGatewayVirtualModelConfigModels2 = {
+  model: "Spyder",
   when: {},
 };
 ```

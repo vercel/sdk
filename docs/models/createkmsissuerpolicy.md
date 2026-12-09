@@ -3,10 +3,10 @@
 
 ## Supported Types
 
-### `models.Policy1`
+### `models.CreateKmsIssuerPolicy1`
 
 ```typescript
-const value: models.Policy1 = {
+const value: models.CreateKmsIssuerPolicy1 = {
   kind: "project-grant",
   teamId: "<id>",
   projectId: "<id>",
@@ -14,10 +14,10 @@ const value: models.Policy1 = {
 };
 ```
 
-### `models.Policy2`
+### `models.CreateKmsIssuerPolicy2`
 
 ```typescript
-const value: models.Policy2 = {
+const value: models.CreateKmsIssuerPolicy2 = {
   kind: "connex-grant",
   clientId: "<id>",
 };

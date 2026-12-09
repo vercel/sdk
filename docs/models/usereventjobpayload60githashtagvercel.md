@@ -5,7 +5,7 @@ Since February 2022 All the hashtag-vercel tags found in the commit message trig
 ## Example Usage
 
 ```typescript
-import { UserEventJobPayload60GitHashtagVercel } from "@vercel/sdk/models/usereventpayloadteam.js";
+import { UserEventJobPayload60GitHashtagVercel } from "@vercel/sdk/models/usereventpayloaddeployment.js";
 
 let value: UserEventJobPayload60GitHashtagVercel = "#VERCEL_V0_MESSAGE";
 ```

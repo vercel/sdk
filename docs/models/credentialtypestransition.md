@@ -5,7 +5,7 @@ The latest requested change of `credentialTypes`, and when the provider complete
 ## Example Usage
 
 ```typescript
-import { CredentialTypesTransition } from "@vercel/sdk/models/createintegrationstoredirecthiddenintegrationsresponse2003.js";
+import { CredentialTypesTransition } from "@vercel/sdk/models/createintegrationstoredirectuioptionsdisabled.js";
 
 let value: CredentialTypesTransition = {
   requestedAt: 5879.07,

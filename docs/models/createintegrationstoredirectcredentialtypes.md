@@ -5,7 +5,7 @@ The credential types the resource accepts: `static` for long-lived secrets, `oid
 ## Example Usage
 
 ```typescript
-import { CreateIntegrationStoreDirectCredentialTypes } from "@vercel/sdk/models/createintegrationstoredirecthiddenintegrationsresponse2003.js";
+import { CreateIntegrationStoreDirectCredentialTypes } from "@vercel/sdk/models/createintegrationstoredirectuioptionsdisabled.js";
 
 let value: CreateIntegrationStoreDirectCredentialTypes = "oidc";
 ```

@@ -3,13 +3,13 @@
 ## Example Usage
 
 ```typescript
-import { GetMicrofrontendsInGroupMicrofrontendsType } from "@vercel/sdk/models/getmicrofrontendsingroupchecksconclusion.js";
+import { GetMicrofrontendsInGroupMicrofrontendsType } from "@vercel/sdk/models/getmicrofrontendsingrouplink1.js";
 
-let value: GetMicrofrontendsInGroupMicrofrontendsType = "secret";
+let value: GetMicrofrontendsInGroupMicrofrontendsType = "rollback";
 ```
 
 ## Values
 
 ```typescript
-"encrypted" | "plain" | "secret" | "sensitive" | "system"
+"promote" | "rollback"
 ```

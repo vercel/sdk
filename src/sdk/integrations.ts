@@ -15,8 +15,8 @@ import { integrationsResolveConfiguration } from "../funcs/integrationsResolveCo
 import { integrationsSearchRepo } from "../funcs/integrationsSearchRepo.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import { ConnectIntegrationResourceToProjectRequest } from "../models/connectintegrationresourcetoprojectop.js";
-import { CreateIntegrationStoreDirectRequest } from "../models/createintegrationstoredirecthiddenintegrationsresponse2003.js";
 import { CreateIntegrationStoreDirectResponseBody } from "../models/createintegrationstoredirectresponsebody.js";
+import { CreateIntegrationStoreDirectRequest } from "../models/createintegrationstoredirectuioptionsdisabled.js";
 import { DeleteConfigurationRequest } from "../models/deleteconfigurationop.js";
 import {
   GetBillingPlansRequest,

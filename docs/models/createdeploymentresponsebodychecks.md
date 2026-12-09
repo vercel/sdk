@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { CreateDeploymentResponseBodyChecks } from "@vercel/sdk/models/createdeploymentgitsource4.js";
+import { CreateDeploymentResponseBodyChecks } from "@vercel/sdk/models/createdeploymentgitsourcedeploymentsresponserepoid.js";
 
 let value: CreateDeploymentResponseBodyChecks = {
   deploymentAlias: {

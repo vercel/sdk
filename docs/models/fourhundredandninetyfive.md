@@ -5,22 +5,15 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndNinetyFive } from "@vercel/sdk/models/usereventpayload468action.js";
+import { FourHundredAndNinetyFive } from "@vercel/sdk/models/usereventpayload473action.js";
 
 let value: FourHundredAndNinetyFive = {
-  store: {
-    id: "<id>",
-    type: "integration",
-  },
-  originTeamId: "<id>",
-  originTeamName: "<value>",
+  invoiceCollection: false,
 };
 ```
 
 ## Fields
 
-| Field                                                                    | Type                                                                     | Required                                                                 | Description                                                              |
-| ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
-| `store`                                                                  | [models.UserEventPayload495Store](../models/usereventpayload495store.md) | :heavy_check_mark:                                                       | N/A                                                                      |
-| `originTeamId`                                                           | *string*                                                                 | :heavy_check_mark:                                                       | N/A                                                                      |
-| `originTeamName`                                                         | *string*                                                                 | :heavy_check_mark:                                                       | N/A                                                                      |
+| Field               | Type                | Required            | Description         |
+| ------------------- | ------------------- | ------------------- | ------------------- |
+| `invoiceCollection` | *boolean*           | :heavy_check_mark:  | N/A                 |

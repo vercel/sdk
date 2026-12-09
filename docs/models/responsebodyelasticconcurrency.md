@@ -5,7 +5,7 @@ When elastic concurrency is used for this deployment, a value is set. The value 
 ## Example Usage
 
 ```typescript
-import { ResponseBodyElasticConcurrency } from "@vercel/sdk/models/createdeploymentgitsource4.js";
+import { ResponseBodyElasticConcurrency } from "@vercel/sdk/models/createdeploymentgitsourcedeploymentsresponserepoid.js";
 
 let value: ResponseBodyElasticConcurrency = "PROJECT_SETTING";
 ```

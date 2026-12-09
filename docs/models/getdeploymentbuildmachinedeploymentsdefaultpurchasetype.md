@@ -5,7 +5,7 @@ The build machine tier included with the customer's plan. For most customers thi
 ## Example Usage
 
 ```typescript
-import { GetDeploymentBuildMachineDeploymentsDefaultPurchaseType } from "@vercel/sdk/models/getdeploymentresponsebodygituserid.js";
+import { GetDeploymentBuildMachineDeploymentsDefaultPurchaseType } from "@vercel/sdk/models/getdeploymentroutes1.js";
 
 let value: GetDeploymentBuildMachineDeploymentsDefaultPurchaseType = "standard";
 ```

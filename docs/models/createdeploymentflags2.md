@@ -5,7 +5,7 @@ Flags defined in the Build Output API, used by this deployment. Primarily used b
 ## Example Usage
 
 ```typescript
-import { CreateDeploymentFlags2 } from "@vercel/sdk/models/createdeploymentgitsource4.js";
+import { CreateDeploymentFlags2 } from "@vercel/sdk/models/createdeploymentgitsourcedeploymentsresponserepoid.js";
 
 let value: CreateDeploymentFlags2 = {};
 ```

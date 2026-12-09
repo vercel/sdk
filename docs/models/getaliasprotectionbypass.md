@@ -25,11 +25,11 @@ const value: models.GetAliasProtectionBypass2 = {
 };
 ```
 
-### `models.ProtectionBypass3`
+### `models.GetAliasProtectionBypass3`
 
 ```typescript
-const value: models.ProtectionBypass3 = {
-  createdAt: 8807.14,
+const value: models.GetAliasProtectionBypass3 = {
+  createdAt: 1397.48,
   createdBy: "<value>",
   scope: "alias-protection-override",
 };

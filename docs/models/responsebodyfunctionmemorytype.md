@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ResponseBodyFunctionMemoryType } from "@vercel/sdk/models/createdeploymentgitsource4.js";
+import { ResponseBodyFunctionMemoryType } from "@vercel/sdk/models/createdeploymentgitsourcedeploymentsresponserepoid.js";
 
 let value: ResponseBodyFunctionMemoryType = "performance_xl";
 ```

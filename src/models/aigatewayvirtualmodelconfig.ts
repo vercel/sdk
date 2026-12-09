@@ -113,7 +113,7 @@ export type InferenceRegion = {
 /**
  * For kind=router: ordered candidates, bare slugs/references or `{ slug, ...attributes }`. For kind=alias: ordered fallback model slugs, optionally led by one conditional `{ model, when }` entry, used when the primary model's answers match `when`.
  */
-export type Three = {
+export type Models3 = {
   model: string;
   when: AiGatewayEvaluationFallbackCondition;
 };
@@ -131,7 +131,7 @@ export type Effort = ClosedEnum<typeof Effort>;
 /**
  * For kind=router: ordered candidates, bare slugs/references or `{ slug, ...attributes }`. For kind=alias: ordered fallback model slugs, optionally led by one conditional `{ model, when }` entry, used when the primary model's answers match `when`.
  */
-export type Two = {
+export type Models2 = {
   effort?: Effort | undefined;
   /**
    * Highest task level the member handles, in [0, 1]. Read by the intelligence selector.
@@ -140,7 +140,7 @@ export type Two = {
   slug: string;
 };
 
-export type Models = Three | Two | string;
+export type Models = Models3 | Models2 | string;
 
 /**
  * Per-request provider timeouts in ms, keyed by provider slug for BYOK credentials.
@@ -296,7 +296,7 @@ export type AiGatewayVirtualModelConfig = {
   /**
    * For kind=router: ordered candidates, bare slugs/references or `{ slug, ...attributes }`. For kind=alias: ordered fallback model slugs, optionally led by one conditional `{ model, when }` entry, used when the primary model's answers match `when`.
    */
-  models?: Array<Three | Two | string> | undefined;
+  models?: Array<Models3 | Models2 | string> | undefined;
   /**
    * Canonical model slug this VMC maps to (e.g. "creator/model"). Not used by kind=router.
    */
@@ -445,7 +445,7 @@ export function inferenceRegionFromJSON(
 }
 
 /** @internal */
-export const Three$inboundSchema: z.ZodType<Three, z.ZodTypeDef, unknown> =
+export const Models3$inboundSchema: z.ZodType<Models3, z.ZodTypeDef, unknown> =
   /* @__PURE__ */ lazySchema$(() =>
     z.object({
       model: types.string(),
@@ -453,13 +453,13 @@ export const Three$inboundSchema: z.ZodType<Three, z.ZodTypeDef, unknown> =
     })
   );
 
-export function threeFromJSON(
+export function models3FromJSON(
   jsonString: string,
-): SafeParseResult<Three, SDKValidationError> {
+): SafeParseResult<Models3, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => Three$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'Three' from JSON`,
+    (x) => Models3$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'Models3' from JSON`,
   );
 }
 
@@ -468,7 +468,7 @@ export const Effort$inboundSchema: z.ZodNativeEnum<typeof Effort> =
   /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Effort));
 
 /** @internal */
-export const Two$inboundSchema: z.ZodType<Two, z.ZodTypeDef, unknown> =
+export const Models2$inboundSchema: z.ZodType<Models2, z.ZodTypeDef, unknown> =
   /* @__PURE__ */ lazySchema$(() =>
     z.object({
       effort: types.optional(Effort$inboundSchema),
@@ -477,13 +477,13 @@ export const Two$inboundSchema: z.ZodType<Two, z.ZodTypeDef, unknown> =
     })
   );
 
-export function twoFromJSON(
+export function models2FromJSON(
   jsonString: string,
-): SafeParseResult<Two, SDKValidationError> {
+): SafeParseResult<Models2, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => Two$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'Two' from JSON`,
+    (x) => Models2$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'Models2' from JSON`,
   );
 }
 
@@ -491,8 +491,8 @@ export function twoFromJSON(
 export const Models$inboundSchema: z.ZodType<Models, z.ZodTypeDef, unknown> =
   /* @__PURE__ */ lazySchema$(() =>
     smartUnion([
-      z.lazy(() => Three$inboundSchema),
-      z.lazy(() => Two$inboundSchema),
+      z.lazy(() => Models3$inboundSchema),
+      z.lazy(() => Models2$inboundSchema),
       types.string(),
     ])
   );
@@ -595,9 +595,9 @@ export const AiGatewayVirtualModelConfig$inboundSchema: z.ZodType<
     kind: types.string(),
     models: types.optional(
       z.array(smartUnion([
-        z.lazy(() => Three$inboundSchema),
+        z.lazy(() => Models3$inboundSchema),
         z.lazy(() =>
-          Two$inboundSchema
+          Models2$inboundSchema
         ),
         types.string(),
       ])),

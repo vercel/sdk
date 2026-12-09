@@ -5,7 +5,7 @@
 ## Example Usage
 
 ```typescript
-import { UserEventPayloadBudget } from "@vercel/sdk/models/twohundredandseventysix.js";
+import { UserEventPayloadBudget } from "@vercel/sdk/models/usereventpayload287mode.js";
 
 let value: UserEventPayloadBudget = {
   limitAmount: 5322.24,
@@ -20,5 +20,5 @@ let value: UserEventPayloadBudget = {
 | `alertThresholds`                                                                        | *number*[]                                                                               | :heavy_minus_sign:                                                                       | N/A                                                                                      |
 | `expiresAt`                                                                              | *number*                                                                                 | :heavy_minus_sign:                                                                       | When the budget lapses to the scope's default, in ms since the epoch.                    |
 | `limitAmount`                                                                            | *number*                                                                                 | :heavy_check_mark:                                                                       | Spend cap, in dollars.                                                                   |
-| `refreshPeriod`                                                                          | [models.UserEventPayload311RefreshPeriod](../models/usereventpayload311refreshperiod.md) | :heavy_check_mark:                                                                       | N/A                                                                                      |
+| `refreshPeriod`                                                                          | [models.UserEventPayload314RefreshPeriod](../models/usereventpayload314refreshperiod.md) | :heavy_check_mark:                                                                       | N/A                                                                                      |
 | `appliesTo`                                                                              | [models.PayloadAppliesTo](../models/payloadappliesto.md)[]                               | :heavy_minus_sign:                                                                       | N/A                                                                                      |

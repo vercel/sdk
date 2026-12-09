@@ -68,7 +68,7 @@ export type StageRoutesTransforms = {
   env?: Array<string> | undefined;
 };
 
-export type Route = {
+export type StageRoutesRoute = {
   src: string;
   dest?: string | undefined;
   headers?: StageRoutesHeaders | undefined;
@@ -80,17 +80,17 @@ export type Route = {
   respectOriginCacheControl?: boolean | undefined;
 };
 
-export type Routes = {
+export type StageRoutesRoutes = {
   id: string;
   name: string;
   description?: string | undefined;
   enabled?: boolean | undefined;
-  route: Route;
+  route: StageRoutesRoute;
 };
 
 export type StageRoutesRequestBody = {
   overwrite?: boolean | undefined;
-  routes?: Array<Routes> | undefined;
+  routes?: Array<StageRoutesRoutes> | undefined;
 };
 
 export type StageRoutesRequest = {
@@ -291,7 +291,7 @@ export function stageRoutesTransformsToJSON(
 }
 
 /** @internal */
-export type Route$Outbound = {
+export type StageRoutesRoute$Outbound = {
   src: string;
   dest?: string | undefined;
   headers?: StageRoutesHeaders$Outbound | undefined;
@@ -304,10 +304,10 @@ export type Route$Outbound = {
 };
 
 /** @internal */
-export const Route$outboundSchema: z.ZodType<
-  Route$Outbound,
+export const StageRoutesRoute$outboundSchema: z.ZodType<
+  StageRoutesRoute$Outbound,
   z.ZodTypeDef,
-  Route
+  StageRoutesRoute
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     src: z.string(),
@@ -323,42 +323,50 @@ export const Route$outboundSchema: z.ZodType<
   })
 );
 
-export function routeToJSON(route: Route): string {
-  return JSON.stringify(Route$outboundSchema.parse(route));
+export function stageRoutesRouteToJSON(
+  stageRoutesRoute: StageRoutesRoute,
+): string {
+  return JSON.stringify(
+    StageRoutesRoute$outboundSchema.parse(stageRoutesRoute),
+  );
 }
 
 /** @internal */
-export type Routes$Outbound = {
+export type StageRoutesRoutes$Outbound = {
   id: string;
   name: string;
   description?: string | undefined;
   enabled?: boolean | undefined;
-  route: Route$Outbound;
+  route: StageRoutesRoute$Outbound;
 };
 
 /** @internal */
-export const Routes$outboundSchema: z.ZodType<
-  Routes$Outbound,
+export const StageRoutesRoutes$outboundSchema: z.ZodType<
+  StageRoutesRoutes$Outbound,
   z.ZodTypeDef,
-  Routes
+  StageRoutesRoutes
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     id: z.string(),
     name: z.string(),
     description: z.string().optional(),
     enabled: z.boolean().optional(),
-    route: z.lazy(() => Route$outboundSchema),
+    route: z.lazy(() => StageRoutesRoute$outboundSchema),
   })
 );
 
-export function routesToJSON(routes: Routes): string {
-  return JSON.stringify(Routes$outboundSchema.parse(routes));
+export function stageRoutesRoutesToJSON(
+  stageRoutesRoutes: StageRoutesRoutes,
+): string {
+  return JSON.stringify(
+    StageRoutesRoutes$outboundSchema.parse(stageRoutesRoutes),
+  );
 }
 
 /** @internal */
 export type StageRoutesRequestBody$Outbound = {
   overwrite?: boolean | undefined;
-  routes?: Array<Routes$Outbound> | undefined;
+  routes?: Array<StageRoutesRoutes$Outbound> | undefined;
 };
 
 /** @internal */
@@ -369,7 +377,7 @@ export const StageRoutesRequestBody$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     overwrite: z.boolean().optional(),
-    routes: z.array(z.lazy(() => Routes$outboundSchema)).optional(),
+    routes: z.array(z.lazy(() => StageRoutesRoutes$outboundSchema)).optional(),
   })
 );
 

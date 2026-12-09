@@ -115,6 +115,48 @@ export type VcrImageLayer3 = {
 /**
  * Docker/OCI build instruction associated with an image layer.
  */
+export const VcrImageLayer2Operation = {
+  Add: "ADD",
+  Arg: "ARG",
+  Cmd: "CMD",
+  Copy: "COPY",
+  Entrypoint: "ENTRYPOINT",
+  Env: "ENV",
+  Expose: "EXPOSE",
+  From: "FROM",
+  Healthcheck: "HEALTHCHECK",
+  Label: "LABEL",
+  Onbuild: "ONBUILD",
+  Run: "RUN",
+  Shell: "SHELL",
+  Stopsignal: "STOPSIGNAL",
+  Unknown: "UNKNOWN",
+  User: "USER",
+  Volume: "VOLUME",
+  Workdir: "WORKDIR",
+} as const;
+/**
+ * Docker/OCI build instruction associated with an image layer.
+ */
+export type VcrImageLayer2Operation = ClosedEnum<
+  typeof VcrImageLayer2Operation
+>;
+
+export type VcrImageLayer2 = {
+  createdBy: string | null;
+  digest: string | null;
+  /**
+   * Docker/OCI build instruction associated with an image layer.
+   */
+  operation: VcrImageLayer2Operation;
+  sizeBytes: number | null;
+  command: string | null;
+  type: "RUN";
+};
+
+/**
+ * Docker/OCI build instruction associated with an image layer.
+ */
 export const VcrImageLayerOperation = {
   Add: "ADD",
   Arg: "ARG",
@@ -140,53 +182,13 @@ export const VcrImageLayerOperation = {
  */
 export type VcrImageLayerOperation = ClosedEnum<typeof VcrImageLayerOperation>;
 
-export type VcrImageLayer2 = {
-  createdBy: string | null;
-  digest: string | null;
-  /**
-   * Docker/OCI build instruction associated with an image layer.
-   */
-  operation: VcrImageLayerOperation;
-  sizeBytes: number | null;
-  command: string | null;
-  type: "RUN";
-};
-
-/**
- * Docker/OCI build instruction associated with an image layer.
- */
-export const Operation = {
-  Add: "ADD",
-  Arg: "ARG",
-  Cmd: "CMD",
-  Copy: "COPY",
-  Entrypoint: "ENTRYPOINT",
-  Env: "ENV",
-  Expose: "EXPOSE",
-  From: "FROM",
-  Healthcheck: "HEALTHCHECK",
-  Label: "LABEL",
-  Onbuild: "ONBUILD",
-  Run: "RUN",
-  Shell: "SHELL",
-  Stopsignal: "STOPSIGNAL",
-  Unknown: "UNKNOWN",
-  User: "USER",
-  Volume: "VOLUME",
-  Workdir: "WORKDIR",
-} as const;
-/**
- * Docker/OCI build instruction associated with an image layer.
- */
-export type Operation = ClosedEnum<typeof Operation>;
-
 export type VcrImageLayer1 = {
   createdBy: string | null;
   digest: string | null;
   /**
    * Docker/OCI build instruction associated with an image layer.
    */
-  operation: Operation;
+  operation: VcrImageLayerOperation;
   sizeBytes: number | null;
   baseImage: string | null;
   collapsedDigests: Array<string>;
@@ -282,9 +284,9 @@ export function vcrImageLayer3FromJSON(
 }
 
 /** @internal */
-export const VcrImageLayerOperation$inboundSchema: z.ZodNativeEnum<
-  typeof VcrImageLayerOperation
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(VcrImageLayerOperation));
+export const VcrImageLayer2Operation$inboundSchema: z.ZodNativeEnum<
+  typeof VcrImageLayer2Operation
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(VcrImageLayer2Operation));
 
 /** @internal */
 export const VcrImageLayer2$inboundSchema: z.ZodType<
@@ -295,7 +297,7 @@ export const VcrImageLayer2$inboundSchema: z.ZodType<
   z.object({
     createdBy: types.nullable(types.string()),
     digest: types.nullable(types.string()),
-    operation: VcrImageLayerOperation$inboundSchema,
+    operation: VcrImageLayer2Operation$inboundSchema,
     sizeBytes: types.nullable(types.number()),
     command: types.nullable(types.string()),
     type: types.literal("RUN"),
@@ -313,8 +315,9 @@ export function vcrImageLayer2FromJSON(
 }
 
 /** @internal */
-export const Operation$inboundSchema: z.ZodNativeEnum<typeof Operation> =
-  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Operation));
+export const VcrImageLayerOperation$inboundSchema: z.ZodNativeEnum<
+  typeof VcrImageLayerOperation
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(VcrImageLayerOperation));
 
 /** @internal */
 export const VcrImageLayer1$inboundSchema: z.ZodType<
@@ -325,7 +328,7 @@ export const VcrImageLayer1$inboundSchema: z.ZodType<
   z.object({
     createdBy: types.nullable(types.string()),
     digest: types.nullable(types.string()),
-    operation: Operation$inboundSchema,
+    operation: VcrImageLayerOperation$inboundSchema,
     sizeBytes: types.nullable(types.number()),
     baseImage: types.nullable(types.string()),
     collapsedDigests: z.array(types.string()),

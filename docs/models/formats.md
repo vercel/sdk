@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { Formats } from "@vercel/sdk/models/canceldeploymentproject.js";
+import { Formats } from "@vercel/sdk/models/canceldeploymentdeploymentsresponsetype.js";
 
 let value: Formats = "image/avif";
 ```

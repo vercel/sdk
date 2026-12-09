@@ -52,7 +52,7 @@ export type When = {
 /**
  * A conditional fallback. Only an alias can have one.
  */
-export type Models2 = {
+export type CreateAiGatewayVirtualModelConfigModels2 = {
   /**
    * A model ID: a catalog model such as `openai/gpt-4o`, or one of your team's private models as `private/<slug>`. A fallback can also name a virtual model as `vmc/<slug>`.
    */
@@ -63,7 +63,9 @@ export type Models2 = {
   when: When;
 };
 
-export type CreateAiGatewayVirtualModelConfigModels = Models2 | string;
+export type CreateAiGatewayVirtualModelConfigModels =
+  | CreateAiGatewayVirtualModelConfigModels2
+  | string;
 
 /**
  * The pin scope: `zone` (a geo zone) or `global`.
@@ -237,7 +239,7 @@ export type CreateAiGatewayVirtualModelConfigRequestBody = {
   /**
    * The ordered fallback models, optionally led by one conditional `{ model, when }` entry.
    */
-  models?: Array<Models2 | string> | undefined;
+  models?: Array<CreateAiGatewayVirtualModelConfigModels2 | string> | undefined;
   /**
    * The providers to try, in order.
    */
@@ -414,16 +416,16 @@ export function whenToJSON(when: When): string {
 }
 
 /** @internal */
-export type Models2$Outbound = {
+export type CreateAiGatewayVirtualModelConfigModels2$Outbound = {
   model: string;
   when: When$Outbound;
 };
 
 /** @internal */
-export const Models2$outboundSchema: z.ZodType<
-  Models2$Outbound,
+export const CreateAiGatewayVirtualModelConfigModels2$outboundSchema: z.ZodType<
+  CreateAiGatewayVirtualModelConfigModels2$Outbound,
   z.ZodTypeDef,
-  Models2
+  CreateAiGatewayVirtualModelConfigModels2
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     model: z.string(),
@@ -431,13 +433,20 @@ export const Models2$outboundSchema: z.ZodType<
   })
 );
 
-export function models2ToJSON(models2: Models2): string {
-  return JSON.stringify(Models2$outboundSchema.parse(models2));
+export function createAiGatewayVirtualModelConfigModels2ToJSON(
+  createAiGatewayVirtualModelConfigModels2:
+    CreateAiGatewayVirtualModelConfigModels2,
+): string {
+  return JSON.stringify(
+    CreateAiGatewayVirtualModelConfigModels2$outboundSchema.parse(
+      createAiGatewayVirtualModelConfigModels2,
+    ),
+  );
 }
 
 /** @internal */
 export type CreateAiGatewayVirtualModelConfigModels$Outbound =
-  | Models2$Outbound
+  | CreateAiGatewayVirtualModelConfigModels2$Outbound
   | string;
 
 /** @internal */
@@ -446,7 +455,10 @@ export const CreateAiGatewayVirtualModelConfigModels$outboundSchema: z.ZodType<
   z.ZodTypeDef,
   CreateAiGatewayVirtualModelConfigModels
 > = /* @__PURE__ */ lazySchema$(() =>
-  smartUnion([z.lazy(() => Models2$outboundSchema), z.string()])
+  smartUnion([
+    z.lazy(() => CreateAiGatewayVirtualModelConfigModels2$outboundSchema),
+    z.string(),
+  ])
 );
 
 export function createAiGatewayVirtualModelConfigModelsToJSON(
@@ -641,7 +653,9 @@ export type CreateAiGatewayVirtualModelConfigRequestBody$Outbound = {
   description?: string | undefined;
   status?: string | undefined;
   modelSlug?: string | undefined;
-  models?: Array<Models2$Outbound | string> | undefined;
+  models?:
+    | Array<CreateAiGatewayVirtualModelConfigModels2$Outbound | string>
+    | undefined;
   providerOrder?: Array<string> | undefined;
   providerOnly?: Array<string> | undefined;
   observabilityTags?: Array<string> | undefined;
@@ -675,9 +689,10 @@ export const CreateAiGatewayVirtualModelConfigRequestBody$outboundSchema:
       description: z.string().optional(),
       status: z.string().optional(),
       modelSlug: z.string().optional(),
-      models: z.array(
-        smartUnion([z.lazy(() => Models2$outboundSchema), z.string()]),
-      ).optional(),
+      models: z.array(smartUnion([
+        z.lazy(() => CreateAiGatewayVirtualModelConfigModels2$outboundSchema),
+        z.string(),
+      ])).optional(),
       providerOrder: z.array(z.string()).optional(),
       providerOnly: z.array(z.string()).optional(),
       observabilityTags: z.array(z.string()).optional(),

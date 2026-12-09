@@ -1,11 +1,11 @@
 # CancelDeploymentExperimentalTriggersDeployments2
 
-Queue trigger input event for v2beta (from vercel.json config). Consumer name is implicitly derived from the function path. Only one trigger per function is allowed.
+Deprecated alias of `triggers`.
 
 ## Example Usage
 
 ```typescript
-import { CancelDeploymentExperimentalTriggersDeployments2 } from "@vercel/sdk/models/canceldeploymentvaluedeploymentsresponse200applicationjsonresponsebodyservices2redirectsmissing2.js";
+import { CancelDeploymentExperimentalTriggersDeployments2 } from "@vercel/sdk/models/canceldeploymenthasdeployments2.js";
 
 let value: CancelDeploymentExperimentalTriggersDeployments2 = {
   topic: "<value>",

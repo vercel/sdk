@@ -9,7 +9,7 @@ import { GitRepository } from "@vercel/sdk/models/createprojecthasprojectsvalue.
 
 let value: GitRepository = {
   repo: "<value>",
-  type: "github-limited",
+  type: "gitlab",
 };
 ```
 

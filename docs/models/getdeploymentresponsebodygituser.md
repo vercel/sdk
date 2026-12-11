@@ -5,7 +5,7 @@ Git provider user associated with the commit author email (only set if resolved)
 ## Example Usage
 
 ```typescript
-import { GetDeploymentResponseBodyGitUser } from "@vercel/sdk/models/getdeploymentgitrepo5.js";
+import { GetDeploymentResponseBodyGitUser } from "@vercel/sdk/models/getdeploymentgitrepo6.js";
 
 let value: GetDeploymentResponseBodyGitUser = {
   id: 1292.39,

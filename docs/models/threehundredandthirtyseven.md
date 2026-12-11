@@ -5,18 +5,21 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndThirtySeven } from "@vercel/sdk/models/usereventpayload287mode.js";
+import { ThreeHundredAndThirtySeven } from "@vercel/sdk/models/parentaccesspolicy.js";
 
 let value: ThreeHundredAndThirtySeven = {
-  retention: {
-    ceilingMode: "until-requested",
-    defaultMode: "until-requested",
+  rule: {
+    id: "<id>",
+    type: "<value>",
   },
 };
 ```
 
 ## Fields
 
-| Field                                      | Type                                       | Required                                   | Description                                |
-| ------------------------------------------ | ------------------------------------------ | ------------------------------------------ | ------------------------------------------ |
-| `retention`                                | [models.Retention](../models/retention.md) | :heavy_check_mark:                         | N/A                                        |
+| Field                                                                                | Type                                                                                 | Required                                                                             | Description                                                                          |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| `changedFields`                                                                      | [models.UserEventPayloadChangedFields](../models/usereventpayloadchangedfields.md)[] | :heavy_minus_sign:                                                                   | N/A                                                                                  |
+| `enabled`                                                                            | *boolean*                                                                            | :heavy_minus_sign:                                                                   | N/A                                                                                  |
+| `previousRewriteModel`                                                               | *string*                                                                             | :heavy_minus_sign:                                                                   | N/A                                                                                  |
+| `rule`                                                                               | [models.PayloadRule](../models/payloadrule.md)                                       | :heavy_check_mark:                                                                   | N/A                                                                                  |

@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetDeploymentResponseBodyBuildMachine } from "@vercel/sdk/models/getdeploymentgitrepo5.js";
+import { GetDeploymentResponseBodyBuildMachine } from "@vercel/sdk/models/getdeploymentgitrepo6.js";
 
 let value: GetDeploymentResponseBodyBuildMachine = {};
 ```

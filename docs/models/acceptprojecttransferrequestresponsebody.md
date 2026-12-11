@@ -1,6 +1,6 @@
 # AcceptProjectTransferRequestResponseBody
 
-The project has been transferred successfully.
+The API accepted the request and started the transfer. The transfer continues after this response. The transfer is complete when `GET /v9/projects/{idOrName}` in the destination team returns a value for `transferCompletedAt`.
 
 ## Example Usage
 

@@ -806,7 +806,7 @@ export class Sandboxes extends ClientSDK {
    * Delete a sandbox
    *
    * @remarks
-   * Deletes a sandbox by name. If sandboxes are currently running, they will be stopped first. This operation deletes all sandbox entities with the given name and the named sandbox metadata. When the config item is already missing, the returned sandbox uses stored metadata and defaults; config fields may be stale.
+   * Deletes a sandbox by name and stops its running session. With synchronous deletion enabled, the response waits for the session to stop and release any attached drives, which can increase response latency. When the config item is already missing, the returned sandbox uses stored metadata and defaults. Config fields may be stale.
    */
   async deleteSandbox(
     request: DeleteSandboxRequest,
@@ -823,7 +823,7 @@ export class Sandboxes extends ClientSDK {
    * List commands
    *
    * @remarks
-   * Retrieves a list of all commands that have been executed in a session, including their current status, exit codes, and execution times, ordered from the most recent to the oldest.
+   * Retrieves up to 50 commands executed in a session, including their status, exit codes, and execution times. Commands are selected in command ID order and the returned commands are sorted by start time, newest first.
    */
   async listSessionCommands(
     request: ListSessionCommandsRequest,

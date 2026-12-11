@@ -5,7 +5,7 @@
 ```typescript
 import {
   DeleteProjectAvatarProjectsResponse200ApplicationJSONResponseBodySecurityRulesetsAction,
-} from "@vercel/sdk/models/deleteprojectavatarfrom.js";
+} from "@vercel/sdk/models/deleteprojectavatarfrom1.js";
 
 let value:
   DeleteProjectAvatarProjectsResponse200ApplicationJSONResponseBodySecurityRulesetsAction =

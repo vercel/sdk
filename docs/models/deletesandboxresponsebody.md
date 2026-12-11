@@ -8,6 +8,7 @@ import { DeleteSandboxResponseBody } from "@vercel/sdk/models/deletesandboxop.js
 let value: DeleteSandboxResponseBody = {
   sandbox: {
     createdAt: 1750344501629,
+    credentials: {},
     currentSessionId: "<id>",
     cwd: "/vercel/sandbox",
     expiresAt: 1750344801629,

@@ -5,7 +5,7 @@ Git provider user associated with the commit author email (only set if resolved)
 ## Example Usage
 
 ```typescript
-import { GitUser } from "@vercel/sdk/models/canceldeploymentdeploymentsresponsetype.js";
+import { GitUser } from "@vercel/sdk/models/canceldeploymentplan.js";
 
 let value: GitUser = {
   id: "<id>",

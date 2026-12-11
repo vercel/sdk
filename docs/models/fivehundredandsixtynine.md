@@ -5,20 +5,21 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndSixtyNine } from "@vercel/sdk/models/fivehundredandthirtysix.js";
+import { FiveHundredAndSixtyNine } from "@vercel/sdk/models/fivehundredandfortynine.js";
 
 let value: FiveHundredAndSixtyNine = {
-  deploymentId: "<id>",
-  projectId: "<id>",
-  runId: "<id>",
+  next: {
+    enabled: false,
+  },
+  previous: {
+    enabled: true,
+  },
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `deploymentId`     | *string*           | :heavy_check_mark: | N/A                |
-| `projectId`        | *string*           | :heavy_check_mark: | N/A                |
-| `projectName`      | *string*           | :heavy_minus_sign: | N/A                |
-| `runId`            | *string*           | :heavy_check_mark: | N/A                |
+| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `next`                                                                         | [models.UserEventPayload569Next](../models/usereventpayload569next.md)         | :heavy_check_mark:                                                             | N/A                                                                            |
+| `previous`                                                                     | [models.UserEventPayload569Previous](../models/usereventpayload569previous.md) | :heavy_check_mark:                                                             | N/A                                                                            |

@@ -5,7 +5,7 @@ The NSNB decision code for the seat block. TODO: We should consolidate block typ
 ## Example Usage
 
 ```typescript
-import { GetDeploymentResponseBodyBlockCode } from "@vercel/sdk/models/getdeploymentvaluedeploymentsresponse200applicationjsonresponsebody2services2routes1missingeq.js";
+import { GetDeploymentResponseBodyBlockCode } from "@vercel/sdk/models/getdeploymentmissingdeploymentsresponse200applicationjsonresponsebody2services2value.js";
 
 let value: GetDeploymentResponseBodyBlockCode = "COMMIT_AUTHOR_REQUIRED";
 ```

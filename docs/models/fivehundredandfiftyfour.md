@@ -5,24 +5,23 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndFiftyFour } from "@vercel/sdk/models/fivehundredandthirtysix.js";
+import { FiveHundredAndFiftyFour } from "@vercel/sdk/models/fivehundredandfortynine.js";
 
 let value: FiveHundredAndFiftyFour = {
-  next: {
-    access: "default",
-  },
-  previous: {
-    access: "none",
-  },
-  userId: "<id>",
+  projectId: "<id>",
+  projectName: "<value>",
+  repositoryName: "<value>",
+  sharedWithTeamId: "<id>",
+  sharedWithTeamSlug: "<value>",
 };
 ```
 
 ## Fields
 
-| Field                                | Type                                 | Required                             | Description                          |
-| ------------------------------------ | ------------------------------------ | ------------------------------------ | ------------------------------------ |
-| `next`                               | *models.UserEventPayload554Next*     | :heavy_check_mark:                   | N/A                                  |
-| `previous`                           | *models.UserEventPayload554Previous* | :heavy_check_mark:                   | N/A                                  |
-| `userId`                             | *string*                             | :heavy_check_mark:                   | N/A                                  |
-| `userName`                           | *string*                             | :heavy_minus_sign:                   | N/A                                  |
+| Field                | Type                 | Required             | Description          |
+| -------------------- | -------------------- | -------------------- | -------------------- |
+| `projectId`          | *string*             | :heavy_check_mark:   | N/A                  |
+| `projectName`        | *string*             | :heavy_check_mark:   | N/A                  |
+| `repositoryName`     | *string*             | :heavy_check_mark:   | N/A                  |
+| `sharedWithTeamId`   | *string*             | :heavy_check_mark:   | N/A                  |
+| `sharedWithTeamSlug` | *string*             | :heavy_check_mark:   | N/A                  |

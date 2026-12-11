@@ -180,7 +180,7 @@ export type Policies1 = {
 
 export type Policies = Policies1 | Policies2 | Policies3;
 
-export type RotationPolicy = {
+export type CreateKmsIssuerRotationPolicy = {
   activationDelayHours: number;
   intervalHours: number;
   nextRotationAt: string;
@@ -253,7 +253,7 @@ export type CreateKmsIssuerResponseBody = {
   origin: CreateKmsIssuerOrigin;
   ownerId: string;
   policies: Array<Policies1 | Policies2 | Policies3>;
-  rotationPolicy?: RotationPolicy | undefined;
+  rotationPolicy?: CreateKmsIssuerRotationPolicy | undefined;
   signingKeys: Array<SigningKeys>;
   updatedAt: string;
 };
@@ -564,8 +564,8 @@ export function policiesFromJSON(
 }
 
 /** @internal */
-export const RotationPolicy$inboundSchema: z.ZodType<
-  RotationPolicy,
+export const CreateKmsIssuerRotationPolicy$inboundSchema: z.ZodType<
+  CreateKmsIssuerRotationPolicy,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -577,13 +577,13 @@ export const RotationPolicy$inboundSchema: z.ZodType<
   })
 );
 
-export function rotationPolicyFromJSON(
+export function createKmsIssuerRotationPolicyFromJSON(
   jsonString: string,
-): SafeParseResult<RotationPolicy, SDKValidationError> {
+): SafeParseResult<CreateKmsIssuerRotationPolicy, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => RotationPolicy$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'RotationPolicy' from JSON`,
+    (x) => CreateKmsIssuerRotationPolicy$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CreateKmsIssuerRotationPolicy' from JSON`,
   );
 }
 
@@ -682,9 +682,11 @@ export const CreateKmsIssuerResponseBody$inboundSchema: z.ZodType<
       z.lazy(() => Policies3$inboundSchema),
     ])),
     rotationPolicy: types.optional(z.lazy(() =>
-      RotationPolicy$inboundSchema
+      CreateKmsIssuerRotationPolicy$inboundSchema
     )),
-    signingKeys: z.array(z.lazy(() => SigningKeys$inboundSchema)),
+    signingKeys: z.array(z.lazy(() =>
+      SigningKeys$inboundSchema
+    )),
     updatedAt: types.string(),
   })
 );

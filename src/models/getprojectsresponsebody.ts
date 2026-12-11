@@ -20,20 +20,14 @@ import {
   ResponseBodyAnalytics$inboundSchema,
   ResponseBodyDeploymentExpiration,
   ResponseBodyDeploymentExpiration$inboundSchema,
-} from "./getprojectscontenthint6.js";
+} from "./getprojectscontenthint8.js";
 import {
   GetProjectsResponseBody3,
   GetProjectsResponseBody3$inboundSchema,
-} from "./getprojectselasticbuildmachineprojects3.js";
+} from "./getprojectselasticbuildmachineprojects4.js";
 import {
-  GetProjectsResponseBodyAliasAssigned,
-  GetProjectsResponseBodyAliasAssigned$inboundSchema,
   GetProjectsResponseBodyNodeVersion,
   GetProjectsResponseBodyNodeVersion$inboundSchema,
-  GetProjectsResponseBodyProjectsAliasError,
-  GetProjectsResponseBodyProjectsAliasError$inboundSchema,
-  GetProjectsResponseBodyProjectsResponse200ApplicationJson1Type,
-  GetProjectsResponseBodyProjectsResponse200ApplicationJson1Type$inboundSchema,
   GetProjectsResponseBodyResourceConfig,
   GetProjectsResponseBodyResourceConfig$inboundSchema,
   ResponseBodyEnv,
@@ -68,8 +62,31 @@ import {
   ResponseBodySpeedInsights$inboundSchema,
   ResponseBodySsoProtection,
   ResponseBodySsoProtection$inboundSchema,
-} from "./getprojectsresponsebodyprojectsresponse200applicationjson1type.js";
+} from "./responsebodyssoprotection.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
+
+export type GetProjectsResponseBodyAliasAssigned = number | boolean;
+
+export type GetProjectsResponseBodyProjectsAliasError = {
+  code: string;
+  message: string;
+};
+
+/**
+ * The type of matching to perform
+ */
+export const GetProjectsResponseBodyProjectsResponse200ApplicationJson1Type = {
+  EndsWith: "endsWith",
+  Equals: "equals",
+  StartsWith: "startsWith",
+} as const;
+/**
+ * The type of matching to perform
+ */
+export type GetProjectsResponseBodyProjectsResponse200ApplicationJson1Type =
+  ClosedEnum<
+    typeof GetProjectsResponseBodyProjectsResponse200ApplicationJson1Type
+  >;
 
 export type GetProjectsResponseBodyBranchMatcher = {
   /**
@@ -171,7 +188,7 @@ export type GetProjectsResponseBodyProjectsResponseType = ClosedEnum<
 
 export type ResponseBodyTargets = {
   alias?: Array<string> | undefined;
-  aliasAssigned?: GetProjectsResponseBodyAliasAssigned | null | undefined;
+  aliasAssigned?: number | boolean | null | undefined;
   aliasError?: GetProjectsResponseBodyProjectsAliasError | null | undefined;
   aliasFinal?: string | null | undefined;
   automaticAliases?: Array<string> | undefined;
@@ -448,6 +465,62 @@ export type GetProjectsResponseBody =
   | Array<GetProjectsResponseBody1>;
 
 /** @internal */
+export const GetProjectsResponseBodyAliasAssigned$inboundSchema: z.ZodType<
+  GetProjectsResponseBodyAliasAssigned,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([types.number(), types.boolean()])
+);
+
+export function getProjectsResponseBodyAliasAssignedFromJSON(
+  jsonString: string,
+): SafeParseResult<GetProjectsResponseBodyAliasAssigned, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetProjectsResponseBodyAliasAssigned$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetProjectsResponseBodyAliasAssigned' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetProjectsResponseBodyProjectsAliasError$inboundSchema: z.ZodType<
+  GetProjectsResponseBodyProjectsAliasError,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    code: types.string(),
+    message: types.string(),
+  })
+);
+
+export function getProjectsResponseBodyProjectsAliasErrorFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  GetProjectsResponseBodyProjectsAliasError,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetProjectsResponseBodyProjectsAliasError$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'GetProjectsResponseBodyProjectsAliasError' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetProjectsResponseBodyProjectsResponse200ApplicationJson1Type$inboundSchema:
+  z.ZodNativeEnum<
+    typeof GetProjectsResponseBodyProjectsResponse200ApplicationJson1Type
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(GetProjectsResponseBodyProjectsResponse200ApplicationJson1Type)
+  );
+
+/** @internal */
 export const GetProjectsResponseBodyBranchMatcher$inboundSchema: z.ZodType<
   GetProjectsResponseBodyBranchMatcher,
   z.ZodTypeDef,
@@ -625,11 +698,10 @@ export const ResponseBodyTargets$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     alias: types.optional(z.array(types.string())),
-    aliasAssigned: z.nullable(
-      GetProjectsResponseBodyAliasAssigned$inboundSchema,
-    ).optional(),
+    aliasAssigned: z.nullable(smartUnion([types.number(), types.boolean()]))
+      .optional(),
     aliasError: z.nullable(
-      GetProjectsResponseBodyProjectsAliasError$inboundSchema,
+      z.lazy(() => GetProjectsResponseBodyProjectsAliasError$inboundSchema),
     ).optional(),
     aliasFinal: z.nullable(types.string()).optional(),
     automaticAliases: types.optional(z.array(types.string())),

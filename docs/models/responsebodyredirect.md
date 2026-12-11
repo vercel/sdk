@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ResponseBodyRedirect } from "@vercel/sdk/models/getprojectsresponsebodyprojectsresponse200applicationjson1type.js";
+import { ResponseBodyRedirect } from "@vercel/sdk/models/responsebodyssoprotection.js";
 
 let value: ResponseBodyRedirect = {
   location: "<value>",

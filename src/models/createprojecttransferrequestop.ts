@@ -18,6 +18,16 @@ export type CreateProjectTransferRequestRequestBody = {
    * The secret to use to sign the webhook payload with HMAC-SHA256.
    */
   callbackSecret?: string | undefined;
+  /**
+   * The ID of the App that initiated the transfer.
+   */
+  appId?: string | undefined;
+  /**
+   * Legacy alias for "appId". When both are provided they must be equal.
+   *
+   * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
+   */
+  clientId?: string | undefined;
 };
 
 export type CreateProjectTransferRequestRequest = {
@@ -50,6 +60,8 @@ export type CreateProjectTransferRequestResponseBody = {
 export type CreateProjectTransferRequestRequestBody$Outbound = {
   callbackUrl?: string | undefined;
   callbackSecret?: string | undefined;
+  appId?: string | undefined;
+  clientId?: string | undefined;
 };
 
 /** @internal */
@@ -61,6 +73,8 @@ export const CreateProjectTransferRequestRequestBody$outboundSchema: z.ZodType<
   z.object({
     callbackUrl: z.string().optional(),
     callbackSecret: z.string().optional(),
+    appId: z.string().optional(),
+    clientId: z.string().optional(),
   })
 );
 

@@ -5,7 +5,7 @@ Used in the case you want to inline a file inside the request
 ## Example Usage
 
 ```typescript
-import { InlinedFile } from "@vercel/sdk/models/createdeploymentgitsourcedeploymentsresponserepoid.js";
+import { InlinedFile } from "@vercel/sdk/models/createdeploymentgitsourcedeploymentsresponse200applicationjsonresponsebody26type.js";
 
 let value: InlinedFile = {
   data: "<value>",

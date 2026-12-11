@@ -5,10 +5,12 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndFiftyFour } from "@vercel/sdk/models/usereventpayload287mode.js";
+import { ThreeHundredAndFiftyFour } from "@vercel/sdk/models/parentaccesspolicy.js";
 
 let value: ThreeHundredAndFiftyFour = {
-  action: "disable",
+  active: true,
+  projectId: "<id>",
+  rulesetName: "<value>",
 };
 ```
 
@@ -16,4 +18,7 @@ let value: ThreeHundredAndFiftyFour = {
 
 | Field                                                                      | Type                                                                       | Required                                                                   | Description                                                                |
 | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| `action`                                                                   | [models.UserEventPayload354Action](../models/usereventpayload354action.md) | :heavy_check_mark:                                                         | N/A                                                                        |
+| `action`                                                                   | [models.UserEventPayload354Action](../models/usereventpayload354action.md) | :heavy_minus_sign:                                                         | N/A                                                                        |
+| `active`                                                                   | *boolean*                                                                  | :heavy_check_mark:                                                         | N/A                                                                        |
+| `projectId`                                                                | *string*                                                                   | :heavy_check_mark:                                                         | N/A                                                                        |
+| `rulesetName`                                                              | *string*                                                                   | :heavy_check_mark:                                                         | N/A                                                                        |

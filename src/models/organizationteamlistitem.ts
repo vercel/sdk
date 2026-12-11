@@ -33,6 +33,68 @@ export const DsyncMode = {
  */
 export type DsyncMode = ClosedEnum<typeof DsyncMode>;
 
+/**
+ * The team's own Single Sign-On connection, if it has one.
+ */
+export type Connection = {
+  /**
+   * Current state of the connection, for example `active`.
+   */
+  state: string;
+  /**
+   * The Identity Provider type, for example `OktaSAML`.
+   */
+  type: string;
+};
+
+/**
+ * Whether Directory Sync events are processed. Absent for directories connected before this state existed, which behave as `ACTIVE`.
+ */
+export const SyncState = {
+  Active: "ACTIVE",
+  Setup: "SETUP",
+} as const;
+/**
+ * Whether Directory Sync events are processed. Absent for directories connected before this state existed, which behave as `ACTIVE`.
+ */
+export type SyncState = ClosedEnum<typeof SyncState>;
+
+/**
+ * The team's own Directory Sync directory, if it has one.
+ */
+export type Directory = {
+  /**
+   * Current state of the directory, for example `active`.
+   */
+  state: string;
+  /**
+   * Whether Directory Sync events are processed. Absent for directories connected before this state existed, which behave as `ACTIVE`.
+   */
+  syncState?: SyncState | undefined;
+  /**
+   * The directory provider type, for example `okta scim v2.0`.
+   */
+  type: string;
+};
+
+/**
+ * The team's own SAML Single Sign-On configuration. Absent when the team has none. A team can keep its own configuration while `ssoMode` or `dsyncMode` is `organization`.
+ */
+export type Saml = {
+  /**
+   * The team's own Single Sign-On connection, if it has one.
+   */
+  connection?: Connection | undefined;
+  /**
+   * The team's own Directory Sync directory, if it has one.
+   */
+  directory?: Directory | undefined;
+  /**
+   * Whether the team's own configuration requires members to sign in with SAML.
+   */
+  enforced: boolean;
+};
+
 export const SsoMode = {
   Organization: "organization",
   Team: "team",
@@ -72,6 +134,14 @@ export type OrganizationTeamListItem = {
    */
   organizationId: string;
   /**
+   * Whether the caller would need to authenticate again when opening this child team. Omitted unless requested by an OrgAdmin and the status is known.
+   */
+  requiresAuthentication?: boolean | undefined;
+  /**
+   * The team's own SAML Single Sign-On configuration. Absent when the team has none. A team can keep its own configuration while `ssoMode` or `dsyncMode` is `organization`.
+   */
+  saml?: Saml | undefined;
+  /**
    * The Team's slug, unique across Vercel.
    */
   slug: string;
@@ -95,6 +165,75 @@ export const DsyncMode$inboundSchema: z.ZodNativeEnum<typeof DsyncMode> =
   /* @__PURE__ */ lazySchema$(() => z.nativeEnum(DsyncMode));
 
 /** @internal */
+export const Connection$inboundSchema: z.ZodType<
+  Connection,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    state: types.string(),
+    type: types.string(),
+  })
+);
+
+export function connectionFromJSON(
+  jsonString: string,
+): SafeParseResult<Connection, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => Connection$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'Connection' from JSON`,
+  );
+}
+
+/** @internal */
+export const SyncState$inboundSchema: z.ZodNativeEnum<typeof SyncState> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(SyncState));
+
+/** @internal */
+export const Directory$inboundSchema: z.ZodType<
+  Directory,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    state: types.string(),
+    syncState: types.optional(SyncState$inboundSchema),
+    type: types.string(),
+  })
+);
+
+export function directoryFromJSON(
+  jsonString: string,
+): SafeParseResult<Directory, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => Directory$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'Directory' from JSON`,
+  );
+}
+
+/** @internal */
+export const Saml$inboundSchema: z.ZodType<Saml, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      connection: types.optional(z.lazy(() => Connection$inboundSchema)),
+      directory: types.optional(z.lazy(() => Directory$inboundSchema)),
+      enforced: types.boolean(),
+    })
+  );
+
+export function samlFromJSON(
+  jsonString: string,
+): SafeParseResult<Saml, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => Saml$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'Saml' from JSON`,
+  );
+}
+
+/** @internal */
 export const SsoMode$inboundSchema: z.ZodNativeEnum<typeof SsoMode> =
   /* @__PURE__ */ lazySchema$(() => z.nativeEnum(SsoMode));
 
@@ -112,6 +251,8 @@ export const OrganizationTeamListItem$inboundSchema: z.ZodType<
     memberCount: types.optional(types.number()),
     name: types.nullable(types.string()),
     organizationId: types.string(),
+    requiresAuthentication: types.optional(types.boolean()),
+    saml: types.optional(z.lazy(() => Saml$inboundSchema)),
     slug: types.string(),
     ssoMode: SsoMode$inboundSchema,
     teamId: types.string(),

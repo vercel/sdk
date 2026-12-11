@@ -5,7 +5,7 @@ Queue trigger input event for v1beta (from vercel.json config). Requires explici
 ## Example Usage
 
 ```typescript
-import { CreateDeploymentTriggersDeploymentsResponse1 } from "@vercel/sdk/models/createdeploymentservicesexperimentaltriggers.js";
+import { CreateDeploymentTriggersDeploymentsResponse1 } from "@vercel/sdk/models/createdeploymentexperimentaltriggersdeployments2.js";
 
 let value: CreateDeploymentTriggersDeploymentsResponse1 = {
   consumer: "<value>",

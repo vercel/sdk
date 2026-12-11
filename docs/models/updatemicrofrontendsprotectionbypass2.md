@@ -5,7 +5,7 @@ A bypass a first-party Vercel App holds for itself, when it acts as itself rathe
 ## Example Usage
 
 ```typescript
-import { UpdateMicrofrontendsProtectionBypass2 } from "@vercel/sdk/models/updatemicrofrontendsfrom1.js";
+import { UpdateMicrofrontendsProtectionBypass2 } from "@vercel/sdk/models/updatemicrofrontendsfrompreset.js";
 
 let value: UpdateMicrofrontendsProtectionBypass2 = {
   appId: "<id>",

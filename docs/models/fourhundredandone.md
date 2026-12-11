@@ -5,21 +5,23 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndOne } from "@vercel/sdk/models/threehundredandfiftynine.js";
+import { FourHundredAndOne } from "@vercel/sdk/models/threehundredandsixtyeight.js";
 
 let value: FourHundredAndOne = {
-  previousRule: {
-    email: "Melyna_Weimann45@hotmail.com",
+  oldSsoProtection: {
+    deploymentType: "preview",
   },
-  team: {
-    id: "<id>",
+  scope: "organization",
+  ssoProtection: {
+    deploymentType: "preview",
   },
 };
 ```
 
 ## Fields
 
-| Field                                                                  | Type                                                                   | Required                                                               | Description                                                            |
-| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `previousRule`                                                         | [models.PreviousRule](../models/previousrule.md)                       | :heavy_check_mark:                                                     | N/A                                                                    |
-| `team`                                                                 | [models.UserEventPayload401Team](../models/usereventpayload401team.md) | :heavy_check_mark:                                                     | N/A                                                                    |
+| Field                                                                    | Type                                                                     | Required                                                                 | Description                                                              |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| `oldSsoProtection`                                                       | [models.PayloadOldSsoProtection](../models/payloadoldssoprotection.md)   | :heavy_check_mark:                                                       | N/A                                                                      |
+| `scope`                                                                  | [models.UserEventPayload401Scope](../models/usereventpayload401scope.md) | :heavy_check_mark:                                                       | N/A                                                                      |
+| `ssoProtection`                                                          | [models.PayloadSsoProtection](../models/payloadssoprotection.md)         | :heavy_check_mark:                                                       | N/A                                                                      |

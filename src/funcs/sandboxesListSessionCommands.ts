@@ -33,7 +33,7 @@ import { Result } from "../types/fp.js";
  * List commands
  *
  * @remarks
- * Retrieves a list of all commands that have been executed in a session, including their current status, exit codes, and execution times, ordered from the most recent to the oldest.
+ * Retrieves up to 50 commands executed in a session, including their status, exit codes, and execution times. Commands are selected in command ID order and the returned commands are sorted by start time, newest first.
  *
  * If set, this operation will use {@link Security.bearerToken} from the global security.
  */

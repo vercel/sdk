@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { CreateDeploymentTriggers3 } from "@vercel/sdk/models/createdeploymentgitsourcedeploymentsresponserepoid.js";
+import { CreateDeploymentTriggers3 } from "@vercel/sdk/models/createdeploymentgitsourcedeploymentsresponse200applicationjsonresponsebody26type.js";
 
 let value: CreateDeploymentTriggers3 = {
   type: "schedule/v1beta",
@@ -12,6 +12,6 @@ let value: CreateDeploymentTriggers3 = {
 
 ## Fields
 
-| Field                                             | Type                                              | Required                                          | Description                                       |
-| ------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------- |
-| `type`                                            | *"schedule/v1beta"*                               | :heavy_check_mark:                                | Event type - must be "schedule/v1beta" (REQUIRED) |
+| Field               | Type                | Required            | Description         |
+| ------------------- | ------------------- | ------------------- | ------------------- |
+| `type`              | *"schedule/v1beta"* | :heavy_check_mark:  | N/A                 |

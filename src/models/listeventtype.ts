@@ -85,6 +85,7 @@ export const Name = {
   AiAgentUsageBillingConsent: "ai-agent-usage-billing-consent",
   AiAlertInvestigation: "ai-alert-investigation",
   AiCodeReview: "ai-code-review",
+  AiCodeReviewScope: "ai-code-review-scope",
   AiGatewayAccessPolicyCreated: "ai-gateway-access-policy-created",
   AiGatewayAccessPolicyDeleted: "ai-gateway-access-policy-deleted",
   AiGatewayAccessPolicyMemberAdded: "ai-gateway-access-policy-member-added",
@@ -112,6 +113,8 @@ export const Name = {
     "ai-gateway-inference-hooks-headers-cleared",
   AiGatewayInferenceHooksHeadersUpdated:
     "ai-gateway-inference-hooks-headers-updated",
+  AiGatewayInferenceHooksOptionChanged:
+    "ai-gateway-inference-hooks-option-changed",
   AiGatewayInferenceHooksPreviousSigningSecretRetired:
     "ai-gateway-inference-hooks-previous-signing-secret-retired",
   AiGatewayInferenceHooksRemoved: "ai-gateway-inference-hooks-removed",
@@ -129,6 +132,7 @@ export const Name = {
   AiGatewayModelAllowlistToggled: "ai-gateway-model-allowlist-toggled",
   AiGatewayModelCatalogAlertSettingsUpdated:
     "ai-gateway-model-catalog-alert-settings-updated",
+  AiGatewayPolicyOverrideUpdated: "ai-gateway-policy-override-updated",
   AiGatewayPrivateModelCreated: "ai-gateway-private-model-created",
   AiGatewayPrivateModelDeleted: "ai-gateway-private-model-deleted",
   AiGatewayPrivateModelUpdated: "ai-gateway-private-model-updated",
@@ -199,6 +203,7 @@ export const Name = {
   AliasUserScopedAccessRequested: "alias-user-scoped-access-requested",
   AliasUserScopedAccessRevoked: "alias-user-scoped-access-revoked",
   AliasesAssigned: "aliases-assigned",
+  ApiKeyUpdated: "api-key-updated",
   AttackModeDisabled: "attack-mode-disabled",
   AttackModeEnabled: "attack-mode-enabled",
   AuditLogExportDownloaded: "audit-log-export-downloaded",
@@ -443,6 +448,12 @@ export const Name = {
   IntegrationResourceSqlQueryExecuted:
     "integration-resource-sql-query-executed",
   IntegrationResourceTokenMinted: "integration-resource-token-minted",
+  IntegrationResourceTokenRotationPolicyUpdated:
+    "integration-resource-token-rotation-policy-updated",
+  IntegrationResourceTokenSigningKeyActivated:
+    "integration-resource-token-signing-key-activated",
+  IntegrationResourceTokenSigningKeyRotated:
+    "integration-resource-token-signing-key-rotated",
   IntegrationScopeChanged: "integration-scope-changed",
   IntegrationSecretRotated: "integration-secret-rotated",
   InvoiceModified: "invoice-modified",
@@ -763,6 +774,7 @@ export const Name = {
   SamlConnectionCreated: "saml-connection-created",
   SamlConnectionDeleted: "saml-connection-deleted",
   SamlIdpMaterialDeleted: "saml-idp-material-deleted",
+  SamlIdpMaterialPendingSet: "saml-idp-material-pending-set",
   SamlIdpMaterialSet: "saml-idp-material-set",
   SamlIdpMaterialSystemDeleted: "saml-idp-material-system-deleted",
   SamlIdpMaterialSystemSet: "saml-idp-material-system-set",
@@ -965,6 +977,10 @@ export const Name = {
   VcrRepositoryVisibilityChanged: "vcr-repository-visibility-changed",
   VercelAgentElevatedPermissionsApproved:
     "vercel-agent-elevated-permissions-approved",
+  VercelAgentElevatedPermissionsClosed:
+    "vercel-agent-elevated-permissions-closed",
+  VercelAgentElevatedPermissionsDenied:
+    "vercel-agent-elevated-permissions-denied",
   VercelAgentElevatedPermissionsRequested:
     "vercel-agent-elevated-permissions-requested",
   VercelAgentSecurityFindingClosed: "vercel-agent-security-finding-closed",
@@ -1054,6 +1070,7 @@ export const ReplacedBy = {
   AiAgentUsageBillingConsent: "ai-agent-usage-billing-consent",
   AiAlertInvestigation: "ai-alert-investigation",
   AiCodeReview: "ai-code-review",
+  AiCodeReviewScope: "ai-code-review-scope",
   AiGatewayAccessPolicyCreated: "ai-gateway-access-policy-created",
   AiGatewayAccessPolicyDeleted: "ai-gateway-access-policy-deleted",
   AiGatewayAccessPolicyMemberAdded: "ai-gateway-access-policy-member-added",
@@ -1081,6 +1098,8 @@ export const ReplacedBy = {
     "ai-gateway-inference-hooks-headers-cleared",
   AiGatewayInferenceHooksHeadersUpdated:
     "ai-gateway-inference-hooks-headers-updated",
+  AiGatewayInferenceHooksOptionChanged:
+    "ai-gateway-inference-hooks-option-changed",
   AiGatewayInferenceHooksPreviousSigningSecretRetired:
     "ai-gateway-inference-hooks-previous-signing-secret-retired",
   AiGatewayInferenceHooksRemoved: "ai-gateway-inference-hooks-removed",
@@ -1098,6 +1117,7 @@ export const ReplacedBy = {
   AiGatewayModelAllowlistToggled: "ai-gateway-model-allowlist-toggled",
   AiGatewayModelCatalogAlertSettingsUpdated:
     "ai-gateway-model-catalog-alert-settings-updated",
+  AiGatewayPolicyOverrideUpdated: "ai-gateway-policy-override-updated",
   AiGatewayPrivateModelCreated: "ai-gateway-private-model-created",
   AiGatewayPrivateModelDeleted: "ai-gateway-private-model-deleted",
   AiGatewayPrivateModelUpdated: "ai-gateway-private-model-updated",
@@ -1168,6 +1188,7 @@ export const ReplacedBy = {
   AliasUserScopedAccessRequested: "alias-user-scoped-access-requested",
   AliasUserScopedAccessRevoked: "alias-user-scoped-access-revoked",
   AliasesAssigned: "aliases-assigned",
+  ApiKeyUpdated: "api-key-updated",
   AttackModeDisabled: "attack-mode-disabled",
   AttackModeEnabled: "attack-mode-enabled",
   AuditLogExportDownloaded: "audit-log-export-downloaded",
@@ -1412,6 +1433,12 @@ export const ReplacedBy = {
   IntegrationResourceSqlQueryExecuted:
     "integration-resource-sql-query-executed",
   IntegrationResourceTokenMinted: "integration-resource-token-minted",
+  IntegrationResourceTokenRotationPolicyUpdated:
+    "integration-resource-token-rotation-policy-updated",
+  IntegrationResourceTokenSigningKeyActivated:
+    "integration-resource-token-signing-key-activated",
+  IntegrationResourceTokenSigningKeyRotated:
+    "integration-resource-token-signing-key-rotated",
   IntegrationScopeChanged: "integration-scope-changed",
   IntegrationSecretRotated: "integration-secret-rotated",
   InvoiceModified: "invoice-modified",
@@ -1732,6 +1759,7 @@ export const ReplacedBy = {
   SamlConnectionCreated: "saml-connection-created",
   SamlConnectionDeleted: "saml-connection-deleted",
   SamlIdpMaterialDeleted: "saml-idp-material-deleted",
+  SamlIdpMaterialPendingSet: "saml-idp-material-pending-set",
   SamlIdpMaterialSet: "saml-idp-material-set",
   SamlIdpMaterialSystemDeleted: "saml-idp-material-system-deleted",
   SamlIdpMaterialSystemSet: "saml-idp-material-system-set",
@@ -1934,6 +1962,10 @@ export const ReplacedBy = {
   VcrRepositoryVisibilityChanged: "vcr-repository-visibility-changed",
   VercelAgentElevatedPermissionsApproved:
     "vercel-agent-elevated-permissions-approved",
+  VercelAgentElevatedPermissionsClosed:
+    "vercel-agent-elevated-permissions-closed",
+  VercelAgentElevatedPermissionsDenied:
+    "vercel-agent-elevated-permissions-denied",
   VercelAgentElevatedPermissionsRequested:
     "vercel-agent-elevated-permissions-requested",
   VercelAgentSecurityFindingClosed: "vercel-agent-security-finding-closed",

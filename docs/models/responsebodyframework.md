@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ResponseBodyFramework } from "@vercel/sdk/models/getprojectsresponsebodyprojectsresponse200applicationjson1type.js";
+import { ResponseBodyFramework } from "@vercel/sdk/models/responsebodyssoprotection.js";
 
 let value: ResponseBodyFramework = "saber";
 ```

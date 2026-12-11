@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetDeploymentGitSourceDeploymentsResponse200ApplicationJSONResponseBody314Type } from "@vercel/sdk/models/getdeploymentgitrepo5.js";
+import { GetDeploymentGitSourceDeploymentsResponse200ApplicationJSONResponseBody314Type } from "@vercel/sdk/models/getdeploymentgitrepo6.js";
 
 let value:
   GetDeploymentGitSourceDeploymentsResponse200ApplicationJSONResponseBody314Type =

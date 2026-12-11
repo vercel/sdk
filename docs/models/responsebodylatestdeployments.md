@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ResponseBodyLatestDeployments } from "@vercel/sdk/models/getprojectsresponsebodyprojectsresponse200applicationjson1type.js";
+import { ResponseBodyLatestDeployments } from "@vercel/sdk/models/responsebodyssoprotection.js";
 
 let value: ResponseBodyLatestDeployments = {
   createdAt: 840.06,

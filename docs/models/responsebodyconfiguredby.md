@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ResponseBodyConfiguredBy } from "@vercel/sdk/models/getprojectscontenthint6.js";
+import { ResponseBodyConfiguredBy } from "@vercel/sdk/models/getprojectscontenthint8.js";
 
 let value: ResponseBodyConfiguredBy = "CNAME";
 ```

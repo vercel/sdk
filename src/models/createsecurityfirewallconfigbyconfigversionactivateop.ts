@@ -26,6 +26,25 @@ export type CreateSecurityFirewallConfigByConfigVersionActivateRequest = {
   configVersion: string;
 };
 
+export const CreateSecurityFirewallConfigByConfigVersionActivateMethod = {
+  Wildcard: "*",
+  Delete: "DELETE",
+  Get: "GET",
+  Head: "HEAD",
+  Options: "OPTIONS",
+  Patch: "PATCH",
+  Post: "POST",
+  Put: "PUT",
+} as const;
+export type CreateSecurityFirewallConfigByConfigVersionActivateMethod =
+  ClosedEnum<typeof CreateSecurityFirewallConfigByConfigVersionActivateMethod>;
+
+export type CreateSecurityFirewallConfigByConfigVersionActivateBotIdRoutes = {
+  id: string;
+  method: CreateSecurityFirewallConfigByConfigVersionActivateMethod;
+  path: string;
+};
+
 export const CreateSecurityFirewallConfigByConfigVersionActivateType = {
   App: "app",
   Integration: "integration",
@@ -1169,6 +1188,9 @@ export type CreateSecurityFirewallConfigByConfigVersionActivateRulesets =
 
 export type CreateSecurityFirewallConfigByConfigVersionActivateResponseBody = {
   botIdEnabled?: boolean | undefined;
+  botIdRoutes?:
+    | Array<CreateSecurityFirewallConfigByConfigVersionActivateBotIdRoutes>
+    | undefined;
   changes: Array<CreateSecurityFirewallConfigByConfigVersionActivateChanges>;
   conditions?:
     | Array<CreateSecurityFirewallConfigByConfigVersionActivateConditions>
@@ -1229,6 +1251,44 @@ export function createSecurityFirewallConfigByConfigVersionActivateRequestToJSON
   return JSON.stringify(
     CreateSecurityFirewallConfigByConfigVersionActivateRequest$outboundSchema
       .parse(createSecurityFirewallConfigByConfigVersionActivateRequest),
+  );
+}
+
+/** @internal */
+export const CreateSecurityFirewallConfigByConfigVersionActivateMethod$inboundSchema:
+  z.ZodNativeEnum<
+    typeof CreateSecurityFirewallConfigByConfigVersionActivateMethod
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(CreateSecurityFirewallConfigByConfigVersionActivateMethod)
+  );
+
+/** @internal */
+export const CreateSecurityFirewallConfigByConfigVersionActivateBotIdRoutes$inboundSchema:
+  z.ZodType<
+    CreateSecurityFirewallConfigByConfigVersionActivateBotIdRoutes,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      id: types.string(),
+      method:
+        CreateSecurityFirewallConfigByConfigVersionActivateMethod$inboundSchema,
+      path: types.string(),
+    })
+  );
+
+export function createSecurityFirewallConfigByConfigVersionActivateBotIdRoutesFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  CreateSecurityFirewallConfigByConfigVersionActivateBotIdRoutes,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      CreateSecurityFirewallConfigByConfigVersionActivateBotIdRoutes$inboundSchema
+        .parse(JSON.parse(x)),
+    `Failed to parse 'CreateSecurityFirewallConfigByConfigVersionActivateBotIdRoutes' from JSON`,
   );
 }
 
@@ -3547,6 +3607,9 @@ export const CreateSecurityFirewallConfigByConfigVersionActivateResponseBody$inb
   > = /* @__PURE__ */ lazySchema$(() =>
     z.object({
       botIdEnabled: types.optional(types.boolean()),
+      botIdRoutes: types.optional(z.array(z.lazy(() =>
+        CreateSecurityFirewallConfigByConfigVersionActivateBotIdRoutes$inboundSchema
+      ))),
       changes: z.array(z.lazy(() =>
         CreateSecurityFirewallConfigByConfigVersionActivateChanges$inboundSchema
       )),

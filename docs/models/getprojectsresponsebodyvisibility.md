@@ -5,7 +5,7 @@ User-facing config/secret model. When set, authoritative for new code paths. Leg
 ## Example Usage
 
 ```typescript
-import { GetProjectsResponseBodyVisibility } from "@vercel/sdk/models/getprojectsresponsebodyprojectsresponse200applicationjson1type.js";
+import { GetProjectsResponseBodyVisibility } from "@vercel/sdk/models/responsebodyssoprotection.js";
 
 let value: GetProjectsResponseBodyVisibility = "secret";
 ```

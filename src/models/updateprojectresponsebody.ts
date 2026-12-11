@@ -262,6 +262,11 @@ export type UpdateProjectProjectsSandbox = {
   region?: UpdateProjectProjectsRegion | undefined;
 };
 
+export type UpdateProjectBotIdRoutes = {
+  method: string;
+  path: string;
+};
+
 export const UpdateProjectLogHeaders2 = {
   Wildcard: "*",
 } as const;
@@ -433,6 +438,7 @@ export type UpdateProjectSecurity = {
   attackModeEnabled?: boolean | undefined;
   attackModeUpdatedAt?: number | undefined;
   botIdEnabled?: boolean | undefined;
+  botIdRoutes?: Array<UpdateProjectBotIdRoutes> | undefined;
   firewallBypassIps?: Array<string> | undefined;
   firewallConfigVersion?: number | undefined;
   firewallEnabled?: boolean | undefined;
@@ -1186,6 +1192,8 @@ export type UpdateProjectResponseBody = {
    * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
    */
   permissions?: UpdateProjectPermissions | undefined;
+  previewDeploymentsDisabled?: boolean | undefined;
+  previewDeploymentSuffix?: string | null | undefined;
   productionDeploymentsFastLane?: boolean | undefined;
   protectedSourcemaps?: boolean | undefined;
   protectionBypass?: { [k: string]: UpdateProjectProtectionBypass } | undefined;
@@ -1205,6 +1213,7 @@ export type UpdateProjectResponseBody = {
   rootDirectory?: string | null | undefined;
   sandbox?: UpdateProjectProjectsSandbox | undefined;
   security?: UpdateProjectSecurity | undefined;
+  serverlessFunctionRegion?: string | undefined;
   serverlessFunctionZeroConfigFailover?: boolean | undefined;
   services?: Array<UpdateProjectServices> | undefined;
   skewProtectionAllowedDomains?: Array<string> | undefined;
@@ -1490,6 +1499,28 @@ export function updateProjectProjectsSandboxFromJSON(
     jsonString,
     (x) => UpdateProjectProjectsSandbox$inboundSchema.parse(JSON.parse(x)),
     `Failed to parse 'UpdateProjectProjectsSandbox' from JSON`,
+  );
+}
+
+/** @internal */
+export const UpdateProjectBotIdRoutes$inboundSchema: z.ZodType<
+  UpdateProjectBotIdRoutes,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    method: types.string(),
+    path: types.string(),
+  })
+);
+
+export function updateProjectBotIdRoutesFromJSON(
+  jsonString: string,
+): SafeParseResult<UpdateProjectBotIdRoutes, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UpdateProjectBotIdRoutes$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UpdateProjectBotIdRoutes' from JSON`,
   );
 }
 
@@ -1858,6 +1889,9 @@ export const UpdateProjectSecurity$inboundSchema: z.ZodType<
     attackModeEnabled: types.optional(types.boolean()),
     attackModeUpdatedAt: types.optional(types.number()),
     botIdEnabled: types.optional(types.boolean()),
+    botIdRoutes: types.optional(
+      z.array(z.lazy(() => UpdateProjectBotIdRoutes$inboundSchema)),
+    ),
     firewallBypassIps: types.optional(z.array(types.string())),
     firewallConfigVersion: types.optional(types.number()),
     firewallEnabled: types.optional(types.boolean()),
@@ -3017,6 +3051,8 @@ export const UpdateProjectResponseBody$inboundSchema: z.ZodType<
     ).optional(),
     paused: types.optional(types.boolean()),
     permissions: types.optional(UpdateProjectPermissions$inboundSchema),
+    previewDeploymentsDisabled: types.optional(types.boolean()),
+    previewDeploymentSuffix: z.nullable(types.string()).optional(),
     productionDeploymentsFastLane: types.optional(types.boolean()),
     protectedSourcemaps: types.optional(types.boolean()),
     protectionBypass: types.optional(
@@ -3037,6 +3073,7 @@ export const UpdateProjectResponseBody$inboundSchema: z.ZodType<
       z.lazy(() => UpdateProjectProjectsSandbox$inboundSchema),
     ),
     security: types.optional(z.lazy(() => UpdateProjectSecurity$inboundSchema)),
+    serverlessFunctionRegion: types.optional(types.string()),
     serverlessFunctionZeroConfigFailover: types.optional(types.boolean()),
     services: types.optional(
       z.array(z.lazy(() => UpdateProjectServices$inboundSchema)),

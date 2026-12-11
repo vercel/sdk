@@ -256,7 +256,41 @@ const value: models.RequestBody22 = {
 ```typescript
 const value: models.RequestBody23 = {
   action: "<value>",
-  value: "<value>",
+  value: {
+    path: "/bin",
+    method: "*",
+  },
+};
+```
+
+### `models.RequestBody24`
+
+```typescript
+const value: models.RequestBody24 = {
+  action: "<value>",
+  id: "<id>",
+  value: {
+    path: "/sys",
+    method: "PUT",
+  },
+};
+```
+
+### `models.RequestBody25`
+
+```typescript
+const value: models.RequestBody25 = {
+  action: "<value>",
+  id: "<id>",
+};
+```
+
+### `models.RequestBody26`
+
+```typescript
+const value: models.RequestBody26 = {
+  action: "<value>",
+  value: [],
 };
 ```
 

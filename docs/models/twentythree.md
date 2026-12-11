@@ -5,7 +5,7 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { TwentyThree } from "@vercel/sdk/models/userevent.js";
+import { TwentyThree } from "@vercel/sdk/models/viatype.js";
 
 let value: TwentyThree = {
   alias: "<value>",

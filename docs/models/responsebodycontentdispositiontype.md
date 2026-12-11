@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ResponseBodyContentDispositionType } from "@vercel/sdk/models/createdeploymentservicesexperimentaltriggers.js";
+import { ResponseBodyContentDispositionType } from "@vercel/sdk/models/createdeploymentexperimentaltriggersdeployments2.js";
 
 let value: ResponseBodyContentDispositionType = "inline";
 ```

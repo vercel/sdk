@@ -58,10 +58,10 @@ import {
   UpdateMicrofrontendsLastRollbackTarget$inboundSchema,
 } from "./updatemicrofrontendsbuilds.js";
 import {
-  UpdateMicrofrontendsFrom1,
-  UpdateMicrofrontendsFrom1$inboundSchema,
   UpdateMicrofrontendsFrom2,
   UpdateMicrofrontendsFrom2$inboundSchema,
+  UpdateMicrofrontendsFromPreset,
+  UpdateMicrofrontendsFromPreset$inboundSchema,
   UpdateMicrofrontendsLatestDeployments,
   UpdateMicrofrontendsLatestDeployments$inboundSchema,
   UpdateMicrofrontendsLink,
@@ -112,7 +112,18 @@ import {
   UpdateMicrofrontendsTracing$inboundSchema,
   UpdateMicrofrontendsTrustedIps,
   UpdateMicrofrontendsTrustedIps$inboundSchema,
-} from "./updatemicrofrontendsfrom1.js";
+} from "./updatemicrofrontendsfrompreset.js";
+
+/**
+ * The source envs on the trusted project that are allowed to access `to`.
+ */
+export type UpdateMicrofrontendsFrom1 = {
+  preset?: UpdateMicrofrontendsFromPreset | undefined;
+  /**
+   * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+   */
+  slugs: Array<string>;
+};
 
 export type UpdateMicrofrontendsFrom =
   | UpdateMicrofrontendsFrom1
@@ -332,6 +343,8 @@ export type UpdateMicrofrontendsResponseBody = {
    * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
    */
   permissions?: UpdateMicrofrontendsPermissions | undefined;
+  previewDeploymentsDisabled?: boolean | undefined;
+  previewDeploymentSuffix?: string | null | undefined;
   productionDeploymentsFastLane?: boolean | undefined;
   protectedSourcemaps?: boolean | undefined;
   protectionBypass?:
@@ -353,6 +366,7 @@ export type UpdateMicrofrontendsResponseBody = {
   rootDirectory?: string | null | undefined;
   sandbox?: UpdateMicrofrontendsSandbox | undefined;
   security?: UpdateMicrofrontendsSecurity | undefined;
+  serverlessFunctionRegion?: string | undefined;
   serverlessFunctionZeroConfigFailover?: boolean | undefined;
   services?: Array<UpdateMicrofrontendsServices> | undefined;
   skewProtectionAllowedDomains?: Array<string> | undefined;
@@ -381,13 +395,35 @@ export type UpdateMicrofrontendsResponseBody = {
 };
 
 /** @internal */
+export const UpdateMicrofrontendsFrom1$inboundSchema: z.ZodType<
+  UpdateMicrofrontendsFrom1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    preset: types.optional(UpdateMicrofrontendsFromPreset$inboundSchema),
+    slugs: z.array(types.string()),
+  })
+);
+
+export function updateMicrofrontendsFrom1FromJSON(
+  jsonString: string,
+): SafeParseResult<UpdateMicrofrontendsFrom1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UpdateMicrofrontendsFrom1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UpdateMicrofrontendsFrom1' from JSON`,
+  );
+}
+
+/** @internal */
 export const UpdateMicrofrontendsFrom$inboundSchema: z.ZodType<
   UpdateMicrofrontendsFrom,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   smartUnion([
-    UpdateMicrofrontendsFrom1$inboundSchema,
+    z.lazy(() => UpdateMicrofrontendsFrom1$inboundSchema),
     UpdateMicrofrontendsFrom2$inboundSchema,
   ])
 );
@@ -492,7 +528,7 @@ export const UpdateMicrofrontendsCustomAllow$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     from: smartUnion([
-      UpdateMicrofrontendsFrom1$inboundSchema,
+      z.lazy(() => UpdateMicrofrontendsFrom1$inboundSchema),
       UpdateMicrofrontendsFrom2$inboundSchema,
     ]),
     to: smartUnion([
@@ -741,6 +777,8 @@ export const UpdateMicrofrontendsResponseBody$inboundSchema: z.ZodType<
     ).optional(),
     paused: types.optional(types.boolean()),
     permissions: types.optional(UpdateMicrofrontendsPermissions$inboundSchema),
+    previewDeploymentsDisabled: types.optional(types.boolean()),
+    previewDeploymentSuffix: z.nullable(types.string()).optional(),
     productionDeploymentsFastLane: types.optional(types.boolean()),
     protectedSourcemaps: types.optional(types.boolean()),
     protectionBypass: types.optional(
@@ -758,6 +796,7 @@ export const UpdateMicrofrontendsResponseBody$inboundSchema: z.ZodType<
     rootDirectory: z.nullable(types.string()).optional(),
     sandbox: types.optional(UpdateMicrofrontendsSandbox$inboundSchema),
     security: types.optional(UpdateMicrofrontendsSecurity$inboundSchema),
+    serverlessFunctionRegion: types.optional(types.string()),
     serverlessFunctionZeroConfigFailover: types.optional(types.boolean()),
     services: types.optional(
       z.array(UpdateMicrofrontendsServices$inboundSchema),

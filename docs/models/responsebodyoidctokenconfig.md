@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ResponseBodyOidcTokenConfig } from "@vercel/sdk/models/getprojectsresponsebodyprojectsresponse200applicationjson1type.js";
+import { ResponseBodyOidcTokenConfig } from "@vercel/sdk/models/responsebodyssoprotection.js";
 
 let value: ResponseBodyOidcTokenConfig = {};
 ```

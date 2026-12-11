@@ -5,7 +5,7 @@ When elastic concurrency is used for this deployment, a value is set. The value 
 ## Example Usage
 
 ```typescript
-import { ElasticConcurrency } from "@vercel/sdk/models/canceldeploymentdeploymentsresponsetype.js";
+import { ElasticConcurrency } from "@vercel/sdk/models/canceldeploymentplan.js";
 
 let value: ElasticConcurrency = "SKIP_QUEUE";
 ```

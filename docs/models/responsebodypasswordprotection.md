@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ResponseBodyPasswordProtection } from "@vercel/sdk/models/getprojectsresponsebodyprojectsresponse200applicationjson1type.js";
+import { ResponseBodyPasswordProtection } from "@vercel/sdk/models/responsebodyssoprotection.js";
 
 let value: ResponseBodyPasswordProtection = {};
 ```

@@ -5,7 +5,7 @@ Information about the deployment creator
 ## Example Usage
 
 ```typescript
-import { CancelDeploymentCreator } from "@vercel/sdk/models/canceldeploymentdeploymentsresponsetype.js";
+import { CancelDeploymentCreator } from "@vercel/sdk/models/canceldeploymentplan.js";
 
 let value: CancelDeploymentCreator = {
   name: "Vercel CLI",

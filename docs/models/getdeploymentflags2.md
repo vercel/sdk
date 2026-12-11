@@ -5,7 +5,7 @@ Flags defined in the Build Output API, used by this deployment. Primarily used b
 ## Example Usage
 
 ```typescript
-import { GetDeploymentFlags2 } from "@vercel/sdk/models/getdeploymentgitrepo5.js";
+import { GetDeploymentFlags2 } from "@vercel/sdk/models/getdeploymentgitrepo6.js";
 
 let value: GetDeploymentFlags2 = {};
 ```

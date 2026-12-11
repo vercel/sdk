@@ -5,7 +5,7 @@
 ## Example Usage
 
 ```typescript
-import { PayloadPreviousBudget } from "@vercel/sdk/models/usereventpayload287mode.js";
+import { PayloadPreviousBudget } from "@vercel/sdk/models/parentaccesspolicy.js";
 
 let value: PayloadPreviousBudget = {
   limitAmount: 4633.42,

@@ -5,21 +5,18 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndThirtyFive } from "@vercel/sdk/models/usereventpayload287mode.js";
+import { ThreeHundredAndThirtyFive } from "@vercel/sdk/models/parentaccesspolicy.js";
 
 let value: ThreeHundredAndThirtyFive = {
-  rule: {
+  router: {
     id: "<id>",
-    type: "<value>",
   },
 };
 ```
 
 ## Fields
 
-| Field                                                                                | Type                                                                                 | Required                                                                             | Description                                                                          |
-| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
-| `changedFields`                                                                      | [models.UserEventPayloadChangedFields](../models/usereventpayloadchangedfields.md)[] | :heavy_minus_sign:                                                                   | N/A                                                                                  |
-| `enabled`                                                                            | *boolean*                                                                            | :heavy_minus_sign:                                                                   | N/A                                                                                  |
-| `previousRewriteModel`                                                               | *string*                                                                             | :heavy_minus_sign:                                                                   | N/A                                                                                  |
-| `rule`                                                                               | [models.PayloadRule](../models/payloadrule.md)                                       | :heavy_check_mark:                                                                   | N/A                                                                                  |
+| Field                                                              | Type                                                               | Required                                                           | Description                                                        |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| `changedFields`                                                    | [models.PayloadChangedFields](../models/payloadchangedfields.md)[] | :heavy_minus_sign:                                                 | N/A                                                                |
+| `router`                                                           | [models.PayloadRouter](../models/payloadrouter.md)                 | :heavy_check_mark:                                                 | N/A                                                                |

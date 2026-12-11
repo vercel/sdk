@@ -325,6 +325,14 @@ export type GetMicrofrontendsInGroupPermissions = {
   /**
    * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
    */
+  aiTranscriptsFromSelf?: Array<ACLAction> | undefined;
+  /**
+   * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+   */
+  aiTranscriptsFromTeam?: Array<ACLAction> | undefined;
+  /**
+   * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+   */
   alertRules?: Array<ACLAction> | undefined;
   /**
    * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -1909,6 +1917,11 @@ export type GetMicrofrontendsInGroupSandbox = {
   region?: GetMicrofrontendsInGroupRegion | undefined;
 };
 
+export type GetMicrofrontendsInGroupBotIdRoutes = {
+  method: string;
+  path: string;
+};
+
 export const GetMicrofrontendsInGroupLogHeaders2 = {
   Wildcard: "*",
 } as const;
@@ -2086,6 +2099,7 @@ export type GetMicrofrontendsInGroupSecurity = {
   attackModeEnabled?: boolean | undefined;
   attackModeUpdatedAt?: number | undefined;
   botIdEnabled?: boolean | undefined;
+  botIdRoutes?: Array<GetMicrofrontendsInGroupBotIdRoutes> | undefined;
   firewallBypassIps?: Array<string> | undefined;
   firewallConfigVersion?: number | undefined;
   firewallEnabled?: boolean | undefined;
@@ -2890,6 +2904,8 @@ export type GetMicrofrontendsInGroupProjects = {
    * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
    */
   permissions?: GetMicrofrontendsInGroupPermissions | undefined;
+  previewDeploymentsDisabled?: boolean | undefined;
+  previewDeploymentSuffix?: string | null | undefined;
   productionDeploymentsFastLane?: boolean | undefined;
   protectedSourcemaps?: boolean | undefined;
   protectionBypass?: {
@@ -2914,6 +2930,7 @@ export type GetMicrofrontendsInGroupProjects = {
   rootDirectory?: string | null | undefined;
   sandbox?: GetMicrofrontendsInGroupSandbox | undefined;
   security?: GetMicrofrontendsInGroupSecurity | undefined;
+  serverlessFunctionRegion?: string | undefined;
   serverlessFunctionZeroConfigFailover?: boolean | undefined;
   services?: Array<GetMicrofrontendsInGroupServices> | undefined;
   skewProtectionAllowedDomains?: Array<string> | undefined;
@@ -3291,6 +3308,8 @@ export const GetMicrofrontendsInGroupPermissions$inboundSchema: z.ZodType<
     aiGatewayVirtualModelConfigs: types.optional(
       z.array(ACLAction$inboundSchema),
     ),
+    aiTranscriptsFromSelf: types.optional(z.array(ACLAction$inboundSchema)),
+    aiTranscriptsFromTeam: types.optional(z.array(ACLAction$inboundSchema)),
     alertRules: types.optional(z.array(ACLAction$inboundSchema)),
     alerts: types.optional(z.array(ACLAction$inboundSchema)),
     aliasGlobal: types.optional(z.array(ACLAction$inboundSchema)),
@@ -4663,6 +4682,29 @@ export function getMicrofrontendsInGroupSandboxFromJSON(
 }
 
 /** @internal */
+export const GetMicrofrontendsInGroupBotIdRoutes$inboundSchema: z.ZodType<
+  GetMicrofrontendsInGroupBotIdRoutes,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    method: types.string(),
+    path: types.string(),
+  })
+);
+
+export function getMicrofrontendsInGroupBotIdRoutesFromJSON(
+  jsonString: string,
+): SafeParseResult<GetMicrofrontendsInGroupBotIdRoutes, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetMicrofrontendsInGroupBotIdRoutes$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetMicrofrontendsInGroupBotIdRoutes' from JSON`,
+  );
+}
+
+/** @internal */
 export const GetMicrofrontendsInGroupLogHeaders2$inboundSchema: z.ZodNativeEnum<
   typeof GetMicrofrontendsInGroupLogHeaders2
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -5051,6 +5093,9 @@ export const GetMicrofrontendsInGroupSecurity$inboundSchema: z.ZodType<
     attackModeEnabled: types.optional(types.boolean()),
     attackModeUpdatedAt: types.optional(types.number()),
     botIdEnabled: types.optional(types.boolean()),
+    botIdRoutes: types.optional(
+      z.array(z.lazy(() => GetMicrofrontendsInGroupBotIdRoutes$inboundSchema)),
+    ),
     firewallBypassIps: types.optional(z.array(types.string())),
     firewallConfigVersion: types.optional(types.number()),
     firewallEnabled: types.optional(types.boolean()),
@@ -6337,6 +6382,8 @@ export const GetMicrofrontendsInGroupProjects$inboundSchema: z.ZodType<
     permissions: types.optional(
       z.lazy(() => GetMicrofrontendsInGroupPermissions$inboundSchema),
     ),
+    previewDeploymentsDisabled: types.optional(types.boolean()),
+    previewDeploymentSuffix: z.nullable(types.string()).optional(),
     productionDeploymentsFastLane: types.optional(types.boolean()),
     protectedSourcemaps: types.optional(types.boolean()),
     protectionBypass: types.optional(
@@ -6367,6 +6414,7 @@ export const GetMicrofrontendsInGroupProjects$inboundSchema: z.ZodType<
     security: types.optional(
       z.lazy(() => GetMicrofrontendsInGroupSecurity$inboundSchema),
     ),
+    serverlessFunctionRegion: types.optional(types.string()),
     serverlessFunctionZeroConfigFailover: types.optional(types.boolean()),
     services: types.optional(
       z.array(z.lazy(() => GetMicrofrontendsInGroupServices$inboundSchema)),

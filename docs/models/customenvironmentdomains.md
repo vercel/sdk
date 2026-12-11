@@ -5,7 +5,7 @@ List of domains associated with this environment
 ## Example Usage
 
 ```typescript
-import { CustomEnvironmentDomains } from "@vercel/sdk/models/canceldeploymentdeploymentsresponsetype.js";
+import { CustomEnvironmentDomains } from "@vercel/sdk/models/canceldeploymentplan.js";
 
 let value: CustomEnvironmentDomains = {
   apexName: "<value>",

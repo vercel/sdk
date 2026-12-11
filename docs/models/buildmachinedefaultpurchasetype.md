@@ -5,7 +5,7 @@ The build machine tier included with the customer's plan. For most customers thi
 ## Example Usage
 
 ```typescript
-import { BuildMachineDefaultPurchaseType } from "@vercel/sdk/models/canceldeploymenthasdeployments2.js";
+import { BuildMachineDefaultPurchaseType } from "@vercel/sdk/models/canceldeploymentvaluedeploymentsresponse200applicationjsonresponsebodyservices2redirects2.js";
 
 let value: BuildMachineDefaultPurchaseType = "basic";
 ```

@@ -5,7 +5,7 @@ The setting which selected the build machine when the deployment was created. Fr
 ## Example Usage
 
 ```typescript
-import { BuildMachineSelectionSource } from "@vercel/sdk/models/canceldeploymenthasdeployments2.js";
+import { BuildMachineSelectionSource } from "@vercel/sdk/models/canceldeploymentvaluedeploymentsresponse200applicationjsonresponsebodyservices2redirects2.js";
 
 let value: BuildMachineSelectionSource = "elastic-algorithm";
 ```

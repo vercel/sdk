@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ResponseBodyAffinity } from "@vercel/sdk/models/createdeploymentgitsourcedeploymentsresponserepoid.js";
+import { ResponseBodyAffinity } from "@vercel/sdk/models/createdeploymentgitsourcedeploymentsresponse200applicationjsonresponsebody26type.js";
 
 let value: ResponseBodyAffinity = {
   mode: "strict",

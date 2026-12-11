@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetProjectsResponseBody2 } from "@vercel/sdk/models/getprojectscontenthint6.js";
+import { GetProjectsResponseBody2 } from "@vercel/sdk/models/getprojectscontenthint8.js";
 
 let value: GetProjectsResponseBody2 = {
   pagination: {

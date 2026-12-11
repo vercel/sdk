@@ -81,7 +81,7 @@ export type ModelMappings = {
   gatewayModelSlug: string;
 };
 
-export type Credentials = {
+export type ListAiGatewayByokCredentialsCredentials = {
   active: boolean;
   createdAt: number;
   credential: string | null;
@@ -98,7 +98,7 @@ export type Credentials = {
 };
 
 export type ListAiGatewayByokCredentialsResponseBody = {
-  credentials: Array<Credentials>;
+  credentials: Array<ListAiGatewayByokCredentialsCredentials>;
 };
 
 /** @internal */
@@ -176,8 +176,8 @@ export function modelMappingsFromJSON(
 }
 
 /** @internal */
-export const Credentials$inboundSchema: z.ZodType<
-  Credentials,
+export const ListAiGatewayByokCredentialsCredentials$inboundSchema: z.ZodType<
+  ListAiGatewayByokCredentialsCredentials,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -198,13 +198,19 @@ export const Credentials$inboundSchema: z.ZodType<
   })
 );
 
-export function credentialsFromJSON(
+export function listAiGatewayByokCredentialsCredentialsFromJSON(
   jsonString: string,
-): SafeParseResult<Credentials, SDKValidationError> {
+): SafeParseResult<
+  ListAiGatewayByokCredentialsCredentials,
+  SDKValidationError
+> {
   return safeParse(
     jsonString,
-    (x) => Credentials$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'Credentials' from JSON`,
+    (x) =>
+      ListAiGatewayByokCredentialsCredentials$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'ListAiGatewayByokCredentialsCredentials' from JSON`,
   );
 }
 
@@ -215,7 +221,9 @@ export const ListAiGatewayByokCredentialsResponseBody$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    credentials: z.array(z.lazy(() => Credentials$inboundSchema)),
+    credentials: z.array(
+      z.lazy(() => ListAiGatewayByokCredentialsCredentials$inboundSchema),
+    ),
   })
 );
 

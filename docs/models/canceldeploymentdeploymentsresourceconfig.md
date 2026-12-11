@@ -5,7 +5,7 @@ Build resource configuration snapshot for this deployment.
 ## Example Usage
 
 ```typescript
-import { CancelDeploymentDeploymentsResourceConfig } from "@vercel/sdk/models/canceldeploymentdeploymentsresponsetype.js";
+import { CancelDeploymentDeploymentsResourceConfig } from "@vercel/sdk/models/canceldeploymentplan.js";
 
 let value: CancelDeploymentDeploymentsResourceConfig = {};
 ```

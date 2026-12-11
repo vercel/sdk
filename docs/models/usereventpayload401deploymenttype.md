@@ -1,0 +1,15 @@
+# UserEventPayload401DeploymentType
+
+## Example Usage
+
+```typescript
+import { UserEventPayload401DeploymentType } from "@vercel/sdk/models/threehundredandsixtyeight.js";
+
+let value: UserEventPayload401DeploymentType = "preview";
+```
+
+## Values
+
+```typescript
+"all" | "all_except_custom_domains" | "preview" | "prod_deployment_urls_and_all_previews"
+```

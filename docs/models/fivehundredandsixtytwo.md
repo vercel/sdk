@@ -5,21 +5,21 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndSixtyTwo } from "@vercel/sdk/models/fivehundredandthirtysix.js";
+import { FiveHundredAndSixtyTwo } from "@vercel/sdk/models/fivehundredandfortynine.js";
 
 let value: FiveHundredAndSixtyTwo = {
-  amount: "10.73",
-  currency: "Bulgarian Lev",
-  expiresAt: "1760197542161",
-  trialCreditsIssuedAt: 9040.02,
+  next: {
+    access: "default",
+  },
+  previous: {
+    access: "default",
+  },
 };
 ```
 
 ## Fields
 
-| Field                  | Type                   | Required               | Description            |
-| ---------------------- | ---------------------- | ---------------------- | ---------------------- |
-| `amount`               | *string*               | :heavy_check_mark:     | N/A                    |
-| `currency`             | *string*               | :heavy_check_mark:     | N/A                    |
-| `expiresAt`            | *string*               | :heavy_check_mark:     | N/A                    |
-| `trialCreditsIssuedAt` | *number*               | :heavy_check_mark:     | N/A                    |
+| Field                                | Type                                 | Required                             | Description                          |
+| ------------------------------------ | ------------------------------------ | ------------------------------------ | ------------------------------------ |
+| `next`                               | *models.UserEventPayload562Next*     | :heavy_check_mark:                   | N/A                                  |
+| `previous`                           | *models.UserEventPayload562Previous* | :heavy_check_mark:                   | N/A                                  |

@@ -5,7 +5,7 @@
 ```typescript
 import {
   CreateDeploymentValueDeploymentsResponse200ApplicationJSONResponseBody2Services2Routes1Missing2,
-} from "@vercel/sdk/models/createdeploymentservicesmiddlewareruntime.js";
+} from "@vercel/sdk/models/createdeploymentservicesincludefiles.js";
 
 let value:
   CreateDeploymentValueDeploymentsResponse200ApplicationJSONResponseBody2Services2Routes1Missing2 =

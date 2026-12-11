@@ -5,7 +5,7 @@ Populates initial git metadata for different git providers.
 ## Example Usage
 
 ```typescript
-import { GitMetadata } from "@vercel/sdk/models/createdeploymentgitsourcedeploymentsresponserepoid.js";
+import { GitMetadata } from "@vercel/sdk/models/createdeploymentgitsourcedeploymentsresponse200applicationjsonresponsebody26type.js";
 
 let value: GitMetadata = {
   remoteUrl: "https://github.com/vercel/next.js",

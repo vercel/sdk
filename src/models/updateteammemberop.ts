@@ -12,6 +12,7 @@ import { SDKValidationError } from "./sdkvalidationerror.js";
 
 export const UpdateTeamMemberTeamPermissions = {
   ConnectorManager: "ConnectorManager",
+  ConnectorProjectDeveloper: "ConnectorProjectDeveloper",
   IntegrationManager: "IntegrationManager",
   CreateProject: "CreateProject",
   FullProductionDeployment: "FullProductionDeployment",
@@ -27,6 +28,7 @@ export const UpdateTeamMemberTeamPermissions = {
   AiGatewayBudgetManager: "AiGatewayBudgetManager",
   AiGatewayTranscriptsManager: "AiGatewayTranscriptsManager",
   AiGatewayTranscriptsViewer: "AiGatewayTranscriptsViewer",
+  AiTranscriptsFromTeamViewer: "AiTranscriptsFromTeamViewer",
   V0Builder: "V0Builder",
   V0Chatter: "V0Chatter",
   V0Viewer: "V0Viewer",

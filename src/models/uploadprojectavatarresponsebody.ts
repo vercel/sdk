@@ -58,8 +58,10 @@ import {
   UploadProjectAvatarLastRollbackTarget$inboundSchema,
 } from "./uploadprojectavatarchecksconclusion.js";
 import {
-  UploadProjectAvatarFrom,
-  UploadProjectAvatarFrom$inboundSchema,
+  UploadProjectAvatarFrom1,
+  UploadProjectAvatarFrom1$inboundSchema,
+  UploadProjectAvatarFrom2,
+  UploadProjectAvatarFrom2$inboundSchema,
   UploadProjectAvatarLatestDeployments,
   UploadProjectAvatarLatestDeployments$inboundSchema,
   UploadProjectAvatarLink,
@@ -110,7 +112,11 @@ import {
   UploadProjectAvatarTracing$inboundSchema,
   UploadProjectAvatarTrustedIps,
   UploadProjectAvatarTrustedIps$inboundSchema,
-} from "./uploadprojectavatarfrom.js";
+} from "./uploadprojectavatarfrom1.js";
+
+export type UploadProjectAvatarFrom =
+  | UploadProjectAvatarFrom1
+  | UploadProjectAvatarFrom2;
 
 export const UploadProjectAvatarToProjectsResponse200Preset = {
   AllCustom: "all-custom",
@@ -156,7 +162,7 @@ export type UploadProjectAvatarProjectsTo =
  * Optional overrides for the default same-env-by-slug matching. Provide explicit rules to allow cross-env access or presets. An empty array denies all access and is only allowed for the current project.
  */
 export type UploadProjectAvatarCustomAllow = {
-  from: UploadProjectAvatarFrom;
+  from: UploadProjectAvatarFrom1 | UploadProjectAvatarFrom2;
   to: UploadProjectAvatarToProjects1 | UploadProjectAvatarToProjects2;
 };
 
@@ -318,6 +324,8 @@ export type UploadProjectAvatarResponseBody = {
    * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
    */
   permissions?: UploadProjectAvatarPermissions | undefined;
+  previewDeploymentsDisabled?: boolean | undefined;
+  previewDeploymentSuffix?: string | null | undefined;
   productionDeploymentsFastLane?: boolean | undefined;
   protectedSourcemaps?: boolean | undefined;
   protectionBypass?:
@@ -339,6 +347,7 @@ export type UploadProjectAvatarResponseBody = {
   rootDirectory?: string | null | undefined;
   sandbox?: UploadProjectAvatarSandbox | undefined;
   security?: UploadProjectAvatarSecurity | undefined;
+  serverlessFunctionRegion?: string | undefined;
   serverlessFunctionZeroConfigFailover?: boolean | undefined;
   services?: Array<UploadProjectAvatarServices> | undefined;
   skewProtectionAllowedDomains?: Array<string> | undefined;
@@ -365,6 +374,28 @@ export type UploadProjectAvatarResponseBody = {
   vercelFlags?: UploadProjectAvatarVercelFlags | undefined;
   webAnalytics?: UploadProjectAvatarWebAnalytics | undefined;
 };
+
+/** @internal */
+export const UploadProjectAvatarFrom$inboundSchema: z.ZodType<
+  UploadProjectAvatarFrom,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([
+    UploadProjectAvatarFrom1$inboundSchema,
+    UploadProjectAvatarFrom2$inboundSchema,
+  ])
+);
+
+export function uploadProjectAvatarFromFromJSON(
+  jsonString: string,
+): SafeParseResult<UploadProjectAvatarFrom, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UploadProjectAvatarFrom$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UploadProjectAvatarFrom' from JSON`,
+  );
+}
 
 /** @internal */
 export const UploadProjectAvatarToProjectsResponse200Preset$inboundSchema:
@@ -455,7 +486,10 @@ export const UploadProjectAvatarCustomAllow$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    from: UploadProjectAvatarFrom$inboundSchema,
+    from: smartUnion([
+      UploadProjectAvatarFrom1$inboundSchema,
+      UploadProjectAvatarFrom2$inboundSchema,
+    ]),
     to: smartUnion([
       z.lazy(() => UploadProjectAvatarToProjects1$inboundSchema),
       z.lazy(() => UploadProjectAvatarToProjects2$inboundSchema),
@@ -700,6 +734,8 @@ export const UploadProjectAvatarResponseBody$inboundSchema: z.ZodType<
     ).optional(),
     paused: types.optional(types.boolean()),
     permissions: types.optional(UploadProjectAvatarPermissions$inboundSchema),
+    previewDeploymentsDisabled: types.optional(types.boolean()),
+    previewDeploymentSuffix: z.nullable(types.string()).optional(),
     productionDeploymentsFastLane: types.optional(types.boolean()),
     protectedSourcemaps: types.optional(types.boolean()),
     protectionBypass: types.optional(
@@ -717,6 +753,7 @@ export const UploadProjectAvatarResponseBody$inboundSchema: z.ZodType<
     rootDirectory: z.nullable(types.string()).optional(),
     sandbox: types.optional(UploadProjectAvatarSandbox$inboundSchema),
     security: types.optional(UploadProjectAvatarSecurity$inboundSchema),
+    serverlessFunctionRegion: types.optional(types.string()),
     serverlessFunctionZeroConfigFailover: types.optional(types.boolean()),
     services: types.optional(
       z.array(UploadProjectAvatarServices$inboundSchema),

@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { UserEventJobPayload6011HeadInfo } from "@vercel/sdk/models/usereventpayloaddeployment.js";
+import { UserEventJobPayload6011HeadInfo } from "@vercel/sdk/models/job4.js";
 
 let value: UserEventJobPayload6011HeadInfo = {
   owner: "<value>",
@@ -19,6 +19,7 @@ let value: UserEventJobPayload6011HeadInfo = {
 | Field              | Type               | Required           | Description        |
 | ------------------ | ------------------ | ------------------ | ------------------ |
 | `owner`            | *string*           | :heavy_check_mark: | N/A                |
+| `ownerId`          | *string*           | :heavy_minus_sign: | N/A                |
 | `ref`              | *string*           | :heavy_check_mark: | N/A                |
 | `repo`             | *string*           | :heavy_check_mark: | N/A                |
 | `repoId`           | *string*           | :heavy_check_mark: | N/A                |

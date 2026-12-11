@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ResponseHas } from "@vercel/sdk/models/getprojectsresponsebodyprojectsresponse200applicationjson1type.js";
+import { ResponseHas } from "@vercel/sdk/models/responsebodyssoprotection.js";
 
 let value: ResponseHas = {
   type: "response_header",

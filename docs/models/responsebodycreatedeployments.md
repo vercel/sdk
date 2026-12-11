@@ -5,7 +5,7 @@ Whether the Vercel bot should automatically create GitHub deployments https://do
 ## Example Usage
 
 ```typescript
-import { ResponseBodyCreateDeployments } from "@vercel/sdk/models/getprojectsresponsebodyprojectsresponse200applicationjson1type.js";
+import { ResponseBodyCreateDeployments } from "@vercel/sdk/models/responsebodyssoprotection.js";
 
 let value: ResponseBodyCreateDeployments = "enabled";
 ```

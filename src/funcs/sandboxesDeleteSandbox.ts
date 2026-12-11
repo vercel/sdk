@@ -33,7 +33,7 @@ import { Result } from "../types/fp.js";
  * Delete a sandbox
  *
  * @remarks
- * Deletes a sandbox by name. If sandboxes are currently running, they will be stopped first. This operation deletes all sandbox entities with the given name and the named sandbox metadata. When the config item is already missing, the returned sandbox uses stored metadata and defaults; config fields may be stale.
+ * Deletes a sandbox by name and stops its running session. With synchronous deletion enabled, the response waits for the session to stop and release any attached drives, which can increase response latency. When the config item is already missing, the returned sandbox uses stored metadata and defaults. Config fields may be stale.
  *
  * If set, this operation will use {@link Security.bearerToken} from the global security.
  */
@@ -175,7 +175,7 @@ async function $do(
   >(
     M.json(200, DeleteSandboxResponseBody$inboundSchema),
     M.fail([400, 401, 403, 404, 410, 422, 429, "4XX"]),
-    M.fail("5XX"),
+    M.fail([504, "5XX"]),
   )(response, req);
   if (!result.ok) {
     return [result, { status: "complete", request: req, response }];

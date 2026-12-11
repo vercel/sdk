@@ -759,6 +759,9 @@ async function run() {
       "prj_123",
       "prj_456",
     ],
+    ids: [
+      "dpl_5WJWYSyB7BpgTj3EuwF37WMRBXBtPQ2iTMJHJBJyRfd",
+    ],
     target: "production",
     to: 1612948664566,
     users: "kr1PsOIzqEL5Xg6M4VZcZosf,K4amb7K9dAt5R2vBJWF32bmY",
@@ -799,6 +802,9 @@ async function run() {
     projectIds: [
       "prj_123",
       "prj_456",
+    ],
+    ids: [
+      "dpl_5WJWYSyB7BpgTj3EuwF37WMRBXBtPQ2iTMJHJBJyRfd",
     ],
     target: "production",
     to: 1612948664566,

@@ -1,11 +1,9 @@
 # ExperimentalTriggers3
 
-Deprecated alias of `triggers`.
-
 ## Example Usage
 
 ```typescript
-import { ExperimentalTriggers3 } from "@vercel/sdk/models/canceldeploymentdeploymentsresponsetype.js";
+import { ExperimentalTriggers3 } from "@vercel/sdk/models/canceldeploymentplan.js";
 
 let value: ExperimentalTriggers3 = {
   type: "schedule/v1beta",
@@ -14,6 +12,6 @@ let value: ExperimentalTriggers3 = {
 
 ## Fields
 
-| Field                                             | Type                                              | Required                                          | Description                                       |
-| ------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------- |
-| `type`                                            | *"schedule/v1beta"*                               | :heavy_check_mark:                                | Event type - must be "schedule/v1beta" (REQUIRED) |
+| Field               | Type                | Required            | Description         |
+| ------------------- | ------------------- | ------------------- | ------------------- |
+| `type`              | *"schedule/v1beta"* | :heavy_check_mark:  | N/A                 |

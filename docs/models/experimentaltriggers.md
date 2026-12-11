@@ -30,3 +30,11 @@ const value: models.ExperimentalTriggers3 = {
 };
 ```
 
+### `models.ExperimentalTriggers4`
+
+```typescript
+const value: models.ExperimentalTriggers4 = {
+  type: "queue/v1",
+};
+```
+

@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ResponseBodyEnv } from "@vercel/sdk/models/getprojectsresponsebodyprojectsresponse200applicationjson1type.js";
+import { ResponseBodyEnv } from "@vercel/sdk/models/responsebodyssoprotection.js";
 
 let value: ResponseBodyEnv = {
   key: "<key>",

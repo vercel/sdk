@@ -5,24 +5,20 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndNinetySeven } from "@vercel/sdk/models/threehundredandfiftynine.js";
+import { ThreeHundredAndNinetySeven } from "@vercel/sdk/models/threehundredandsixtyeight.js";
 
 let value: ThreeHundredAndNinetySeven = {
-  oldPasswordProtection: {
-    deploymentType: "prod_deployment_urls_and_all_previews",
-  },
-  passwordProtection: {
-    deploymentType: "all",
-  },
-  scope: "team",
+  expiresAt: 1857.19,
+  originSessionId: "<id>",
+  sessionId: "<id>",
 };
 ```
 
 ## Fields
 
-| Field                                                                            | Type                                                                             | Required                                                                         | Description                                                                      |
-| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `oldPasswordProtection`                                                          | [models.PayloadOldPasswordProtection](../models/payloadoldpasswordprotection.md) | :heavy_check_mark:                                                               | N/A                                                                              |
-| `passwordChanged`                                                                | *boolean*                                                                        | :heavy_minus_sign:                                                               | N/A                                                                              |
-| `passwordProtection`                                                             | [models.PayloadPasswordProtection](../models/payloadpasswordprotection.md)       | :heavy_check_mark:                                                               | N/A                                                                              |
-| `scope`                                                                          | [models.UserEventPayload397Scope](../models/usereventpayload397scope.md)         | :heavy_check_mark:                                                               | N/A                                                                              |
+| Field                            | Type                             | Required                         | Description                      |
+| -------------------------------- | -------------------------------- | -------------------------------- | -------------------------------- |
+| `expiresAt`                      | *number*                         | :heavy_check_mark:               | UNIX timestamp in milliseconds.  |
+| `name`                           | *string*                         | :heavy_minus_sign:               | N/A                              |
+| `originSessionId`                | *string*                         | :heavy_check_mark:               | The session it was started from. |
+| `sessionId`                      | *string*                         | :heavy_check_mark:               | N/A                              |

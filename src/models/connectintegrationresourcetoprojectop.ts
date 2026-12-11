@@ -19,7 +19,13 @@ export type EnvVarEnvironmentsTarget = EnvVarEnvironments | string;
 
 export type ConnectIntegrationResourceToProjectRequestBody = {
   projectId: string;
+  /**
+   * The environments to add the environment variables to. Defaults to `production`, `preview` and `development`. When `makeEnvVarsSensitive` is `true`, defaults to `production` and `preview`.
+   */
   envVarEnvironments?: Array<EnvVarEnvironments | string> | undefined;
+  /**
+   * When `true`, every environment variable added by this connection is created as `sensitive`, so its value cannot be read after creation. Sensitive environment variables cannot target `development`, so the request fails if `envVarEnvironments` includes `development`.
+   */
   makeEnvVarsSensitive?: boolean | undefined;
 };
 

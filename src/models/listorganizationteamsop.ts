@@ -25,6 +25,10 @@ export type ListOrganizationTeamsRequest = {
    * When true, includes each team's member count, including organization Directory Sync members. Counting Directory Sync members can add latency.
    */
   includeMemberCount?: boolean | undefined;
+  /**
+   * When true, includes the requesting OrgAdmin's authentication status for each child team where it can be determined.
+   */
+  includeAuthenticationStatus?: boolean | undefined;
 };
 
 export type ListOrganizationTeamsResponseBody = {
@@ -37,6 +41,7 @@ export type ListOrganizationTeamsRequest$Outbound = {
   organizationId: string;
   cursor?: string | undefined;
   includeMemberCount?: boolean | undefined;
+  includeAuthenticationStatus?: boolean | undefined;
 };
 
 /** @internal */
@@ -49,6 +54,7 @@ export const ListOrganizationTeamsRequest$outboundSchema: z.ZodType<
     organizationId: z.string(),
     cursor: z.string().optional(),
     includeMemberCount: z.boolean().optional(),
+    includeAuthenticationStatus: z.boolean().optional(),
   })
 );
 

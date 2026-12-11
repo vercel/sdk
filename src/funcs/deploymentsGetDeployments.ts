@@ -100,6 +100,7 @@ async function $do(
     "branch": payload.branch,
     "creators": payload.creators,
     "from": payload.from,
+    "ids": payload.ids,
     "limit": payload.limit,
     "projectId": payload.projectId,
     "projectIds": payload.projectIds,

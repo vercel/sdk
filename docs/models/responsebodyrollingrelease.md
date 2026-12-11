@@ -5,7 +5,7 @@ Project-level rolling release configuration that defines how deployments should 
 ## Example Usage
 
 ```typescript
-import { ResponseBodyRollingRelease } from "@vercel/sdk/models/getprojectsresponsebodyprojectsresponse200applicationjson1type.js";
+import { ResponseBodyRollingRelease } from "@vercel/sdk/models/responsebodyssoprotection.js";
 
 let value: ResponseBodyRollingRelease = {
   canaryResponseHeader: false,

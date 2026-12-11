@@ -5,7 +5,7 @@ Override the Node.js version that should be used for this deployment
 ## Example Usage
 
 ```typescript
-import { NodeVersion } from "@vercel/sdk/models/createdeploymentgitsourcedeploymentsresponserepoid.js";
+import { NodeVersion } from "@vercel/sdk/models/createdeploymentgitsourcedeploymentsresponse200applicationjsonresponsebody26type.js";
 
 let value: NodeVersion = "8.10.x";
 ```

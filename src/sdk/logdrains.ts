@@ -90,7 +90,9 @@ export class LogDrains extends ClientSDK {
    * Creates a Configurable Log Drain (deprecated)
    *
    * @remarks
-   * Creates a configurable log drain. This endpoint must be called with a team AccessToken (integration OAuth2 clients are not allowed)
+   * Creates a configurable log drain. This endpoint is deprecated. To create a drain, use `POST /v1/drains`. This endpoint must be called with a team AccessToken (integration OAuth2 clients are not allowed)
+   *
+   * @deprecated method: This will be removed in a future release, please migrate away from it as soon as possible.
    */
   async createConfigurableLogDrain(
     request: CreateConfigurableLogDrainRequest,

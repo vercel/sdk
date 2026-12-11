@@ -5,7 +5,7 @@ Reference back to the entity on the platform that initiated the deployment.
 ## Example Usage
 
 ```typescript
-import { GetDeploymentResponseBodyOrigin } from "@vercel/sdk/models/getdeploymentroutes1.js";
+import { GetDeploymentResponseBodyOrigin } from "@vercel/sdk/models/getdeploymenttransforms1.js";
 
 let value: GetDeploymentResponseBodyOrigin = {
   type: "id",

@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { UserEventPayload310RefreshPeriod } from "@vercel/sdk/models/usereventpayload287mode.js";
+import { UserEventPayload310RefreshPeriod } from "@vercel/sdk/models/parentaccesspolicy.js";
 
 let value: UserEventPayload310RefreshPeriod = "none";
 ```

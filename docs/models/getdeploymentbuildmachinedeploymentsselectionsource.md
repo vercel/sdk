@@ -5,7 +5,7 @@ The setting which selected the build machine when the deployment was created. Fr
 ## Example Usage
 
 ```typescript
-import { GetDeploymentBuildMachineDeploymentsSelectionSource } from "@vercel/sdk/models/getdeploymentroutes1.js";
+import { GetDeploymentBuildMachineDeploymentsSelectionSource } from "@vercel/sdk/models/getdeploymenttransforms1.js";
 
 let value: GetDeploymentBuildMachineDeploymentsSelectionSource =
   "deployment-override";

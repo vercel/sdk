@@ -5,10 +5,10 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndSixtyFive } from "@vercel/sdk/models/usereventpayloadnames.js";
+import { FourHundredAndSixtyFive } from "@vercel/sdk/models/fourhundredandthirteen.js";
 
 let value: FourHundredAndSixtyFive = {
-  authorized: true,
+  publicId: "<id>",
 };
 ```
 
@@ -16,6 +16,5 @@ let value: FourHundredAndSixtyFive = {
 
 | Field              | Type               | Required           | Description        |
 | ------------------ | ------------------ | ------------------ | ------------------ |
-| `authorized`       | *boolean*          | :heavy_check_mark: | N/A                |
-| `email`            | *string*           | :heavy_minus_sign: | N/A                |
-| `reason`           | *string*           | :heavy_minus_sign: | N/A                |
+| `name`             | *string*           | :heavy_minus_sign: | N/A                |
+| `publicId`         | *string*           | :heavy_check_mark: | N/A                |

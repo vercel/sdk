@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetSecurityFirewallConfigRulesSecurityResponseRateLimit } from "@vercel/sdk/models/getsecurityfirewallconfigrulesetssecurityresponse200logheaders.js";
+import { GetSecurityFirewallConfigRulesSecurityResponseRateLimit } from "@vercel/sdk/models/getsecurityfirewallconfigrulesetssecuritytype.js";
 
 let value: GetSecurityFirewallConfigRulesSecurityResponseRateLimit = {
   algo: "token_bucket",

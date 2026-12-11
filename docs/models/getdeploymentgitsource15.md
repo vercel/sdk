@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetDeploymentGitSource15 } from "@vercel/sdk/models/getdeploymentroutes1.js";
+import { GetDeploymentGitSource15 } from "@vercel/sdk/models/getdeploymenttransforms1.js";
 
 let value: GetDeploymentGitSource15 = {
   host: "lovable-godparent.biz",

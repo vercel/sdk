@@ -5,7 +5,7 @@ Current provisioning state
 ## Example Usage
 
 ```typescript
-import { CancelDeploymentState } from "@vercel/sdk/models/canceldeploymentdeploymentsresponsetype.js";
+import { CancelDeploymentState } from "@vercel/sdk/models/canceldeploymentplan.js";
 
 let value: CancelDeploymentState = "PENDING";
 ```

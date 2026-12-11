@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { CreateDeploymentServicesHttpGet } from "@vercel/sdk/models/createdeploymentservicesmiddlewareruntime.js";
+import { CreateDeploymentServicesHttpGet } from "@vercel/sdk/models/createdeploymentservicesincludefiles.js";
 
 let value: CreateDeploymentServicesHttpGet = {
   port: 7728.74,

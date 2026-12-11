@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { PayloadPrivateModel } from "@vercel/sdk/models/usereventpayload287mode.js";
+import { PayloadPrivateModel } from "@vercel/sdk/models/parentaccesspolicy.js";
 
 let value: PayloadPrivateModel = {
   slug: "<value>",

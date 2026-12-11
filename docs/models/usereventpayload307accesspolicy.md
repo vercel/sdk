@@ -3,11 +3,10 @@
 ## Example Usage
 
 ```typescript
-import { UserEventPayload307AccessPolicy } from "@vercel/sdk/models/usereventpayload287mode.js";
+import { UserEventPayload307AccessPolicy } from "@vercel/sdk/models/parentaccesspolicy.js";
 
 let value: UserEventPayload307AccessPolicy = {
   id: "<id>",
-  name: "<value>",
 };
 ```
 
@@ -16,4 +15,4 @@ let value: UserEventPayload307AccessPolicy = {
 | Field              | Type               | Required           | Description        |
 | ------------------ | ------------------ | ------------------ | ------------------ |
 | `id`               | *string*           | :heavy_check_mark: | N/A                |
-| `name`             | *string*           | :heavy_check_mark: | N/A                |
+| `name`             | *string*           | :heavy_minus_sign: | N/A                |

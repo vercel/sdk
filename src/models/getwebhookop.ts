@@ -28,6 +28,7 @@ export const GetWebhookEvents = {
   AiGatewayAutoReloadLimitReached: "ai-gateway.auto-reload.limit-reached",
   AiGatewayBalanceDepleted: "ai-gateway.balance-depleted",
   AiGatewayBudgetUpdated: "ai-gateway.budget.updated",
+  AlertActionTriggered: "alert.action_triggered",
   AlertsTriggered: "alerts.triggered",
   BotidAnomaly: "botid.anomaly",
   BudgetReached: "budget.reached",

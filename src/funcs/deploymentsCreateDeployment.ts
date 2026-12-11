@@ -14,7 +14,7 @@ import { pathToFunc } from "../lib/url.js";
 import {
   CreateDeploymentRequest,
   CreateDeploymentRequest$outboundSchema,
-} from "../models/createdeploymentgitsourcedeploymentsresponserepoid.js";
+} from "../models/createdeploymentgitsourcedeploymentsresponse200applicationjsonresponsebody26type.js";
 import {
   CreateDeploymentResponseBody,
   CreateDeploymentResponseBody$inboundSchema,

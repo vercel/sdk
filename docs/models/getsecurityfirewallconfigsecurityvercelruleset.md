@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetSecurityFirewallConfigSecurityVercelRuleset } from "@vercel/sdk/models/getsecurityfirewallconfigsecuritymanagedrules.js";
+import { GetSecurityFirewallConfigSecurityVercelRuleset } from "@vercel/sdk/models/getsecurityfirewallconfigrulesetssecuritytype.js";
 
 let value: GetSecurityFirewallConfigSecurityVercelRuleset = {
   active: true,

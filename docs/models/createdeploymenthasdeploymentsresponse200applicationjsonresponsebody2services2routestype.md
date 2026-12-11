@@ -5,7 +5,7 @@
 ```typescript
 import {
   CreateDeploymentHasDeploymentsResponse200ApplicationJSONResponseBody2Services2RoutesType,
-} from "@vercel/sdk/models/createdeploymentservicesmiddlewareruntime.js";
+} from "@vercel/sdk/models/createdeploymentservicesincludefiles.js";
 
 let value:
   CreateDeploymentHasDeploymentsResponse200ApplicationJSONResponseBody2Services2RoutesType =

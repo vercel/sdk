@@ -5,7 +5,7 @@ Allows custom git sources (local folder mounted to the container) in test mode
 ## Example Usage
 
 ```typescript
-import { GitSource13 } from "@vercel/sdk/models/canceldeploymentdeploymentsresponsetype.js";
+import { GitSource13 } from "@vercel/sdk/models/canceldeploymentplan.js";
 
 let value: GitSource13 = {
   gitUrl: "https://ethical-volleyball.info/",

@@ -5,7 +5,7 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndSixteen } from "@vercel/sdk/models/usereventpayload287mode.js";
+import { ThreeHundredAndSixteen } from "@vercel/sdk/models/parentaccesspolicy.js";
 
 let value: ThreeHundredAndSixteen = {
   credential: {
@@ -20,5 +20,5 @@ let value: ThreeHundredAndSixteen = {
 
 | Field                                                      | Type                                                       | Required                                                   | Description                                                |
 | ---------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- |
-| `changes`                                                  | [models.Changes](../models/changes.md)                     | :heavy_minus_sign:                                         | N/A                                                        |
+| `changes`                                                  | [models.PayloadChanges](../models/payloadchanges.md)       | :heavy_minus_sign:                                         | N/A                                                        |
 | `credential`                                               | [models.PayloadCredential](../models/payloadcredential.md) | :heavy_check_mark:                                         | N/A                                                        |

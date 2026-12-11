@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetSecurityFirewallConfigRulesSecurityResponseType } from "@vercel/sdk/models/getsecurityfirewallconfigrulesetssecurityresponse200logheaders.js";
+import { GetSecurityFirewallConfigRulesSecurityResponseType } from "@vercel/sdk/models/getsecurityfirewallconfigrulesetssecuritytype.js";
 
 let value: GetSecurityFirewallConfigRulesSecurityResponseType = "environment";
 ```

@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetDeploymentResponseBodyMode } from "@vercel/sdk/models/getdeploymentgitrepo5.js";
+import { GetDeploymentResponseBodyMode } from "@vercel/sdk/models/getdeploymentgitrepo6.js";
 
 let value: GetDeploymentResponseBodyMode = "strict";
 ```

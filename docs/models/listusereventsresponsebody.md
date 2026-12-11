@@ -23,8 +23,7 @@ let value: ListUserEventsResponseBody = {
       ],
       id: "uev_bfmMjiMnXfnPbT97dGdpJbCN",
       payload: {
-        drainName: "<value>",
-        drainUrl: null,
+        drainUrl: "https://remarkable-cork.net/",
       },
       principalId: "<id>",
       text: "You logged in via GitHub",

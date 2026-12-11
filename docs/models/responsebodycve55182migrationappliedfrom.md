@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ResponseBodyCve55182MigrationAppliedFrom } from "@vercel/sdk/models/getprojectsresponsebodyprojectsresponse200applicationjson1type.js";
+import { ResponseBodyCve55182MigrationAppliedFrom } from "@vercel/sdk/models/responsebodyssoprotection.js";
 
 let value: ResponseBodyCve55182MigrationAppliedFrom = "preview";
 ```

@@ -5,23 +5,21 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndFortySeven } from "@vercel/sdk/models/fivehundredandthirtysix.js";
+import { FiveHundredAndFortySeven } from "@vercel/sdk/models/usereventpayload483previous.js";
 
 let value: FiveHundredAndFortySeven = {
+  expiryNotificationLeadTime: 7052.22,
   projectId: "<id>",
   projectName: "<value>",
-  repositoryName: "<value>",
-  sharedWithTeamId: "<id>",
-  sharedWithTeamSlug: "<value>",
+  sandboxName: "<value>",
 };
 ```
 
 ## Fields
 
-| Field                | Type                 | Required             | Description          |
-| -------------------- | -------------------- | -------------------- | -------------------- |
-| `projectId`          | *string*             | :heavy_check_mark:   | N/A                  |
-| `projectName`        | *string*             | :heavy_check_mark:   | N/A                  |
-| `repositoryName`     | *string*             | :heavy_check_mark:   | N/A                  |
-| `sharedWithTeamId`   | *string*             | :heavy_check_mark:   | N/A                  |
-| `sharedWithTeamSlug` | *string*             | :heavy_check_mark:   | N/A                  |
+| Field                        | Type                         | Required                     | Description                  |
+| ---------------------------- | ---------------------------- | ---------------------------- | ---------------------------- |
+| `expiryNotificationLeadTime` | *number*                     | :heavy_check_mark:           | N/A                          |
+| `projectId`                  | *string*                     | :heavy_check_mark:           | N/A                          |
+| `projectName`                | *string*                     | :heavy_check_mark:           | N/A                          |
+| `sandboxName`                | *string*                     | :heavy_check_mark:           | N/A                          |

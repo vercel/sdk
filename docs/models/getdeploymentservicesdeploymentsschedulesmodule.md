@@ -5,7 +5,7 @@ Set when this build serves a Python schedule's module: the `@schedule` handlers 
 ## Example Usage
 
 ```typescript
-import { GetDeploymentServicesDeploymentsSchedulesModule } from "@vercel/sdk/models/getdeploymentvaluedeploymentsresponse200applicationjsonresponsebody2services2routes1missingeq.js";
+import { GetDeploymentServicesDeploymentsSchedulesModule } from "@vercel/sdk/models/getdeploymentmissingdeploymentsresponse200applicationjsonresponsebody2services2value.js";
 
 let value: GetDeploymentServicesDeploymentsSchedulesModule = {
   module: "<value>",

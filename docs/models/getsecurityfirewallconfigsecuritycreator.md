@@ -5,7 +5,7 @@ Who made the change. Unset on changes recorded without a creator.
 ## Example Usage
 
 ```typescript
-import { GetSecurityFirewallConfigSecurityCreator } from "@vercel/sdk/models/getsecurityfirewallconfigsecuritymanagedrules.js";
+import { GetSecurityFirewallConfigSecurityCreator } from "@vercel/sdk/models/getsecurityfirewallconfigsecurityresponse200applicationjsonresponsebodydraftmanagedrulestrafficsourcesaction.js";
 
 let value: GetSecurityFirewallConfigSecurityCreator = {
   id: "<id>",

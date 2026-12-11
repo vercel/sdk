@@ -5,7 +5,7 @@ The file content encoding, it could be either a base64 (useful for images, etc.)
 ## Example Usage
 
 ```typescript
-import { Encoding } from "@vercel/sdk/models/createdeploymentgitsourcedeploymentsresponserepoid.js";
+import { Encoding } from "@vercel/sdk/models/createdeploymentgitsourcedeploymentsresponse200applicationjsonresponsebody26type.js";
 
 let value: Encoding = "base64";
 ```

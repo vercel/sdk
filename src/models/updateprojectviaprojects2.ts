@@ -1329,6 +1329,14 @@ export type UpdateProjectPermissions = {
   /**
    * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
    */
+  aiTranscriptsFromSelf?: Array<ACLAction> | undefined;
+  /**
+   * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+   */
+  aiTranscriptsFromTeam?: Array<ACLAction> | undefined;
+  /**
+   * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+   */
   alertRules?: Array<ACLAction> | undefined;
   /**
    * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -5434,6 +5442,8 @@ export const UpdateProjectPermissions$inboundSchema: z.ZodType<
     aiGatewayVirtualModelConfigs: types.optional(
       z.array(ACLAction$inboundSchema),
     ),
+    aiTranscriptsFromSelf: types.optional(z.array(ACLAction$inboundSchema)),
+    aiTranscriptsFromTeam: types.optional(z.array(ACLAction$inboundSchema)),
     alertRules: types.optional(z.array(ACLAction$inboundSchema)),
     alerts: types.optional(z.array(ACLAction$inboundSchema)),
     aliasGlobal: types.optional(z.array(ACLAction$inboundSchema)),

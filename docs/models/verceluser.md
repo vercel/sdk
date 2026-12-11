@@ -5,7 +5,7 @@ Vercel user linked to the git provider account (only set if resolved)
 ## Example Usage
 
 ```typescript
-import { VercelUser } from "@vercel/sdk/models/canceldeploymentdeploymentsresponsetype.js";
+import { VercelUser } from "@vercel/sdk/models/canceldeploymentplan.js";
 
 let value: VercelUser = {
   id: "<id>",

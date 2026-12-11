@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { AtprotoKinds } from "@vercel/sdk/models/createdeploymentgitsourcedeploymentsresponserepoid.js";
+import { AtprotoKinds } from "@vercel/sdk/models/createdeploymentgitsourcedeploymentsresponse200applicationjsonresponsebody26type.js";
 
 let value: AtprotoKinds = "commit";
 ```

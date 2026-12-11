@@ -5,7 +5,7 @@ The public project information associated with the deployment.
 ## Example Usage
 
 ```typescript
-import { CancelDeploymentProject } from "@vercel/sdk/models/canceldeploymenthasdeployments2.js";
+import { CancelDeploymentProject } from "@vercel/sdk/models/canceldeploymentvaluedeploymentsresponse200applicationjsonresponsebodyservices2redirects2.js";
 
 let value: CancelDeploymentProject = {
   id: "<id>",

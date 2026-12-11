@@ -1,11 +1,11 @@
 # SyncState
 
-Controls whether directory sync events are processed. - 'SETUP': Directory connected but role mappings not yet configured. Events are acknowledged but not processed. - 'ACTIVE': Fully configured. Events are processed normally. - undefined: Legacy directory (pre-feature), treat as 'ACTIVE' for backwards compatibility.
+Whether Directory Sync events are processed. Absent for directories connected before this state existed, which behave as `ACTIVE`.
 
 ## Example Usage
 
 ```typescript
-import { SyncState } from "@vercel/sdk/models/team.js";
+import { SyncState } from "@vercel/sdk/models/organizationteamlistitem.js";
 
 let value: SyncState = "ACTIVE";
 ```

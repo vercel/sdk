@@ -5,7 +5,7 @@ The type of matching to perform
 ## Example Usage
 
 ```typescript
-import { GetProjectsResponseBodyProjectsResponse200ApplicationJson1AliasDeploymentType } from "@vercel/sdk/models/getprojectscontenthint6.js";
+import { GetProjectsResponseBodyProjectsResponse200ApplicationJson1AliasDeploymentType } from "@vercel/sdk/models/getprojectscontenthint8.js";
 
 let value:
   GetProjectsResponseBodyProjectsResponse200ApplicationJson1AliasDeploymentType =

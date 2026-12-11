@@ -5,7 +5,7 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndTwentyTwo } from "@vercel/sdk/models/usereventpayload287mode.js";
+import { ThreeHundredAndTwentyTwo } from "@vercel/sdk/models/parentaccesspolicy.js";
 
 let value: ThreeHundredAndTwentyTwo = {
   enabled: false,

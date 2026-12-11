@@ -11,7 +11,6 @@ import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
 
 export const CreateWebhookEvents = {
-  BudgetReached: "budget.reached",
   DomainCreated: "domain.created",
   DomainDnsRecordsChanged: "domain.dns.records.changed",
   DomainTransferInStarted: "domain.transfer-in.started",
@@ -50,6 +49,7 @@ export const CreateWebhookEvents = {
   FunctionArchivalRequired: "function.archival-required",
   FunctionRemovalRequired: "function.removal-required",
   AlertsTriggered: "alerts.triggered",
+  AlertActionTriggered: "alert.action_triggered",
   IntegrationConfigurationPermissionUpgraded:
     "integration-configuration.permission-upgraded",
   IntegrationConfigurationRemoved: "integration-configuration.removed",
@@ -166,6 +166,7 @@ export const CreateWebhookWebhooksEvents = {
   AiGatewayAutoReloadLimitReached: "ai-gateway.auto-reload.limit-reached",
   AiGatewayBalanceDepleted: "ai-gateway.balance-depleted",
   AiGatewayBudgetUpdated: "ai-gateway.budget.updated",
+  AlertActionTriggered: "alert.action_triggered",
   AlertsTriggered: "alerts.triggered",
   BotidAnomaly: "botid.anomaly",
   BudgetReached: "budget.reached",

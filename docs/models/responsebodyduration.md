@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ResponseBodyDuration } from "@vercel/sdk/models/getdeploymentgitrepo5.js";
+import { ResponseBodyDuration } from "@vercel/sdk/models/getdeploymentgitrepo6.js";
 
 let value: ResponseBodyDuration = {};
 ```

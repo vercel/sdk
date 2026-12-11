@@ -5,7 +5,7 @@ The user on the external platform who triggered the deployment.
 ## Example Usage
 
 ```typescript
-import { GetDeploymentResponseBodyDeploymentsCreator } from "@vercel/sdk/models/getdeploymentroutes1.js";
+import { GetDeploymentResponseBodyDeploymentsCreator } from "@vercel/sdk/models/getdeploymenttransforms1.js";
 
 let value: GetDeploymentResponseBodyDeploymentsCreator = {
   name: "<value>",

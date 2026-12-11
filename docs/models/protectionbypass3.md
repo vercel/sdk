@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ProtectionBypass3 } from "@vercel/sdk/models/createprojectprojectsplan.js";
+import { ProtectionBypass3 } from "@vercel/sdk/models/createprojectprojectsoidctokenclaims.js";
 
 let value: ProtectionBypass3 = {
   createdAt: 8807.14,

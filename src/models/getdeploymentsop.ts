@@ -34,6 +34,10 @@ export type GetDeploymentsRequest = {
    */
   projectIds?: Array<string> | undefined;
   /**
+   * Filter deployments by ID. Repeat the parameter for multiple IDs. The response contains only deployments that the token can list. Set `limit` to the number of IDs to get all of them in one page.
+   */
+  ids?: Array<string> | undefined;
+  /**
    * Filter deployments based on the environment.
    */
   target?: string | undefined;
@@ -1481,6 +1485,7 @@ export type GetDeploymentsRequest$Outbound = {
   limit?: number | undefined;
   projectId?: string | undefined;
   projectIds?: Array<string> | undefined;
+  ids?: Array<string> | undefined;
   target?: string | undefined;
   to?: number | undefined;
   users?: string | undefined;
@@ -1507,6 +1512,7 @@ export const GetDeploymentsRequest$outboundSchema: z.ZodType<
     limit: z.number().optional(),
     projectId: z.string().optional(),
     projectIds: z.array(z.string()).optional(),
+    ids: z.array(z.string()).optional(),
     target: z.string().optional(),
     to: z.number().optional(),
     users: z.string().optional(),

@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { PayloadTeams } from "@vercel/sdk/models/usereventpayloadnames.js";
+import { PayloadTeams } from "@vercel/sdk/models/fourhundredandthirteen.js";
 
 let value: PayloadTeams = {
   teamRoles: [
@@ -16,4 +16,4 @@ let value: PayloadTeams = {
 
 | Field                                                                                                        | Type                                                                                                         | Required                                                                                                     | Description                                                                                                  |
 | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| `teamRoles`                                                                                                  | [models.UserEventPayload419PreviousTeamsTeamRoles](../models/usereventpayload419previousteamsteamroles.md)[] | :heavy_check_mark:                                                                                           | N/A                                                                                                          |
+| `teamRoles`                                                                                                  | [models.UserEventPayload422PreviousTeamsTeamRoles](../models/usereventpayload422previousteamsteamroles.md)[] | :heavy_check_mark:                                                                                           | N/A                                                                                                          |

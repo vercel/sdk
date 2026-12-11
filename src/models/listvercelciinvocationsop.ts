@@ -19,6 +19,7 @@ export const ListVercelCiInvocationsQueryParamProvider = {
   Bitbucket: "bitbucket",
   Vercel: "vercel",
   CursorOrigin: "cursor-origin",
+  Entire: "entire",
 } as const;
 /**
  * Repository provider (e.g., \"github\").

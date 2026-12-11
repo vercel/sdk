@@ -5,7 +5,7 @@ Metadata for {@link principalId}.
 ## Example Usage
 
 ```typescript
-import { Principal3 } from "@vercel/sdk/models/userevent.js";
+import { Principal3 } from "@vercel/sdk/models/viatype.js";
 
 let value: Principal3 = {
   id: "<id>",

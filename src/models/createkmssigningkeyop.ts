@@ -14,14 +14,16 @@ import { SDKValidationError } from "./sdkvalidationerror.js";
 /**
  * Whether the new key is activated automatically after its public key has propagated, or manually via the activate endpoint. Defaults to `automatic`.
  */
-export const Activation = {
+export const CreateKmsSigningKeyActivation = {
   Automatic: "automatic",
   Manual: "manual",
 } as const;
 /**
  * Whether the new key is activated automatically after its public key has propagated, or manually via the activate endpoint. Defaults to `automatic`.
  */
-export type Activation = ClosedEnum<typeof Activation>;
+export type CreateKmsSigningKeyActivation = ClosedEnum<
+  typeof CreateKmsSigningKeyActivation
+>;
 
 /**
  * Deprecated. The ISO date string or timestamp when the previous signing key should stop being used. Converted to a relative grace and applied at activation, not creation. Prefer revokePreviousAfterHours.
@@ -32,7 +34,7 @@ export type CreateKmsSigningKeyRequestBody = {
   /**
    * Whether the new key is activated automatically after its public key has propagated, or manually via the activate endpoint. Defaults to `automatic`.
    */
-  activation?: Activation | undefined;
+  activation?: CreateKmsSigningKeyActivation | undefined;
   /**
    * For automatic activation, how many hours after activation the previous signing key should stop being used. Defaults to a 1 hour grace period so already-issued tokens keep verifying.
    */
@@ -125,8 +127,11 @@ export type CreateKmsSigningKeyResponseBody = {
 };
 
 /** @internal */
-export const Activation$outboundSchema: z.ZodNativeEnum<typeof Activation> =
-  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Activation));
+export const CreateKmsSigningKeyActivation$outboundSchema: z.ZodNativeEnum<
+  typeof CreateKmsSigningKeyActivation
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(CreateKmsSigningKeyActivation)
+);
 
 /** @internal */
 export type RevokePreviousAt$Outbound = string | number;
@@ -162,7 +167,7 @@ export const CreateKmsSigningKeyRequestBody$outboundSchema: z.ZodType<
   CreateKmsSigningKeyRequestBody
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    activation: Activation$outboundSchema.optional(),
+    activation: CreateKmsSigningKeyActivation$outboundSchema.optional(),
     revokePreviousAfterHours: z.number().optional(),
     revokePreviousAt: smartUnion([z.string(), z.number()]).optional(),
     importKey: z.string().optional(),

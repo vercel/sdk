@@ -5,7 +5,7 @@ Machine type that was used for the build.
 ## Example Usage
 
 ```typescript
-import { ResponseBodyPurchaseType } from "@vercel/sdk/models/createdeploymentgitsourcedeploymentsresponserepoid.js";
+import { ResponseBodyPurchaseType } from "@vercel/sdk/models/createdeploymentgitsourcedeploymentsresponse200applicationjsonresponsebody26type.js";
 
 let value: ResponseBodyPurchaseType = "basic";
 ```

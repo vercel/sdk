@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { MaxDuration2 } from "@vercel/sdk/models/canceldeploymentdeploymentsresponsetype.js";
+import { MaxDuration2 } from "@vercel/sdk/models/canceldeploymentplan.js";
 
 let value: MaxDuration2 = "max";
 ```

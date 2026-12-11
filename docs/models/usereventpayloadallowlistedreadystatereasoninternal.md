@@ -5,7 +5,7 @@ A narrowed subset of the deployment's `readyStateReasonInternal` — only values
 ## Example Usage
 
 ```typescript
-import { UserEventPayloadAllowListedReadyStateReasonInternal } from "@vercel/sdk/models/usereventpayloaddeployment.js";
+import { UserEventPayloadAllowListedReadyStateReasonInternal } from "@vercel/sdk/models/viatype.js";
 
 let value: UserEventPayloadAllowListedReadyStateReasonInternal = "IGNORE_STEP";
 ```

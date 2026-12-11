@@ -16,9 +16,9 @@ import { deploymentsListDeploymentFiles } from "../funcs/deploymentsListDeployme
 import { deploymentsUpdateIntegrationDeploymentAction } from "../funcs/deploymentsUpdateIntegrationDeploymentAction.js";
 import { deploymentsUploadFile } from "../funcs/deploymentsUploadFile.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
-import { CancelDeploymentRequest } from "../models/canceldeploymentdeploymentsresponsetype.js";
+import { CancelDeploymentRequest } from "../models/canceldeploymentplan.js";
 import { CancelDeploymentResponseBody } from "../models/canceldeploymentresponsebody.js";
-import { CreateDeploymentRequest } from "../models/createdeploymentgitsourcedeploymentsresponserepoid.js";
+import { CreateDeploymentRequest } from "../models/createdeploymentgitsourcedeploymentsresponse200applicationjsonresponsebody26type.js";
 import { CreateDeploymentResponseBody } from "../models/createdeploymentresponsebody.js";
 import {
   DeleteDeploymentRequest,
@@ -30,7 +30,7 @@ import {
   GetDeploymentEventsResponse,
 } from "../models/getdeploymenteventsop.js";
 import { GetDeploymentFileContentsRequest } from "../models/getdeploymentfilecontentsop.js";
-import { GetDeploymentRequest } from "../models/getdeploymentgitrepo5.js";
+import { GetDeploymentRequest } from "../models/getdeploymentgitrepo6.js";
 import { GetDeploymentResponseBody } from "../models/getdeploymentresponsebody.js";
 import {
   GetDeploymentsRequest,

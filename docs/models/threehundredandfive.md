@@ -5,7 +5,7 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndFive } from "@vercel/sdk/models/usereventpayload287mode.js";
+import { ThreeHundredAndFive } from "@vercel/sdk/models/parentaccesspolicy.js";
 
 let value: ThreeHundredAndFive = {
   accessPolicy: {
@@ -20,6 +20,7 @@ let value: ThreeHundredAndFive = {
 | Field                                                                        | Type                                                                         | Required                                                                     | Description                                                                  |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
 | `accessPolicy`                                                               | [models.PayloadAccessPolicy](../models/payloadaccesspolicy.md)               | :heavy_check_mark:                                                           | N/A                                                                          |
+| `changes`                                                                    | [models.Changes](../models/changes.md)                                       | :heavy_minus_sign:                                                           | N/A                                                                          |
 | `parentAccessPolicy`                                                         | [models.PayloadParentAccessPolicy](../models/payloadparentaccesspolicy.md)   | :heavy_minus_sign:                                                           | N/A                                                                          |
 | `previousName`                                                               | *string*                                                                     | :heavy_minus_sign:                                                           | N/A                                                                          |
 | `previousParentAccessPolicy`                                                 | [models.PreviousParentAccessPolicy](../models/previousparentaccesspolicy.md) | :heavy_minus_sign:                                                           | N/A                                                                          |

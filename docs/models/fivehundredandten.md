@@ -5,20 +5,21 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndTen } from "@vercel/sdk/models/usereventpayload473action.js";
+import { FiveHundredAndTen } from "@vercel/sdk/models/usereventpayload483previous.js";
 
 let value: FiveHundredAndTen = {
-  action: "cancel_plan",
-  data: {
-    planSlug: "v0_business",
-  },
+  amount: 2720,
+  invoiceId: "<id>",
+  lineItemCount: 5468.49,
+  refundReason: "<value>",
 };
 ```
 
 ## Fields
 
-| Field                                                                      | Type                                                                       | Required                                                                   | Description                                                                |
-| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| `subscriptionId`                                                           | *string*                                                                   | :heavy_minus_sign:                                                         | N/A                                                                        |
-| `action`                                                                   | [models.UserEventPayload510Action](../models/usereventpayload510action.md) | :heavy_check_mark:                                                         | N/A                                                                        |
-| `data`                                                                     | *models.UserEventPayloadData*                                              | :heavy_check_mark:                                                         | N/A                                                                        |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `amount`           | *number*           | :heavy_check_mark: | N/A                |
+| `invoiceId`        | *string*           | :heavy_check_mark: | N/A                |
+| `lineItemCount`    | *number*           | :heavy_check_mark: | N/A                |
+| `refundReason`     | *string*           | :heavy_check_mark: | N/A                |

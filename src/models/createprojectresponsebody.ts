@@ -75,8 +75,6 @@ import {
   CreateProjectProjectsChecksState$inboundSchema,
   CreateProjectProjectsOidcTokenClaims,
   CreateProjectProjectsOidcTokenClaims$inboundSchema,
-  CreateProjectProjectsPlan,
-  CreateProjectProjectsPlan$inboundSchema,
   CreateProjectProjectsResourceConfig,
   CreateProjectProjectsResourceConfig$inboundSchema,
   CreateProjectProjectsResponseBranchMatcher,
@@ -115,8 +113,17 @@ import {
   RollingRelease$inboundSchema,
   SpeedInsights,
   SpeedInsights$inboundSchema,
-} from "./createprojectprojectsplan.js";
+} from "./createprojectprojectsoidctokenclaims.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
+
+export const CreateProjectProjectsPlan = {
+  Enterprise: "enterprise",
+  Hobby: "hobby",
+  Pro: "pro",
+} as const;
+export type CreateProjectProjectsPlan = ClosedEnum<
+  typeof CreateProjectProjectsPlan
+>;
 
 export const CreateProjectProjectsReadyState = {
   Blocked: "BLOCKED",
@@ -570,6 +577,8 @@ export type CreateProjectResponseBody = {
    * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
    */
   permissions?: CreateProjectPermissions | undefined;
+  previewDeploymentsDisabled?: boolean | undefined;
+  previewDeploymentSuffix?: string | null | undefined;
   productionDeploymentsFastLane?: boolean | undefined;
   protectedSourcemaps?: boolean | undefined;
   protectionBypass?: { [k: string]: ProtectionBypass } | undefined;
@@ -589,6 +598,7 @@ export type CreateProjectResponseBody = {
   rootDirectory?: string | null | undefined;
   sandbox?: CreateProjectSandbox | undefined;
   security?: CreateProjectSecurity | undefined;
+  serverlessFunctionRegion?: string | undefined;
   serverlessFunctionZeroConfigFailover?: boolean | undefined;
   services?: Array<CreateProjectServices> | undefined;
   skewProtectionAllowedDomains?: Array<string> | undefined;
@@ -615,6 +625,11 @@ export type CreateProjectResponseBody = {
   vercelFlags?: VercelFlags | undefined;
   webAnalytics?: CreateProjectWebAnalytics | undefined;
 };
+
+/** @internal */
+export const CreateProjectProjectsPlan$inboundSchema: z.ZodNativeEnum<
+  typeof CreateProjectProjectsPlan
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(CreateProjectProjectsPlan));
 
 /** @internal */
 export const CreateProjectProjectsReadyState$inboundSchema: z.ZodNativeEnum<
@@ -1378,6 +1393,8 @@ export const CreateProjectResponseBody$inboundSchema: z.ZodType<
     ).optional(),
     paused: types.optional(types.boolean()),
     permissions: types.optional(CreateProjectPermissions$inboundSchema),
+    previewDeploymentsDisabled: types.optional(types.boolean()),
+    previewDeploymentSuffix: z.nullable(types.string()).optional(),
     productionDeploymentsFastLane: types.optional(types.boolean()),
     protectedSourcemaps: types.optional(types.boolean()),
     protectionBypass: types.optional(z.record(ProtectionBypass$inboundSchema)),
@@ -1390,6 +1407,7 @@ export const CreateProjectResponseBody$inboundSchema: z.ZodType<
     rootDirectory: z.nullable(types.string()).optional(),
     sandbox: types.optional(CreateProjectSandbox$inboundSchema),
     security: types.optional(CreateProjectSecurity$inboundSchema),
+    serverlessFunctionRegion: types.optional(types.string()),
     serverlessFunctionZeroConfigFailover: types.optional(types.boolean()),
     services: types.optional(z.array(CreateProjectServices$inboundSchema)),
     skewProtectionAllowedDomains: types.optional(z.array(types.string())),

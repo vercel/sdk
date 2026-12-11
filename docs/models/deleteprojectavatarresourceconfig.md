@@ -5,7 +5,7 @@ Project resource config returned by the API. `buildMachineType` is a fixed machi
 ## Example Usage
 
 ```typescript
-import { DeleteProjectAvatarResourceConfig } from "@vercel/sdk/models/deleteprojectavatarfrom.js";
+import { DeleteProjectAvatarResourceConfig } from "@vercel/sdk/models/deleteprojectavatarfrom1.js";
 
 let value: DeleteProjectAvatarResourceConfig = {
   functionDefaultRegions: [

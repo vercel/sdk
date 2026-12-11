@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetSecurityFirewallConfigRulesetsSecurityConditions } from "@vercel/sdk/models/getsecurityfirewallconfigrulesetssecurityresponse200logheaders.js";
+import { GetSecurityFirewallConfigRulesetsSecurityConditions } from "@vercel/sdk/models/getsecurityfirewallconfigresponsebody.js";
 
 let value: GetSecurityFirewallConfigRulesetsSecurityConditions = {
   op: "sub",

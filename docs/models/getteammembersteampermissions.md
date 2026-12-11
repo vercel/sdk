@@ -5,11 +5,11 @@
 ```typescript
 import { GetTeamMembersTeamPermissions } from "@vercel/sdk/models/getteammembersop.js";
 
-let value: GetTeamMembersTeamPermissions = "CreateProject";
+let value: GetTeamMembersTeamPermissions = "ConnectorProjectDeveloper";
 ```
 
 ## Values
 
 ```typescript
-"AiGatewayBudgetManager" | "AiGatewayCredits" | "AiGatewaySettings" | "AiGatewayTranscriptsManager" | "AiGatewayTranscriptsViewer" | "AiGatewayUser" | "ConnectorManager" | "CreateProject" | "EnvVariableManager" | "EnvironmentManager" | "FullProductionDeployment" | "IntegrationManager" | "OrgAdmin" | "OrgViewer" | "UsageViewer" | "V0Builder" | "V0Chatter" | "V0Viewer" | "WorkflowDecryptor"
+"AiGatewayBudgetManager" | "AiGatewayCredits" | "AiGatewaySettings" | "AiGatewayTranscriptsManager" | "AiGatewayTranscriptsViewer" | "AiGatewayUser" | "AiTranscriptsFromTeamViewer" | "ConnectorManager" | "ConnectorProjectDeveloper" | "CreateProject" | "EnvVariableManager" | "EnvironmentManager" | "FullProductionDeployment" | "IntegrationManager" | "OrgAdmin" | "OrgViewer" | "UsageViewer" | "V0Builder" | "V0Chatter" | "V0Viewer" | "WorkflowDecryptor"
 ```

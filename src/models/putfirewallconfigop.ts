@@ -552,6 +552,26 @@ export type PutFirewallConfigRequest = {
   requestBody: PutFirewallConfigRequestBody;
 };
 
+export const PutFirewallConfigMethod = {
+  Wildcard: "*",
+  Delete: "DELETE",
+  Get: "GET",
+  Head: "HEAD",
+  Options: "OPTIONS",
+  Patch: "PATCH",
+  Post: "POST",
+  Put: "PUT",
+} as const;
+export type PutFirewallConfigMethod = ClosedEnum<
+  typeof PutFirewallConfigMethod
+>;
+
+export type PutFirewallConfigBotIdRoutes = {
+  id: string;
+  method: PutFirewallConfigMethod;
+  path: string;
+};
+
 export const PutFirewallConfigSecurityType = {
   App: "app",
   Integration: "integration",
@@ -1634,6 +1654,7 @@ export type PutFirewallConfigRulesets = Array<PutFirewallConfigRulesets1> | {
 
 export type PutFirewallConfigActive = {
   botIdEnabled?: boolean | undefined;
+  botIdRoutes?: Array<PutFirewallConfigBotIdRoutes> | undefined;
   changes: Array<PutFirewallConfigChanges>;
   conditions?: Array<PutFirewallConfigSecurityConditions> | undefined;
   /**
@@ -2721,6 +2742,34 @@ export function putFirewallConfigRequestToJSON(
 ): string {
   return JSON.stringify(
     PutFirewallConfigRequest$outboundSchema.parse(putFirewallConfigRequest),
+  );
+}
+
+/** @internal */
+export const PutFirewallConfigMethod$inboundSchema: z.ZodNativeEnum<
+  typeof PutFirewallConfigMethod
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PutFirewallConfigMethod));
+
+/** @internal */
+export const PutFirewallConfigBotIdRoutes$inboundSchema: z.ZodType<
+  PutFirewallConfigBotIdRoutes,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: types.string(),
+    method: PutFirewallConfigMethod$inboundSchema,
+    path: types.string(),
+  })
+);
+
+export function putFirewallConfigBotIdRoutesFromJSON(
+  jsonString: string,
+): SafeParseResult<PutFirewallConfigBotIdRoutes, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PutFirewallConfigBotIdRoutes$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PutFirewallConfigBotIdRoutes' from JSON`,
   );
 }
 
@@ -4640,6 +4689,9 @@ export const PutFirewallConfigActive$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     botIdEnabled: types.optional(types.boolean()),
+    botIdRoutes: types.optional(
+      z.array(z.lazy(() => PutFirewallConfigBotIdRoutes$inboundSchema)),
+    ),
     changes: z.array(z.lazy(() => PutFirewallConfigChanges$inboundSchema)),
     conditions: types.optional(
       z.array(z.lazy(() => PutFirewallConfigSecurityConditions$inboundSchema)),

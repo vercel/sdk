@@ -22,6 +22,20 @@ export const Architecture = {
 export type Architecture = ClosedEnum<typeof Architecture>;
 
 /**
+ * The Vercel managed credentials the sandbox has configured. Absent when it has none.
+ */
+export type Credentials = {
+  /**
+   * The sandbox can call AI Gateway models.
+   */
+  aiGateway?: true | undefined;
+  /**
+   * The sandbox can install the team's private npm packages.
+   */
+  npm?: true | undefined;
+};
+
+/**
  * The regions the sandbox fails over to. Empty when it does not fail over.
  */
 export const FailoverRegions = {
@@ -144,6 +158,10 @@ export type NamedSandbox = {
    */
   createdAt: number;
   /**
+   * The Vercel managed credentials the sandbox has configured. Absent when it has none.
+   */
+  credentials?: Credentials | undefined;
+  /**
    * Current session ID the sandbox is pointing to.
    */
   currentSessionId: string;
@@ -262,6 +280,28 @@ export const Architecture$inboundSchema: z.ZodNativeEnum<typeof Architecture> =
   /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Architecture));
 
 /** @internal */
+export const Credentials$inboundSchema: z.ZodType<
+  Credentials,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    aiGateway: types.optional(types.literal(true)),
+    npm: types.optional(types.literal(true)),
+  })
+);
+
+export function credentialsFromJSON(
+  jsonString: string,
+): SafeParseResult<Credentials, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => Credentials$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'Credentials' from JSON`,
+  );
+}
+
+/** @internal */
 export const FailoverRegions$inboundSchema: z.ZodNativeEnum<
   typeof FailoverRegions
 > = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(FailoverRegions));
@@ -363,6 +403,7 @@ export const NamedSandbox$inboundSchema: z.ZodType<
   z.object({
     architecture: types.optional(Architecture$inboundSchema),
     createdAt: types.number(),
+    credentials: types.optional(z.lazy(() => Credentials$inboundSchema)),
     currentSessionId: types.string(),
     currentSnapshotId: types.optional(types.string()),
     cwd: types.optional(types.string()),

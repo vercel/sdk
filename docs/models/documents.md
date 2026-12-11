@@ -5,7 +5,7 @@ A single document included in a bulk compliance download.
 ## Example Usage
 
 ```typescript
-import { Documents } from "@vercel/sdk/models/threehundredandfiftynine.js";
+import { Documents } from "@vercel/sdk/models/threehundredandsixtyeight.js";
 
 let value: Documents = {
   documentId: "<id>",

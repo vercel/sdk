@@ -11,8 +11,6 @@ import { smartUnion } from "../types/smartUnion.js";
 import {
   GetProjectFrom2,
   GetProjectFrom2$inboundSchema,
-  GetProjectFromPreset,
-  GetProjectFromPreset$inboundSchema,
   GetProjectLatestDeployments,
   GetProjectLatestDeployments$inboundSchema,
   GetProjectLink,
@@ -63,7 +61,7 @@ import {
   GetProjectTracing$inboundSchema,
   GetProjectTrustedIps,
   GetProjectTrustedIps$inboundSchema,
-} from "./getprojectfrompreset.js";
+} from "./getprojectfrom2.js";
 import {
   GetProjectAlias,
   GetProjectAlias$inboundSchema,
@@ -115,6 +113,11 @@ import {
   GetProjectLastRollbackTarget$inboundSchema,
 } from "./getprojectprojectsbranchmatcher.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
+
+export const GetProjectFromPreset = {
+  AllCustom: "all-custom",
+} as const;
+export type GetProjectFromPreset = ClosedEnum<typeof GetProjectFromPreset>;
 
 /**
  * The source envs on the trusted project that are allowed to access `to`.
@@ -335,6 +338,8 @@ export type GetProjectResponseBody = {
    * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
    */
   permissions?: GetProjectPermissions | undefined;
+  previewDeploymentsDisabled?: boolean | undefined;
+  previewDeploymentSuffix?: string | null | undefined;
   productionDeploymentsFastLane?: boolean | undefined;
   protectedSourcemaps?: boolean | undefined;
   protectionBypass?: { [k: string]: GetProjectProtectionBypass } | undefined;
@@ -354,6 +359,7 @@ export type GetProjectResponseBody = {
   rootDirectory?: string | null | undefined;
   sandbox?: GetProjectSandbox | undefined;
   security?: GetProjectSecurity | undefined;
+  serverlessFunctionRegion?: string | undefined;
   serverlessFunctionZeroConfigFailover?: boolean | undefined;
   services?: Array<GetProjectServices> | undefined;
   skewProtectionAllowedDomains?: Array<string> | undefined;
@@ -380,6 +386,11 @@ export type GetProjectResponseBody = {
   vercelFlags?: GetProjectVercelFlags | undefined;
   webAnalytics?: GetProjectWebAnalytics | undefined;
 };
+
+/** @internal */
+export const GetProjectFromPreset$inboundSchema: z.ZodNativeEnum<
+  typeof GetProjectFromPreset
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(GetProjectFromPreset));
 
 /** @internal */
 export const GetProjectFrom1$inboundSchema: z.ZodType<
@@ -748,6 +759,8 @@ export const GetProjectResponseBody$inboundSchema: z.ZodType<
       .optional(),
     paused: types.optional(types.boolean()),
     permissions: types.optional(GetProjectPermissions$inboundSchema),
+    previewDeploymentsDisabled: types.optional(types.boolean()),
+    previewDeploymentSuffix: z.nullable(types.string()).optional(),
     productionDeploymentsFastLane: types.optional(types.boolean()),
     protectedSourcemaps: types.optional(types.boolean()),
     protectionBypass: types.optional(
@@ -763,6 +776,7 @@ export const GetProjectResponseBody$inboundSchema: z.ZodType<
     rootDirectory: z.nullable(types.string()).optional(),
     sandbox: types.optional(GetProjectSandbox$inboundSchema),
     security: types.optional(GetProjectSecurity$inboundSchema),
+    serverlessFunctionRegion: types.optional(types.string()),
     serverlessFunctionZeroConfigFailover: types.optional(types.boolean()),
     services: types.optional(z.array(GetProjectServices$inboundSchema)),
     skewProtectionAllowedDomains: types.optional(z.array(types.string())),

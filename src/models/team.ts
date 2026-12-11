@@ -200,7 +200,9 @@ export const TeamTeamPermissions = {
   AiGatewayTranscriptsManager: "AiGatewayTranscriptsManager",
   AiGatewayTranscriptsViewer: "AiGatewayTranscriptsViewer",
   AiGatewayUser: "AiGatewayUser",
+  AiTranscriptsFromTeamViewer: "AiTranscriptsFromTeamViewer",
   ConnectorManager: "ConnectorManager",
+  ConnectorProjectDeveloper: "ConnectorProjectDeveloper",
   CreateProject: "CreateProject",
   EnvVariableManager: "EnvVariableManager",
   EnvironmentManager: "EnvironmentManager",
@@ -538,7 +540,9 @@ export const TeamMembershipTeamPermissions = {
   AiGatewayTranscriptsManager: "AiGatewayTranscriptsManager",
   AiGatewayTranscriptsViewer: "AiGatewayTranscriptsViewer",
   AiGatewayUser: "AiGatewayUser",
+  AiTranscriptsFromTeamViewer: "AiTranscriptsFromTeamViewer",
   ConnectorManager: "ConnectorManager",
+  ConnectorProjectDeveloper: "ConnectorProjectDeveloper",
   CreateProject: "CreateProject",
   EnvVariableManager: "EnvVariableManager",
   EnvironmentManager: "EnvironmentManager",
@@ -686,19 +690,19 @@ export type ResourceConfig = {
 /**
  * Controls whether directory sync events are processed. - 'SETUP': Directory connected but role mappings not yet configured. Events are acknowledged but not processed. - 'ACTIVE': Fully configured. Events are processed normally. - undefined: Legacy directory (pre-feature), treat as 'ACTIVE' for backwards compatibility.
  */
-export const SyncState = {
+export const TeamSyncState = {
   Active: "ACTIVE",
   Setup: "SETUP",
 } as const;
 /**
  * Controls whether directory sync events are processed. - 'SETUP': Directory connected but role mappings not yet configured. Events are acknowledged but not processed. - 'ACTIVE': Fully configured. Events are processed normally. - undefined: Legacy directory (pre-feature), treat as 'ACTIVE' for backwards compatibility.
  */
-export type SyncState = ClosedEnum<typeof SyncState>;
+export type TeamSyncState = ClosedEnum<typeof TeamSyncState>;
 
 /**
  * Information for the SAML Single Sign-On configuration.
  */
-export type Connection = {
+export type TeamConnection = {
   /**
    * Timestamp (in milliseconds) of when the configuration was connected.
    */
@@ -718,7 +722,7 @@ export type Connection = {
   /**
    * Controls whether directory sync events are processed. - 'SETUP': Directory connected but role mappings not yet configured. Events are acknowledged but not processed. - 'ACTIVE': Fully configured. Events are processed normally. - undefined: Legacy directory (pre-feature), treat as 'ACTIVE' for backwards compatibility.
    */
-  syncState?: SyncState | undefined;
+  syncState?: TeamSyncState | undefined;
   /**
    * The Identity Provider "type", for example Okta.
    */
@@ -742,19 +746,19 @@ export type DefaultRedirectUri = ClosedEnum<typeof DefaultRedirectUri>;
 /**
  * Controls whether directory sync events are processed. - 'SETUP': Directory connected but role mappings not yet configured. Events are acknowledged but not processed. - 'ACTIVE': Fully configured. Events are processed normally. - undefined: Legacy directory (pre-feature), treat as 'ACTIVE' for backwards compatibility.
  */
-export const TeamSyncState = {
+export const TeamSamlSyncState = {
   Active: "ACTIVE",
   Setup: "SETUP",
 } as const;
 /**
  * Controls whether directory sync events are processed. - 'SETUP': Directory connected but role mappings not yet configured. Events are acknowledged but not processed. - 'ACTIVE': Fully configured. Events are processed normally. - undefined: Legacy directory (pre-feature), treat as 'ACTIVE' for backwards compatibility.
  */
-export type TeamSyncState = ClosedEnum<typeof TeamSyncState>;
+export type TeamSamlSyncState = ClosedEnum<typeof TeamSamlSyncState>;
 
 /**
  * Information for the Directory Sync configuration.
  */
-export type Directory = {
+export type TeamDirectory = {
   /**
    * Timestamp (in milliseconds) of when the configuration was connected.
    */
@@ -774,7 +778,7 @@ export type Directory = {
   /**
    * Controls whether directory sync events are processed. - 'SETUP': Directory connected but role mappings not yet configured. Events are acknowledged but not processed. - 'ACTIVE': Fully configured. Events are processed normally. - undefined: Legacy directory (pre-feature), treat as 'ACTIVE' for backwards compatibility.
    */
-  syncState?: TeamSyncState | undefined;
+  syncState?: TeamSamlSyncState | undefined;
   /**
    * The Identity Provider "type", for example Okta.
    */
@@ -800,7 +804,9 @@ export const RolesTeamPermissions = {
   AiGatewayTranscriptsManager: "AiGatewayTranscriptsManager",
   AiGatewayTranscriptsViewer: "AiGatewayTranscriptsViewer",
   AiGatewayUser: "AiGatewayUser",
+  AiTranscriptsFromTeamViewer: "AiTranscriptsFromTeamViewer",
   ConnectorManager: "ConnectorManager",
+  ConnectorProjectDeveloper: "ConnectorProjectDeveloper",
   CreateProject: "CreateProject",
   EnvVariableManager: "EnvVariableManager",
   EnvironmentManager: "EnvironmentManager",
@@ -848,11 +854,11 @@ export type Roles = Roles1 | Roles2 | Roles3;
 /**
  * When "Single Sign-On (SAML)" is configured, this object contains information regarding the configuration of the Identity Provider (IdP).
  */
-export type Saml = {
+export type TeamSaml = {
   /**
    * Information for the SAML Single Sign-On configuration.
    */
-  connection?: Connection | undefined;
+  connection?: TeamConnection | undefined;
   /**
    * The default redirect URI to use after successful SAML authentication.
    */
@@ -860,7 +866,7 @@ export type Saml = {
   /**
    * Information for the Directory Sync configuration.
    */
-  directory?: Directory | undefined;
+  directory?: TeamDirectory | undefined;
   /**
    * When `true`, interactions with the Team **must** be done with an authentication token that has been authenticated with the Team's SAML Single Sign-On provider.
    */
@@ -1087,7 +1093,7 @@ export type Team = {
   /**
    * When "Single Sign-On (SAML)" is configured, this object contains information regarding the configuration of the Identity Provider (IdP).
    */
-  saml?: Saml | undefined;
+  saml?: TeamSaml | undefined;
   /**
    * Sensitive environment variable policy for this team
    */
@@ -2109,49 +2115,13 @@ export function resourceConfigFromJSON(
 }
 
 /** @internal */
-export const SyncState$inboundSchema: z.ZodNativeEnum<typeof SyncState> =
-  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(SyncState));
-
-/** @internal */
-export const Connection$inboundSchema: z.ZodType<
-  Connection,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    connectedAt: types.number(),
-    lastReceivedWebhookEvent: types.optional(types.number()),
-    lastSyncedAt: types.optional(types.number()),
-    state: types.string(),
-    syncState: types.optional(SyncState$inboundSchema),
-    type: types.string(),
-    status: types.string(),
-  })
-);
-
-export function connectionFromJSON(
-  jsonString: string,
-): SafeParseResult<Connection, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => Connection$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'Connection' from JSON`,
-  );
-}
-
-/** @internal */
-export const DefaultRedirectUri$inboundSchema: z.ZodNativeEnum<
-  typeof DefaultRedirectUri
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(DefaultRedirectUri));
-
-/** @internal */
 export const TeamSyncState$inboundSchema: z.ZodNativeEnum<
   typeof TeamSyncState
 > = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(TeamSyncState));
 
 /** @internal */
-export const Directory$inboundSchema: z.ZodType<
-  Directory,
+export const TeamConnection$inboundSchema: z.ZodType<
+  TeamConnection,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -2162,16 +2132,53 @@ export const Directory$inboundSchema: z.ZodType<
     state: types.string(),
     syncState: types.optional(TeamSyncState$inboundSchema),
     type: types.string(),
+    status: types.string(),
   })
 );
 
-export function directoryFromJSON(
+export function teamConnectionFromJSON(
   jsonString: string,
-): SafeParseResult<Directory, SDKValidationError> {
+): SafeParseResult<TeamConnection, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => Directory$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'Directory' from JSON`,
+    (x) => TeamConnection$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'TeamConnection' from JSON`,
+  );
+}
+
+/** @internal */
+export const DefaultRedirectUri$inboundSchema: z.ZodNativeEnum<
+  typeof DefaultRedirectUri
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(DefaultRedirectUri));
+
+/** @internal */
+export const TeamSamlSyncState$inboundSchema: z.ZodNativeEnum<
+  typeof TeamSamlSyncState
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(TeamSamlSyncState));
+
+/** @internal */
+export const TeamDirectory$inboundSchema: z.ZodType<
+  TeamDirectory,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    connectedAt: types.number(),
+    lastReceivedWebhookEvent: types.optional(types.number()),
+    lastSyncedAt: types.optional(types.number()),
+    state: types.string(),
+    syncState: types.optional(TeamSamlSyncState$inboundSchema),
+    type: types.string(),
+  })
+);
+
+export function teamDirectoryFromJSON(
+  jsonString: string,
+): SafeParseResult<TeamDirectory, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => TeamDirectory$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'TeamDirectory' from JSON`,
   );
 }
 
@@ -2249,30 +2256,33 @@ export function rolesFromJSON(
 }
 
 /** @internal */
-export const Saml$inboundSchema: z.ZodType<Saml, z.ZodTypeDef, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.object({
-      connection: types.optional(z.lazy(() => Connection$inboundSchema)),
-      defaultRedirectUri: types.optional(DefaultRedirectUri$inboundSchema),
-      directory: types.optional(z.lazy(() => Directory$inboundSchema)),
-      enforced: types.boolean(),
-      roles: types.optional(z.record(smartUnion([
-        z.lazy(() => Roles1$inboundSchema),
-        z.lazy(() =>
-          Roles2$inboundSchema
-        ),
-        Roles3$inboundSchema,
-      ]))),
-    })
-  );
+export const TeamSaml$inboundSchema: z.ZodType<
+  TeamSaml,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    connection: types.optional(z.lazy(() => TeamConnection$inboundSchema)),
+    defaultRedirectUri: types.optional(DefaultRedirectUri$inboundSchema),
+    directory: types.optional(z.lazy(() => TeamDirectory$inboundSchema)),
+    enforced: types.boolean(),
+    roles: types.optional(z.record(smartUnion([
+      z.lazy(() => Roles1$inboundSchema),
+      z.lazy(() =>
+        Roles2$inboundSchema
+      ),
+      Roles3$inboundSchema,
+    ]))),
+  })
+);
 
-export function samlFromJSON(
+export function teamSamlFromJSON(
   jsonString: string,
-): SafeParseResult<Saml, SDKValidationError> {
+): SafeParseResult<TeamSaml, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => Saml$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'Saml' from JSON`,
+    (x) => TeamSaml$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'TeamSaml' from JSON`,
   );
 }
 
@@ -2445,7 +2455,7 @@ export const Team$inboundSchema: z.ZodType<Team, z.ZodTypeDef, unknown> =
         resourceConfig: types.optional(
           z.lazy(() => ResourceConfig$inboundSchema),
         ),
-        saml: types.optional(z.lazy(() => Saml$inboundSchema)),
+        saml: types.optional(z.lazy(() => TeamSaml$inboundSchema)),
         sensitiveEnvironmentVariablePolicy: z.nullable(
           SensitiveEnvironmentVariablePolicy$inboundSchema,
         ).optional(),

@@ -13,16 +13,16 @@ import {
   Draft$inboundSchema,
   GetSecurityFirewallConfigRulesetsSecurity2,
   GetSecurityFirewallConfigRulesetsSecurity2$inboundSchema,
-  GetSecurityFirewallConfigRulesetsSecurityConditionGroup,
-  GetSecurityFirewallConfigRulesetsSecurityConditionGroup$inboundSchema,
-  GetSecurityFirewallConfigRulesetsSecurityResponse200ApplicationJSONResponseBodyVersions1Action,
-  GetSecurityFirewallConfigRulesetsSecurityResponse200ApplicationJSONResponseBodyVersions1Action$inboundSchema,
-  GetSecurityFirewallConfigRulesetsSecurityResponse200LogHeaders,
-  GetSecurityFirewallConfigRulesetsSecurityResponse200LogHeaders$inboundSchema,
+  GetSecurityFirewallConfigRulesetsSecurityOp,
+  GetSecurityFirewallConfigRulesetsSecurityOp$inboundSchema,
+  GetSecurityFirewallConfigRulesetsSecurityType,
+  GetSecurityFirewallConfigRulesetsSecurityType$inboundSchema,
   GetSecurityFirewallConfigSecurityCrs,
   GetSecurityFirewallConfigSecurityCrs$inboundSchema,
   GetSecurityFirewallConfigSecurityIps,
   GetSecurityFirewallConfigSecurityIps$inboundSchema,
+  GetSecurityFirewallConfigSecurityResponseBotIdRoutes,
+  GetSecurityFirewallConfigSecurityResponseBotIdRoutes$inboundSchema,
   GetSecurityFirewallConfigSecurityResponseChanges,
   GetSecurityFirewallConfigSecurityResponseChanges$inboundSchema,
   GetSecurityFirewallConfigSecurityResponseConditions,
@@ -33,12 +33,57 @@ import {
   GetSecurityFirewallConfigSecurityResponseManagedRules$inboundSchema,
   GetSecurityFirewallConfigSecurityResponseRules,
   GetSecurityFirewallConfigSecurityResponseRules$inboundSchema,
-} from "./getsecurityfirewallconfigrulesetssecurityresponse200logheaders.js";
+} from "./getsecurityfirewallconfigrulesetssecuritytype.js";
 import {
   Active,
   Active$inboundSchema,
-} from "./getsecurityfirewallconfigsecuritymanagedrules.js";
+} from "./getsecurityfirewallconfigsecurityresponse200applicationjsonresponsebodydraftmanagedrulestrafficsourcesaction.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
+
+export type GetSecurityFirewallConfigRulesetsSecurityValue =
+  | string
+  | number
+  | Array<string>;
+
+export type GetSecurityFirewallConfigRulesetsSecurityConditions = {
+  key?: string | undefined;
+  neg?: boolean | undefined;
+  op: GetSecurityFirewallConfigRulesetsSecurityOp;
+  type: GetSecurityFirewallConfigRulesetsSecurityType;
+  value?: string | number | Array<string> | undefined;
+};
+
+export type GetSecurityFirewallConfigRulesetsSecurityConditionGroup = {
+  conditions: Array<GetSecurityFirewallConfigRulesetsSecurityConditions>;
+};
+
+export const GetSecurityFirewallConfigRulesetsSecurityResponse200ApplicationJSONResponseBodyVersions1Action =
+  {
+    Allow: "allow",
+    Bypass: "bypass",
+    Challenge: "challenge",
+    Deny: "deny",
+    Log: "log",
+    RateLimit: "rate_limit",
+    Redirect: "redirect",
+  } as const;
+export type GetSecurityFirewallConfigRulesetsSecurityResponse200ApplicationJSONResponseBodyVersions1Action =
+  ClosedEnum<
+    typeof GetSecurityFirewallConfigRulesetsSecurityResponse200ApplicationJSONResponseBodyVersions1Action
+  >;
+
+export const GetSecurityFirewallConfigLogHeadersSecurityResponse200ApplicationJSONResponseBodyVersionsRulesets2 =
+  {
+    Wildcard: "*",
+  } as const;
+export type GetSecurityFirewallConfigLogHeadersSecurityResponse200ApplicationJSONResponseBodyVersionsRulesets2 =
+  ClosedEnum<
+    typeof GetSecurityFirewallConfigLogHeadersSecurityResponse200ApplicationJSONResponseBodyVersionsRulesets2
+  >;
+
+export type GetSecurityFirewallConfigRulesetsSecurityResponse200LogHeaders =
+  | Array<string>
+  | GetSecurityFirewallConfigLogHeadersSecurityResponse200ApplicationJSONResponseBodyVersionsRulesets2;
 
 export const GetSecurityFirewallConfigRulesetsSecurityResponse200ApplicationJSONResponseBodyVersions1ActionAction =
   {
@@ -81,7 +126,8 @@ export type GetSecurityFirewallConfigRulesetsSecurityMitigate = {
   actionDuration?: string | null | undefined;
   bypassSystem?: boolean | null | undefined;
   logHeaders?:
-    | GetSecurityFirewallConfigRulesetsSecurityResponse200LogHeaders
+    | Array<string>
+    | GetSecurityFirewallConfigLogHeadersSecurityResponse200ApplicationJSONResponseBodyVersionsRulesets2
     | undefined;
   rateLimit?:
     | GetSecurityFirewallConfigRulesetsSecurityResponse200RateLimit
@@ -116,6 +162,9 @@ export type GetSecurityFirewallConfigSecurityResponseRulesets =
 
 export type GetSecurityFirewallConfigVersions = {
   botIdEnabled?: boolean | undefined;
+  botIdRoutes?:
+    | Array<GetSecurityFirewallConfigSecurityResponseBotIdRoutes>
+    | undefined;
   changes: Array<GetSecurityFirewallConfigSecurityResponseChanges>;
   conditions?:
     | Array<GetSecurityFirewallConfigSecurityResponseConditions>
@@ -143,6 +192,143 @@ export type GetSecurityFirewallConfigResponseBody = {
   draft: Draft | null;
   versions: Array<GetSecurityFirewallConfigVersions>;
 };
+
+/** @internal */
+export const GetSecurityFirewallConfigRulesetsSecurityValue$inboundSchema:
+  z.ZodType<
+    GetSecurityFirewallConfigRulesetsSecurityValue,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    smartUnion([types.string(), types.number(), z.array(types.string())])
+  );
+
+export function getSecurityFirewallConfigRulesetsSecurityValueFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  GetSecurityFirewallConfigRulesetsSecurityValue,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetSecurityFirewallConfigRulesetsSecurityValue$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'GetSecurityFirewallConfigRulesetsSecurityValue' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetSecurityFirewallConfigRulesetsSecurityConditions$inboundSchema:
+  z.ZodType<
+    GetSecurityFirewallConfigRulesetsSecurityConditions,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      key: types.optional(types.string()),
+      neg: types.optional(types.boolean()),
+      op: GetSecurityFirewallConfigRulesetsSecurityOp$inboundSchema,
+      type: GetSecurityFirewallConfigRulesetsSecurityType$inboundSchema,
+      value: types.optional(
+        smartUnion([types.string(), types.number(), z.array(types.string())]),
+      ),
+    })
+  );
+
+export function getSecurityFirewallConfigRulesetsSecurityConditionsFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  GetSecurityFirewallConfigRulesetsSecurityConditions,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetSecurityFirewallConfigRulesetsSecurityConditions$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'GetSecurityFirewallConfigRulesetsSecurityConditions' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetSecurityFirewallConfigRulesetsSecurityConditionGroup$inboundSchema:
+  z.ZodType<
+    GetSecurityFirewallConfigRulesetsSecurityConditionGroup,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      conditions: z.array(z.lazy(() =>
+        GetSecurityFirewallConfigRulesetsSecurityConditions$inboundSchema
+      )),
+    })
+  );
+
+export function getSecurityFirewallConfigRulesetsSecurityConditionGroupFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  GetSecurityFirewallConfigRulesetsSecurityConditionGroup,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetSecurityFirewallConfigRulesetsSecurityConditionGroup$inboundSchema
+        .parse(JSON.parse(x)),
+    `Failed to parse 'GetSecurityFirewallConfigRulesetsSecurityConditionGroup' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetSecurityFirewallConfigRulesetsSecurityResponse200ApplicationJSONResponseBodyVersions1Action$inboundSchema:
+  z.ZodNativeEnum<
+    typeof GetSecurityFirewallConfigRulesetsSecurityResponse200ApplicationJSONResponseBodyVersions1Action
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      GetSecurityFirewallConfigRulesetsSecurityResponse200ApplicationJSONResponseBodyVersions1Action,
+    )
+  );
+
+/** @internal */
+export const GetSecurityFirewallConfigLogHeadersSecurityResponse200ApplicationJSONResponseBodyVersionsRulesets2$inboundSchema:
+  z.ZodNativeEnum<
+    typeof GetSecurityFirewallConfigLogHeadersSecurityResponse200ApplicationJSONResponseBodyVersionsRulesets2
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      GetSecurityFirewallConfigLogHeadersSecurityResponse200ApplicationJSONResponseBodyVersionsRulesets2,
+    )
+  );
+
+/** @internal */
+export const GetSecurityFirewallConfigRulesetsSecurityResponse200LogHeaders$inboundSchema:
+  z.ZodType<
+    GetSecurityFirewallConfigRulesetsSecurityResponse200LogHeaders,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    smartUnion([
+      z.array(types.string()),
+      GetSecurityFirewallConfigLogHeadersSecurityResponse200ApplicationJSONResponseBodyVersionsRulesets2$inboundSchema,
+    ])
+  );
+
+export function getSecurityFirewallConfigRulesetsSecurityResponse200LogHeadersFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  GetSecurityFirewallConfigRulesetsSecurityResponse200LogHeaders,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetSecurityFirewallConfigRulesetsSecurityResponse200LogHeaders$inboundSchema
+        .parse(JSON.parse(x)),
+    `Failed to parse 'GetSecurityFirewallConfigRulesetsSecurityResponse200LogHeaders' from JSON`,
+  );
+}
 
 /** @internal */
 export const GetSecurityFirewallConfigRulesetsSecurityResponse200ApplicationJSONResponseBodyVersions1ActionAction$inboundSchema:
@@ -237,7 +423,10 @@ export const GetSecurityFirewallConfigRulesetsSecurityMitigate$inboundSchema:
       actionDuration: z.nullable(types.string()).optional(),
       bypassSystem: z.nullable(types.boolean()).optional(),
       logHeaders: types.optional(
-        GetSecurityFirewallConfigRulesetsSecurityResponse200LogHeaders$inboundSchema,
+        smartUnion([
+          z.array(types.string()),
+          GetSecurityFirewallConfigLogHeadersSecurityResponse200ApplicationJSONResponseBodyVersionsRulesets2$inboundSchema,
+        ]),
       ),
       rateLimit: z.nullable(z.lazy(() =>
         GetSecurityFirewallConfigRulesetsSecurityResponse200RateLimit$inboundSchema
@@ -299,9 +488,9 @@ export const GetSecurityFirewallConfigRulesetsSecurity1$inboundSchema:
     /* @__PURE__ */ lazySchema$(() =>
       z.object({
         active: types.boolean(),
-        conditionGroup: z.array(
-          GetSecurityFirewallConfigRulesetsSecurityConditionGroup$inboundSchema,
-        ),
+        conditionGroup: z.array(z.lazy(() =>
+          GetSecurityFirewallConfigRulesetsSecurityConditionGroup$inboundSchema
+        )),
         description: types.optional(types.string()),
         id: types.string(),
         name: types.string(),
@@ -366,6 +555,11 @@ export const GetSecurityFirewallConfigVersions$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     botIdEnabled: types.optional(types.boolean()),
+    botIdRoutes: types.optional(
+      z.array(
+        GetSecurityFirewallConfigSecurityResponseBotIdRoutes$inboundSchema,
+      ),
+    ),
     changes: z.array(
       GetSecurityFirewallConfigSecurityResponseChanges$inboundSchema,
     ),

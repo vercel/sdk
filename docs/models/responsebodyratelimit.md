@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ResponseBodyRateLimit } from "@vercel/sdk/models/getprojectsresponsebodyprojectsresponse200applicationjson1type.js";
+import { ResponseBodyRateLimit } from "@vercel/sdk/models/responsebodyssoprotection.js";
 
 let value: ResponseBodyRateLimit = {
   algo: "token_bucket",

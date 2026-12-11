@@ -109,6 +109,7 @@ async function $do(
 
   const query = encodeFormQuery({
     "cursor": payload.cursor,
+    "includeAuthenticationStatus": payload.includeAuthenticationStatus,
     "includeMemberCount": payload.includeMemberCount,
   });
 

@@ -5,7 +5,7 @@
 ```typescript
 import {
   GetSecurityFirewallConfigSecurityResponse200ApplicationJSONResponseBodyDraftManagedRulesVercelRulesetAction,
-} from "@vercel/sdk/models/getsecurityfirewallconfigsecuritymanagedrules.js";
+} from "@vercel/sdk/models/getsecurityfirewallconfigrulesetssecuritytype.js";
 
 let value:
   GetSecurityFirewallConfigSecurityResponse200ApplicationJSONResponseBodyDraftManagedRulesVercelRulesetAction =

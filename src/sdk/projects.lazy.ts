@@ -1150,7 +1150,7 @@ export class Projects extends ClientSDK {
    * Accept project transfer request
    *
    * @remarks
-   * Accept a project transfer request initated by another team. <br/> The `code` is generated using the `POST /projects/:idOrName/transfer-request` endpoint.
+   * Accept a project transfer request initated by another team. <br/> The `code` is generated using the `POST /projects/:idOrName/transfer-request` endpoint. <br/> Because the transfer is asynchronous, poll `GET /v9/projects/{idOrName}` in the destination team until `transferCompletedAt` has a value.
    */
   async acceptProjectTransferRequest(
     request: AcceptProjectTransferRequestRequest,

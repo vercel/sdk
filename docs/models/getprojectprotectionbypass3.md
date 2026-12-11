@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetProjectProtectionBypass3 } from "@vercel/sdk/models/getprojectfrompreset.js";
+import { GetProjectProtectionBypass3 } from "@vercel/sdk/models/getprojectfrom2.js";
 
 let value: GetProjectProtectionBypass3 = {
   createdAt: 3540.06,

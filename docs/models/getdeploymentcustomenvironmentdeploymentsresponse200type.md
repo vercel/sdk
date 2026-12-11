@@ -5,7 +5,7 @@ The type of matching to perform
 ## Example Usage
 
 ```typescript
-import { GetDeploymentCustomEnvironmentDeploymentsResponse200Type } from "@vercel/sdk/models/getdeploymentgitrepo5.js";
+import { GetDeploymentCustomEnvironmentDeploymentsResponse200Type } from "@vercel/sdk/models/getdeploymentgitrepo6.js";
 
 let value: GetDeploymentCustomEnvironmentDeploymentsResponse200Type =
   "startsWith";

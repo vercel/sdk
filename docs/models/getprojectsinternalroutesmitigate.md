@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetProjectsInternalRoutesMitigate } from "@vercel/sdk/models/getprojectsresponsebodyprojectsresponse200applicationjson1type.js";
+import { GetProjectsInternalRoutesMitigate } from "@vercel/sdk/models/responsebodyssoprotection.js";
 
 let value: GetProjectsInternalRoutesMitigate = {
   action: "block_legal_cwc",

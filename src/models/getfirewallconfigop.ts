@@ -27,6 +27,26 @@ export type GetFirewallConfigRequest = {
   configVersion: string;
 };
 
+export const GetFirewallConfigMethod = {
+  Wildcard: "*",
+  Delete: "DELETE",
+  Get: "GET",
+  Head: "HEAD",
+  Options: "OPTIONS",
+  Patch: "PATCH",
+  Post: "POST",
+  Put: "PUT",
+} as const;
+export type GetFirewallConfigMethod = ClosedEnum<
+  typeof GetFirewallConfigMethod
+>;
+
+export type BotIdRoutes = {
+  id: string;
+  method: GetFirewallConfigMethod;
+  path: string;
+};
+
 export const GetFirewallConfigType = {
   App: "app",
   Integration: "integration",
@@ -1066,6 +1086,7 @@ export type GetFirewallConfigRulesets = Array<GetFirewallConfigRulesets1> | {
  */
 export type GetFirewallConfigResponseBody = {
   botIdEnabled?: boolean | undefined;
+  botIdRoutes?: Array<BotIdRoutes> | undefined;
   changes: Array<GetFirewallConfigChanges>;
   conditions?: Array<GetFirewallConfigConditions> | undefined;
   /**
@@ -1114,6 +1135,34 @@ export function getFirewallConfigRequestToJSON(
 ): string {
   return JSON.stringify(
     GetFirewallConfigRequest$outboundSchema.parse(getFirewallConfigRequest),
+  );
+}
+
+/** @internal */
+export const GetFirewallConfigMethod$inboundSchema: z.ZodNativeEnum<
+  typeof GetFirewallConfigMethod
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(GetFirewallConfigMethod));
+
+/** @internal */
+export const BotIdRoutes$inboundSchema: z.ZodType<
+  BotIdRoutes,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: types.string(),
+    method: GetFirewallConfigMethod$inboundSchema,
+    path: types.string(),
+  })
+);
+
+export function botIdRoutesFromJSON(
+  jsonString: string,
+): SafeParseResult<BotIdRoutes, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => BotIdRoutes$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'BotIdRoutes' from JSON`,
   );
 }
 
@@ -2896,6 +2945,9 @@ export const GetFirewallConfigResponseBody$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     botIdEnabled: types.optional(types.boolean()),
+    botIdRoutes: types.optional(
+      z.array(z.lazy(() => BotIdRoutes$inboundSchema)),
+    ),
     changes: z.array(z.lazy(() => GetFirewallConfigChanges$inboundSchema)),
     conditions: types.optional(
       z.array(z.lazy(() => GetFirewallConfigConditions$inboundSchema)),
@@ -2912,16 +2964,18 @@ export const GetFirewallConfigResponseBody$inboundSchema: z.ZodType<
     ),
     ownerId: types.string(),
     projectKey: types.string(),
-    rules: z.array(smartUnion([
-      z.lazy(() => Rules1$inboundSchema),
-      z.lazy(() => Rules2$inboundSchema),
-    ])),
-    rulesets: types.optional(smartUnion([
-      z.array(z.lazy(() => GetFirewallConfigRulesets1$inboundSchema)),
-      z.record(z.lazy(() =>
-        GetFirewallConfigRulesets2$inboundSchema
-      )),
-    ])),
+    rules: z.array(
+      smartUnion([
+        z.lazy(() => Rules1$inboundSchema),
+        z.lazy(() => Rules2$inboundSchema),
+      ]),
+    ),
+    rulesets: types.optional(
+      smartUnion([
+        z.array(z.lazy(() => GetFirewallConfigRulesets1$inboundSchema)),
+        z.record(z.lazy(() => GetFirewallConfigRulesets2$inboundSchema)),
+      ]),
+    ),
     updatedAt: types.string(),
     version: types.number(),
   })

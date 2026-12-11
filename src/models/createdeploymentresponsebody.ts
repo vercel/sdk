@@ -9,44 +9,6 @@ import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { smartUnion } from "../types/smartUnion.js";
 import {
-  CreateDeploymentResponseBodyChecks,
-  CreateDeploymentResponseBodyChecks$inboundSchema,
-  CreateDeploymentResponseBodyChecksConclusion,
-  CreateDeploymentResponseBodyChecksConclusion$inboundSchema,
-  CreateDeploymentResponseBodyChecksState,
-  CreateDeploymentResponseBodyChecksState$inboundSchema,
-  CreateDeploymentResponseBodyConfig,
-  CreateDeploymentResponseBodyConfig$inboundSchema,
-  CreateDeploymentResponseBodyCreator,
-  CreateDeploymentResponseBodyCreator$inboundSchema,
-  CreateDeploymentResponseBodyCustomEnvironment,
-  CreateDeploymentResponseBodyCustomEnvironment$inboundSchema,
-  CreateDeploymentResponseBodyDeploymentsAliasError,
-  CreateDeploymentResponseBodyDeploymentsAliasError$inboundSchema,
-  CreateDeploymentResponseBodyDeploymentsAliasWarning,
-  CreateDeploymentResponseBodyDeploymentsAliasWarning$inboundSchema,
-  CreateDeploymentResponseBodyDeploymentsDuration,
-  CreateDeploymentResponseBodyDeploymentsDuration$inboundSchema,
-  ResponseBodyAliasAssignedAt,
-  ResponseBodyAliasAssignedAt$inboundSchema,
-  ResponseBodyAtproto,
-  ResponseBodyAtproto$inboundSchema,
-  ResponseBodyAttribution,
-  ResponseBodyAttribution$inboundSchema,
-  ResponseBodyBuild,
-  ResponseBodyBuild$inboundSchema,
-  ResponseBodyBuilds,
-  ResponseBodyBuilds$inboundSchema,
-  ResponseBodyCrons,
-  ResponseBodyCrons$inboundSchema,
-  ResponseBodyFlags,
-  ResponseBodyFlags$inboundSchema,
-  ResponseBodyFunctions,
-  ResponseBodyFunctions$inboundSchema,
-  ResponseBodyGitRepo,
-  ResponseBodyGitRepo$inboundSchema,
-} from "./createdeploymentgitsourcedeploymentsresponserepoid.js";
-import {
   CreateDeploymentResponseBodyDeploymentsReadyState,
   CreateDeploymentResponseBodyDeploymentsReadyState$inboundSchema,
   CreateDeploymentResponseBodyGitSource,
@@ -83,7 +45,45 @@ import {
   ResponseBodyResourceConfig$inboundSchema,
   ResponseBodySeatBlock,
   ResponseBodySeatBlock$inboundSchema,
-} from "./createdeploymentservicesexperimentaltriggers.js";
+} from "./createdeploymentexperimentaltriggersdeployments2.js";
+import {
+  CreateDeploymentResponseBodyChecks,
+  CreateDeploymentResponseBodyChecks$inboundSchema,
+  CreateDeploymentResponseBodyChecksConclusion,
+  CreateDeploymentResponseBodyChecksConclusion$inboundSchema,
+  CreateDeploymentResponseBodyChecksState,
+  CreateDeploymentResponseBodyChecksState$inboundSchema,
+  CreateDeploymentResponseBodyConfig,
+  CreateDeploymentResponseBodyConfig$inboundSchema,
+  CreateDeploymentResponseBodyCreator,
+  CreateDeploymentResponseBodyCreator$inboundSchema,
+  CreateDeploymentResponseBodyCustomEnvironment,
+  CreateDeploymentResponseBodyCustomEnvironment$inboundSchema,
+  CreateDeploymentResponseBodyDeploymentsAliasError,
+  CreateDeploymentResponseBodyDeploymentsAliasError$inboundSchema,
+  CreateDeploymentResponseBodyDeploymentsAliasWarning,
+  CreateDeploymentResponseBodyDeploymentsAliasWarning$inboundSchema,
+  CreateDeploymentResponseBodyDeploymentsDuration,
+  CreateDeploymentResponseBodyDeploymentsDuration$inboundSchema,
+  ResponseBodyAliasAssignedAt,
+  ResponseBodyAliasAssignedAt$inboundSchema,
+  ResponseBodyAtproto,
+  ResponseBodyAtproto$inboundSchema,
+  ResponseBodyAttribution,
+  ResponseBodyAttribution$inboundSchema,
+  ResponseBodyBuild,
+  ResponseBodyBuild$inboundSchema,
+  ResponseBodyBuilds,
+  ResponseBodyBuilds$inboundSchema,
+  ResponseBodyCrons,
+  ResponseBodyCrons$inboundSchema,
+  ResponseBodyFlags,
+  ResponseBodyFlags$inboundSchema,
+  ResponseBodyFunctions,
+  ResponseBodyFunctions$inboundSchema,
+  ResponseBodyGitRepo,
+  ResponseBodyGitRepo$inboundSchema,
+} from "./createdeploymentgitsourcedeploymentsresponse200applicationjsonresponsebody26type.js";
 import {
   CreateDeploymentServices2,
   CreateDeploymentServices2$inboundSchema,
@@ -95,12 +95,23 @@ import {
   CreateDeploymentServicesExcludeFiles$inboundSchema,
   CreateDeploymentServicesIncludeFiles,
   CreateDeploymentServicesIncludeFiles$inboundSchema,
-  CreateDeploymentServicesMiddlewareMatcher,
-  CreateDeploymentServicesMiddlewareMatcher$inboundSchema,
-  CreateDeploymentServicesMiddlewareRuntime,
-  CreateDeploymentServicesMiddlewareRuntime$inboundSchema,
-} from "./createdeploymentservicesmiddlewareruntime.js";
+} from "./createdeploymentservicesincludefiles.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
+
+export type CreateDeploymentServicesMiddlewareMatcher = string | Array<string>;
+
+/**
+ * Enforced runtime for explicitly configured Routing Middleware.
+ */
+export const CreateDeploymentServicesMiddlewareRuntime = {
+  Nodejs: "nodejs",
+} as const;
+/**
+ * Enforced runtime for explicitly configured Routing Middleware.
+ */
+export type CreateDeploymentServicesMiddlewareRuntime = ClosedEnum<
+  typeof CreateDeploymentServicesMiddlewareRuntime
+>;
 
 export type CreateDeploymentServicesVercelFlags = {
   enabledAt?: number | undefined;
@@ -157,7 +168,7 @@ export type CreateDeploymentServicesConfig = {
   ldsflags?: string | undefined;
   maxLambdaSize?: string | undefined;
   middleware?: boolean | undefined;
-  middlewareMatcher?: CreateDeploymentServicesMiddlewareMatcher | undefined;
+  middlewareMatcher?: string | Array<string> | undefined;
   /**
    * Enforced runtime for explicitly configured Routing Middleware.
    */
@@ -671,6 +682,38 @@ export type CreateDeploymentResponseBody =
   | CreateDeploymentResponseBody1;
 
 /** @internal */
+export const CreateDeploymentServicesMiddlewareMatcher$inboundSchema: z.ZodType<
+  CreateDeploymentServicesMiddlewareMatcher,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([types.string(), z.array(types.string())])
+);
+
+export function createDeploymentServicesMiddlewareMatcherFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  CreateDeploymentServicesMiddlewareMatcher,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      CreateDeploymentServicesMiddlewareMatcher$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'CreateDeploymentServicesMiddlewareMatcher' from JSON`,
+  );
+}
+
+/** @internal */
+export const CreateDeploymentServicesMiddlewareRuntime$inboundSchema:
+  z.ZodNativeEnum<typeof CreateDeploymentServicesMiddlewareRuntime> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(CreateDeploymentServicesMiddlewareRuntime)
+    );
+
+/** @internal */
 export const CreateDeploymentServicesVercelFlags$inboundSchema: z.ZodType<
   CreateDeploymentServicesVercelFlags,
   z.ZodTypeDef,
@@ -795,7 +838,7 @@ export const CreateDeploymentServicesConfig$inboundSchema: z.ZodType<
     maxLambdaSize: types.optional(types.string()),
     middleware: types.optional(types.boolean()),
     middlewareMatcher: types.optional(
-      CreateDeploymentServicesMiddlewareMatcher$inboundSchema,
+      smartUnion([types.string(), z.array(types.string())]),
     ),
     middlewareRuntime: types.optional(
       CreateDeploymentServicesMiddlewareRuntime$inboundSchema,

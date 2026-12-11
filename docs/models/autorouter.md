@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { AutoRouter } from "@vercel/sdk/models/usereventpayload287mode.js";
+import { AutoRouter } from "@vercel/sdk/models/parentaccesspolicy.js";
 
 let value: AutoRouter = {
   id: "<id>",

@@ -7,7 +7,7 @@
 * [getConfigurableLogDrain](#getconfigurablelogdrain) - Retrieves a Configurable Log Drain (deprecated)
 * [deleteConfigurableLogDrain](#deleteconfigurablelogdrain) - Deletes a Configurable Log Drain (deprecated)
 * [getAllLogDrains](#getalllogdrains) - Retrieves a list of all the Log Drains (deprecated)
-* [createConfigurableLogDrain](#createconfigurablelogdrain) - Creates a Configurable Log Drain (deprecated)
+* [~~createConfigurableLogDrain~~](#createconfigurablelogdrain) - Creates a Configurable Log Drain (deprecated) :warning: **Deprecated**
 * [getIntegrationLogDrains](#getintegrationlogdrains) - Retrieves a list of Integration log drains (deprecated)
 * [createLogDrain](#createlogdrain) - Creates a new Integration Log Drain (deprecated)
 * [deleteIntegrationLogDrain](#deleteintegrationlogdrain) - Deletes the Integration log drain with the provided `id` (deprecated)
@@ -241,9 +241,11 @@ run();
 | --------------- | --------------- | --------------- |
 | models.SDKError | 4XX, 5XX        | \*/\*           |
 
-## createConfigurableLogDrain
+## ~~createConfigurableLogDrain~~
 
-Creates a configurable log drain. This endpoint must be called with a team AccessToken (integration OAuth2 clients are not allowed)
+Creates a configurable log drain. This endpoint is deprecated. To create a drain, use `POST /v1/drains`. This endpoint must be called with a team AccessToken (integration OAuth2 clients are not allowed)
+
+> :warning: **DEPRECATED**: This will be removed in a future release, please migrate away from it as soon as possible.
 
 ### Example Usage
 

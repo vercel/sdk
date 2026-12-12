@@ -5,17 +5,10 @@ The list of environment variables for the given project
 
 ## Supported Types
 
-### `models.FilterProjectEnvsResponseBody1`
+### `models.FilterProjectEnvsResponseBody1[]`
 
 ```typescript
-const value: models.FilterProjectEnvsResponseBody1 = {
-  key: "<key>",
-  securityIssues: [
-    "readable-secret",
-  ],
-  type: "secret",
-  value: "<value>",
-};
+const value: models.FilterProjectEnvsResponseBody1[] = [];
 ```
 
 ### `models.FilterProjectEnvsResponseBody2`

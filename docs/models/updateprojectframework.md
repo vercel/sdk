@@ -5,7 +5,7 @@ The framework for this project. If you do not send this field, the project keeps
 ## Example Usage
 
 ```typescript
-import { UpdateProjectFramework } from "@vercel/sdk/models/updateprojectenvironments.js";
+import { UpdateProjectFramework } from "@vercel/sdk/models/updateprojectsources.js";
 
 let value: UpdateProjectFramework = "astro";
 ```

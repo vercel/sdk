@@ -27,3 +27,4 @@ let value: Delivery1 = {
 | `encoding`                                               | [models.DeliveryEncoding](../models/deliveryencoding.md) | :heavy_check_mark:                                       | N/A                                                      |
 | `headers`                                                | Record<string, *string*>                                 | :heavy_check_mark:                                       | N/A                                                      |
 | `secret`                                                 | *string*                                                 | :heavy_minus_sign:                                       | N/A                                                      |
+| `auth`                                                   | *models.Auth*                                            | :heavy_minus_sign:                                       | N/A                                                      |

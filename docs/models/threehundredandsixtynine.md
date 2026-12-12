@@ -5,21 +5,24 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndSixtyNine } from "@vercel/sdk/models/threehundredandsixtyeight.js";
+import { ThreeHundredAndSixtyNine } from "@vercel/sdk/models/threehundredandsixtynine.js";
 
 let value: ThreeHundredAndSixtyNine = {
-  protectedProjectCount: 9471.38,
-  protectionEnabled: false,
-  vulnerabilities: [
-    "<value 1>",
+  count: 9471.38,
+  documents: [
+    {
+      documentId: "<id>",
+      fingerprint: "<value>",
+      slug: "<value>",
+      title: "<value>",
+    },
   ],
 };
 ```
 
 ## Fields
 
-| Field                   | Type                    | Required                | Description             |
-| ----------------------- | ----------------------- | ----------------------- | ----------------------- |
-| `protectedProjectCount` | *number*                | :heavy_check_mark:      | N/A                     |
-| `protectionEnabled`     | *boolean*               | :heavy_check_mark:      | N/A                     |
-| `vulnerabilities`       | *string*[]              | :heavy_check_mark:      | N/A                     |
+| Field                                        | Type                                         | Required                                     | Description                                  |
+| -------------------------------------------- | -------------------------------------------- | -------------------------------------------- | -------------------------------------------- |
+| `count`                                      | *number*                                     | :heavy_check_mark:                           | N/A                                          |
+| `documents`                                  | [models.Documents](../models/documents.md)[] | :heavy_check_mark:                           | N/A                                          |

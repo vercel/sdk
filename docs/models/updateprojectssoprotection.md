@@ -5,7 +5,7 @@ Ensures visitors to your Preview Deployments are logged into Vercel and have a m
 ## Example Usage
 
 ```typescript
-import { UpdateProjectSsoProtection } from "@vercel/sdk/models/updateprojectenvironments.js";
+import { UpdateProjectSsoProtection } from "@vercel/sdk/models/updateprojectsources.js";
 
 let value: UpdateProjectSsoProtection = {};
 ```

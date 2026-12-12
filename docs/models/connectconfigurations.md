@@ -1,16 +1,23 @@
 # ConnectConfigurations
 
-
-## Supported Types
-
-### `models.ConnectConfigurations1`
+## Example Usage
 
 ```typescript
-const value: models.ConnectConfigurations1 = {
+import { ConnectConfigurations } from "@vercel/sdk/models/updateprojectsources.js";
+
+let value: ConnectConfigurations = {
   envId: "<id>",
   connectConfigurationId: "<id>",
-  passive: true,
+  passive: false,
   buildsEnabled: true,
 };
 ```
 
+## Fields
+
+| Field                                                                                                                                 | Type                                                                                                                                  | Required                                                                                                                              | Description                                                                                                                           |
+| ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `envId`                                                                                                                               | *string*                                                                                                                              | :heavy_check_mark:                                                                                                                    | The ID of the environment                                                                                                             |
+| `connectConfigurationId`                                                                                                              | *string*                                                                                                                              | :heavy_check_mark:                                                                                                                    | The ID of the Secure Compute network                                                                                                  |
+| `passive`                                                                                                                             | *boolean*                                                                                                                             | :heavy_check_mark:                                                                                                                    | Whether the configuration should be passive, meaning builds will not run there and only passive Serverless Functions will be deployed |
+| `buildsEnabled`                                                                                                                       | *boolean*                                                                                                                             | :heavy_check_mark:                                                                                                                    | Flag saying if project builds should use Secure Compute                                                                               |

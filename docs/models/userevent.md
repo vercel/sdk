@@ -17,7 +17,7 @@ let value: UserEvent = {
   payload: {
     store: {
       id: "<id>",
-      type: "redis",
+      type: "edge-config",
     },
   },
   principalId: "<id>",

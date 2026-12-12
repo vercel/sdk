@@ -20,3 +20,12 @@ const value: models.CreateDrainFilterDrains2 = {
 };
 ```
 
+### `models.CreateDrainFilterDrains3`
+
+```typescript
+const value: models.CreateDrainFilterDrains3 = {
+  text: "<value>",
+  type: "kql",
+};
+```
+

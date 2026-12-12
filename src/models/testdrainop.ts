@@ -83,12 +83,34 @@ export type TestDrainDeliveryDrainsEncoding = ClosedEnum<
   typeof TestDrainDeliveryDrainsEncoding
 >;
 
+export type TestDrainAuthDrains2 = {
+  type: string;
+  mode: string;
+  tokenUrl: string;
+  audience?: string | undefined;
+  clientId?: string | undefined;
+  scope?: string | undefined;
+  resource?: string | undefined;
+  authorizationDetails?: string | undefined;
+};
+
+export type TestDrainAuthDrains1 = {
+  type: string;
+  mode: string;
+  audience?: string | undefined;
+};
+
+export type TestDrainDeliveryDrainsAuth =
+  | TestDrainAuthDrains2
+  | TestDrainAuthDrains1;
+
 export type TestDrainDelivery2 = {
   type: string;
   endpoint: TestDrainEndpoint1;
   encoding: TestDrainDeliveryDrainsEncoding;
   headers: { [k: string]: string };
   secret?: string | undefined;
+  auth?: TestDrainAuthDrains2 | TestDrainAuthDrains1 | undefined;
 };
 
 export const TestDrainDeliveryCompression = {
@@ -107,6 +129,25 @@ export type TestDrainDeliveryEncoding = ClosedEnum<
   typeof TestDrainDeliveryEncoding
 >;
 
+export type TestDrainAuth2 = {
+  type: string;
+  mode: string;
+  tokenUrl: string;
+  audience?: string | undefined;
+  clientId?: string | undefined;
+  scope?: string | undefined;
+  resource?: string | undefined;
+  authorizationDetails?: string | undefined;
+};
+
+export type TestDrainAuth1 = {
+  type: string;
+  mode: string;
+  audience?: string | undefined;
+};
+
+export type TestDrainDeliveryAuth = TestDrainAuth2 | TestDrainAuth1;
+
 export type TestDrainDelivery1 = {
   type: string;
   endpoint: string;
@@ -114,6 +155,7 @@ export type TestDrainDelivery1 = {
   encoding: TestDrainDeliveryEncoding;
   headers: { [k: string]: string };
   secret?: string | undefined;
+  auth?: TestDrainAuth2 | TestDrainAuth1 | undefined;
 };
 
 export type TestDrainDelivery =
@@ -302,12 +344,109 @@ export const TestDrainDeliveryDrainsEncoding$outboundSchema: z.ZodNativeEnum<
 );
 
 /** @internal */
+export type TestDrainAuthDrains2$Outbound = {
+  type: string;
+  mode: string;
+  tokenUrl: string;
+  audience?: string | undefined;
+  clientId?: string | undefined;
+  scope?: string | undefined;
+  resource?: string | undefined;
+  authorizationDetails?: string | undefined;
+};
+
+/** @internal */
+export const TestDrainAuthDrains2$outboundSchema: z.ZodType<
+  TestDrainAuthDrains2$Outbound,
+  z.ZodTypeDef,
+  TestDrainAuthDrains2
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: z.string(),
+    mode: z.string(),
+    tokenUrl: z.string(),
+    audience: z.string().optional(),
+    clientId: z.string().optional(),
+    scope: z.string().optional(),
+    resource: z.string().optional(),
+    authorizationDetails: z.string().optional(),
+  })
+);
+
+export function testDrainAuthDrains2ToJSON(
+  testDrainAuthDrains2: TestDrainAuthDrains2,
+): string {
+  return JSON.stringify(
+    TestDrainAuthDrains2$outboundSchema.parse(testDrainAuthDrains2),
+  );
+}
+
+/** @internal */
+export type TestDrainAuthDrains1$Outbound = {
+  type: string;
+  mode: string;
+  audience?: string | undefined;
+};
+
+/** @internal */
+export const TestDrainAuthDrains1$outboundSchema: z.ZodType<
+  TestDrainAuthDrains1$Outbound,
+  z.ZodTypeDef,
+  TestDrainAuthDrains1
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: z.string(),
+    mode: z.string(),
+    audience: z.string().optional(),
+  })
+);
+
+export function testDrainAuthDrains1ToJSON(
+  testDrainAuthDrains1: TestDrainAuthDrains1,
+): string {
+  return JSON.stringify(
+    TestDrainAuthDrains1$outboundSchema.parse(testDrainAuthDrains1),
+  );
+}
+
+/** @internal */
+export type TestDrainDeliveryDrainsAuth$Outbound =
+  | TestDrainAuthDrains2$Outbound
+  | TestDrainAuthDrains1$Outbound;
+
+/** @internal */
+export const TestDrainDeliveryDrainsAuth$outboundSchema: z.ZodType<
+  TestDrainDeliveryDrainsAuth$Outbound,
+  z.ZodTypeDef,
+  TestDrainDeliveryDrainsAuth
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([
+    z.lazy(() => TestDrainAuthDrains2$outboundSchema),
+    z.lazy(() => TestDrainAuthDrains1$outboundSchema),
+  ])
+);
+
+export function testDrainDeliveryDrainsAuthToJSON(
+  testDrainDeliveryDrainsAuth: TestDrainDeliveryDrainsAuth,
+): string {
+  return JSON.stringify(
+    TestDrainDeliveryDrainsAuth$outboundSchema.parse(
+      testDrainDeliveryDrainsAuth,
+    ),
+  );
+}
+
+/** @internal */
 export type TestDrainDelivery2$Outbound = {
   type: string;
   endpoint: TestDrainEndpoint1$Outbound;
   encoding: string;
   headers: { [k: string]: string };
   secret?: string | undefined;
+  auth?:
+    | TestDrainAuthDrains2$Outbound
+    | TestDrainAuthDrains1$Outbound
+    | undefined;
 };
 
 /** @internal */
@@ -322,6 +461,10 @@ export const TestDrainDelivery2$outboundSchema: z.ZodType<
     encoding: TestDrainDeliveryDrainsEncoding$outboundSchema,
     headers: z.record(z.string()),
     secret: z.string().optional(),
+    auth: smartUnion([
+      z.lazy(() => TestDrainAuthDrains2$outboundSchema),
+      z.lazy(() => TestDrainAuthDrains1$outboundSchema),
+    ]).optional(),
   })
 );
 
@@ -346,6 +489,89 @@ export const TestDrainDeliveryEncoding$outboundSchema: z.ZodNativeEnum<
 > = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(TestDrainDeliveryEncoding));
 
 /** @internal */
+export type TestDrainAuth2$Outbound = {
+  type: string;
+  mode: string;
+  tokenUrl: string;
+  audience?: string | undefined;
+  clientId?: string | undefined;
+  scope?: string | undefined;
+  resource?: string | undefined;
+  authorizationDetails?: string | undefined;
+};
+
+/** @internal */
+export const TestDrainAuth2$outboundSchema: z.ZodType<
+  TestDrainAuth2$Outbound,
+  z.ZodTypeDef,
+  TestDrainAuth2
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: z.string(),
+    mode: z.string(),
+    tokenUrl: z.string(),
+    audience: z.string().optional(),
+    clientId: z.string().optional(),
+    scope: z.string().optional(),
+    resource: z.string().optional(),
+    authorizationDetails: z.string().optional(),
+  })
+);
+
+export function testDrainAuth2ToJSON(testDrainAuth2: TestDrainAuth2): string {
+  return JSON.stringify(TestDrainAuth2$outboundSchema.parse(testDrainAuth2));
+}
+
+/** @internal */
+export type TestDrainAuth1$Outbound = {
+  type: string;
+  mode: string;
+  audience?: string | undefined;
+};
+
+/** @internal */
+export const TestDrainAuth1$outboundSchema: z.ZodType<
+  TestDrainAuth1$Outbound,
+  z.ZodTypeDef,
+  TestDrainAuth1
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: z.string(),
+    mode: z.string(),
+    audience: z.string().optional(),
+  })
+);
+
+export function testDrainAuth1ToJSON(testDrainAuth1: TestDrainAuth1): string {
+  return JSON.stringify(TestDrainAuth1$outboundSchema.parse(testDrainAuth1));
+}
+
+/** @internal */
+export type TestDrainDeliveryAuth$Outbound =
+  | TestDrainAuth2$Outbound
+  | TestDrainAuth1$Outbound;
+
+/** @internal */
+export const TestDrainDeliveryAuth$outboundSchema: z.ZodType<
+  TestDrainDeliveryAuth$Outbound,
+  z.ZodTypeDef,
+  TestDrainDeliveryAuth
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([
+    z.lazy(() => TestDrainAuth2$outboundSchema),
+    z.lazy(() => TestDrainAuth1$outboundSchema),
+  ])
+);
+
+export function testDrainDeliveryAuthToJSON(
+  testDrainDeliveryAuth: TestDrainDeliveryAuth,
+): string {
+  return JSON.stringify(
+    TestDrainDeliveryAuth$outboundSchema.parse(testDrainDeliveryAuth),
+  );
+}
+
+/** @internal */
 export type TestDrainDelivery1$Outbound = {
   type: string;
   endpoint: string;
@@ -353,6 +579,7 @@ export type TestDrainDelivery1$Outbound = {
   encoding: string;
   headers: { [k: string]: string };
   secret?: string | undefined;
+  auth?: TestDrainAuth2$Outbound | TestDrainAuth1$Outbound | undefined;
 };
 
 /** @internal */
@@ -368,6 +595,10 @@ export const TestDrainDelivery1$outboundSchema: z.ZodType<
     encoding: TestDrainDeliveryEncoding$outboundSchema,
     headers: z.record(z.string()),
     secret: z.string().optional(),
+    auth: smartUnion([
+      z.lazy(() => TestDrainAuth2$outboundSchema),
+      z.lazy(() => TestDrainAuth1$outboundSchema),
+    ]).optional(),
   })
 );
 

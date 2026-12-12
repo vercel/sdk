@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { UpdateProjectAlias } from "@vercel/sdk/models/updateprojectenvironments.js";
+import { UpdateProjectAlias } from "@vercel/sdk/models/updateprojectsources.js";
 
 let value: UpdateProjectAlias = {
   deployment: {

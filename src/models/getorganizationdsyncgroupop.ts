@@ -6,6 +6,9 @@ import * as z from "zod/v3";
 import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 
 export type GetOrganizationDsyncGroupRequest = {
+  /**
+   * The ID or slug of the organization.
+   */
   organizationId: string;
   groupId: string;
   /**

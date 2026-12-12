@@ -5,7 +5,7 @@ Spend budget on an AI Gateway API key, scope, or budget default, as surfaced in 
 ## Example Usage
 
 ```typescript
-import { UserEventPayloadPreviousBudget } from "@vercel/sdk/models/parentaccesspolicy.js";
+import { UserEventPayloadPreviousBudget } from "@vercel/sdk/models/accesspolicy.js";
 
 let value: UserEventPayloadPreviousBudget = {
   limitAmount: 394.23,
@@ -20,4 +20,4 @@ let value: UserEventPayloadPreviousBudget = {
 | `alertThresholds`                                                                                                    | *number*[]                                                                                                           | :heavy_minus_sign:                                                                                                   | N/A                                                                                                                  |
 | `expiresAt`                                                                                                          | *number*                                                                                                             | :heavy_minus_sign:                                                                                                   | When the budget lapses to the scope's default, in ms since the epoch.                                                |
 | `limitAmount`                                                                                                        | *number*                                                                                                             | :heavy_check_mark:                                                                                                   | Spend cap, in dollars.                                                                                               |
-| `refreshPeriod`                                                                                                      | [models.UserEventPayload338PreviousBudgetRefreshPeriod](../models/usereventpayload338previousbudgetrefreshperiod.md) | :heavy_check_mark:                                                                                                   | N/A                                                                                                                  |
+| `refreshPeriod`                                                                                                      | [models.UserEventPayload339PreviousBudgetRefreshPeriod](../models/usereventpayload339previousbudgetrefreshperiod.md) | :heavy_check_mark:                                                                                                   | N/A                                                                                                                  |

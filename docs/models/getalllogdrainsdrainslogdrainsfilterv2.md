@@ -7,7 +7,8 @@ import { GetAllLogDrainsDrainsLogDrainsFilterV2 } from "@vercel/sdk/models/getal
 
 let value: GetAllLogDrainsDrainsLogDrainsFilterV2 = {
   filter: {
-    type: "basic",
+    text: "<value>",
+    type: "odata",
   },
   version: "v2",
 };

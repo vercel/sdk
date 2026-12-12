@@ -5,7 +5,7 @@ The principal that last edited this env var, when the editor id resolves to a kn
 ## Example Usage
 
 ```typescript
-import { UserEventLastEditedByPrincipal1 } from "@vercel/sdk/models/job4.js";
+import { UserEventLastEditedByPrincipal1 } from "@vercel/sdk/models/usereventjobpayload60provider.js";
 
 let value: UserEventLastEditedByPrincipal1 = {
   id: "<id>",

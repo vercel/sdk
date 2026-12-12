@@ -5,7 +5,7 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { OneHundredAndSixtySix } from "@vercel/sdk/models/onehundredandsixtysix.js";
+import { OneHundredAndSixtySix } from "@vercel/sdk/models/ninetynine.js";
 
 let value: OneHundredAndSixtySix = {
   gitProvider: "cursor-origin",

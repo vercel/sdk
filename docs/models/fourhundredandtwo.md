@@ -5,12 +5,14 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndTwo } from "@vercel/sdk/models/threehundredandsixtyeight.js";
+import { FourHundredAndTwo } from "@vercel/sdk/models/threehundredandsixtynine.js";
 
 let value: FourHundredAndTwo = {
-  mode: null,
-  previousMode: "none",
+  oldSsoProtection: null,
   scope: "organization",
+  ssoProtection: {
+    deploymentType: "all_except_custom_domains",
+  },
 };
 ```
 
@@ -18,6 +20,6 @@ let value: FourHundredAndTwo = {
 
 | Field                                                                    | Type                                                                     | Required                                                                 | Description                                                              |
 | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
-| `mode`                                                                   | [models.UserEventPayload402Mode](../models/usereventpayload402mode.md)   | :heavy_check_mark:                                                       | N/A                                                                      |
-| `previousMode`                                                           | [models.PreviousMode](../models/previousmode.md)                         | :heavy_check_mark:                                                       | N/A                                                                      |
+| `oldSsoProtection`                                                       | [models.PayloadOldSsoProtection](../models/payloadoldssoprotection.md)   | :heavy_check_mark:                                                       | N/A                                                                      |
 | `scope`                                                                  | [models.UserEventPayload402Scope](../models/usereventpayload402scope.md) | :heavy_check_mark:                                                       | N/A                                                                      |
+| `ssoProtection`                                                          | [models.PayloadSsoProtection](../models/payloadssoprotection.md)         | :heavy_check_mark:                                                       | N/A                                                                      |

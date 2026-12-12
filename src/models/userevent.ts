@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { ClosedEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { smartUnion } from "../types/smartUnion.js";
@@ -14,7 +15,7 @@ import {
   Details$inboundSchema,
   Entities,
   Entities$inboundSchema,
-} from "./fivehundredandfortynine.js";
+} from "./fivehundredandfifty.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
 import {
   Payload,
@@ -33,9 +34,12 @@ import {
   Via4$inboundSchema,
   Via5,
   Via5$inboundSchema,
-  ViaType,
-  ViaType$inboundSchema,
-} from "./viatype.js";
+} from "./via2.js";
+
+export const ViaType = {
+  User: "user",
+} as const;
+export type ViaType = ClosedEnum<typeof ViaType>;
 
 /**
  * Metadata for {@link viaIds}.
@@ -119,6 +123,10 @@ export type UserEvent = {
    */
   viaIds?: Array<string> | undefined;
 };
+
+/** @internal */
+export const ViaType$inboundSchema: z.ZodNativeEnum<typeof ViaType> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ViaType));
 
 /** @internal */
 export const Via1$inboundSchema: z.ZodType<Via1, z.ZodTypeDef, unknown> =

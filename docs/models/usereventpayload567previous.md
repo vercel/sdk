@@ -1,17 +1,24 @@
 # UserEventPayload567Previous
 
-Mirrors the `code-review` setting value in `@api/api-settings`.
+Automatic code review settings
 
 ## Example Usage
 
 ```typescript
-import { UserEventPayload567Previous } from "@vercel/sdk/models/fivehundredandfortynine.js";
+import { UserEventPayload567Previous } from "@vercel/sdk/models/fivehundredandfifty.js";
 
-let value: UserEventPayload567Previous = {};
+let value: UserEventPayload567Previous = {
+  enabled: true,
+  includeDrafts: false,
+  scope: "public",
+};
 ```
 
 ## Fields
 
-| Field                                                                | Type                                                                 | Required                                                             | Description                                                          |
-| -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `repositoryScope`                                                    | [models.PayloadRepositoryScope](../models/payloadrepositoryscope.md) | :heavy_minus_sign:                                                   | N/A                                                                  |
+| Field                                                                                                                | Type                                                                                                                 | Required                                                                                                             | Description                                                                                                          |
+| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `enabled`                                                                                                            | *boolean*                                                                                                            | :heavy_check_mark:                                                                                                   | Whether automatic code reviews are enabled                                                                           |
+| `includeDrafts`                                                                                                      | *boolean*                                                                                                            | :heavy_check_mark:                                                                                                   | Whether to include draft pull requests in automatic reviews                                                          |
+| `scope`                                                                                                              | [models.UserEventPayload567PreviousScope](../models/usereventpayload567previousscope.md)                             | :heavy_check_mark:                                                                                                   | Which repository visibilities get automatic reviews                                                                  |
+| `selectedRepos`                                                                                                      | *string*[]                                                                                                           | :heavy_minus_sign:                                                                                                   | GitHub repos to scope automatic reviews to. Format: "owner/repo" (lowercase). Only used when scope='selected_repos'. |

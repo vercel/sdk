@@ -5,7 +5,7 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndSixtyTwo } from "@vercel/sdk/models/fivehundredandfortynine.js";
+import { FiveHundredAndSixtyTwo } from "@vercel/sdk/models/fivehundredandfifty.js";
 
 let value: FiveHundredAndSixtyTwo = {
   next: {
@@ -14,6 +14,7 @@ let value: FiveHundredAndSixtyTwo = {
   previous: {
     access: "default",
   },
+  userId: "<id>",
 };
 ```
 
@@ -23,3 +24,5 @@ let value: FiveHundredAndSixtyTwo = {
 | ------------------------------------ | ------------------------------------ | ------------------------------------ | ------------------------------------ |
 | `next`                               | *models.UserEventPayload562Next*     | :heavy_check_mark:                   | N/A                                  |
 | `previous`                           | *models.UserEventPayload562Previous* | :heavy_check_mark:                   | N/A                                  |
+| `userId`                             | *string*                             | :heavy_check_mark:                   | N/A                                  |
+| `userName`                           | *string*                             | :heavy_minus_sign:                   | N/A                                  |

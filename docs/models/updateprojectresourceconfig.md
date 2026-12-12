@@ -5,7 +5,7 @@ Specifies resource override configuration for the project
 ## Example Usage
 
 ```typescript
-import { UpdateProjectResourceConfig } from "@vercel/sdk/models/updateprojectenvironments.js";
+import { UpdateProjectResourceConfig } from "@vercel/sdk/models/updateprojectsources.js";
 
 let value: UpdateProjectResourceConfig = {};
 ```

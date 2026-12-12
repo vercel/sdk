@@ -20,3 +20,12 @@ const value: models.UpdateDrainFilterDrains2 = {
 };
 ```
 
+### `models.UpdateDrainFilter3`
+
+```typescript
+const value: models.UpdateDrainFilter3 = {
+  type: "<value>",
+  text: "<value>",
+};
+```
+

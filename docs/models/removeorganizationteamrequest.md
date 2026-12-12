@@ -13,7 +13,7 @@ let value: RemoveOrganizationTeamRequest = {
 
 ## Fields
 
-| Field                         | Type                          | Required                      | Description                   |
-| ----------------------------- | ----------------------------- | ----------------------------- | ----------------------------- |
-| `organizationId`              | *string*                      | :heavy_check_mark:            | The ID of the organization.   |
-| `targetTeamId`                | *string*                      | :heavy_check_mark:            | The ID of the team to delete. |
+| Field                               | Type                                | Required                            | Description                         |
+| ----------------------------------- | ----------------------------------- | ----------------------------------- | ----------------------------------- |
+| `organizationId`                    | *string*                            | :heavy_check_mark:                  | The ID or slug of the organization. |
+| `targetTeamId`                      | *string*                            | :heavy_check_mark:                  | The ID of the team to delete.       |

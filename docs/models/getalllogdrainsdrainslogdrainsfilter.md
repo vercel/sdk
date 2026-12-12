@@ -20,3 +20,12 @@ const value: models.GetAllLogDrainsFilter2 = {
 };
 ```
 
+### `models.GetAllLogDrainsFilter3`
+
+```typescript
+const value: models.GetAllLogDrainsFilter3 = {
+  text: "<value>",
+  type: "kql",
+};
+```
+

@@ -5,7 +5,7 @@ Opt-in to Git pull request and commit comments on the project level. Replaces `g
 ## Example Usage
 
 ```typescript
-import { UpdateProjectGitComments } from "@vercel/sdk/models/updateprojectenvironments.js";
+import { UpdateProjectGitComments } from "@vercel/sdk/models/updateprojectsources.js";
 
 let value: UpdateProjectGitComments = {
   onPullRequest: true,

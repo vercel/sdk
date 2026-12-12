@@ -7,7 +7,8 @@ import { DrainsFilterV2 } from "@vercel/sdk/models/getdrainsop.js";
 
 let value: DrainsFilterV2 = {
   filter: {
-    type: "basic",
+    text: "<value>",
+    type: "odata",
   },
   version: "v2",
 };

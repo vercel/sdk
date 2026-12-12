@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { InvitedBy } from "@vercel/sdk/models/usereventpayload227actortype.js";
+import { InvitedBy } from "@vercel/sdk/models/twohundredandtwentyeight.js";
 
 let value: InvitedBy = {
   email: "Edgardo_Barton78@gmail.com",

@@ -5,26 +5,20 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndForty } from "@vercel/sdk/models/fourhundredandthirteen.js";
+import { FourHundredAndForty } from "@vercel/sdk/models/fourhundredandfourteen.js";
 
 let value: FourHundredAndForty = {
-  deliveryMode: "link",
-  originAccountId: "<id>",
-  originAccountName: "<value>",
-  projectId: "<id>",
-  projectName: "<value>",
+  project: {
+    id: "<id>",
+    name: "<value>",
+  },
+  projectMembership: {},
 };
 ```
 
 ## Fields
 
-| Field                                            | Type                                             | Required                                         | Description                                      |
-| ------------------------------------------------ | ------------------------------------------------ | ------------------------------------------------ | ------------------------------------------------ |
-| `deliveryMode`                                   | [models.DeliveryMode](../models/deliverymode.md) | :heavy_check_mark:                               | N/A                                              |
-| `destinationAccountId`                           | *string*                                         | :heavy_minus_sign:                               | N/A                                              |
-| `destinationAccountName`                         | *string*                                         | :heavy_minus_sign:                               | N/A                                              |
-| `originAccountId`                                | *string*                                         | :heavy_check_mark:                               | N/A                                              |
-| `originAccountName`                              | *string*                                         | :heavy_check_mark:                               | N/A                                              |
-| `projectId`                                      | *string*                                         | :heavy_check_mark:                               | N/A                                              |
-| `projectName`                                    | *string*                                         | :heavy_check_mark:                               | N/A                                              |
-| `requestedByUserId`                              | *string*                                         | :heavy_minus_sign:                               | N/A                                              |
+| Field                                                                        | Type                                                                         | Required                                                                     | Description                                                                  |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `project`                                                                    | [models.UserEventPayload440Project](../models/usereventpayload440project.md) | :heavy_check_mark:                                                           | N/A                                                                          |
+| `projectMembership`                                                          | [models.PayloadProjectMembership](../models/payloadprojectmembership.md)     | :heavy_check_mark:                                                           | N/A                                                                          |

@@ -5,18 +5,15 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndFiftyOne } from "@vercel/sdk/models/fourhundredandthirteen.js";
+import { FourHundredAndFiftyOne } from "@vercel/sdk/models/fourhundredandfourteen.js";
 
-let value: FourHundredAndFiftyOne = {
-  actorType: "admin",
-};
+let value: FourHundredAndFiftyOne = {};
 ```
 
 ## Fields
 
-| Field                                                                            | Type                                                                             | Required                                                                         | Description                                                                      |
-| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `connectionId`                                                                   | *string*                                                                         | :heavy_minus_sign:                                                               | N/A                                                                              |
-| `to`                                                                             | [models.PayloadTo](../models/payloadto.md)                                       | :heavy_minus_sign:                                                               | N/A                                                                              |
-| `certificateFingerprints`                                                        | *string*[]                                                                       | :heavy_minus_sign:                                                               | N/A                                                                              |
-| `actorType`                                                                      | [models.UserEventPayload451ActorType](../models/usereventpayload451actortype.md) | :heavy_check_mark:                                                               | N/A                                                                              |
+| Field                        | Type                         | Required                     | Description                  |
+| ---------------------------- | ---------------------------- | ---------------------------- | ---------------------------- |
+| `connectionId`               | *string*                     | :heavy_minus_sign:           | N/A                          |
+| `to`                         | [models.To](../models/to.md) | :heavy_minus_sign:           | N/A                          |
+| `certificateFingerprints`    | *string*[]                   | :heavy_minus_sign:           | N/A                          |

@@ -5,17 +5,25 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndFifteen } from "@vercel/sdk/models/fourhundredandthirteen.js";
+import { FourHundredAndFifteen } from "@vercel/sdk/models/fourhundredandfourteen.js";
 
 let value: FourHundredAndFifteen = {
-  organizationId: "<id>",
-  userId: "<id>",
+  id: "<id>",
+  prev: {
+    fallbackEnvironment: "<value>",
+    name: "<value>",
+    slug: "<value>",
+  },
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `organizationId`   | *string*           | :heavy_check_mark: | N/A                |
-| `userId`           | *string*           | :heavy_check_mark: | N/A                |
+| Field                                                                  | Type                                                                   | Required                                                               | Description                                                            |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `enablePolyrepoBranchRouting`                                          | *boolean*                                                              | :heavy_minus_sign:                                                     | N/A                                                                    |
+| `fallbackEnvironment`                                                  | *string*                                                               | :heavy_minus_sign:                                                     | N/A                                                                    |
+| `id`                                                                   | *string*                                                               | :heavy_check_mark:                                                     | N/A                                                                    |
+| `name`                                                                 | *string*                                                               | :heavy_minus_sign:                                                     | N/A                                                                    |
+| `prev`                                                                 | [models.UserEventPayload415Prev](../models/usereventpayload415prev.md) | :heavy_check_mark:                                                     | N/A                                                                    |
+| `slug`                                                                 | *string*                                                               | :heavy_minus_sign:                                                     | N/A                                                                    |

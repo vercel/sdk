@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { Permissions } from "@vercel/sdk/models/threehundredandsixtyeight.js";
+import { Permissions } from "@vercel/sdk/models/threehundredandsixtynine.js";
 
 let value: Permissions = "read:own-ai-transcripts";
 ```

@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { PrincipalType } from "@vercel/sdk/models/viatype.js";
+import { PrincipalType } from "@vercel/sdk/models/via2.js";
 
 let value: PrincipalType = "user";
 ```

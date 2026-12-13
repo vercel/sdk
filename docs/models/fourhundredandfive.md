@@ -5,9 +5,12 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndFive } from "@vercel/sdk/models/threehundredandsixtyeight.js";
+import { FourHundredAndFive } from "@vercel/sdk/models/threehundredandsixtynine.js";
 
 let value: FourHundredAndFive = {
+  previousRule: {
+    email: "Terrance79@hotmail.com",
+  },
   team: {
     id: "<id>",
   },
@@ -18,6 +21,5 @@ let value: FourHundredAndFive = {
 
 | Field                                                                  | Type                                                                   | Required                                                               | Description                                                            |
 | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `nextRule`                                                             | [models.NextRule](../models/nextrule.md)                               | :heavy_minus_sign:                                                     | N/A                                                                    |
-| `previousRule`                                                         | [models.PayloadPreviousRule](../models/payloadpreviousrule.md)         | :heavy_minus_sign:                                                     | N/A                                                                    |
+| `previousRule`                                                         | [models.PreviousRule](../models/previousrule.md)                       | :heavy_check_mark:                                                     | N/A                                                                    |
 | `team`                                                                 | [models.UserEventPayload405Team](../models/usereventpayload405team.md) | :heavy_check_mark:                                                     | N/A                                                                    |

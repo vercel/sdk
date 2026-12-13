@@ -107,6 +107,8 @@ export const Name = {
   AiGatewayGuardrailsUpdated: "ai-gateway-guardrails-updated",
   AiGatewayHeadquartersUpdated: "ai-gateway-headquarters-updated",
   AiGatewayHipaaComplianceToggled: "ai-gateway-hipaa-compliance-toggled",
+  AiGatewayInferenceHooksConsentGiven:
+    "ai-gateway-inference-hooks-consent-given",
   AiGatewayInferenceHooksEndpointUpdated:
     "ai-gateway-inference-hooks-endpoint-updated",
   AiGatewayInferenceHooksHeadersCleared:
@@ -294,6 +296,7 @@ export const Name = {
   DisabledIntegrationInstallationRemoved:
     "disabled-integration-installation-removed",
   DisconnectBitbucketApp: "disconnect-bitbucket-app",
+  DisconnectEntire: "disconnect-entire",
   DisconnectGithub: "disconnect-github",
   DisconnectGithubCustomHost: "disconnect-github-custom-host",
   DisconnectGithubLimited: "disconnect-github-limited",
@@ -1092,6 +1095,8 @@ export const ReplacedBy = {
   AiGatewayGuardrailsUpdated: "ai-gateway-guardrails-updated",
   AiGatewayHeadquartersUpdated: "ai-gateway-headquarters-updated",
   AiGatewayHipaaComplianceToggled: "ai-gateway-hipaa-compliance-toggled",
+  AiGatewayInferenceHooksConsentGiven:
+    "ai-gateway-inference-hooks-consent-given",
   AiGatewayInferenceHooksEndpointUpdated:
     "ai-gateway-inference-hooks-endpoint-updated",
   AiGatewayInferenceHooksHeadersCleared:
@@ -1279,6 +1284,7 @@ export const ReplacedBy = {
   DisabledIntegrationInstallationRemoved:
     "disabled-integration-installation-removed",
   DisconnectBitbucketApp: "disconnect-bitbucket-app",
+  DisconnectEntire: "disconnect-entire",
   DisconnectGithub: "disconnect-github",
   DisconnectGithubCustomHost: "disconnect-github-custom-host",
   DisconnectGithubLimited: "disconnect-github-limited",

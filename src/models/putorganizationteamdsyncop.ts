@@ -36,6 +36,9 @@ export type PutOrganizationTeamDsyncRequestBody = {
 };
 
 export type PutOrganizationTeamDsyncRequest = {
+  /**
+   * The ID or slug of the organization.
+   */
   organizationId: string;
   targetTeamId: string;
   slug?: string | undefined;

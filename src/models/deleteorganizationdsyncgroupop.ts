@@ -11,6 +11,9 @@ import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 
 export type DeleteOrganizationDsyncGroupRequest = {
   ifMatch?: string | undefined;
+  /**
+   * The ID or slug of the organization.
+   */
   organizationId: string;
   groupId: string;
   /**

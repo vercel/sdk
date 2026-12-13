@@ -5,15 +5,11 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndFour } from "@vercel/sdk/models/threehundredandsixtyeight.js";
+import { FourHundredAndFour } from "@vercel/sdk/models/threehundredandsixtynine.js";
 
 let value: FourHundredAndFour = {
-  previousRule: {
-    email: "Freeda.Rolfson@yahoo.com",
-  },
-  team: {
-    id: "<id>",
-  },
+  mode: "email-domain",
+  previousMode: "email-domain",
 };
 ```
 
@@ -21,5 +17,5 @@ let value: FourHundredAndFour = {
 
 | Field                                                                  | Type                                                                   | Required                                                               | Description                                                            |
 | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `previousRule`                                                         | [models.PreviousRule](../models/previousrule.md)                       | :heavy_check_mark:                                                     | N/A                                                                    |
-| `team`                                                                 | [models.UserEventPayload404Team](../models/usereventpayload404team.md) | :heavy_check_mark:                                                     | N/A                                                                    |
+| `mode`                                                                 | [models.UserEventPayload404Mode](../models/usereventpayload404mode.md) | :heavy_check_mark:                                                     | N/A                                                                    |
+| `previousMode`                                                         | [models.PayloadPreviousMode](../models/payloadpreviousmode.md)         | :heavy_check_mark:                                                     | N/A                                                                    |

@@ -5,7 +5,7 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndTen } from "@vercel/sdk/models/parentaccesspolicy.js";
+import { ThreeHundredAndTen } from "@vercel/sdk/models/accesspolicy.js";
 
 let value: ThreeHundredAndTen = {
   apiKey: {

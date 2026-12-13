@@ -5,17 +5,18 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndFortyTwo } from "@vercel/sdk/models/parentaccesspolicy.js";
+import { ThreeHundredAndFortyTwo } from "@vercel/sdk/models/accesspolicy.js";
 
 let value: ThreeHundredAndFortyTwo = {
-  name: "<value>",
-  ownerId: "<id>",
+  virtualModelConfig: {
+    id: "<id>",
+  },
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `name`             | *string*           | :heavy_check_mark: | N/A                |
-| `ownerId`          | *string*           | :heavy_check_mark: | N/A                |
+| Field                                                                                      | Type                                                                                       | Required                                                                                   | Description                                                                                |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `changedFields`                                                                            | [models.UserEventPayload342ChangedFields](../models/usereventpayload342changedfields.md)[] | :heavy_minus_sign:                                                                         | N/A                                                                                        |
+| `virtualModelConfig`                                                                       | [models.PayloadVirtualModelConfig](../models/payloadvirtualmodelconfig.md)                 | :heavy_check_mark:                                                                         | N/A                                                                                        |

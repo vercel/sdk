@@ -5,7 +5,7 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { OneHundredAndSixtyThree } from "@vercel/sdk/models/configurations.js";
+import { OneHundredAndSixtyThree } from "@vercel/sdk/models/ninetynine.js";
 
 let value: OneHundredAndSixtyThree = {
   previewDeploymentSuffix: "<value>",

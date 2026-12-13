@@ -5,7 +5,7 @@ List of domains associated with this environment
 ## Example Usage
 
 ```typescript
-import { UpdateProjectDomains } from "@vercel/sdk/models/updateprojectenvironments.js";
+import { UpdateProjectDomains } from "@vercel/sdk/models/updateprojectsources.js";
 
 let value: UpdateProjectDomains = {
   apexName: "<value>",

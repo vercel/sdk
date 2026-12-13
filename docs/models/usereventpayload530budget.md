@@ -5,7 +5,7 @@ Represents a budget for tracking and notifying teams on their spending.
 ## Example Usage
 
 ```typescript
-import { UserEventPayload530Budget } from "@vercel/sdk/models/usereventpayload483previous.js";
+import { UserEventPayload530Budget } from "@vercel/sdk/models/usereventpayload484previous.js";
 
 let value: UserEventPayload530Budget = {
   createdAt: 9218.42,

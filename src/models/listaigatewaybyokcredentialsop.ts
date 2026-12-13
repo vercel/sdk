@@ -10,14 +10,14 @@ import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
 
 /**
- * Whether to include soft-deleted credentials
+ * Whether to include soft-deleted credentials. Only those on the first page of the read are returned, so the set can be partial.
  */
 export const IncludeDeleted = {
   True: "true",
   False: "false",
 } as const;
 /**
- * Whether to include soft-deleted credentials
+ * Whether to include soft-deleted credentials. Only those on the first page of the read are returned, so the set can be partial.
  */
 export type IncludeDeleted = ClosedEnum<typeof IncludeDeleted>;
 
@@ -55,7 +55,7 @@ export type ListAiGatewayByokCredentialsRequest = {
    */
   providerSlug?: string | undefined;
   /**
-   * Whether to include soft-deleted credentials
+   * Whether to include soft-deleted credentials. Only those on the first page of the read are returned, so the set can be partial.
    */
   includeDeleted?: IncludeDeleted | undefined;
   /**

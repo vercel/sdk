@@ -217,6 +217,14 @@ export type CreateIntegrationStoreDirectProtocolSettings = {
   experimentation?: CreateIntegrationStoreDirectExperimentation | undefined;
 };
 
+/**
+ * Metadata about the OIDC resource tokens Vercel can mint for this resource.
+ */
+export type ResourceTokenMetadata = {
+  defaultRole?: string | undefined;
+  roles?: Array<string> | undefined;
+};
+
 export type CreateIntegrationStoreDirectSecrets = {
   frameworkPublishable?: boolean | undefined;
   length: number;
@@ -275,6 +283,10 @@ export type CreateIntegrationStoreDirectStore = {
   parentId?: string | undefined;
   product: Product;
   protocolSettings?: CreateIntegrationStoreDirectProtocolSettings | undefined;
+  /**
+   * Metadata about the OIDC resource tokens Vercel can mint for this resource.
+   */
+  resourceTokenMetadata?: ResourceTokenMetadata | undefined;
   /**
    * The timestamp when secret rotation was completed.
    */
@@ -674,6 +686,28 @@ export function createIntegrationStoreDirectProtocolSettingsFromJSON(
 }
 
 /** @internal */
+export const ResourceTokenMetadata$inboundSchema: z.ZodType<
+  ResourceTokenMetadata,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    defaultRole: types.optional(types.string()),
+    roles: types.optional(z.array(types.string())),
+  })
+);
+
+export function resourceTokenMetadataFromJSON(
+  jsonString: string,
+): SafeParseResult<ResourceTokenMetadata, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ResourceTokenMetadata$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ResourceTokenMetadata' from JSON`,
+  );
+}
+
+/** @internal */
 export const CreateIntegrationStoreDirectSecrets$inboundSchema: z.ZodType<
   CreateIntegrationStoreDirectSecrets,
   z.ZodTypeDef,
@@ -749,6 +783,9 @@ export const CreateIntegrationStoreDirectStore$inboundSchema: z.ZodType<
     product: z.lazy(() => Product$inboundSchema),
     protocolSettings: types.optional(
       z.lazy(() => CreateIntegrationStoreDirectProtocolSettings$inboundSchema),
+    ),
+    resourceTokenMetadata: types.optional(
+      z.lazy(() => ResourceTokenMetadata$inboundSchema),
     ),
     secretRotationCompletedAt: types.optional(types.number()),
     secretRotationRequestedAt: types.optional(types.number()),

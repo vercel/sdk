@@ -5,7 +5,7 @@ Since 6 Nov 2025 The verification status of the commit. - 'verified' if the comm
 ## Example Usage
 
 ```typescript
-import { UserEventJobPayload60CommitVerification } from "@vercel/sdk/models/job4.js";
+import { UserEventJobPayload60CommitVerification } from "@vercel/sdk/models/usereventjobpayload60provider.js";
 
 let value: UserEventJobPayload60CommitVerification = "unverified";
 ```

@@ -722,9 +722,9 @@ export type FilterProjectEnvsResponseBody1 = {
  * The list of environment variables for the given project
  */
 export type FilterProjectEnvsResponseBody =
-  | FilterProjectEnvsResponseBody1
   | FilterProjectEnvsResponseBody2
-  | FilterProjectEnvsResponseBody3;
+  | FilterProjectEnvsResponseBody3
+  | Array<FilterProjectEnvsResponseBody1>;
 
 /** @internal */
 export const QueryParamDecrypt$outboundSchema: z.ZodNativeEnum<
@@ -2622,9 +2622,9 @@ export const FilterProjectEnvsResponseBody$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   smartUnion([
-    z.lazy(() => FilterProjectEnvsResponseBody1$inboundSchema),
     z.lazy(() => FilterProjectEnvsResponseBody2$inboundSchema),
     z.lazy(() => FilterProjectEnvsResponseBody3$inboundSchema),
+    z.array(z.lazy(() => FilterProjectEnvsResponseBody1$inboundSchema)),
   ])
 );
 

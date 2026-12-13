@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { PayloadAws } from "@vercel/sdk/models/configurations.js";
+import { PayloadAws } from "@vercel/sdk/models/ninetynine.js";
 
 let value: PayloadAws = {
   subnetIds: [

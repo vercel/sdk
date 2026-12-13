@@ -5,7 +5,7 @@ Deployment Protection Trusted Sources
 ## Example Usage
 
 ```typescript
-import { TrustedSources } from "@vercel/sdk/models/updateprojectenvironments.js";
+import { TrustedSources } from "@vercel/sdk/models/updateprojectsources.js";
 
 let value: TrustedSources = {};
 ```

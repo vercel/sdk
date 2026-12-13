@@ -5,15 +5,15 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndTwentyTwo } from "@vercel/sdk/models/usereventpayload483previous.js";
+import { FiveHundredAndTwentyTwo } from "@vercel/sdk/models/usereventpayload484previous.js";
 
 let value: FiveHundredAndTwentyTwo = {
-  effectiveAt: 8906.19,
+  source: "upgrade",
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `effectiveAt`      | *number*           | :heavy_check_mark: | N/A                |
+| Field                                                                | Type                                                                 | Required                                                             | Description                                                          |
+| -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `source`                                                             | [models.UserEventPayloadSource](../models/usereventpayloadsource.md) | :heavy_check_mark:                                                   | N/A                                                                  |

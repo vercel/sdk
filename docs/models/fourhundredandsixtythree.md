@@ -5,20 +5,16 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndSixtyThree } from "@vercel/sdk/models/fourhundredandthirteen.js";
+import { FourHundredAndSixtyThree } from "@vercel/sdk/models/fourhundredandfourteen.js";
 
 let value: FourHundredAndSixtyThree = {
-  deletedCount: 5.65,
-  inviteIds: [
-    "<value 1>",
-    "<value 2>",
-  ],
+  enabled: true,
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `deletedCount`     | *number*           | :heavy_check_mark: | N/A                |
-| `inviteIds`        | *string*[]         | :heavy_check_mark: | N/A                |
+| Field                                                                    | Type                                                                     | Required                                                                 | Description                                                              |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| `enabled`                                                                | *boolean*                                                                | :heavy_check_mark:                                                       | N/A                                                                      |
+| `scope`                                                                  | [models.UserEventPayload463Scope](../models/usereventpayload463scope.md) | :heavy_minus_sign:                                                       | N/A                                                                      |

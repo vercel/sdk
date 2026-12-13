@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { BillingConsent } from "@vercel/sdk/models/fivehundredandfortynine.js";
+import { BillingConsent } from "@vercel/sdk/models/fivehundredandfifty.js";
 
 let value: BillingConsent = "security-review-usage-billing-v1";
 ```

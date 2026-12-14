@@ -20,7 +20,7 @@ export type EnvVarEnvironmentsTarget = EnvVarEnvironments | string;
 export type ConnectIntegrationResourceToProjectRequestBody = {
   projectId: string;
   /**
-   * The environments to add the environment variables to. Defaults to `production`, `preview` and `development`. When `makeEnvVarsSensitive` is `true`, defaults to `production` and `preview`.
+   * The environments to add the environment variables to. Defaults to `production`, `preview` and `development`. When `makeEnvVarsSensitive` is `true`, defaults to `production` and `preview`. Locked resources can only target `production`, which is also their default.
    */
   envVarEnvironments?: Array<EnvVarEnvironments | string> | undefined;
   /**

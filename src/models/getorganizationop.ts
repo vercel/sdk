@@ -7,7 +7,7 @@ import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 
 export type GetOrganizationRequest = {
   /**
-   * The ID or slug of the organization to retrieve.
+   * The ID or slug of the organization.
    */
   organizationId: string;
   /**

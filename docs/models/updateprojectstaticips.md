@@ -5,7 +5,7 @@ Manage Static IPs for this project
 ## Example Usage
 
 ```typescript
-import { UpdateProjectStaticIps } from "@vercel/sdk/models/updateprojectenvironments.js";
+import { UpdateProjectStaticIps } from "@vercel/sdk/models/updateprojectsources.js";
 
 let value: UpdateProjectStaticIps = {
   enabled: true,

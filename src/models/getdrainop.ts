@@ -102,6 +102,48 @@ export type GetDrainDelivery3 = {
   type: "clickhouse";
 };
 
+export const GetDrainAuthDrainsResponseType = {
+  Oidc: "oidc",
+} as const;
+export type GetDrainAuthDrainsResponseType = ClosedEnum<
+  typeof GetDrainAuthDrainsResponseType
+>;
+
+export type GetDrainAuthDrains2 = {
+  /**
+   * Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
+   */
+  audience?: string | undefined;
+  /**
+   * RFC 9396 authorization details, as a JSON object or array string.
+   */
+  authorizationDetails?: string | undefined;
+  clientId?: string | undefined;
+  mode: "token_exchange";
+  resource?: string | undefined;
+  scope?: string | undefined;
+  tokenUrl: string;
+  type: GetDrainAuthDrainsResponseType;
+};
+
+export const GetDrainAuthDrainsType = {
+  Oidc: "oidc",
+} as const;
+export type GetDrainAuthDrainsType = ClosedEnum<typeof GetDrainAuthDrainsType>;
+
+export type GetDrainAuthDrains1 = {
+  /**
+   * Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
+   */
+  audience?: string | undefined;
+  mode: "jwt_bearer";
+  type: GetDrainAuthDrainsType;
+};
+
+export type GetDrainDeliveryDrainsAuth =
+  | GetDrainAuthDrains1
+  | GetDrainAuthDrains2;
+
 export const GetDrainDeliveryDrainsEncoding = {
   Json: "json",
   Proto: "proto",
@@ -126,12 +168,51 @@ export type GetDrainSecret2 = {
 export type DeliverySecret = GetDrainSecret2 | string;
 
 export type GetDrainDelivery2 = {
+  auth?: GetDrainAuthDrains1 | GetDrainAuthDrains2 | undefined;
   encoding: GetDrainDeliveryDrainsEncoding;
   endpoint: GetDrainDeliveryEndpoint;
   headers: { [k: string]: string };
   secret?: GetDrainSecret2 | string | undefined;
   type: "otlphttp";
 };
+
+export const GetDrainAuthType = {
+  Oidc: "oidc",
+} as const;
+export type GetDrainAuthType = ClosedEnum<typeof GetDrainAuthType>;
+
+export type GetDrainAuth2 = {
+  /**
+   * Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
+   */
+  audience?: string | undefined;
+  /**
+   * RFC 9396 authorization details, as a JSON object or array string.
+   */
+  authorizationDetails?: string | undefined;
+  clientId?: string | undefined;
+  mode: "token_exchange";
+  resource?: string | undefined;
+  scope?: string | undefined;
+  tokenUrl: string;
+  type: GetDrainAuthType;
+};
+
+export const AuthType = {
+  Oidc: "oidc",
+} as const;
+export type AuthType = ClosedEnum<typeof AuthType>;
+
+export type GetDrainAuth1 = {
+  /**
+   * Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
+   */
+  audience?: string | undefined;
+  mode: "jwt_bearer";
+  type: AuthType;
+};
+
+export type GetDrainDeliveryAuth = GetDrainAuth1 | GetDrainAuth2;
 
 export const GetDrainDeliveryCompression = {
   Gzip: "gzip",
@@ -161,6 +242,7 @@ export type Secret2 = {
 export type Secret = Secret2 | string;
 
 export type GetDrainDelivery1 = {
+  auth?: GetDrainAuth1 | GetDrainAuth2 | undefined;
   compression?: GetDrainDeliveryCompression | undefined;
   encoding: GetDrainDeliveryEncoding;
   endpoint: string;
@@ -308,6 +390,11 @@ export type DeliveryStats = {
   window: Window;
 };
 
+export type GetDrainFilter3 = {
+  text: string;
+  type: "kql";
+};
+
 export type GetDrainFilter2 = {
   text: string;
   type: "odata";
@@ -352,7 +439,10 @@ export type GetDrainFilter1 = {
   type: "basic";
 };
 
-export type GetDrainFilter = GetDrainFilter1 | GetDrainFilter2;
+export type GetDrainFilter =
+  | GetDrainFilter1
+  | GetDrainFilter2
+  | GetDrainFilter3;
 
 export const GetDrainVersion = {
   V2: "v2",
@@ -360,7 +450,7 @@ export const GetDrainVersion = {
 export type GetDrainVersion = ClosedEnum<typeof GetDrainVersion>;
 
 export type FilterV2 = {
-  filter: GetDrainFilter1 | GetDrainFilter2;
+  filter: GetDrainFilter1 | GetDrainFilter2 | GetDrainFilter3;
   version: GetDrainVersion;
 };
 
@@ -543,6 +633,91 @@ export function getDrainDelivery3FromJSON(
 }
 
 /** @internal */
+export const GetDrainAuthDrainsResponseType$inboundSchema: z.ZodNativeEnum<
+  typeof GetDrainAuthDrainsResponseType
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(GetDrainAuthDrainsResponseType)
+);
+
+/** @internal */
+export const GetDrainAuthDrains2$inboundSchema: z.ZodType<
+  GetDrainAuthDrains2,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    audience: types.optional(types.string()),
+    authorizationDetails: types.optional(types.string()),
+    clientId: types.optional(types.string()),
+    mode: types.literal("token_exchange"),
+    resource: types.optional(types.string()),
+    scope: types.optional(types.string()),
+    tokenUrl: types.string(),
+    type: GetDrainAuthDrainsResponseType$inboundSchema,
+  })
+);
+
+export function getDrainAuthDrains2FromJSON(
+  jsonString: string,
+): SafeParseResult<GetDrainAuthDrains2, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetDrainAuthDrains2$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDrainAuthDrains2' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDrainAuthDrainsType$inboundSchema: z.ZodNativeEnum<
+  typeof GetDrainAuthDrainsType
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(GetDrainAuthDrainsType));
+
+/** @internal */
+export const GetDrainAuthDrains1$inboundSchema: z.ZodType<
+  GetDrainAuthDrains1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    audience: types.optional(types.string()),
+    mode: types.literal("jwt_bearer"),
+    type: GetDrainAuthDrainsType$inboundSchema,
+  })
+);
+
+export function getDrainAuthDrains1FromJSON(
+  jsonString: string,
+): SafeParseResult<GetDrainAuthDrains1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetDrainAuthDrains1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDrainAuthDrains1' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDrainDeliveryDrainsAuth$inboundSchema: z.ZodType<
+  GetDrainDeliveryDrainsAuth,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => GetDrainAuthDrains1$inboundSchema),
+    z.lazy(() => GetDrainAuthDrains2$inboundSchema),
+  ])
+);
+
+export function getDrainDeliveryDrainsAuthFromJSON(
+  jsonString: string,
+): SafeParseResult<GetDrainDeliveryDrainsAuth, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetDrainDeliveryDrainsAuth$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDrainDeliveryDrainsAuth' from JSON`,
+  );
+}
+
+/** @internal */
 export const GetDrainDeliveryDrainsEncoding$inboundSchema: z.ZodNativeEnum<
   typeof GetDrainDeliveryDrainsEncoding
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -622,8 +797,14 @@ export const GetDrainDelivery2$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    auth: types.optional(z.union([
+      z.lazy(() => GetDrainAuthDrains1$inboundSchema),
+      z.lazy(() => GetDrainAuthDrains2$inboundSchema),
+    ])),
     encoding: GetDrainDeliveryDrainsEncoding$inboundSchema,
-    endpoint: z.lazy(() => GetDrainDeliveryEndpoint$inboundSchema),
+    endpoint: z.lazy(() =>
+      GetDrainDeliveryEndpoint$inboundSchema
+    ),
     headers: z.record(types.string()),
     secret: types.optional(
       smartUnion([z.lazy(() => GetDrainSecret2$inboundSchema), types.string()]),
@@ -639,6 +820,88 @@ export function getDrainDelivery2FromJSON(
     jsonString,
     (x) => GetDrainDelivery2$inboundSchema.parse(JSON.parse(x)),
     `Failed to parse 'GetDrainDelivery2' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDrainAuthType$inboundSchema: z.ZodNativeEnum<
+  typeof GetDrainAuthType
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(GetDrainAuthType));
+
+/** @internal */
+export const GetDrainAuth2$inboundSchema: z.ZodType<
+  GetDrainAuth2,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    audience: types.optional(types.string()),
+    authorizationDetails: types.optional(types.string()),
+    clientId: types.optional(types.string()),
+    mode: types.literal("token_exchange"),
+    resource: types.optional(types.string()),
+    scope: types.optional(types.string()),
+    tokenUrl: types.string(),
+    type: GetDrainAuthType$inboundSchema,
+  })
+);
+
+export function getDrainAuth2FromJSON(
+  jsonString: string,
+): SafeParseResult<GetDrainAuth2, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetDrainAuth2$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDrainAuth2' from JSON`,
+  );
+}
+
+/** @internal */
+export const AuthType$inboundSchema: z.ZodNativeEnum<typeof AuthType> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(AuthType));
+
+/** @internal */
+export const GetDrainAuth1$inboundSchema: z.ZodType<
+  GetDrainAuth1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    audience: types.optional(types.string()),
+    mode: types.literal("jwt_bearer"),
+    type: AuthType$inboundSchema,
+  })
+);
+
+export function getDrainAuth1FromJSON(
+  jsonString: string,
+): SafeParseResult<GetDrainAuth1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetDrainAuth1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDrainAuth1' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDrainDeliveryAuth$inboundSchema: z.ZodType<
+  GetDrainDeliveryAuth,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => GetDrainAuth1$inboundSchema),
+    z.lazy(() => GetDrainAuth2$inboundSchema),
+  ])
+);
+
+export function getDrainDeliveryAuthFromJSON(
+  jsonString: string,
+): SafeParseResult<GetDrainDeliveryAuth, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetDrainDeliveryAuth$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDrainDeliveryAuth' from JSON`,
   );
 }
 
@@ -699,13 +962,18 @@ export const GetDrainDelivery1$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    auth: types.optional(z.union([
+      z.lazy(() => GetDrainAuth1$inboundSchema),
+      z.lazy(() => GetDrainAuth2$inboundSchema),
+    ])),
     compression: types.optional(GetDrainDeliveryCompression$inboundSchema),
     encoding: GetDrainDeliveryEncoding$inboundSchema,
     endpoint: types.string(),
     headers: z.record(types.string()),
-    secret: types.optional(
-      smartUnion([z.lazy(() => Secret2$inboundSchema), types.string()]),
-    ),
+    secret: types.optional(smartUnion([
+      z.lazy(() => Secret2$inboundSchema),
+      types.string(),
+    ])),
     type: types.literal("http"),
   })
 );
@@ -1070,6 +1338,28 @@ export function deliveryStatsFromJSON(
 }
 
 /** @internal */
+export const GetDrainFilter3$inboundSchema: z.ZodType<
+  GetDrainFilter3,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    text: types.string(),
+    type: types.literal("kql"),
+  })
+);
+
+export function getDrainFilter3FromJSON(
+  jsonString: string,
+): SafeParseResult<GetDrainFilter3, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetDrainFilter3$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDrainFilter3' from JSON`,
+  );
+}
+
+/** @internal */
 export const GetDrainFilter2$inboundSchema: z.ZodType<
   GetDrainFilter2,
   z.ZodTypeDef,
@@ -1207,6 +1497,7 @@ export const GetDrainFilter$inboundSchema: z.ZodType<
   z.union([
     z.lazy(() => GetDrainFilter1$inboundSchema),
     z.lazy(() => GetDrainFilter2$inboundSchema),
+    z.lazy(() => GetDrainFilter3$inboundSchema),
   ])
 );
 
@@ -1235,6 +1526,7 @@ export const FilterV2$inboundSchema: z.ZodType<
     filter: z.union([
       z.lazy(() => GetDrainFilter1$inboundSchema),
       z.lazy(() => GetDrainFilter2$inboundSchema),
+      z.lazy(() => GetDrainFilter3$inboundSchema),
     ]),
     version: GetDrainVersion$inboundSchema,
   })

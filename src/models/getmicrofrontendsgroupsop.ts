@@ -3,8 +3,12 @@
  */
 
 import * as z from "zod/v3";
+import { remap as remap$ } from "../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { ClosedEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
+import * as types from "../types/primitives.js";
+import { smartUnion } from "../types/smartUnion.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
 
 export type GetMicrofrontendsGroupsRequest = {
@@ -18,7 +22,660 @@ export type GetMicrofrontendsGroupsRequest = {
   slug?: string | undefined;
 };
 
-export type GetMicrofrontendsGroupsResponseBody = {};
+export type GetMicrofrontendsGroupsApplicationsMicrofrontendsLocal =
+  | string
+  | number;
+
+/**
+ * Development configuration for the child application.
+ */
+export type GetMicrofrontendsGroupsApplicationsDevelopment = {
+  /**
+   * Fallback for local development, could point to any environment. If not provided for child apps, the fallback of the default app will be used. If passing a string, include the protocol (optional), host (required) and port (optional). For example: `https://this.ismyhost:8080`. If omitted, the protocol defaults to HTTPS. If omitted, the port defaults to `80` for HTTP and `443` for HTTPS. See https://vercel.com/docs/microfrontends/local-development.
+   */
+  fallback?: string | undefined;
+  local?: string | number | undefined;
+  /**
+   * The task to run when starting the development server. Should reference a script in the package.json of the application. The default value is "dev". See https://vercel.com/docs/microfrontends/local-development.
+   */
+  task?: string | undefined;
+};
+
+/**
+ * Groups of path expressions that are routed to this application. See https://vercel.com/docs/microfrontends/path-routing.
+ */
+export type GetMicrofrontendsGroupsApplicationsRouting = {
+  /**
+   * The name of the feature flag that controls routing for this group of paths. See https://vercel.com/docs/microfrontends/path-routing#routing-changes-safely-with-flags.
+   */
+  flag?: string | undefined;
+  /**
+   * Group name for the paths.
+   */
+  group?: string | undefined;
+  /**
+   * A list of path expressions that are routed to this application. See https://vercel.com/docs/microfrontends/path-routing#supported-path-expressions.
+   */
+  paths: Array<string>;
+};
+
+/**
+ * Mapping of Vercel project names to their microfrontend configurations.
+ */
+export type GetMicrofrontendsGroupsApplications2 = {
+  /**
+   * The name of the asset prefix to use instead of the auto-generated name. The asset prefix is used to prefix all paths to static assets, such as JS, CSS, or images that are served by a specific application. It is necessary to ensure there are no conflicts with other applications on the same domain. An auto-generated asset prefix of the form `vc-ap-<hash>` is used when this field is not provided. When this field is provided, `/${assetPrefix}/:path*` must also be added to the list of paths in the `routing` field. Changing the asset prefix after a microfrontend application has already been deployed is not a forwards and backwards compatible change, and the asset prefix should be added to the `routing` field and deployed before setting the `assetPrefix` field. The default value is the auto-generated asset prefix of the form `vc-ap-<hash>`. See https://vercel.com/docs/microfrontends/path-routing#asset-prefix.
+   */
+  assetPrefix?: string | undefined;
+  /**
+   * Development configuration for the child application.
+   */
+  development?: GetMicrofrontendsGroupsApplicationsDevelopment | undefined;
+  /**
+   * The name used to run the application, e.g. the `name` field in the `package.json`. This is used by the local proxy to map the application config to the locally running app. This is only necessary when the application name does not match the `name` used in `package.json`. See https://vercel.com/docs/microfrontends/configuration#application-naming.
+   */
+  packageName?: string | undefined;
+  /**
+   * Groups of path expressions that are routed to this application. See https://vercel.com/docs/microfrontends/path-routing.
+   */
+  routing: Array<GetMicrofrontendsGroupsApplicationsRouting>;
+};
+
+export type GetMicrofrontendsGroupsApplicationsLocal = string | number;
+
+/**
+ * Development configuration for the default application.
+ */
+export type GetMicrofrontendsGroupsApplicationsMicrofrontendsDevelopment = {
+  /**
+   * Fallback for local development, could point to any environment. This is required for the default app. This value is used as the fallback for child apps as well if they do not have a fallback. If passing a string, include the protocol (optional), host (required) and port (optional). For example: `https://this.ismyhost:8080`. If omitted, the protocol defaults to HTTPS. If omitted, the port defaults to `80` for HTTP and `443` for HTTPS. See https://vercel.com/docs/microfrontends/local-development.
+   */
+  fallback: string;
+  local?: string | number | undefined;
+  /**
+   * The task to run when starting the development server. Should reference a script in the package.json of the application. The default value is "dev". See https://vercel.com/docs/microfrontends/local-development.
+   */
+  task?: string | undefined;
+};
+
+/**
+ * Mapping of Vercel project names to their microfrontend configurations.
+ */
+export type GetMicrofrontendsGroupsApplications1 = {
+  /**
+   * Development configuration for the default application.
+   */
+  development: GetMicrofrontendsGroupsApplicationsMicrofrontendsDevelopment;
+  /**
+   * The name used to run the application, e.g. the `name` field in the `package.json`. This is used by the local proxy to map the application config to the locally running app. This is only necessary when the application name does not match the `name` used in `package.json`. See https://vercel.com/docs/microfrontends/configuration#application-naming.
+   */
+  packageName?: string | undefined;
+};
+
+export type GetMicrofrontendsGroupsApplications =
+  | GetMicrofrontendsGroupsApplications1
+  | GetMicrofrontendsGroupsApplications2;
+
+/**
+ * Optional configuration options for the microfrontend.
+ */
+export type GetMicrofrontendsGroupsOptions = {
+  /**
+   * If you want to disable the overrides for the site. For example, if you are managing rewrites between applications externally, you may wish to disable the overrides on the toolbar as they will have no effect. See https://vercel.com/docs/microfrontends/managing-microfrontends/vercel-toolbar#routing-overrides.
+   */
+  disableOverrides?: boolean | undefined;
+  /**
+   * The port number used by the local proxy server. The default value is 3024. See https://vercel.com/docs/microfrontends/local-development.
+   */
+  localProxyPort?: number | undefined;
+};
+
+/**
+ * The version of the microfrontends config schema.
+ */
+export const GetMicrofrontendsGroupsVersion = {
+  One: "1",
+} as const;
+/**
+ * The version of the microfrontends config schema.
+ */
+export type GetMicrofrontendsGroupsVersion = ClosedEnum<
+  typeof GetMicrofrontendsGroupsVersion
+>;
+
+/**
+ * The microfrontends configuration schema. See https://vercel.com/docs/microfrontends/configuration.
+ */
+export type GetMicrofrontendsGroupsConfig = {
+  /**
+   * See https://openapi.vercel.sh/microfrontends.json.
+   */
+  dollarSchema?: string | undefined;
+  /**
+   * Mapping of Vercel project names to their microfrontend configurations.
+   */
+  applications: {
+    [k: string]:
+      | GetMicrofrontendsGroupsApplications1
+      | GetMicrofrontendsGroupsApplications2;
+  };
+  /**
+   * Optional configuration options for the microfrontend.
+   */
+  options?: GetMicrofrontendsGroupsOptions | undefined;
+  /**
+   * The version of the microfrontends config schema.
+   */
+  version?: GetMicrofrontendsGroupsVersion | undefined;
+};
+
+export type GetMicrofrontendsGroupsGroup = {
+  /**
+   * Timestamp (ms since epoch) for when the microfrontends group was created.
+   */
+  createdAt?: number | undefined;
+  /**
+   * Whether Preview Deployments can link to branches with the same name in other Git repositories. Changes to this option are only reflected on new deployments.
+   */
+  enablePolyrepoBranchRouting?: boolean | undefined;
+  /**
+   * Which environment requests to projects that aren't built for that branch/environment should fall back to. Options are: - `SAME_ENV` - Always falls back to the same environment (preview -> preview, or custom env -> custom env with same slug) - `PRODUCTION` - Always falls back to production. - string - The name of a custom environment from the default app. Changes to this option are only reflected on new deployments. If undefined, uses `PRODUCTION` to preserve existing behavior for now.
+   */
+  fallbackEnvironment: string;
+  /**
+   * A unique identifier for the group of microfrontends. All related microfrontend projects will share this group ID. Example: mfe_12HKQaOmR5t5Uy6vdcQsNIiZgHGB
+   */
+  id: string;
+  /**
+   * A human readable name for the microfrontends group. This is used to display the microfrontends group in the UI.
+   */
+  name: string;
+  /**
+   * A slugified version of {@link MicrofrontendsGroup.name}.
+   */
+  slug: string;
+  /**
+   * Timestamp (ms since epoch) for when the microfrontends group was last updated.
+   */
+  updatedAt?: number | undefined;
+};
+
+export const GetMicrofrontendsGroupsFramework = {
+  ActixWeb: "actix-web",
+  Angular: "angular",
+  Ash: "ash",
+  Astro: "astro",
+  Axum: "axum",
+  Blitzjs: "blitzjs",
+  Brunch: "brunch",
+  Bun: "bun",
+  Container: "container",
+  CreateReactApp: "create-react-app",
+  Django: "django",
+  Docusaurus: "docusaurus",
+  Docusaurus2: "docusaurus-2",
+  Dojo: "dojo",
+  Eleventy: "eleventy",
+  Elysia: "elysia",
+  Ember: "ember",
+  Eve: "eve",
+  Express: "express",
+  FactoryEve: "factory-eve",
+  Fastapi: "fastapi",
+  Fasthtml: "fasthtml",
+  Fastify: "fastify",
+  Flask: "flask",
+  Gatsby: "gatsby",
+  Go: "go",
+  Gridsome: "gridsome",
+  H3: "h3",
+  Hexo: "hexo",
+  Hono: "hono",
+  Hugo: "hugo",
+  Hydrogen: "hydrogen",
+  IonicAngular: "ionic-angular",
+  IonicReact: "ionic-react",
+  Jekyll: "jekyll",
+  Koa: "koa",
+  Mastra: "mastra",
+  Middleman: "middleman",
+  Nestjs: "nestjs",
+  Nextjs: "nextjs",
+  Nitro: "nitro",
+  Node: "node",
+  Nuxtjs: "nuxtjs",
+  Parcel: "parcel",
+  Polymer: "polymer",
+  Preact: "preact",
+  Python: "python",
+  ReactRouter: "react-router",
+  Redwoodjs: "redwoodjs",
+  Remix: "remix",
+  Ruby: "ruby",
+  Rust: "rust",
+  Saber: "saber",
+  Sanity: "sanity",
+  SanityV2: "sanity-v2",
+  Sapper: "sapper",
+  Scully: "scully",
+  Services: "services",
+  Solidstart: "solidstart",
+  Solidstart1: "solidstart-1",
+  Stencil: "stencil",
+  Storybook: "storybook",
+  Svelte: "svelte",
+  Sveltekit: "sveltekit",
+  Sveltekit1: "sveltekit-1",
+  TanstackStart: "tanstack-start",
+  TanstackStartLovable: "tanstack-start-lovable",
+  Umijs: "umijs",
+  Vite: "vite",
+  Vitepress: "vitepress",
+  Vue: "vue",
+  Vuepress: "vuepress",
+  Xmcp: "xmcp",
+  Zola: "zola",
+} as const;
+export type GetMicrofrontendsGroupsFramework = ClosedEnum<
+  typeof GetMicrofrontendsGroupsFramework
+>;
+
+export type GetMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONResponseBodyGroupsDeployHooks =
+  {
+    createdAt: number;
+    id: string;
+    name: string;
+    ref: string;
+  };
+
+export type GetMicrofrontendsGroupsLink9 = {
+  /**
+   * Entire processing-primary repository API base URL.
+   */
+  apiBaseUrl?: string | undefined;
+  /**
+   * HTTPS clone URL for Build Container.
+   */
+  cloneUrl?: string | undefined;
+  createdAt?: number | undefined;
+  deployHooks?:
+    | Array<
+      GetMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONResponseBodyGroupsDeployHooks
+    >
+    | undefined;
+  /**
+   * Entire clone URL used by `git-remote-entire`.
+   */
+  entireCloneUrl?: string | undefined;
+  gitCredentialId: string;
+  owner: string;
+  /**
+   * Entire project id that owns the installation.
+   */
+  ownerId: string;
+  /**
+   * Entire web/repository path, e.g. `/et/acme/api`.
+   */
+  path?: string | undefined;
+  productionBranch: string;
+  repo: string;
+  repoId: string;
+  sourceless?: boolean | undefined;
+  type: "entire";
+  updatedAt?: number | undefined;
+};
+
+export type GetMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONResponseBodyDeployHooks =
+  {
+    createdAt: number;
+    id: string;
+    name: string;
+    ref: string;
+  };
+
+export type GetMicrofrontendsGroupsLink8 = {
+  createdAt?: number | undefined;
+  deployHooks?:
+    | Array<
+      GetMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONResponseBodyDeployHooks
+    >
+    | undefined;
+  gitCredentialId: string;
+  /**
+   * Owner (namespace) slug, e.g. `acme`.
+   */
+  owner: string;
+  /**
+   * Origin namespace id (`ns_…`) of the owner.
+   */
+  ownerId: string;
+  productionBranch: string;
+  repo: string;
+  /**
+   * Origin repository id.
+   */
+  repoId: string;
+  sourceless?: boolean | undefined;
+  type: "cursor-origin";
+  updatedAt?: number | undefined;
+};
+
+export type GetMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONDeployHooks =
+  {
+    createdAt: number;
+    id: string;
+    name: string;
+    ref: string;
+  };
+
+export type GetMicrofrontendsGroupsLink7 = {
+  createdAt?: number | undefined;
+  deployHooks?:
+    | Array<
+      GetMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONDeployHooks
+    >
+    | undefined;
+  gitCredentialId: string;
+  org: string;
+  productionBranch: string;
+  repo: string;
+  repoId: string;
+  sourceless?: boolean | undefined;
+  type: "v0";
+  updatedAt?: number | undefined;
+};
+
+export type GetMicrofrontendsGroupsLinkMicrofrontendsResponse200DeployHooks = {
+  createdAt: number;
+  id: string;
+  name: string;
+  ref: string;
+};
+
+export type GetMicrofrontendsGroupsLink6 = {
+  createdAt?: number | undefined;
+  deployHooks?:
+    | Array<GetMicrofrontendsGroupsLinkMicrofrontendsResponse200DeployHooks>
+    | undefined;
+  gitCredentialId: string;
+  org: string;
+  productionBranch: string;
+  repo: string;
+  repoId: string;
+  sourceless?: boolean | undefined;
+  type: "vercel";
+  updatedAt?: number | undefined;
+};
+
+export type GetMicrofrontendsGroupsLinkMicrofrontendsResponseDeployHooks = {
+  createdAt: number;
+  id: string;
+  name: string;
+  ref: string;
+};
+
+export type GetMicrofrontendsGroupsLink5 = {
+  createdAt?: number | undefined;
+  deployHooks?:
+    | Array<GetMicrofrontendsGroupsLinkMicrofrontendsResponseDeployHooks>
+    | undefined;
+  gitCredentialId: string;
+  name: string;
+  owner: string;
+  productionBranch: string;
+  slug: string;
+  sourceless?: boolean | undefined;
+  type: "bitbucket";
+  updatedAt?: number | undefined;
+  uuid: string;
+  workspaceUuid: string;
+};
+
+export type GetMicrofrontendsGroupsLinkMicrofrontendsDeployHooks = {
+  createdAt: number;
+  id: string;
+  name: string;
+  ref: string;
+};
+
+export type GetMicrofrontendsGroupsLink4 = {
+  createdAt?: number | undefined;
+  deployHooks?:
+    | Array<GetMicrofrontendsGroupsLinkMicrofrontendsDeployHooks>
+    | undefined;
+  gitCredentialId: string;
+  productionBranch: string;
+  projectId: string;
+  projectName: string;
+  projectNamespace: string;
+  projectNameWithNamespace: string;
+  /**
+   * A new field, should be included in all new project links, is being added just in time when a deployment is created. This is needed for Protected Git scopes. This is the id of the top level group that a namespace belongs to. Gitlab supports group nesting (up to 20 levels).
+   */
+  projectOwnerId?: number | undefined;
+  projectUrl: string;
+  sourceless?: boolean | undefined;
+  type: "gitlab";
+  updatedAt?: number | undefined;
+};
+
+export type GetMicrofrontendsGroupsLinkDeployHooks = {
+  createdAt: number;
+  id: string;
+  name: string;
+  ref: string;
+};
+
+export type GetMicrofrontendsGroupsLink3 = {
+  createdAt?: number | undefined;
+  deployHooks?: Array<GetMicrofrontendsGroupsLinkDeployHooks> | undefined;
+  gitCredentialId: string;
+  host: string;
+  org: string;
+  productionBranch: string;
+  repo?: string | undefined;
+  repoId?: number | undefined;
+  /**
+   * A new field, should be included in all new project links, is being added just in time when a deployment is created. This is needed for Protected Git scopes.
+   */
+  repoOwnerId?: number | undefined;
+  sourceless?: boolean | undefined;
+  type: "github-custom-host";
+  updatedAt?: number | undefined;
+};
+
+export type GetMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONResponseBodyGroupsProjects2DeployHooks =
+  {
+    createdAt: number;
+    id: string;
+    name: string;
+    ref: string;
+  };
+
+export type GetMicrofrontendsGroupsLink2 = {
+  createdAt?: number | undefined;
+  deployHooks?:
+    | Array<
+      GetMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONResponseBodyGroupsProjects2DeployHooks
+    >
+    | undefined;
+  gitCredentialId: string;
+  org: string;
+  productionBranch: string;
+  repo?: string | undefined;
+  repoId?: number | undefined;
+  /**
+   * A new field, should be included in all new project links, is being added just in time when a deployment is created. This is needed for Protected Git scopes.
+   */
+  repoOwnerId?: number | undefined;
+  sourceless?: boolean | undefined;
+  type: "github-limited";
+  updatedAt?: number | undefined;
+};
+
+export type GetMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONResponseBodyGroupsProjectsDeployHooks =
+  {
+    createdAt: number;
+    id: string;
+    name: string;
+    ref: string;
+  };
+
+export type GetMicrofrontendsGroupsLink1 = {
+  createdAt?: number | undefined;
+  deployHooks?:
+    | Array<
+      GetMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONResponseBodyGroupsProjectsDeployHooks
+    >
+    | undefined;
+  gitCredentialId: string;
+  org: string;
+  productionBranch: string;
+  repo?: string | undefined;
+  repoId?: number | undefined;
+  /**
+   * A new field, should be included in all new project links, is being added just in time when a deployment is created. This is needed for Protected Git scopes.
+   */
+  repoOwnerId?: number | undefined;
+  sourceless?: boolean | undefined;
+  type: "github";
+  updatedAt?: number | undefined;
+};
+
+export type GetMicrofrontendsGroupsLink =
+  | GetMicrofrontendsGroupsLink1
+  | GetMicrofrontendsGroupsLink2
+  | GetMicrofrontendsGroupsLink3
+  | GetMicrofrontendsGroupsLink4
+  | GetMicrofrontendsGroupsLink5
+  | GetMicrofrontendsGroupsLink6
+  | GetMicrofrontendsGroupsLink7
+  | GetMicrofrontendsGroupsLink8
+  | GetMicrofrontendsGroupsLink9;
+
+export type GetMicrofrontendsGroupsMicrofrontends2 = {
+  /**
+   * A path that is used to take screenshots and as the default path in preview links when a domain for this microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs`
+   */
+  defaultRoute?: string | undefined;
+  /**
+   * Whether requests routed to this microfrontend skip the default app's managed rulesets (OWASP Core Ruleset, Bot Protection, AI Bots), so only this project's own managed rulesets apply to its routes. The default app's custom firewall rules apply either way.
+   */
+  doNotInheritDefaultAppManagedRules?: boolean | undefined;
+  /**
+   * Whether to add microfrontends routing to aliases. This means domains in this project will route as a microfrontend.
+   */
+  doNotRouteWithMicrofrontendsRouting?: boolean | undefined;
+  /**
+   * Whether microfrontends are enabled for this project.
+   */
+  enabled: true;
+  /**
+   * Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not charged for and we do not call any billing APIs for this project.
+   */
+  freeProjectForLegacyLimits?: boolean | undefined;
+  /**
+   * The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
+   */
+  groupIds: Array<string>;
+  isDefaultApp?: false | undefined;
+  /**
+   * Whether observability data should be routed to this microfrontend project or a root project.
+   */
+  routeObservabilityToThisProject?: boolean | undefined;
+  /**
+   * Timestamp when the microfrontends settings were last updated.
+   */
+  updatedAt: number;
+};
+
+export type GetMicrofrontendsGroupsMicrofrontends1 = {
+  /**
+   * A path that is used to take screenshots and as the default path in preview links when a domain for this microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs`
+   */
+  defaultRoute?: string | undefined;
+  /**
+   * Whether microfrontends are enabled for this project.
+   */
+  enabled: true;
+  /**
+   * Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not charged for and we do not call any billing APIs for this project.
+   */
+  freeProjectForLegacyLimits?: boolean | undefined;
+  /**
+   * The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
+   */
+  groupIds: Array<string>;
+  isDefaultApp: true;
+  /**
+   * Timestamp when the microfrontends settings were last updated.
+   */
+  updatedAt: number;
+};
+
+export type GetMicrofrontendsGroupsMicrofrontends =
+  | GetMicrofrontendsGroupsMicrofrontends1
+  | GetMicrofrontendsGroupsMicrofrontends2;
+
+/**
+ * package tier for the project. Undefined when no package applies.
+ */
+export const GetMicrofrontendsGroupsTier = {
+  Critical: "critical",
+  Priority: "priority",
+} as const;
+/**
+ * package tier for the project. Undefined when no package applies.
+ */
+export type GetMicrofrontendsGroupsTier = ClosedEnum<
+  typeof GetMicrofrontendsGroupsTier
+>;
+
+export type GetMicrofrontendsGroupsProjects = {
+  /**
+   * The project's avatar. - `string` — the SHA1 hash of an uploaded image; serve those bytes. - `null` — auto-detection ran and found no usable favicon; do not retry. - `undefined` — no detection attempt has happened yet. Both `null` and `undefined` render the same way: fall through to the generated default in `www-avatar`.
+   */
+  avatar?: string | null | undefined;
+  avatarDarkMode?: string | null | undefined;
+  framework?: GetMicrofrontendsGroupsFramework | null | undefined;
+  id: string;
+  link?:
+    | GetMicrofrontendsGroupsLink1
+    | GetMicrofrontendsGroupsLink2
+    | GetMicrofrontendsGroupsLink3
+    | GetMicrofrontendsGroupsLink4
+    | GetMicrofrontendsGroupsLink5
+    | GetMicrofrontendsGroupsLink6
+    | GetMicrofrontendsGroupsLink7
+    | GetMicrofrontendsGroupsLink8
+    | GetMicrofrontendsGroupsLink9
+    | undefined;
+  microfrontends:
+    | GetMicrofrontendsGroupsMicrofrontends1
+    | GetMicrofrontendsGroupsMicrofrontends2;
+  name: string;
+  rootDirectory?: string | null | undefined;
+  /**
+   * package tier for the project. Undefined when no package applies.
+   */
+  tier?: GetMicrofrontendsGroupsTier | undefined;
+};
+
+export type Groups = {
+  /**
+   * The microfrontends configuration schema. See https://vercel.com/docs/microfrontends/configuration.
+   */
+  config?: GetMicrofrontendsGroupsConfig | undefined;
+  configDeploymentId?: string | undefined;
+  group: GetMicrofrontendsGroupsGroup;
+  projects: Array<GetMicrofrontendsGroupsProjects>;
+};
+
+export type GetMicrofrontendsGroupsResponseBody = {
+  groups: Array<Groups>;
+  maxMicrofrontendsGroupsPerTeam: number;
+  maxMicrofrontendsPerGroup: number;
+};
 
 /** @internal */
 export type GetMicrofrontendsGroupsRequest$Outbound = {
@@ -49,11 +706,1085 @@ export function getMicrofrontendsGroupsRequestToJSON(
 }
 
 /** @internal */
+export const GetMicrofrontendsGroupsApplicationsMicrofrontendsLocal$inboundSchema:
+  z.ZodType<
+    GetMicrofrontendsGroupsApplicationsMicrofrontendsLocal,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    smartUnion([types.string(), types.number()])
+  );
+
+export function getMicrofrontendsGroupsApplicationsMicrofrontendsLocalFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  GetMicrofrontendsGroupsApplicationsMicrofrontendsLocal,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetMicrofrontendsGroupsApplicationsMicrofrontendsLocal$inboundSchema
+        .parse(JSON.parse(x)),
+    `Failed to parse 'GetMicrofrontendsGroupsApplicationsMicrofrontendsLocal' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetMicrofrontendsGroupsApplicationsDevelopment$inboundSchema:
+  z.ZodType<
+    GetMicrofrontendsGroupsApplicationsDevelopment,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      fallback: types.optional(types.string()),
+      local: types.optional(smartUnion([types.string(), types.number()])),
+      task: types.optional(types.string()),
+    })
+  );
+
+export function getMicrofrontendsGroupsApplicationsDevelopmentFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  GetMicrofrontendsGroupsApplicationsDevelopment,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetMicrofrontendsGroupsApplicationsDevelopment$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'GetMicrofrontendsGroupsApplicationsDevelopment' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetMicrofrontendsGroupsApplicationsRouting$inboundSchema:
+  z.ZodType<GetMicrofrontendsGroupsApplicationsRouting, z.ZodTypeDef, unknown> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.object({
+        flag: types.optional(types.string()),
+        group: types.optional(types.string()),
+        paths: z.array(types.string()),
+      })
+    );
+
+export function getMicrofrontendsGroupsApplicationsRoutingFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  GetMicrofrontendsGroupsApplicationsRouting,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetMicrofrontendsGroupsApplicationsRouting$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'GetMicrofrontendsGroupsApplicationsRouting' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetMicrofrontendsGroupsApplications2$inboundSchema: z.ZodType<
+  GetMicrofrontendsGroupsApplications2,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    assetPrefix: types.optional(types.string()),
+    development: types.optional(
+      z.lazy(() =>
+        GetMicrofrontendsGroupsApplicationsDevelopment$inboundSchema
+      ),
+    ),
+    packageName: types.optional(types.string()),
+    routing: z.array(
+      z.lazy(() => GetMicrofrontendsGroupsApplicationsRouting$inboundSchema),
+    ),
+  })
+);
+
+export function getMicrofrontendsGroupsApplications2FromJSON(
+  jsonString: string,
+): SafeParseResult<GetMicrofrontendsGroupsApplications2, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetMicrofrontendsGroupsApplications2$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetMicrofrontendsGroupsApplications2' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetMicrofrontendsGroupsApplicationsLocal$inboundSchema: z.ZodType<
+  GetMicrofrontendsGroupsApplicationsLocal,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([types.string(), types.number()])
+);
+
+export function getMicrofrontendsGroupsApplicationsLocalFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  GetMicrofrontendsGroupsApplicationsLocal,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetMicrofrontendsGroupsApplicationsLocal$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'GetMicrofrontendsGroupsApplicationsLocal' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetMicrofrontendsGroupsApplicationsMicrofrontendsDevelopment$inboundSchema:
+  z.ZodType<
+    GetMicrofrontendsGroupsApplicationsMicrofrontendsDevelopment,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      fallback: types.string(),
+      local: types.optional(smartUnion([types.string(), types.number()])),
+      task: types.optional(types.string()),
+    })
+  );
+
+export function getMicrofrontendsGroupsApplicationsMicrofrontendsDevelopmentFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  GetMicrofrontendsGroupsApplicationsMicrofrontendsDevelopment,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetMicrofrontendsGroupsApplicationsMicrofrontendsDevelopment$inboundSchema
+        .parse(JSON.parse(x)),
+    `Failed to parse 'GetMicrofrontendsGroupsApplicationsMicrofrontendsDevelopment' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetMicrofrontendsGroupsApplications1$inboundSchema: z.ZodType<
+  GetMicrofrontendsGroupsApplications1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    development: z.lazy(() =>
+      GetMicrofrontendsGroupsApplicationsMicrofrontendsDevelopment$inboundSchema
+    ),
+    packageName: types.optional(types.string()),
+  })
+);
+
+export function getMicrofrontendsGroupsApplications1FromJSON(
+  jsonString: string,
+): SafeParseResult<GetMicrofrontendsGroupsApplications1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetMicrofrontendsGroupsApplications1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetMicrofrontendsGroupsApplications1' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetMicrofrontendsGroupsApplications$inboundSchema: z.ZodType<
+  GetMicrofrontendsGroupsApplications,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([
+    z.lazy(() => GetMicrofrontendsGroupsApplications1$inboundSchema),
+    z.lazy(() => GetMicrofrontendsGroupsApplications2$inboundSchema),
+  ])
+);
+
+export function getMicrofrontendsGroupsApplicationsFromJSON(
+  jsonString: string,
+): SafeParseResult<GetMicrofrontendsGroupsApplications, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetMicrofrontendsGroupsApplications$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetMicrofrontendsGroupsApplications' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetMicrofrontendsGroupsOptions$inboundSchema: z.ZodType<
+  GetMicrofrontendsGroupsOptions,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    disableOverrides: types.optional(types.boolean()),
+    localProxyPort: types.optional(types.number()),
+  })
+);
+
+export function getMicrofrontendsGroupsOptionsFromJSON(
+  jsonString: string,
+): SafeParseResult<GetMicrofrontendsGroupsOptions, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetMicrofrontendsGroupsOptions$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetMicrofrontendsGroupsOptions' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetMicrofrontendsGroupsVersion$inboundSchema: z.ZodNativeEnum<
+  typeof GetMicrofrontendsGroupsVersion
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(GetMicrofrontendsGroupsVersion)
+);
+
+/** @internal */
+export const GetMicrofrontendsGroupsConfig$inboundSchema: z.ZodType<
+  GetMicrofrontendsGroupsConfig,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    $schema: types.optional(types.string()),
+    applications: z.record(smartUnion([
+      z.lazy(() => GetMicrofrontendsGroupsApplications1$inboundSchema),
+      z.lazy(() => GetMicrofrontendsGroupsApplications2$inboundSchema),
+    ])),
+    options: types.optional(z.lazy(() =>
+      GetMicrofrontendsGroupsOptions$inboundSchema
+    )),
+    version: types.optional(GetMicrofrontendsGroupsVersion$inboundSchema),
+  }).transform((v) => {
+    return remap$(v, {
+      "$schema": "dollarSchema",
+    });
+  })
+);
+
+export function getMicrofrontendsGroupsConfigFromJSON(
+  jsonString: string,
+): SafeParseResult<GetMicrofrontendsGroupsConfig, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetMicrofrontendsGroupsConfig$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetMicrofrontendsGroupsConfig' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetMicrofrontendsGroupsGroup$inboundSchema: z.ZodType<
+  GetMicrofrontendsGroupsGroup,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    createdAt: types.optional(types.number()),
+    enablePolyrepoBranchRouting: types.optional(types.boolean()),
+    fallbackEnvironment: types.string(),
+    id: types.string(),
+    name: types.string(),
+    slug: types.string(),
+    updatedAt: types.optional(types.number()),
+  })
+);
+
+export function getMicrofrontendsGroupsGroupFromJSON(
+  jsonString: string,
+): SafeParseResult<GetMicrofrontendsGroupsGroup, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetMicrofrontendsGroupsGroup$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetMicrofrontendsGroupsGroup' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetMicrofrontendsGroupsFramework$inboundSchema: z.ZodNativeEnum<
+  typeof GetMicrofrontendsGroupsFramework
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(GetMicrofrontendsGroupsFramework)
+);
+
+/** @internal */
+export const GetMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONResponseBodyGroupsDeployHooks$inboundSchema:
+  z.ZodType<
+    GetMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONResponseBodyGroupsDeployHooks,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      createdAt: types.number(),
+      id: types.string(),
+      name: types.string(),
+      ref: types.string(),
+    })
+  );
+
+export function getMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONResponseBodyGroupsDeployHooksFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  GetMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONResponseBodyGroupsDeployHooks,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONResponseBodyGroupsDeployHooks$inboundSchema
+        .parse(JSON.parse(x)),
+    `Failed to parse 'GetMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONResponseBodyGroupsDeployHooks' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetMicrofrontendsGroupsLink9$inboundSchema: z.ZodType<
+  GetMicrofrontendsGroupsLink9,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    apiBaseUrl: types.optional(types.string()),
+    cloneUrl: types.optional(types.string()),
+    createdAt: types.optional(types.number()),
+    deployHooks: types.optional(z.array(z.lazy(() =>
+      GetMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONResponseBodyGroupsDeployHooks$inboundSchema
+    ))),
+    entireCloneUrl: types.optional(types.string()),
+    gitCredentialId: types.string(),
+    owner: types.string(),
+    ownerId: types.string(),
+    path: types.optional(types.string()),
+    productionBranch: types.string(),
+    repo: types.string(),
+    repoId: types.string(),
+    sourceless: types.optional(types.boolean()),
+    type: types.literal("entire"),
+    updatedAt: types.optional(types.number()),
+  })
+);
+
+export function getMicrofrontendsGroupsLink9FromJSON(
+  jsonString: string,
+): SafeParseResult<GetMicrofrontendsGroupsLink9, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetMicrofrontendsGroupsLink9$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetMicrofrontendsGroupsLink9' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONResponseBodyDeployHooks$inboundSchema:
+  z.ZodType<
+    GetMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONResponseBodyDeployHooks,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      createdAt: types.number(),
+      id: types.string(),
+      name: types.string(),
+      ref: types.string(),
+    })
+  );
+
+export function getMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONResponseBodyDeployHooksFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  GetMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONResponseBodyDeployHooks,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONResponseBodyDeployHooks$inboundSchema
+        .parse(JSON.parse(x)),
+    `Failed to parse 'GetMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONResponseBodyDeployHooks' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetMicrofrontendsGroupsLink8$inboundSchema: z.ZodType<
+  GetMicrofrontendsGroupsLink8,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    createdAt: types.optional(types.number()),
+    deployHooks: types.optional(z.array(z.lazy(() =>
+      GetMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONResponseBodyDeployHooks$inboundSchema
+    ))),
+    gitCredentialId: types.string(),
+    owner: types.string(),
+    ownerId: types.string(),
+    productionBranch: types.string(),
+    repo: types.string(),
+    repoId: types.string(),
+    sourceless: types.optional(types.boolean()),
+    type: types.literal("cursor-origin"),
+    updatedAt: types.optional(types.number()),
+  })
+);
+
+export function getMicrofrontendsGroupsLink8FromJSON(
+  jsonString: string,
+): SafeParseResult<GetMicrofrontendsGroupsLink8, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetMicrofrontendsGroupsLink8$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetMicrofrontendsGroupsLink8' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONDeployHooks$inboundSchema:
+  z.ZodType<
+    GetMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONDeployHooks,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      createdAt: types.number(),
+      id: types.string(),
+      name: types.string(),
+      ref: types.string(),
+    })
+  );
+
+export function getMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONDeployHooksFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  GetMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONDeployHooks,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONDeployHooks$inboundSchema
+        .parse(JSON.parse(x)),
+    `Failed to parse 'GetMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONDeployHooks' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetMicrofrontendsGroupsLink7$inboundSchema: z.ZodType<
+  GetMicrofrontendsGroupsLink7,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    createdAt: types.optional(types.number()),
+    deployHooks: types.optional(z.array(z.lazy(() =>
+      GetMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONDeployHooks$inboundSchema
+    ))),
+    gitCredentialId: types.string(),
+    org: types.string(),
+    productionBranch: types.string(),
+    repo: types.string(),
+    repoId: types.string(),
+    sourceless: types.optional(types.boolean()),
+    type: types.literal("v0"),
+    updatedAt: types.optional(types.number()),
+  })
+);
+
+export function getMicrofrontendsGroupsLink7FromJSON(
+  jsonString: string,
+): SafeParseResult<GetMicrofrontendsGroupsLink7, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetMicrofrontendsGroupsLink7$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetMicrofrontendsGroupsLink7' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetMicrofrontendsGroupsLinkMicrofrontendsResponse200DeployHooks$inboundSchema:
+  z.ZodType<
+    GetMicrofrontendsGroupsLinkMicrofrontendsResponse200DeployHooks,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      createdAt: types.number(),
+      id: types.string(),
+      name: types.string(),
+      ref: types.string(),
+    })
+  );
+
+export function getMicrofrontendsGroupsLinkMicrofrontendsResponse200DeployHooksFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  GetMicrofrontendsGroupsLinkMicrofrontendsResponse200DeployHooks,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetMicrofrontendsGroupsLinkMicrofrontendsResponse200DeployHooks$inboundSchema
+        .parse(JSON.parse(x)),
+    `Failed to parse 'GetMicrofrontendsGroupsLinkMicrofrontendsResponse200DeployHooks' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetMicrofrontendsGroupsLink6$inboundSchema: z.ZodType<
+  GetMicrofrontendsGroupsLink6,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    createdAt: types.optional(types.number()),
+    deployHooks: types.optional(z.array(z.lazy(() =>
+      GetMicrofrontendsGroupsLinkMicrofrontendsResponse200DeployHooks$inboundSchema
+    ))),
+    gitCredentialId: types.string(),
+    org: types.string(),
+    productionBranch: types.string(),
+    repo: types.string(),
+    repoId: types.string(),
+    sourceless: types.optional(types.boolean()),
+    type: types.literal("vercel"),
+    updatedAt: types.optional(types.number()),
+  })
+);
+
+export function getMicrofrontendsGroupsLink6FromJSON(
+  jsonString: string,
+): SafeParseResult<GetMicrofrontendsGroupsLink6, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetMicrofrontendsGroupsLink6$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetMicrofrontendsGroupsLink6' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetMicrofrontendsGroupsLinkMicrofrontendsResponseDeployHooks$inboundSchema:
+  z.ZodType<
+    GetMicrofrontendsGroupsLinkMicrofrontendsResponseDeployHooks,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      createdAt: types.number(),
+      id: types.string(),
+      name: types.string(),
+      ref: types.string(),
+    })
+  );
+
+export function getMicrofrontendsGroupsLinkMicrofrontendsResponseDeployHooksFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  GetMicrofrontendsGroupsLinkMicrofrontendsResponseDeployHooks,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetMicrofrontendsGroupsLinkMicrofrontendsResponseDeployHooks$inboundSchema
+        .parse(JSON.parse(x)),
+    `Failed to parse 'GetMicrofrontendsGroupsLinkMicrofrontendsResponseDeployHooks' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetMicrofrontendsGroupsLink5$inboundSchema: z.ZodType<
+  GetMicrofrontendsGroupsLink5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    createdAt: types.optional(types.number()),
+    deployHooks: types.optional(z.array(z.lazy(() =>
+      GetMicrofrontendsGroupsLinkMicrofrontendsResponseDeployHooks$inboundSchema
+    ))),
+    gitCredentialId: types.string(),
+    name: types.string(),
+    owner: types.string(),
+    productionBranch: types.string(),
+    slug: types.string(),
+    sourceless: types.optional(types.boolean()),
+    type: types.literal("bitbucket"),
+    updatedAt: types.optional(types.number()),
+    uuid: types.string(),
+    workspaceUuid: types.string(),
+  })
+);
+
+export function getMicrofrontendsGroupsLink5FromJSON(
+  jsonString: string,
+): SafeParseResult<GetMicrofrontendsGroupsLink5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetMicrofrontendsGroupsLink5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetMicrofrontendsGroupsLink5' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetMicrofrontendsGroupsLinkMicrofrontendsDeployHooks$inboundSchema:
+  z.ZodType<
+    GetMicrofrontendsGroupsLinkMicrofrontendsDeployHooks,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      createdAt: types.number(),
+      id: types.string(),
+      name: types.string(),
+      ref: types.string(),
+    })
+  );
+
+export function getMicrofrontendsGroupsLinkMicrofrontendsDeployHooksFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  GetMicrofrontendsGroupsLinkMicrofrontendsDeployHooks,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetMicrofrontendsGroupsLinkMicrofrontendsDeployHooks$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'GetMicrofrontendsGroupsLinkMicrofrontendsDeployHooks' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetMicrofrontendsGroupsLink4$inboundSchema: z.ZodType<
+  GetMicrofrontendsGroupsLink4,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    createdAt: types.optional(types.number()),
+    deployHooks: types.optional(z.array(z.lazy(() =>
+      GetMicrofrontendsGroupsLinkMicrofrontendsDeployHooks$inboundSchema
+    ))),
+    gitCredentialId: types.string(),
+    productionBranch: types.string(),
+    projectId: types.string(),
+    projectName: types.string(),
+    projectNamespace: types.string(),
+    projectNameWithNamespace: types.string(),
+    projectOwnerId: types.optional(types.number()),
+    projectUrl: types.string(),
+    sourceless: types.optional(types.boolean()),
+    type: types.literal("gitlab"),
+    updatedAt: types.optional(types.number()),
+  })
+);
+
+export function getMicrofrontendsGroupsLink4FromJSON(
+  jsonString: string,
+): SafeParseResult<GetMicrofrontendsGroupsLink4, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetMicrofrontendsGroupsLink4$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetMicrofrontendsGroupsLink4' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetMicrofrontendsGroupsLinkDeployHooks$inboundSchema: z.ZodType<
+  GetMicrofrontendsGroupsLinkDeployHooks,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    createdAt: types.number(),
+    id: types.string(),
+    name: types.string(),
+    ref: types.string(),
+  })
+);
+
+export function getMicrofrontendsGroupsLinkDeployHooksFromJSON(
+  jsonString: string,
+): SafeParseResult<GetMicrofrontendsGroupsLinkDeployHooks, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetMicrofrontendsGroupsLinkDeployHooks$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetMicrofrontendsGroupsLinkDeployHooks' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetMicrofrontendsGroupsLink3$inboundSchema: z.ZodType<
+  GetMicrofrontendsGroupsLink3,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    createdAt: types.optional(types.number()),
+    deployHooks: types.optional(
+      z.array(
+        z.lazy(() => GetMicrofrontendsGroupsLinkDeployHooks$inboundSchema),
+      ),
+    ),
+    gitCredentialId: types.string(),
+    host: types.string(),
+    org: types.string(),
+    productionBranch: types.string(),
+    repo: types.optional(types.string()),
+    repoId: types.optional(types.number()),
+    repoOwnerId: types.optional(types.number()),
+    sourceless: types.optional(types.boolean()),
+    type: types.literal("github-custom-host"),
+    updatedAt: types.optional(types.number()),
+  })
+);
+
+export function getMicrofrontendsGroupsLink3FromJSON(
+  jsonString: string,
+): SafeParseResult<GetMicrofrontendsGroupsLink3, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetMicrofrontendsGroupsLink3$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetMicrofrontendsGroupsLink3' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONResponseBodyGroupsProjects2DeployHooks$inboundSchema:
+  z.ZodType<
+    GetMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONResponseBodyGroupsProjects2DeployHooks,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      createdAt: types.number(),
+      id: types.string(),
+      name: types.string(),
+      ref: types.string(),
+    })
+  );
+
+export function getMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONResponseBodyGroupsProjects2DeployHooksFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  GetMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONResponseBodyGroupsProjects2DeployHooks,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONResponseBodyGroupsProjects2DeployHooks$inboundSchema
+        .parse(JSON.parse(x)),
+    `Failed to parse 'GetMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONResponseBodyGroupsProjects2DeployHooks' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetMicrofrontendsGroupsLink2$inboundSchema: z.ZodType<
+  GetMicrofrontendsGroupsLink2,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    createdAt: types.optional(types.number()),
+    deployHooks: types.optional(z.array(z.lazy(() =>
+      GetMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONResponseBodyGroupsProjects2DeployHooks$inboundSchema
+    ))),
+    gitCredentialId: types.string(),
+    org: types.string(),
+    productionBranch: types.string(),
+    repo: types.optional(types.string()),
+    repoId: types.optional(types.number()),
+    repoOwnerId: types.optional(types.number()),
+    sourceless: types.optional(types.boolean()),
+    type: types.literal("github-limited"),
+    updatedAt: types.optional(types.number()),
+  })
+);
+
+export function getMicrofrontendsGroupsLink2FromJSON(
+  jsonString: string,
+): SafeParseResult<GetMicrofrontendsGroupsLink2, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetMicrofrontendsGroupsLink2$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetMicrofrontendsGroupsLink2' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONResponseBodyGroupsProjectsDeployHooks$inboundSchema:
+  z.ZodType<
+    GetMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONResponseBodyGroupsProjectsDeployHooks,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      createdAt: types.number(),
+      id: types.string(),
+      name: types.string(),
+      ref: types.string(),
+    })
+  );
+
+export function getMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONResponseBodyGroupsProjectsDeployHooksFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  GetMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONResponseBodyGroupsProjectsDeployHooks,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONResponseBodyGroupsProjectsDeployHooks$inboundSchema
+        .parse(JSON.parse(x)),
+    `Failed to parse 'GetMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONResponseBodyGroupsProjectsDeployHooks' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetMicrofrontendsGroupsLink1$inboundSchema: z.ZodType<
+  GetMicrofrontendsGroupsLink1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    createdAt: types.optional(types.number()),
+    deployHooks: types.optional(z.array(z.lazy(() =>
+      GetMicrofrontendsGroupsLinkMicrofrontendsResponse200ApplicationJSONResponseBodyGroupsProjectsDeployHooks$inboundSchema
+    ))),
+    gitCredentialId: types.string(),
+    org: types.string(),
+    productionBranch: types.string(),
+    repo: types.optional(types.string()),
+    repoId: types.optional(types.number()),
+    repoOwnerId: types.optional(types.number()),
+    sourceless: types.optional(types.boolean()),
+    type: types.literal("github"),
+    updatedAt: types.optional(types.number()),
+  })
+);
+
+export function getMicrofrontendsGroupsLink1FromJSON(
+  jsonString: string,
+): SafeParseResult<GetMicrofrontendsGroupsLink1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetMicrofrontendsGroupsLink1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetMicrofrontendsGroupsLink1' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetMicrofrontendsGroupsLink$inboundSchema: z.ZodType<
+  GetMicrofrontendsGroupsLink,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => GetMicrofrontendsGroupsLink1$inboundSchema),
+    z.lazy(() => GetMicrofrontendsGroupsLink2$inboundSchema),
+    z.lazy(() => GetMicrofrontendsGroupsLink3$inboundSchema),
+    z.lazy(() => GetMicrofrontendsGroupsLink4$inboundSchema),
+    z.lazy(() => GetMicrofrontendsGroupsLink5$inboundSchema),
+    z.lazy(() => GetMicrofrontendsGroupsLink6$inboundSchema),
+    z.lazy(() => GetMicrofrontendsGroupsLink7$inboundSchema),
+    z.lazy(() => GetMicrofrontendsGroupsLink8$inboundSchema),
+    z.lazy(() => GetMicrofrontendsGroupsLink9$inboundSchema),
+  ])
+);
+
+export function getMicrofrontendsGroupsLinkFromJSON(
+  jsonString: string,
+): SafeParseResult<GetMicrofrontendsGroupsLink, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetMicrofrontendsGroupsLink$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetMicrofrontendsGroupsLink' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetMicrofrontendsGroupsMicrofrontends2$inboundSchema: z.ZodType<
+  GetMicrofrontendsGroupsMicrofrontends2,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    defaultRoute: types.optional(types.string()),
+    doNotInheritDefaultAppManagedRules: types.optional(types.boolean()),
+    doNotRouteWithMicrofrontendsRouting: types.optional(types.boolean()),
+    enabled: types.literal(true),
+    freeProjectForLegacyLimits: types.optional(types.boolean()),
+    groupIds: z.array(types.string()),
+    isDefaultApp: types.optional(types.literal(false)),
+    routeObservabilityToThisProject: types.optional(types.boolean()),
+    updatedAt: types.number(),
+  })
+);
+
+export function getMicrofrontendsGroupsMicrofrontends2FromJSON(
+  jsonString: string,
+): SafeParseResult<GetMicrofrontendsGroupsMicrofrontends2, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetMicrofrontendsGroupsMicrofrontends2$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetMicrofrontendsGroupsMicrofrontends2' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetMicrofrontendsGroupsMicrofrontends1$inboundSchema: z.ZodType<
+  GetMicrofrontendsGroupsMicrofrontends1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    defaultRoute: types.optional(types.string()),
+    enabled: types.literal(true),
+    freeProjectForLegacyLimits: types.optional(types.boolean()),
+    groupIds: z.array(types.string()),
+    isDefaultApp: types.literal(true),
+    updatedAt: types.number(),
+  })
+);
+
+export function getMicrofrontendsGroupsMicrofrontends1FromJSON(
+  jsonString: string,
+): SafeParseResult<GetMicrofrontendsGroupsMicrofrontends1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetMicrofrontendsGroupsMicrofrontends1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetMicrofrontendsGroupsMicrofrontends1' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetMicrofrontendsGroupsMicrofrontends$inboundSchema: z.ZodType<
+  GetMicrofrontendsGroupsMicrofrontends,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([
+    z.lazy(() => GetMicrofrontendsGroupsMicrofrontends1$inboundSchema),
+    z.lazy(() => GetMicrofrontendsGroupsMicrofrontends2$inboundSchema),
+  ])
+);
+
+export function getMicrofrontendsGroupsMicrofrontendsFromJSON(
+  jsonString: string,
+): SafeParseResult<GetMicrofrontendsGroupsMicrofrontends, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetMicrofrontendsGroupsMicrofrontends$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetMicrofrontendsGroupsMicrofrontends' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetMicrofrontendsGroupsTier$inboundSchema: z.ZodNativeEnum<
+  typeof GetMicrofrontendsGroupsTier
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(GetMicrofrontendsGroupsTier)
+);
+
+/** @internal */
+export const GetMicrofrontendsGroupsProjects$inboundSchema: z.ZodType<
+  GetMicrofrontendsGroupsProjects,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    avatar: z.nullable(types.string()).optional(),
+    avatarDarkMode: z.nullable(types.string()).optional(),
+    framework: z.nullable(GetMicrofrontendsGroupsFramework$inboundSchema)
+      .optional(),
+    id: types.string(),
+    link: types.optional(z.union([
+      z.lazy(() => GetMicrofrontendsGroupsLink1$inboundSchema),
+      z.lazy(() => GetMicrofrontendsGroupsLink2$inboundSchema),
+      z.lazy(() => GetMicrofrontendsGroupsLink3$inboundSchema),
+      z.lazy(() => GetMicrofrontendsGroupsLink4$inboundSchema),
+      z.lazy(() => GetMicrofrontendsGroupsLink5$inboundSchema),
+      z.lazy(() => GetMicrofrontendsGroupsLink6$inboundSchema),
+      z.lazy(() => GetMicrofrontendsGroupsLink7$inboundSchema),
+      z.lazy(() => GetMicrofrontendsGroupsLink8$inboundSchema),
+      z.lazy(() => GetMicrofrontendsGroupsLink9$inboundSchema),
+    ])),
+    microfrontends: smartUnion([
+      z.lazy(() => GetMicrofrontendsGroupsMicrofrontends1$inboundSchema),
+      z.lazy(() =>
+        GetMicrofrontendsGroupsMicrofrontends2$inboundSchema
+      ),
+    ]),
+    name: types.string(),
+    rootDirectory: z.nullable(types.string()).optional(),
+    tier: types.optional(GetMicrofrontendsGroupsTier$inboundSchema),
+  })
+);
+
+export function getMicrofrontendsGroupsProjectsFromJSON(
+  jsonString: string,
+): SafeParseResult<GetMicrofrontendsGroupsProjects, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetMicrofrontendsGroupsProjects$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetMicrofrontendsGroupsProjects' from JSON`,
+  );
+}
+
+/** @internal */
+export const Groups$inboundSchema: z.ZodType<Groups, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      config: types.optional(
+        z.lazy(() => GetMicrofrontendsGroupsConfig$inboundSchema),
+      ),
+      configDeploymentId: types.optional(types.string()),
+      group: z.lazy(() => GetMicrofrontendsGroupsGroup$inboundSchema),
+      projects: z.array(
+        z.lazy(() => GetMicrofrontendsGroupsProjects$inboundSchema),
+      ),
+    })
+  );
+
+export function groupsFromJSON(
+  jsonString: string,
+): SafeParseResult<Groups, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => Groups$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'Groups' from JSON`,
+  );
+}
+
+/** @internal */
 export const GetMicrofrontendsGroupsResponseBody$inboundSchema: z.ZodType<
   GetMicrofrontendsGroupsResponseBody,
   z.ZodTypeDef,
   unknown
-> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    groups: z.array(z.lazy(() => Groups$inboundSchema)),
+    maxMicrofrontendsGroupsPerTeam: types.number(),
+    maxMicrofrontendsPerGroup: types.number(),
+  })
+);
 
 export function getMicrofrontendsGroupsResponseBodyFromJSON(
   jsonString: string,

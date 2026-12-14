@@ -1,19 +1,17 @@
 # UserEventPayload569Previous
 
+Mirrors the `code-review` setting value in `@api/api-settings`.
+
 ## Example Usage
 
 ```typescript
-import { UserEventPayload569Previous } from "@vercel/sdk/models/fivehundredandfortynine.js";
+import { UserEventPayload569Previous } from "@vercel/sdk/models/fivehundredandfiftyone.js";
 
-let value: UserEventPayload569Previous = {
-  enabled: true,
-};
+let value: UserEventPayload569Previous = {};
 ```
 
 ## Fields
 
-| Field                                                                                                        | Type                                                                                                         | Required                                                                                                     | Description                                                                                                  |
-| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| `enabled`                                                                                                    | *boolean*                                                                                                    | :heavy_check_mark:                                                                                           | N/A                                                                                                          |
-| `repositoryScope`                                                                                            | [models.UserEventPayload569PreviousRepositoryScope](../models/usereventpayload569previousrepositoryscope.md) | :heavy_minus_sign:                                                                                           | N/A                                                                                                          |
-| `attachScreenshots`                                                                                          | *boolean*                                                                                                    | :heavy_minus_sign:                                                                                           | N/A                                                                                                          |
+| Field                                                                | Type                                                                 | Required                                                             | Description                                                          |
+| -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `repositoryScope`                                                    | [models.PayloadRepositoryScope](../models/payloadrepositoryscope.md) | :heavy_minus_sign:                                                   | N/A                                                                  |

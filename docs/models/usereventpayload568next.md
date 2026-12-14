@@ -1,23 +1,24 @@
 # UserEventPayload568Next
 
-Mirrors the `security-review` setting value in `@api/api-settings`.
+Automatic code review settings
 
 ## Example Usage
 
 ```typescript
-import { UserEventPayload568Next } from "@vercel/sdk/models/fivehundredandfortynine.js";
+import { UserEventPayload568Next } from "@vercel/sdk/models/fivehundredandfiftyone.js";
 
 let value: UserEventPayload568Next = {
   enabled: true,
-  projectScope: "all",
+  includeDrafts: true,
+  scope: "selected_repos",
 };
 ```
 
 ## Fields
 
-| Field                                                                                  | Type                                                                                   | Required                                                                               | Description                                                                            |
-| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| `enabled`                                                                              | *boolean*                                                                              | :heavy_check_mark:                                                                     | N/A                                                                                    |
-| `projectIds`                                                                           | *string*[]                                                                             | :heavy_minus_sign:                                                                     | N/A                                                                                    |
-| `projectScope`                                                                         | [models.UserEventPayloadProjectScope](../models/usereventpayloadprojectscope.md)       | :heavy_check_mark:                                                                     | N/A                                                                                    |
-| `repositoryScope`                                                                      | [models.UserEventPayloadRepositoryScope](../models/usereventpayloadrepositoryscope.md) | :heavy_minus_sign:                                                                     | N/A                                                                                    |
+| Field                                                                                                                | Type                                                                                                                 | Required                                                                                                             | Description                                                                                                          |
+| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `enabled`                                                                                                            | *boolean*                                                                                                            | :heavy_check_mark:                                                                                                   | Whether automatic code reviews are enabled                                                                           |
+| `includeDrafts`                                                                                                      | *boolean*                                                                                                            | :heavy_check_mark:                                                                                                   | Whether to include draft pull requests in automatic reviews                                                          |
+| `scope`                                                                                                              | [models.UserEventPayload568Scope](../models/usereventpayload568scope.md)                                             | :heavy_check_mark:                                                                                                   | Which repository visibilities get automatic reviews                                                                  |
+| `selectedRepos`                                                                                                      | *string*[]                                                                                                           | :heavy_minus_sign:                                                                                                   | GitHub repos to scope automatic reviews to. Format: "owner/repo" (lowercase). Only used when scope='selected_repos'. |

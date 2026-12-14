@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { ClosedEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { smartUnion } from "../types/smartUnion.js";
@@ -14,7 +15,7 @@ import {
   Details$inboundSchema,
   Entities,
   Entities$inboundSchema,
-} from "./fivehundredandfortynine.js";
+} from "./fivehundredandfiftyone.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
 import {
   Payload,
@@ -25,17 +26,36 @@ import {
   User$inboundSchema,
   UserEventType,
   UserEventType$inboundSchema,
-  Via2,
-  Via2$inboundSchema,
+  UserEventViaType,
+  UserEventViaType$inboundSchema,
   Via3,
   Via3$inboundSchema,
   Via4,
   Via4$inboundSchema,
   Via5,
   Via5$inboundSchema,
-  ViaType,
-  ViaType$inboundSchema,
-} from "./viatype.js";
+} from "./usereventviatype.js";
+
+/**
+ * Metadata for {@link viaIds}.
+ */
+export type Via2 = {
+  /**
+   * The OAuth 2.0 client ID, which may be a CIMD URL.
+   */
+  clientId: string;
+  /**
+   * The backing Vercel App ID. When absent, defaults to `clientId`.
+   */
+  id?: string | undefined;
+  name: string;
+  type: UserEventViaType;
+};
+
+export const ViaType = {
+  User: "user",
+} as const;
+export type ViaType = ClosedEnum<typeof ViaType>;
 
 /**
  * Metadata for {@link viaIds}.
@@ -121,6 +141,31 @@ export type UserEvent = {
 };
 
 /** @internal */
+export const Via2$inboundSchema: z.ZodType<Via2, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      clientId: types.string(),
+      id: types.optional(types.string()),
+      name: types.string(),
+      type: UserEventViaType$inboundSchema,
+    })
+  );
+
+export function via2FromJSON(
+  jsonString: string,
+): SafeParseResult<Via2, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => Via2$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'Via2' from JSON`,
+  );
+}
+
+/** @internal */
+export const ViaType$inboundSchema: z.ZodNativeEnum<typeof ViaType> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ViaType));
+
+/** @internal */
 export const Via1$inboundSchema: z.ZodType<Via1, z.ZodTypeDef, unknown> =
   /* @__PURE__ */ lazySchema$(() =>
     z.object({
@@ -148,7 +193,7 @@ export const Via$inboundSchema: z.ZodType<Via, z.ZodTypeDef, unknown> =
   /* @__PURE__ */ lazySchema$(() =>
     smartUnion([
       z.lazy(() => Via1$inboundSchema),
-      Via2$inboundSchema,
+      z.lazy(() => Via2$inboundSchema),
       Via3$inboundSchema,
       Via4$inboundSchema,
       Via5$inboundSchema,
@@ -190,7 +235,9 @@ export const UserEvent$inboundSchema: z.ZodType<
     userId: types.optional(types.string()),
     via: types.optional(z.array(smartUnion([
       z.lazy(() => Via1$inboundSchema),
-      Via2$inboundSchema,
+      z.lazy(() =>
+        Via2$inboundSchema
+      ),
       Via3$inboundSchema,
       Via4$inboundSchema,
       Via5$inboundSchema,

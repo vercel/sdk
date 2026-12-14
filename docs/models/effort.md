@@ -11,5 +11,5 @@ let value: Effort = "low";
 ## Values
 
 ```typescript
-"high" | "low" | "medium" | "minimal" | "none" | "xhigh"
+"high" | "low" | "max" | "medium" | "minimal" | "none" | "xhigh"
 ```

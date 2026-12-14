@@ -5,7 +5,7 @@ The origin of this definition. 'api' means created via the API. Undefined means 
 ## Example Usage
 
 ```typescript
-import { UpdateProjectSource } from "@vercel/sdk/models/updateprojectenvironments.js";
+import { UpdateProjectSource } from "@vercel/sdk/models/updateprojectsources.js";
 
 let value: UpdateProjectSource = "api";
 ```

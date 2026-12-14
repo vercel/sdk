@@ -121,6 +121,7 @@ export type Models3 = {
 export const Effort = {
   High: "high",
   Low: "low",
+  Max: "max",
   Medium: "medium",
   Minimal: "minimal",
   None: "none",

@@ -1,0 +1,20 @@
+# GetAllLogDrainsAuthLogDrainsResponse2001
+
+## Example Usage
+
+```typescript
+import { GetAllLogDrainsAuthLogDrainsResponse2001 } from "@vercel/sdk/models/getalllogdrainsop.js";
+
+let value: GetAllLogDrainsAuthLogDrainsResponse2001 = {
+  mode: "jwt_bearer",
+  type: "oidc",
+};
+```
+
+## Fields
+
+| Field                                                                                                                                                                              | Type                                                                                                                                                                               | Required                                                                                                                                                                           | Description                                                                                                                                                                        |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `audience`                                                                                                                                                                         | *string*                                                                                                                                                                           | :heavy_minus_sign:                                                                                                                                                                 | Defaults to `https://vercel.com/<ownerSlug>` at delivery time.                                                                                                                     |
+| `mode`                                                                                                                                                                             | *"jwt_bearer"*                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                 | N/A                                                                                                                                                                                |
+| `type`                                                                                                                                                                             | [models.GetAllLogDrainsAuthLogDrainsResponse200ApplicationJSONResponseBody2DrainsType](../models/getalllogdrainsauthlogdrainsresponse200applicationjsonresponsebody2drainstype.md) | :heavy_check_mark:                                                                                                                                                                 | N/A                                                                                                                                                                                |

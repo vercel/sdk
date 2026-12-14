@@ -20,3 +20,12 @@ const value: models.Filter2 = {
 };
 ```
 
+### `models.Filter3`
+
+```typescript
+const value: models.Filter3 = {
+  type: "<value>",
+  text: "<value>",
+};
+```
+

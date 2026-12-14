@@ -23,7 +23,7 @@ export type UpdateOrganizationRequestBody = {
 
 export type UpdateOrganizationRequest = {
   /**
-   * The ID of the organization to update.
+   * The ID or slug of the organization.
    */
   organizationId: string;
   requestBody?: UpdateOrganizationRequestBody | undefined;

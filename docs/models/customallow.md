@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { CustomAllow } from "@vercel/sdk/models/updateprojectenvironments.js";
+import { CustomAllow } from "@vercel/sdk/models/updateprojectsources.js";
 
 let value: CustomAllow = {
   to: {

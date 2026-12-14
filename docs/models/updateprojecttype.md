@@ -5,7 +5,7 @@ The type of environment (production, preview, or development)
 ## Example Usage
 
 ```typescript
-import { UpdateProjectType } from "@vercel/sdk/models/updateprojectenvironments.js";
+import { UpdateProjectType } from "@vercel/sdk/models/updateprojectsources.js";
 
 let value: UpdateProjectType = "preview";
 ```

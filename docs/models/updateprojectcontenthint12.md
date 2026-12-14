@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { UpdateProjectContentHint12 } from "@vercel/sdk/models/updateprojectviaprojects2.js";
+import { UpdateProjectContentHint12 } from "@vercel/sdk/models/updateprojectviaprojectsapp.js";
 
 let value: UpdateProjectContentHint12 = {
   storeId: "<id>",

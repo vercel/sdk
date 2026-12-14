@@ -10,7 +10,7 @@ import { SDKValidationError } from "./sdkvalidationerror.js";
 
 export type RemoveOrganizationTeamRequest = {
   /**
-   * The ID of the organization.
+   * The ID or slug of the organization.
    */
   organizationId: string;
   /**

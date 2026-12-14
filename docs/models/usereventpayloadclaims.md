@@ -5,7 +5,7 @@ Claim matchers an OIDC token must satisfy to use the policy.
 ## Example Usage
 
 ```typescript
-import { UserEventPayloadClaims } from "@vercel/sdk/models/fivehundredandfortynine.js";
+import { UserEventPayloadClaims } from "@vercel/sdk/models/fivehundredandfiftyone.js";
 
 let value: UserEventPayloadClaims = {
   name: "<value>",

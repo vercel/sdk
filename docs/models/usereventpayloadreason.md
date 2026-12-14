@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { UserEventPayloadReason } from "@vercel/sdk/models/usereventpayload227actortype.js";
+import { UserEventPayloadReason } from "@vercel/sdk/models/twohundredandtwentynine.js";
 
 let value: UserEventPayloadReason = "limits-exceeded";
 ```

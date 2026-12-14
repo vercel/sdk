@@ -1,6 +1,6 @@
 # IncludeDeleted
 
-Whether to include soft-deleted credentials
+Whether to include soft-deleted credentials. Only those on the first page of the read are returned, so the set can be partial.
 
 ## Example Usage
 

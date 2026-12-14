@@ -74,6 +74,9 @@ export type PutOrganizationDsyncGroupRequestBody = {
 export type PutOrganizationDsyncGroupRequest = {
   ifMatch?: string | undefined;
   ifNoneMatch?: "*" | undefined;
+  /**
+   * The ID or slug of the organization.
+   */
   organizationId: string;
   groupId: string;
   /**

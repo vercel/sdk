@@ -5,7 +5,7 @@ Server-owned Elastic assignment; responses may fall back to the legacy label. No
 ## Example Usage
 
 ```typescript
-import { UpdateProjectElasticBuildMachine4 } from "@vercel/sdk/models/updateprojectenvironments.js";
+import { UpdateProjectElasticBuildMachine4 } from "@vercel/sdk/models/updateprojectsources.js";
 
 let value: UpdateProjectElasticBuildMachine4 = {
   cores: 15.53,

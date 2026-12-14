@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ClientAuthenticationUsed } from "@vercel/sdk/models/fivehundredandfortynine.js";
+import { ClientAuthenticationUsed } from "@vercel/sdk/models/fivehundredandfiftyone.js";
 
 let value: ClientAuthenticationUsed = {
   method: "none",

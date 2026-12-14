@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { ClosedEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import {
@@ -12,15 +13,31 @@ import {
 } from "./organizationteamlistitem.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
 
+/**
+ * Filter by child-team billing plan. Enterprise includes the org billing team. Platform includes legacy child links with no billing plan and excludes the org billing team.
+ */
+export const QueryParamBillingPlan = {
+  Enterprise: "enterprise",
+  Platform: "platform",
+} as const;
+/**
+ * Filter by child-team billing plan. Enterprise includes the org billing team. Platform includes legacy child links with no billing plan and excludes the org billing team.
+ */
+export type QueryParamBillingPlan = ClosedEnum<typeof QueryParamBillingPlan>;
+
 export type ListOrganizationTeamsRequest = {
   /**
-   * The ID of the organization.
+   * The ID or slug of the organization.
    */
   organizationId: string;
   /**
    * Pagination cursor.
    */
   cursor?: string | undefined;
+  /**
+   * Filter by child-team billing plan. Enterprise includes the org billing team. Platform includes legacy child links with no billing plan and excludes the org billing team.
+   */
+  billingPlan?: QueryParamBillingPlan | undefined;
   /**
    * When true, includes each team's member count, including organization Directory Sync members. Counting Directory Sync members can add latency.
    */
@@ -37,9 +54,15 @@ export type ListOrganizationTeamsResponseBody = {
 };
 
 /** @internal */
+export const QueryParamBillingPlan$outboundSchema: z.ZodNativeEnum<
+  typeof QueryParamBillingPlan
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(QueryParamBillingPlan));
+
+/** @internal */
 export type ListOrganizationTeamsRequest$Outbound = {
   organizationId: string;
   cursor?: string | undefined;
+  billingPlan?: string | undefined;
   includeMemberCount?: boolean | undefined;
   includeAuthenticationStatus?: boolean | undefined;
 };
@@ -53,6 +76,7 @@ export const ListOrganizationTeamsRequest$outboundSchema: z.ZodType<
   z.object({
     organizationId: z.string(),
     cursor: z.string().optional(),
+    billingPlan: QueryParamBillingPlan$outboundSchema.optional(),
     includeMemberCount: z.boolean().optional(),
     includeAuthenticationStatus: z.boolean().optional(),
   })

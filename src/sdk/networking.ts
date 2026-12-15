@@ -4,28 +4,39 @@
 
 import { networkingCreateNetwork } from "../funcs/networkingCreateNetwork.js";
 import { networkingCreatePrivateLinkEndpoint } from "../funcs/networkingCreatePrivateLinkEndpoint.js";
+import { networkingCreatePrivateLinkNetworkEndpoint } from "../funcs/networkingCreatePrivateLinkNetworkEndpoint.js";
 import { networkingDeleteNetwork } from "../funcs/networkingDeleteNetwork.js";
 import { networkingDeletePrivateLinkEndpoint } from "../funcs/networkingDeletePrivateLinkEndpoint.js";
+import { networkingDeletePrivateLinkNetworkEndpoint } from "../funcs/networkingDeletePrivateLinkNetworkEndpoint.js";
 import { networkingListNetworks } from "../funcs/networkingListNetworks.js";
 import { networkingListPrivateLinkEndpoints } from "../funcs/networkingListPrivateLinkEndpoints.js";
+import { networkingListPrivateLinkNetworkEndpoints } from "../funcs/networkingListPrivateLinkNetworkEndpoints.js";
 import { networkingReadNetwork } from "../funcs/networkingReadNetwork.js";
 import { networkingReadPrivateLinkEndpoint } from "../funcs/networkingReadPrivateLinkEndpoint.js";
+import { networkingReadPrivateLinkNetworkEndpoint } from "../funcs/networkingReadPrivateLinkNetworkEndpoint.js";
 import { networkingUpdateNetwork } from "../funcs/networkingUpdateNetwork.js";
 import { networkingUpdatePrivateLinkEndpoint } from "../funcs/networkingUpdatePrivateLinkEndpoint.js";
+import { networkingUpdatePrivateLinkNetworkEndpoint } from "../funcs/networkingUpdatePrivateLinkNetworkEndpoint.js";
 import { networkingUpdateStaticIps } from "../funcs/networkingUpdateStaticIps.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import { CreateNetworkRequest } from "../models/createnetworkop.js";
 import { CreatePrivateLinkEndpointRequest } from "../models/createprivatelinkendpointop.js";
+import { CreatePrivateLinkNetworkEndpointRequest } from "../models/createprivatelinknetworkendpointop.js";
 import { DeleteNetworkRequest } from "../models/deletenetworkop.js";
 import { DeletePrivateLinkEndpointRequest } from "../models/deleteprivatelinkendpointop.js";
+import { DeletePrivateLinkNetworkEndpointRequest } from "../models/deleteprivatelinknetworkendpointop.js";
 import { ListNetworksRequest } from "../models/listnetworksop.js";
 import { ListPrivateLinkEndpointsRequest } from "../models/listprivatelinkendpointsop.js";
+import { ListPrivateLinkNetworkEndpointsRequest } from "../models/listprivatelinknetworkendpointsop.js";
 import { Network } from "../models/network.js";
 import { PrivateLinkEndpoint } from "../models/privatelinkendpoint.js";
+import { PrivateLinkNetworkEndpoint } from "../models/privatelinknetworkendpoint.js";
 import { ReadNetworkRequest } from "../models/readnetworkop.js";
 import { ReadPrivateLinkEndpointRequest } from "../models/readprivatelinkendpointop.js";
+import { ReadPrivateLinkNetworkEndpointRequest } from "../models/readprivatelinknetworkendpointop.js";
 import { UpdateNetworkRequest } from "../models/updatenetworkop.js";
 import { UpdatePrivateLinkEndpointRequest } from "../models/updateprivatelinkendpointop.js";
+import { UpdatePrivateLinkNetworkEndpointRequest } from "../models/updateprivatelinknetworkendpointop.js";
 import {
   UpdateStaticIpsRequest,
   UpdateStaticIpsResponseBody,
@@ -197,6 +208,91 @@ export class Networking extends ClientSDK {
     options?: RequestOptions,
   ): Promise<PrivateLinkEndpoint> {
     return unwrapAsync(networkingUpdatePrivateLinkEndpoint(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Create a Secure Compute network PrivateLink endpoint
+   *
+   * @remarks
+   * Creates a PrivateLink endpoint on a dedicated Secure Compute network. Changes to endpoints of the same network are serialized. If another change holds them for too long, the request fails with `503 service_unavailable` and can be retried. If the change may have completed but the outcome is unknown, it fails with `409 uncertain_outcome`; read the endpoint before retrying.
+   */
+  async createPrivateLinkNetworkEndpoint(
+    request: CreatePrivateLinkNetworkEndpointRequest,
+    options?: RequestOptions,
+  ): Promise<PrivateLinkNetworkEndpoint> {
+    return unwrapAsync(networkingCreatePrivateLinkNetworkEndpoint(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List Secure Compute network PrivateLink endpoints
+   *
+   * @remarks
+   * Lists the PrivateLink endpoints of a dedicated Secure Compute network.
+   */
+  async listPrivateLinkNetworkEndpoints(
+    request: ListPrivateLinkNetworkEndpointsRequest,
+    options?: RequestOptions,
+  ): Promise<Array<PrivateLinkNetworkEndpoint>> {
+    return unwrapAsync(networkingListPrivateLinkNetworkEndpoints(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Read a Secure Compute network PrivateLink endpoint
+   *
+   * @remarks
+   * Reads a PrivateLink endpoint of a dedicated Secure Compute network.
+   */
+  async readPrivateLinkNetworkEndpoint(
+    request: ReadPrivateLinkNetworkEndpointRequest,
+    options?: RequestOptions,
+  ): Promise<PrivateLinkNetworkEndpoint> {
+    return unwrapAsync(networkingReadPrivateLinkNetworkEndpoint(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update a Secure Compute network PrivateLink endpoint
+   *
+   * @remarks
+   * Updates a PrivateLink endpoint of a dedicated Secure Compute network. The name can only be changed while the endpoint is `pending-acceptance`, `available` or `rejected`, and private DNS only while it is `available`. Changes to endpoints of the same network are serialized. If another change holds them for too long, the request fails with `503 service_unavailable` and can be retried. If the change may have completed but the outcome is unknown, it fails with `409 uncertain_outcome`; read the endpoint before retrying.
+   */
+  async updatePrivateLinkNetworkEndpoint(
+    request: UpdatePrivateLinkNetworkEndpointRequest,
+    options?: RequestOptions,
+  ): Promise<PrivateLinkNetworkEndpoint> {
+    return unwrapAsync(networkingUpdatePrivateLinkNetworkEndpoint(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Delete a Secure Compute network PrivateLink endpoint
+   *
+   * @remarks
+   * Deletes a PrivateLink endpoint of a dedicated Secure Compute network. The endpoint is removed asynchronously. Repeating the request for an endpoint that is already being deleted retries its cleanup and also returns `204`. Changes to endpoints of the same network are serialized. If another change holds them for too long, the request fails with `503 service_unavailable` and can be retried. If the change may have completed but the outcome is unknown, it fails with `409 uncertain_outcome`; read the endpoint before retrying.
+   */
+  async deletePrivateLinkNetworkEndpoint(
+    request: DeletePrivateLinkNetworkEndpointRequest,
+    options?: RequestOptions,
+  ): Promise<void> {
+    return unwrapAsync(networkingDeletePrivateLinkNetworkEndpoint(
       this,
       request,
       options,

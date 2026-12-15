@@ -8,11 +8,11 @@ import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 import { ClosedEnum } from "../types/enums.js";
 import { smartUnion } from "../types/smartUnion.js";
 
-export const PatchUrlProtectionBypassRequestBodyScope = {
+export const PatchUrlProtectionBypassRequestBodyAliasesScope = {
   AliasProtectionOverride: "alias-protection-override",
 } as const;
-export type PatchUrlProtectionBypassRequestBodyScope = ClosedEnum<
-  typeof PatchUrlProtectionBypassRequestBodyScope
+export type PatchUrlProtectionBypassRequestBodyAliasesScope = ClosedEnum<
+  typeof PatchUrlProtectionBypassRequestBodyAliasesScope
 >;
 
 export const PatchUrlProtectionBypassRequestBodyAction = {
@@ -24,7 +24,7 @@ export type PatchUrlProtectionBypassRequestBodyAction = ClosedEnum<
 >;
 
 export type Override = {
-  scope: PatchUrlProtectionBypassRequestBodyScope;
+  scope: PatchUrlProtectionBypassRequestBodyAliasesScope;
   action: PatchUrlProtectionBypassRequestBodyAction;
 };
 
@@ -91,7 +91,7 @@ export type Scope1 = {
 /**
  * Instructions for creating a user scoped protection bypass
  */
-export type RequestBodyScope = Scope1 | Scope2;
+export type PatchUrlProtectionBypassRequestBodyScope = Scope1 | Scope2;
 
 export type PatchUrlProtectionBypassRequestBody2 = {
   /**
@@ -151,10 +151,10 @@ export type PatchUrlProtectionBypassRequest = {
 };
 
 /** @internal */
-export const PatchUrlProtectionBypassRequestBodyScope$outboundSchema:
-  z.ZodNativeEnum<typeof PatchUrlProtectionBypassRequestBodyScope> =
+export const PatchUrlProtectionBypassRequestBodyAliasesScope$outboundSchema:
+  z.ZodNativeEnum<typeof PatchUrlProtectionBypassRequestBodyAliasesScope> =
     /* @__PURE__ */ lazySchema$(() =>
-      z.nativeEnum(PatchUrlProtectionBypassRequestBodyScope)
+      z.nativeEnum(PatchUrlProtectionBypassRequestBodyAliasesScope)
     );
 
 /** @internal */
@@ -177,7 +177,7 @@ export const Override$outboundSchema: z.ZodType<
   Override
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    scope: PatchUrlProtectionBypassRequestBodyScope$outboundSchema,
+    scope: PatchUrlProtectionBypassRequestBodyAliasesScope$outboundSchema,
     action: PatchUrlProtectionBypassRequestBodyAction$outboundSchema,
   })
 );
@@ -272,13 +272,15 @@ export function scope1ToJSON(scope1: Scope1): string {
 }
 
 /** @internal */
-export type RequestBodyScope$Outbound = Scope1$Outbound | Scope2$Outbound;
+export type PatchUrlProtectionBypassRequestBodyScope$Outbound =
+  | Scope1$Outbound
+  | Scope2$Outbound;
 
 /** @internal */
-export const RequestBodyScope$outboundSchema: z.ZodType<
-  RequestBodyScope$Outbound,
+export const PatchUrlProtectionBypassRequestBodyScope$outboundSchema: z.ZodType<
+  PatchUrlProtectionBypassRequestBodyScope$Outbound,
   z.ZodTypeDef,
-  RequestBodyScope
+  PatchUrlProtectionBypassRequestBodyScope
 > = /* @__PURE__ */ lazySchema$(() =>
   smartUnion([
     z.lazy(() => Scope1$outboundSchema),
@@ -286,11 +288,14 @@ export const RequestBodyScope$outboundSchema: z.ZodType<
   ])
 );
 
-export function requestBodyScopeToJSON(
-  requestBodyScope: RequestBodyScope,
+export function patchUrlProtectionBypassRequestBodyScopeToJSON(
+  patchUrlProtectionBypassRequestBodyScope:
+    PatchUrlProtectionBypassRequestBodyScope,
 ): string {
   return JSON.stringify(
-    RequestBodyScope$outboundSchema.parse(requestBodyScope),
+    PatchUrlProtectionBypassRequestBodyScope$outboundSchema.parse(
+      patchUrlProtectionBypassRequestBodyScope,
+    ),
   );
 }
 

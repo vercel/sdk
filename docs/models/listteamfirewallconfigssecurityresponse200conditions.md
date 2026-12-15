@@ -1,0 +1,22 @@
+# ListTeamFirewallConfigsSecurityResponse200Conditions
+
+## Example Usage
+
+```typescript
+import { ListTeamFirewallConfigsSecurityResponse200Conditions } from "@vercel/sdk/models/listteamfirewallconfigssecurityowasp.js";
+
+let value: ListTeamFirewallConfigsSecurityResponse200Conditions = {
+  op: "neq",
+  type: "path",
+};
+```
+
+## Fields
+
+| Field                                                                                                                                              | Type                                                                                                                                               | Required                                                                                                                                           | Description                                                                                                                                        |
+| -------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `key`                                                                                                                                              | *string*                                                                                                                                           | :heavy_minus_sign:                                                                                                                                 | N/A                                                                                                                                                |
+| `neg`                                                                                                                                              | *boolean*                                                                                                                                          | :heavy_minus_sign:                                                                                                                                 | N/A                                                                                                                                                |
+| `op`                                                                                                                                               | [models.ListTeamFirewallConfigsOp](../models/listteamfirewallconfigsop.md)                                                                         | :heavy_check_mark:                                                                                                                                 | N/A                                                                                                                                                |
+| `type`                                                                                                                                             | [models.ListTeamFirewallConfigsSecurityResponse200ApplicationJSONType](../models/listteamfirewallconfigssecurityresponse200applicationjsontype.md) | :heavy_check_mark:                                                                                                                                 | N/A                                                                                                                                                |
+| `value`                                                                                                                                            | *models.ListTeamFirewallConfigsValue*                                                                                                              | :heavy_minus_sign:                                                                                                                                 | N/A                                                                                                                                                |

@@ -1,0 +1,20 @@
+# ListPageIntegrityItems1SecurityActor
+
+## Example Usage
+
+```typescript
+import { ListPageIntegrityItems1SecurityActor } from "@vercel/sdk/models/listpageintegrityitemsop.js";
+
+let value: ListPageIntegrityItems1SecurityActor = {
+  id: "<id>",
+  type: "project",
+};
+```
+
+## Fields
+
+| Field                                                                                                                                                                                        | Type                                                                                                                                                                                         | Required                                                                                                                                                                                     | Description                                                                                                                                                                                  |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`                                                                                                                                                                                         | *string*                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                           | The ID of the actor.                                                                                                                                                                         |
+| `name`                                                                                                                                                                                       | *string*                                                                                                                                                                                     | :heavy_minus_sign:                                                                                                                                                                           | The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.                                                                  |
+| `type`                                                                                                                                                                                       | [models.ListPageIntegrityItems1SecurityResponse200ApplicationJSONResponseBody2RejectedType](../models/listpageintegrityitems1securityresponse200applicationjsonresponsebody2rejectedtype.md) | :heavy_check_mark:                                                                                                                                                                           | The type of the actor.                                                                                                                                                                       |

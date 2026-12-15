@@ -5,7 +5,7 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { TwentyEight } from "@vercel/sdk/models/usereventviatype.js";
+import { TwentyEight } from "@vercel/sdk/models/via3.js";
 
 let value: TwentyEight = {
   action: "removed",

@@ -1,0 +1,21 @@
+# CreatePrivateLinkNetworkEndpointRequestBody
+
+## Example Usage
+
+```typescript
+import { CreatePrivateLinkNetworkEndpointRequestBody } from "@vercel/sdk/models/createprivatelinknetworkendpointop.js";
+
+let value: CreatePrivateLinkNetworkEndpointRequestBody = {
+  name: "payments-db",
+  awsServiceName: "com.amazonaws.vpce.us-east-1.vpce-svc-0123456789abcdef0",
+  enablePrivateDns: false,
+};
+```
+
+## Fields
+
+| Field                                                                                                                                                    | Type                                                                                                                                                     | Required                                                                                                                                                 | Description                                                                                                                                              | Example                                                                                                                                                  |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`                                                                                                                                                   | *string*                                                                                                                                                 | :heavy_check_mark:                                                                                                                                       | The name of the PrivateLink endpoint, used as its label in the Vercel dashboard.                                                                         | payments-db                                                                                                                                              |
+| `awsServiceName`                                                                                                                                         | *string*                                                                                                                                                 | :heavy_check_mark:                                                                                                                                       | The name of the AWS VPC endpoint service to connect to. When its AWS region differs from the network region, the service must allow cross-region access. | com.amazonaws.vpce.us-east-1.vpce-svc-0123456789abcdef0                                                                                                  |
+| `enablePrivateDns`                                                                                                                                       | *boolean*                                                                                                                                                | :heavy_minus_sign:                                                                                                                                       | Whether to resolve the endpoint service through its private DNS names once the endpoint is available. Defaults to `false`.                               | false                                                                                                                                                    |

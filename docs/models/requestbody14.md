@@ -8,7 +8,7 @@ Reorder a custom rule
 import { RequestBody14 } from "@vercel/sdk/models/updatefirewallconfigop.js";
 
 let value: RequestBody14 = {
-  action: "<value>",
+  action: "rules.priority",
   id: "<id>",
   value: 3740.8,
 };
@@ -18,6 +18,6 @@ let value: RequestBody14 = {
 
 | Field              | Type               | Required           | Description        |
 | ------------------ | ------------------ | ------------------ | ------------------ |
-| `action`           | *string*           | :heavy_check_mark: | N/A                |
+| `action`           | *"rules.priority"* | :heavy_check_mark: | N/A                |
 | `id`               | *string*           | :heavy_check_mark: | N/A                |
 | `value`            | *number*           | :heavy_check_mark: | N/A                |

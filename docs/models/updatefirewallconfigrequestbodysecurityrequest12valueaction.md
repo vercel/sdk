@@ -5,12 +5,11 @@
 ```typescript
 import { UpdateFirewallConfigRequestBodySecurityRequest12ValueAction } from "@vercel/sdk/models/updatefirewallconfigop.js";
 
-let value: UpdateFirewallConfigRequestBodySecurityRequest12ValueAction =
-  "challenge";
+let value: UpdateFirewallConfigRequestBodySecurityRequest12ValueAction = {};
 ```
 
-## Values
+## Fields
 
-```typescript
-"log" | "challenge" | "deny" | "bypass" | "rate_limit" | "redirect"
-```
+| Field                                                                                                                                | Type                                                                                                                                 | Required                                                                                                                             | Description                                                                                                                          |
+| ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `mitigate`                                                                                                                           | [models.UpdateFirewallConfigRequestBodySecurityRequestMitigate](../models/updatefirewallconfigrequestbodysecurityrequestmitigate.md) | :heavy_minus_sign:                                                                                                                   | N/A                                                                                                                                  |

@@ -15,7 +15,7 @@ import {
   Details$inboundSchema,
   Entities,
   Entities$inboundSchema,
-} from "./fivehundredandfiftyone.js";
+} from "./fivehundredandfiftytwo.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
 import {
   Payload,
@@ -26,15 +26,18 @@ import {
   User$inboundSchema,
   UserEventType,
   UserEventType$inboundSchema,
-  UserEventViaType,
-  UserEventViaType$inboundSchema,
   Via3,
   Via3$inboundSchema,
   Via4,
   Via4$inboundSchema,
   Via5,
   Via5$inboundSchema,
-} from "./usereventviatype.js";
+} from "./via3.js";
+
+export const UserEventViaType = {
+  App: "app",
+} as const;
+export type UserEventViaType = ClosedEnum<typeof UserEventViaType>;
 
 /**
  * Metadata for {@link viaIds}.
@@ -139,6 +142,11 @@ export type UserEvent = {
    */
   viaIds?: Array<string> | undefined;
 };
+
+/** @internal */
+export const UserEventViaType$inboundSchema: z.ZodNativeEnum<
+  typeof UserEventViaType
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventViaType));
 
 /** @internal */
 export const Via2$inboundSchema: z.ZodType<Via2, z.ZodTypeDef, unknown> =

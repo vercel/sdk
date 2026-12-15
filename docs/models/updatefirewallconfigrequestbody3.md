@@ -8,15 +8,15 @@ Remove a ruleset
 import { UpdateFirewallConfigRequestBody3 } from "@vercel/sdk/models/updatefirewallconfigop.js";
 
 let value: UpdateFirewallConfigRequestBody3 = {
-  action: "rules.update",
+  action: "rulesets.remove",
   id: "<id>",
 };
 ```
 
 ## Fields
 
-| Field                                                                                                                            | Type                                                                                                                             | Required                                                                                                                         | Description                                                                                                                      |
-| -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `action`                                                                                                                         | [models.UpdateFirewallConfigRequestBodySecurityRequestAction](../models/updatefirewallconfigrequestbodysecurityrequestaction.md) | :heavy_check_mark:                                                                                                               | N/A                                                                                                                              |
-| `id`                                                                                                                             | *string*                                                                                                                         | :heavy_check_mark:                                                                                                               | N/A                                                                                                                              |
-| `value`                                                                                                                          | *string*                                                                                                                         | :heavy_minus_sign:                                                                                                               | N/A                                                                                                                              |
+| Field               | Type                | Required            | Description         |
+| ------------------- | ------------------- | ------------------- | ------------------- |
+| `action`            | *"rulesets.remove"* | :heavy_check_mark:  | N/A                 |
+| `id`                | *string*            | :heavy_check_mark:  | N/A                 |
+| `value`             | *string*            | :heavy_minus_sign:  | N/A                 |

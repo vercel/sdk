@@ -1,0 +1,20 @@
+# ListPageIntegrityItemsItemsSecurityActor
+
+## Example Usage
+
+```typescript
+import { ListPageIntegrityItemsItemsSecurityActor } from "@vercel/sdk/models/listpageintegrityitemsop.js";
+
+let value: ListPageIntegrityItemsItemsSecurityActor = {
+  id: "<id>",
+  type: "user",
+};
+```
+
+## Fields
+
+| Field                                                                                                                                                                                | Type                                                                                                                                                                                 | Required                                                                                                                                                                             | Description                                                                                                                                                                          |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `id`                                                                                                                                                                                 | *string*                                                                                                                                                                             | :heavy_check_mark:                                                                                                                                                                   | The ID of the actor.                                                                                                                                                                 |
+| `name`                                                                                                                                                                               | *string*                                                                                                                                                                             | :heavy_minus_sign:                                                                                                                                                                   | The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.                                                          |
+| `type`                                                                                                                                                                               | [models.ListPageIntegrityItemsItemsSecurityResponse200ApplicationJSONResponseBody2Type](../models/listpageintegrityitemsitemssecurityresponse200applicationjsonresponsebody2type.md) | :heavy_check_mark:                                                                                                                                                                   | The type of the actor.                                                                                                                                                               |

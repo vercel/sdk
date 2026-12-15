@@ -5,7 +5,7 @@ The deleted configuration's assignments — the audit record's before-side.
 ## Example Usage
 
 ```typescript
-import { UserEventPayload424Previous } from "@vercel/sdk/models/usereventpayload414provider.js";
+import { UserEventPayload424Previous } from "@vercel/sdk/models/fourhundredandfifteen.js";
 
 let value: UserEventPayload424Previous = {
   organizationPermissions: [],

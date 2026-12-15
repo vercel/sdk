@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { Integration } from "@vercel/sdk/models/usereventpayload484next.js";
+import { Integration } from "@vercel/sdk/models/fourhundredandeightyfive.js";
 
 let value: Integration = {
   configurationId: "<id>",

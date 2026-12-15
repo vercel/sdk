@@ -1,0 +1,22 @@
+# ModifyTeamFirewallConfigDraftRulesets2
+
+## Example Usage
+
+```typescript
+import { ModifyTeamFirewallConfigDraftRulesets2 } from "@vercel/sdk/models/modifyteamfirewallconfigdraftresponsebody.js";
+
+let value: ModifyTeamFirewallConfigDraftRulesets2 = {
+  action: "deny",
+};
+```
+
+## Fields
+
+| Field                                                                                                                          | Type                                                                                                                           | Required                                                                                                                       | Description                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| `action`                                                                                                                       | [models.ModifyTeamFirewallConfigDraftRulesetsSecurityAction](../models/modifyteamfirewallconfigdraftrulesetssecurityaction.md) | :heavy_check_mark:                                                                                                             | N/A                                                                                                                            |
+| `actionDuration`                                                                                                               | *string*                                                                                                                       | :heavy_minus_sign:                                                                                                             | N/A                                                                                                                            |
+| `bypassSystem`                                                                                                                 | *boolean*                                                                                                                      | :heavy_minus_sign:                                                                                                             | N/A                                                                                                                            |
+| `logHeaders`                                                                                                                   | *models.ModifyTeamFirewallConfigDraftRulesetsLogHeaders*                                                                       | :heavy_minus_sign:                                                                                                             | N/A                                                                                                                            |
+| `rateLimit`                                                                                                                    | [models.ModifyTeamFirewallConfigDraftRulesetsRateLimit](../models/modifyteamfirewallconfigdraftrulesetsratelimit.md)           | :heavy_minus_sign:                                                                                                             | N/A                                                                                                                            |
+| `redirect`                                                                                                                     | [models.ModifyTeamFirewallConfigDraftRulesetsRedirect](../models/modifyteamfirewallconfigdraftrulesetsredirect.md)             | :heavy_minus_sign:                                                                                                             | N/A                                                                                                                            |

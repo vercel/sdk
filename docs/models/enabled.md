@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { Enabled } from "@vercel/sdk/models/twohundredandtwentynine.js";
+import { Enabled } from "@vercel/sdk/models/usereventpayload229actortype.js";
 
 let value: Enabled = "default-force";
 ```

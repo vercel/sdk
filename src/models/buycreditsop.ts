@@ -1795,9 +1795,6 @@ export type BuyCreditsResponseBodyStatus = ClosedEnum<
   typeof BuyCreditsResponseBodyStatus
 >;
 
-/**
- * The created purchase intent
- */
 export type PurchaseIntent = {
   configuration:
     | Configuration1
@@ -1867,9 +1864,6 @@ export type PurchaseIntent = {
 };
 
 export type BuyCreditsResponseBody2 = {
-  /**
-   * The created purchase intent
-   */
   purchaseIntent: PurchaseIntent;
 };
 

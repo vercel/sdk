@@ -1,0 +1,29 @@
+# ListTeamFirewallConfigsRulesetsSecurityResponse1
+
+## Example Usage
+
+```typescript
+import { ListTeamFirewallConfigsRulesetsSecurityResponse1 } from "@vercel/sdk/models/listteamfirewallconfigsresponsebody.js";
+
+let value: ListTeamFirewallConfigsRulesetsSecurityResponse1 = {
+  active: true,
+  conditionGroup: [
+    {
+      conditions: [],
+    },
+  ],
+  id: "<id>",
+  name: "<value>",
+};
+```
+
+## Fields
+
+| Field                                                                                                                                                                  | Type                                                                                                                                                                   | Required                                                                                                                                                               | Description                                                                                                                                                            |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `active`                                                                                                                                                               | *boolean*                                                                                                                                                              | :heavy_check_mark:                                                                                                                                                     | N/A                                                                                                                                                                    |
+| `conditionGroup`                                                                                                                                                       | [models.ListTeamFirewallConfigsRulesetsSecurityResponseConditionGroup](../models/listteamfirewallconfigsrulesetssecurityresponseconditiongroup.md)[]                   | :heavy_check_mark:                                                                                                                                                     | N/A                                                                                                                                                                    |
+| `description`                                                                                                                                                          | *string*                                                                                                                                                               | :heavy_minus_sign:                                                                                                                                                     | N/A                                                                                                                                                                    |
+| `id`                                                                                                                                                                   | *string*                                                                                                                                                               | :heavy_check_mark:                                                                                                                                                     | N/A                                                                                                                                                                    |
+| `name`                                                                                                                                                                 | *string*                                                                                                                                                               | :heavy_check_mark:                                                                                                                                                     | N/A                                                                                                                                                                    |
+| `action`                                                                                                                                                               | [models.ListTeamFirewallConfigsRulesetsSecurityResponse200ApplicationJSONAction](../models/listteamfirewallconfigsrulesetssecurityresponse200applicationjsonaction.md) | :heavy_minus_sign:                                                                                                                                                     | N/A                                                                                                                                                                    |

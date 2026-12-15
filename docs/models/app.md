@@ -5,7 +5,7 @@ Note that not all historical events have this field.
 ## Example Usage
 
 ```typescript
-import { App } from "@vercel/sdk/models/documents.js";
+import { App } from "@vercel/sdk/models/threehundredandseventy.js";
 
 let value: App = {
   id: "<id>",

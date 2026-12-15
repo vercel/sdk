@@ -1,0 +1,27 @@
+# GetTeamFirewallConfigRulesRateLimit
+
+## Example Usage
+
+```typescript
+import { GetTeamFirewallConfigRulesRateLimit } from "@vercel/sdk/models/getteamfirewallconfigop.js";
+
+let value: GetTeamFirewallConfigRulesRateLimit = {
+  algo: "token_bucket",
+  keys: [
+    "<value 1>",
+    "<value 2>",
+  ],
+  limit: 2553.69,
+  window: 7528.25,
+};
+```
+
+## Fields
+
+| Field                                                                                                                                                                                | Type                                                                                                                                                                                 | Required                                                                                                                                                                             | Description                                                                                                                                                                          |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `action`                                                                                                                                                                             | [models.GetTeamFirewallConfigRulesSecurityResponse200ApplicationJSONResponseBodyAction](../models/getteamfirewallconfigrulessecurityresponse200applicationjsonresponsebodyaction.md) | :heavy_minus_sign:                                                                                                                                                                   | N/A                                                                                                                                                                                  |
+| `algo`                                                                                                                                                                               | [models.GetTeamFirewallConfigRulesAlgo](../models/getteamfirewallconfigrulesalgo.md)                                                                                                 | :heavy_check_mark:                                                                                                                                                                   | N/A                                                                                                                                                                                  |
+| `keys`                                                                                                                                                                               | *string*[]                                                                                                                                                                           | :heavy_check_mark:                                                                                                                                                                   | N/A                                                                                                                                                                                  |
+| `limit`                                                                                                                                                                              | *number*                                                                                                                                                                             | :heavy_check_mark:                                                                                                                                                                   | N/A                                                                                                                                                                                  |
+| `window`                                                                                                                                                                             | *number*                                                                                                                                                                             | :heavy_check_mark:                                                                                                                                                                   | N/A                                                                                                                                                                                  |

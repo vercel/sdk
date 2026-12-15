@@ -8,7 +8,7 @@ Remove an IP Blocking rule
 import { RequestBody19 } from "@vercel/sdk/models/updatefirewallconfigop.js";
 
 let value: RequestBody19 = {
-  action: "<value>",
+  action: "ip.remove",
   id: "<id>",
 };
 ```
@@ -17,6 +17,6 @@ let value: RequestBody19 = {
 
 | Field              | Type               | Required           | Description        |
 | ------------------ | ------------------ | ------------------ | ------------------ |
-| `action`           | *string*           | :heavy_check_mark: | N/A                |
+| `action`           | *"ip.remove"*      | :heavy_check_mark: | N/A                |
 | `id`               | *string*           | :heavy_check_mark: | N/A                |
 | `value`            | *string*           | :heavy_minus_sign: | N/A                |

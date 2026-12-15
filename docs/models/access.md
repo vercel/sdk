@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { Access } from "@vercel/sdk/models/onehundredandsixtyseven.js";
+import { Access } from "@vercel/sdk/models/onehundredandsixtyeight.js";
 
 let value: Access = "private";
 ```

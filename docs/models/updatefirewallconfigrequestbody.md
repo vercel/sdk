@@ -7,7 +7,7 @@
 
 ```typescript
 const value: models.UpdateFirewallConfigRequestBody1 = {
-  action: "firewallEnabled",
+  action: "rulesets.insert",
   value: {
     name: "<value>",
     active: false,
@@ -20,11 +20,11 @@ const value: models.UpdateFirewallConfigRequestBody1 = {
 
 ```typescript
 const value: models.UpdateFirewallConfigRequestBody2 = {
-  action: "rules.insert",
+  action: "rulesets.update",
   id: "<id>",
   value: {
     name: "<value>",
-    active: true,
+    active: false,
     conditionGroup: [],
   },
 };
@@ -34,7 +34,7 @@ const value: models.UpdateFirewallConfigRequestBody2 = {
 
 ```typescript
 const value: models.UpdateFirewallConfigRequestBody3 = {
-  action: "rules.update",
+  action: "rulesets.remove",
   id: "<id>",
 };
 ```
@@ -43,9 +43,9 @@ const value: models.UpdateFirewallConfigRequestBody3 = {
 
 ```typescript
 const value: models.UpdateFirewallConfigRequestBody4 = {
-  action: "rules.remove",
+  action: "rulesets.priority",
   id: "<id>",
-  value: "<value>",
+  value: 4033.72,
 };
 ```
 
@@ -53,7 +53,7 @@ const value: models.UpdateFirewallConfigRequestBody4 = {
 
 ```typescript
 const value: models.UpdateFirewallConfigRequestBody5 = {
-  action: "rules.priority",
+  action: "conditions.insert",
   value: {
     name: "<value>",
     active: false,
@@ -66,7 +66,7 @@ const value: models.UpdateFirewallConfigRequestBody5 = {
 
 ```typescript
 const value: models.UpdateFirewallConfigRequestBody6 = {
-  action: "crs.update",
+  action: "conditions.update",
   id: "<id>",
   value: {
     name: "<value>",
@@ -80,8 +80,8 @@ const value: models.UpdateFirewallConfigRequestBody6 = {
 
 ```typescript
 const value: models.UpdateFirewallConfigRequestBody7 = {
-  action: "crs.disable",
-  id: null,
+  action: "conditions.remove",
+  id: "<id>",
 };
 ```
 
@@ -89,7 +89,7 @@ const value: models.UpdateFirewallConfigRequestBody7 = {
 
 ```typescript
 const value: models.UpdateFirewallConfigRequestBody8 = {
-  action: "ip.insert",
+  action: "rulesetAction.update",
   id: "<id>",
   value: {
     action: "log",
@@ -101,7 +101,7 @@ const value: models.UpdateFirewallConfigRequestBody8 = {
 
 ```typescript
 const value: models.UpdateFirewallConfigRequestBody9 = {
-  action: "ip.update",
+  action: "rulesetAction.remove",
   id: "<id>",
 };
 ```
@@ -110,8 +110,8 @@ const value: models.UpdateFirewallConfigRequestBody9 = {
 
 ```typescript
 const value: models.UpdateFirewallConfigRequestBody10 = {
-  action: "ip.remove",
-  value: "<value>",
+  action: "firewallEnabled",
+  value: false,
 };
 ```
 
@@ -119,7 +119,7 @@ const value: models.UpdateFirewallConfigRequestBody10 = {
 
 ```typescript
 const value: models.RequestBody11 = {
-  action: "managedRules.update",
+  action: "rules.insert",
   value: {
     name: "<value>",
     active: false,
@@ -133,7 +133,7 @@ const value: models.RequestBody11 = {
 
 ```typescript
 const value: models.RequestBody12 = {
-  action: "<value>",
+  action: "rules.update",
   id: "<id>",
   value: {
     name: "<value>",
@@ -148,7 +148,7 @@ const value: models.RequestBody12 = {
 
 ```typescript
 const value: models.RequestBody13 = {
-  action: "<value>",
+  action: "rules.remove",
   id: "<id>",
 };
 ```
@@ -157,7 +157,7 @@ const value: models.RequestBody13 = {
 
 ```typescript
 const value: models.RequestBody14 = {
-  action: "<value>",
+  action: "rules.priority",
   id: "<id>",
   value: 3740.8,
 };
@@ -167,7 +167,7 @@ const value: models.RequestBody14 = {
 
 ```typescript
 const value: models.RequestBody15 = {
-  action: "<value>",
+  action: "crs.update",
   id: "ma",
   value: {
     active: false,
@@ -180,7 +180,7 @@ const value: models.RequestBody15 = {
 
 ```typescript
 const value: models.RequestBody16 = {
-  action: "<value>",
+  action: "crs.disable",
 };
 ```
 
@@ -188,7 +188,7 @@ const value: models.RequestBody16 = {
 
 ```typescript
 const value: models.RequestBody17 = {
-  action: "<value>",
+  action: "ip.insert",
   value: {
     hostname: "wavy-bob.org",
     ip: "b1f6:cbcb:1f8a:c3d0:9461:4e6f:e6dd:d8e4",
@@ -201,7 +201,7 @@ const value: models.RequestBody17 = {
 
 ```typescript
 const value: models.RequestBody18 = {
-  action: "<value>",
+  action: "ip.update",
   id: "<id>",
   value: {
     hostname: "gentle-monasticism.org",
@@ -215,7 +215,7 @@ const value: models.RequestBody18 = {
 
 ```typescript
 const value: models.RequestBody19 = {
-  action: "<value>",
+  action: "ip.remove",
   id: "<id>",
 };
 ```
@@ -224,7 +224,7 @@ const value: models.RequestBody19 = {
 
 ```typescript
 const value: models.RequestBody20 = {
-  action: "<value>",
+  action: "managedRules.update",
   id: "ai_bots",
   value: {
     active: true,
@@ -236,7 +236,7 @@ const value: models.RequestBody20 = {
 
 ```typescript
 const value: models.RequestBody21 = {
-  action: "<value>",
+  action: "managedRuleGroup.update",
   id: "bot_protection",
   value: {},
 };
@@ -246,7 +246,7 @@ const value: models.RequestBody21 = {
 
 ```typescript
 const value: models.RequestBody22 = {
-  action: "<value>",
+  action: "botId.toggle",
   value: false,
 };
 ```
@@ -255,7 +255,7 @@ const value: models.RequestBody22 = {
 
 ```typescript
 const value: models.RequestBody23 = {
-  action: "<value>",
+  action: "botIdRoutes.insert",
   value: {
     path: "/bin",
     method: "*",
@@ -267,7 +267,7 @@ const value: models.RequestBody23 = {
 
 ```typescript
 const value: models.RequestBody24 = {
-  action: "<value>",
+  action: "botIdRoutes.update",
   id: "<id>",
   value: {
     path: "/sys",
@@ -280,7 +280,7 @@ const value: models.RequestBody24 = {
 
 ```typescript
 const value: models.RequestBody25 = {
-  action: "<value>",
+  action: "botIdRoutes.remove",
   id: "<id>",
 };
 ```
@@ -289,7 +289,7 @@ const value: models.RequestBody25 = {
 
 ```typescript
 const value: models.RequestBody26 = {
-  action: "<value>",
+  action: "logHeaders.update",
   value: [],
 };
 ```

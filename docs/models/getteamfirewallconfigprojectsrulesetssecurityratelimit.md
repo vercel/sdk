@@ -1,0 +1,27 @@
+# GetTeamFirewallConfigProjectsRulesetsSecurityRateLimit
+
+## Example Usage
+
+```typescript
+import { GetTeamFirewallConfigProjectsRulesetsSecurityRateLimit } from "@vercel/sdk/models/getteamfirewallconfigprojectsop.js";
+
+let value: GetTeamFirewallConfigProjectsRulesetsSecurityRateLimit = {
+  algo: "token_bucket",
+  keys: [
+    "<value 1>",
+    "<value 2>",
+  ],
+  limit: 8713.78,
+  window: 2400.93,
+};
+```
+
+## Fields
+
+| Field                                                                                                                                                                              | Type                                                                                                                                                                               | Required                                                                                                                                                                           | Description                                                                                                                                                                        |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `action`                                                                                                                                                                           | [models.GetTeamFirewallConfigProjectsRulesetsSecurityResponse200ApplicationJSONAction](../models/getteamfirewallconfigprojectsrulesetssecurityresponse200applicationjsonaction.md) | :heavy_minus_sign:                                                                                                                                                                 | N/A                                                                                                                                                                                |
+| `algo`                                                                                                                                                                             | [models.GetTeamFirewallConfigProjectsRulesetsSecurityAlgo](../models/getteamfirewallconfigprojectsrulesetssecurityalgo.md)                                                         | :heavy_check_mark:                                                                                                                                                                 | N/A                                                                                                                                                                                |
+| `keys`                                                                                                                                                                             | *string*[]                                                                                                                                                                         | :heavy_check_mark:                                                                                                                                                                 | N/A                                                                                                                                                                                |
+| `limit`                                                                                                                                                                            | *number*                                                                                                                                                                           | :heavy_check_mark:                                                                                                                                                                 | N/A                                                                                                                                                                                |
+| `window`                                                                                                                                                                           | *number*                                                                                                                                                                           | :heavy_check_mark:                                                                                                                                                                 | N/A                                                                                                                                                                                |

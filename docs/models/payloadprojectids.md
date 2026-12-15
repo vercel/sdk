@@ -5,7 +5,7 @@ Specific project IDs or all projects on the team (`['*']`).
 ## Example Usage
 
 ```typescript
-import { PayloadProjectIds } from "@vercel/sdk/models/documents.js";
+import { PayloadProjectIds } from "@vercel/sdk/models/threehundredandseventy.js";
 
 let value: PayloadProjectIds = {
   items: {

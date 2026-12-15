@@ -10,20 +10,30 @@ import { Result as SafeParseResult } from "../types/fp.js";
 import { smartUnion } from "../types/smartUnion.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
 
+export const Value1 = {
+  Wildcard: "*",
+} as const;
+export type Value1 = ClosedEnum<typeof Value1>;
+
+export type UpdateFirewallConfigRequestBodySecurityRequest26Value =
+  | Value1
+  | Array<string>
+  | string;
+
 /**
  * Update log headers configuration
  */
 export type RequestBody26 = {
-  action: string;
+  action: "logHeaders.update";
   id?: string | undefined;
-  value?: any | undefined;
+  value: Value1 | Array<string> | string;
 };
 
 /**
  * Remove a Bot ID route
  */
 export type RequestBody25 = {
-  action: string;
+  action: "botIdRoutes.remove";
   id: string;
   value?: string | undefined;
 };
@@ -51,7 +61,7 @@ export type UpdateFirewallConfigRequestBodySecurityRequest24Value = {
  * Update a Bot ID route
  */
 export type RequestBody24 = {
-  action: string;
+  action: "botIdRoutes.update";
   id: string;
   value: UpdateFirewallConfigRequestBodySecurityRequest24Value;
 };
@@ -77,7 +87,7 @@ export type UpdateFirewallConfigRequestBodySecurityRequest23Value = {
  * Add a Bot ID route
  */
 export type RequestBody23 = {
-  action: string;
+  action: "botIdRoutes.insert";
   id?: string | undefined;
   value: UpdateFirewallConfigRequestBodySecurityRequest23Value;
 };
@@ -86,7 +96,7 @@ export type RequestBody23 = {
  * Toggle bot ID
  */
 export type RequestBody22 = {
-  action: string;
+  action: "botId.toggle";
   id?: string | undefined;
   value: boolean;
 };
@@ -103,25 +113,28 @@ export type UpdateFirewallConfigRequestBodyId = ClosedEnum<
   typeof UpdateFirewallConfigRequestBodyId
 >;
 
-export const UpdateFirewallConfigRequestBodySecurityRequest21Action = {
+export const UpdateFirewallConfigRequestBodySecurityRequest21ValueAction = {
   Log: "log",
   Challenge: "challenge",
   Deny: "deny",
 } as const;
-export type UpdateFirewallConfigRequestBodySecurityRequest21Action = ClosedEnum<
-  typeof UpdateFirewallConfigRequestBodySecurityRequest21Action
->;
+export type UpdateFirewallConfigRequestBodySecurityRequest21ValueAction =
+  ClosedEnum<
+    typeof UpdateFirewallConfigRequestBodySecurityRequest21ValueAction
+  >;
 
 export type UpdateFirewallConfigRequestBodySecurityRequest21Value = {
   active: boolean;
-  action?: UpdateFirewallConfigRequestBodySecurityRequest21Action | undefined;
+  action?:
+    | UpdateFirewallConfigRequestBodySecurityRequest21ValueAction
+    | undefined;
 };
 
 /**
  * Update a managed rule group
  */
 export type RequestBody21 = {
-  action: string;
+  action: "managedRuleGroup.update";
   id: UpdateFirewallConfigRequestBodyId;
   value: { [k: string]: UpdateFirewallConfigRequestBodySecurityRequest21Value };
 };
@@ -136,17 +149,20 @@ export const RequestBodyId = {
 } as const;
 export type RequestBodyId = ClosedEnum<typeof RequestBodyId>;
 
-export const UpdateFirewallConfigRequestBodySecurityRequest20Action = {
+export const UpdateFirewallConfigRequestBodySecurityRequest20ValueAction = {
   Log: "log",
   Challenge: "challenge",
   Deny: "deny",
 } as const;
-export type UpdateFirewallConfigRequestBodySecurityRequest20Action = ClosedEnum<
-  typeof UpdateFirewallConfigRequestBodySecurityRequest20Action
->;
+export type UpdateFirewallConfigRequestBodySecurityRequest20ValueAction =
+  ClosedEnum<
+    typeof UpdateFirewallConfigRequestBodySecurityRequest20ValueAction
+  >;
 
 export type UpdateFirewallConfigRequestBodySecurityRequest20Value = {
-  action?: UpdateFirewallConfigRequestBodySecurityRequest20Action | undefined;
+  action?:
+    | UpdateFirewallConfigRequestBodySecurityRequest20ValueAction
+    | undefined;
   active: boolean;
 };
 
@@ -154,7 +170,7 @@ export type UpdateFirewallConfigRequestBodySecurityRequest20Value = {
  * Update a managed ruleset
  */
 export type RequestBody20 = {
-  action: string;
+  action: "managedRules.update";
   id: RequestBodyId;
   value: UpdateFirewallConfigRequestBodySecurityRequest20Value;
 };
@@ -163,59 +179,61 @@ export type RequestBody20 = {
  * Remove an IP Blocking rule
  */
 export type RequestBody19 = {
-  action: string;
+  action: "ip.remove";
   id: string;
   value?: string | undefined;
 };
 
-export const UpdateFirewallConfigRequestBodySecurityRequest18Action = {
+export const UpdateFirewallConfigRequestBodySecurityRequest18ValueAction = {
   Deny: "deny",
   Challenge: "challenge",
   Log: "log",
   Bypass: "bypass",
 } as const;
-export type UpdateFirewallConfigRequestBodySecurityRequest18Action = ClosedEnum<
-  typeof UpdateFirewallConfigRequestBodySecurityRequest18Action
->;
+export type UpdateFirewallConfigRequestBodySecurityRequest18ValueAction =
+  ClosedEnum<
+    typeof UpdateFirewallConfigRequestBodySecurityRequest18ValueAction
+  >;
 
 export type UpdateFirewallConfigRequestBodySecurityRequest18Value = {
   hostname: string;
   ip: string;
   notes?: string | undefined;
-  action: UpdateFirewallConfigRequestBodySecurityRequest18Action;
+  action: UpdateFirewallConfigRequestBodySecurityRequest18ValueAction;
 };
 
 /**
  * Update an IP Blocking rule
  */
 export type RequestBody18 = {
-  action: string;
+  action: "ip.update";
   id: string;
   value: UpdateFirewallConfigRequestBodySecurityRequest18Value;
 };
 
-export const UpdateFirewallConfigRequestBodySecurityRequest17Action = {
+export const UpdateFirewallConfigRequestBodySecurityRequest17ValueAction = {
   Deny: "deny",
   Challenge: "challenge",
   Log: "log",
   Bypass: "bypass",
 } as const;
-export type UpdateFirewallConfigRequestBodySecurityRequest17Action = ClosedEnum<
-  typeof UpdateFirewallConfigRequestBodySecurityRequest17Action
->;
+export type UpdateFirewallConfigRequestBodySecurityRequest17ValueAction =
+  ClosedEnum<
+    typeof UpdateFirewallConfigRequestBodySecurityRequest17ValueAction
+  >;
 
 export type UpdateFirewallConfigRequestBodySecurityRequest17Value = {
   hostname: string;
   ip: string;
   notes?: string | undefined;
-  action: UpdateFirewallConfigRequestBodySecurityRequest17Action;
+  action: UpdateFirewallConfigRequestBodySecurityRequest17ValueAction;
 };
 
 /**
  * Add an IP Blocking rule
  */
 export type RequestBody17 = {
-  action: string;
+  action: "ip.insert";
   id?: string | undefined;
   value: UpdateFirewallConfigRequestBodySecurityRequest17Value;
 };
@@ -224,7 +242,7 @@ export type RequestBody17 = {
  * Disable a managed rule
  */
 export type RequestBody16 = {
-  action: string;
+  action: "crs.disable";
   id?: string | undefined;
   value?: string | undefined;
 };
@@ -244,24 +262,25 @@ export const Id = {
 } as const;
 export type Id = ClosedEnum<typeof Id>;
 
-export const UpdateFirewallConfigRequestBodySecurityRequest15Action = {
+export const UpdateFirewallConfigRequestBodySecurityRequest15ValueAction = {
   Deny: "deny",
   Log: "log",
 } as const;
-export type UpdateFirewallConfigRequestBodySecurityRequest15Action = ClosedEnum<
-  typeof UpdateFirewallConfigRequestBodySecurityRequest15Action
->;
+export type UpdateFirewallConfigRequestBodySecurityRequest15ValueAction =
+  ClosedEnum<
+    typeof UpdateFirewallConfigRequestBodySecurityRequest15ValueAction
+  >;
 
 export type UpdateFirewallConfigRequestBodySecurityRequest15Value = {
   active: boolean;
-  action: UpdateFirewallConfigRequestBodySecurityRequest15Action;
+  action: UpdateFirewallConfigRequestBodySecurityRequest15ValueAction;
 };
 
 /**
  * Enable a managed rule
  */
 export type RequestBody15 = {
-  action: string;
+  action: "crs.update";
   id: Id;
   value: UpdateFirewallConfigRequestBodySecurityRequest15Value;
 };
@@ -270,7 +289,7 @@ export type RequestBody15 = {
  * Reorder a custom rule
  */
 export type RequestBody14 = {
-  action: string;
+  action: "rules.priority";
   id: string;
   value: number;
 };
@@ -279,7 +298,7 @@ export type RequestBody14 = {
  * Remove a custom rule
  */
 export type RequestBody13 = {
-  action: string;
+  action: "rules.remove";
   id: string;
   value?: string | undefined;
 };
@@ -362,17 +381,18 @@ export type UpdateFirewallConfigRequestBodySecurityRequest12ConditionGroup = {
   conditions: Array<UpdateFirewallConfigRequestBodySecurityRequest12Conditions>;
 };
 
-export const UpdateFirewallConfigRequestBodySecurityRequest12ValueAction = {
-  Log: "log",
-  Challenge: "challenge",
-  Deny: "deny",
-  Bypass: "bypass",
-  RateLimit: "rate_limit",
-  Redirect: "redirect",
-} as const;
-export type UpdateFirewallConfigRequestBodySecurityRequest12ValueAction =
+export const UpdateFirewallConfigRequestBodySecurityRequest12ValueActionAction =
+  {
+    Log: "log",
+    Challenge: "challenge",
+    Deny: "deny",
+    Bypass: "bypass",
+    RateLimit: "rate_limit",
+    Redirect: "redirect",
+  } as const;
+export type UpdateFirewallConfigRequestBodySecurityRequest12ValueActionAction =
   ClosedEnum<
-    typeof UpdateFirewallConfigRequestBodySecurityRequest12ValueAction
+    typeof UpdateFirewallConfigRequestBodySecurityRequest12ValueActionAction
   >;
 
 export const UpdateFirewallConfigRateLimitAlgo = {
@@ -418,18 +438,27 @@ export type UpdateFirewallConfigRequestBodyRedirect =
   | UpdateFirewallConfigRedirectSecurity1
   | string;
 
-export type UpdateFirewallConfigRequestBodyLogHeaders = string | Array<string>;
+export const UpdateFirewallConfigLogHeaders1 = {
+  Wildcard: "*",
+} as const;
+export type UpdateFirewallConfigLogHeaders1 = ClosedEnum<
+  typeof UpdateFirewallConfigLogHeaders1
+>;
+
+export type UpdateFirewallConfigRequestBodyLogHeaders =
+  | UpdateFirewallConfigLogHeaders1
+  | Array<string>;
 
 export type UpdateFirewallConfigRequestBodySecurityRequestMitigate = {
-  action: UpdateFirewallConfigRequestBodySecurityRequest12ValueAction;
+  action: UpdateFirewallConfigRequestBodySecurityRequest12ValueActionAction;
   rateLimit?: UpdateFirewallConfigRateLimitSecurity1 | string | undefined;
   redirect?: UpdateFirewallConfigRedirectSecurity1 | string | undefined;
   actionDuration?: string | null | undefined;
   bypassSystem?: boolean | null | undefined;
-  logHeaders?: string | Array<string> | undefined;
+  logHeaders?: UpdateFirewallConfigLogHeaders1 | Array<string> | undefined;
 };
 
-export type UpdateFirewallConfigRequestBodySecurityRequest12Action = {
+export type UpdateFirewallConfigRequestBodySecurityRequest12ValueAction = {
   mitigate?: UpdateFirewallConfigRequestBodySecurityRequestMitigate | undefined;
 };
 
@@ -444,7 +473,7 @@ export type UpdateFirewallConfigRequestBodySecurityRequest12Value = {
   conditionGroup: Array<
     UpdateFirewallConfigRequestBodySecurityRequest12ConditionGroup
   >;
-  action: UpdateFirewallConfigRequestBodySecurityRequest12Action;
+  action: UpdateFirewallConfigRequestBodySecurityRequest12ValueAction;
   valid?: boolean | undefined;
   validationErrors?: Array<string> | string | undefined;
 };
@@ -453,17 +482,10 @@ export type UpdateFirewallConfigRequestBodySecurityRequest12Value = {
  * Update a custom rule
  */
 export type RequestBody12 = {
-  action: string;
+  action: "rules.update";
   id: string;
   value: UpdateFirewallConfigRequestBodySecurityRequest12Value;
 };
-
-export const UpdateFirewallConfigRequestBodySecurityRequest11Action = {
-  ManagedRulesUpdate: "managedRules.update",
-} as const;
-export type UpdateFirewallConfigRequestBodySecurityRequest11Action = ClosedEnum<
-  typeof UpdateFirewallConfigRequestBodySecurityRequest11Action
->;
 
 export const UpdateFirewallConfigRequestBodySecurityRequest11Type = {
   Host: "host",
@@ -594,7 +616,12 @@ export type UpdateFirewallConfigRedirect1 = {
 
 export type RequestBodyRedirect = UpdateFirewallConfigRedirect1 | string;
 
-export type RequestBodyLogHeaders = string | Array<string>;
+export const LogHeaders1 = {
+  Wildcard: "*",
+} as const;
+export type LogHeaders1 = ClosedEnum<typeof LogHeaders1>;
+
+export type RequestBodyLogHeaders = LogHeaders1 | Array<string>;
 
 export type UpdateFirewallConfigRequestBodySecurityMitigate = {
   action: UpdateFirewallConfigRequestBodySecurityRequest11ValueActionAction;
@@ -602,7 +629,7 @@ export type UpdateFirewallConfigRequestBodySecurityMitigate = {
   redirect?: UpdateFirewallConfigRedirect1 | string | undefined;
   actionDuration?: string | null | undefined;
   bypassSystem?: boolean | null | undefined;
-  logHeaders?: string | Array<string> | undefined;
+  logHeaders?: LogHeaders1 | Array<string> | undefined;
 };
 
 export type UpdateFirewallConfigRequestBodySecurityRequest11ValueAction = {
@@ -629,49 +656,28 @@ export type UpdateFirewallConfigRequestBodySecurityRequest11Value = {
  * Add a custom rule
  */
 export type RequestBody11 = {
-  action: UpdateFirewallConfigRequestBodySecurityRequest11Action;
+  action: "rules.insert";
   id?: string | undefined;
   value: UpdateFirewallConfigRequestBodySecurityRequest11Value;
 };
-
-export const UpdateFirewallConfigRequestBodySecurityRequest10Action = {
-  IpRemove: "ip.remove",
-} as const;
-export type UpdateFirewallConfigRequestBodySecurityRequest10Action = ClosedEnum<
-  typeof UpdateFirewallConfigRequestBodySecurityRequest10Action
->;
 
 /**
  * Enable Firewall
  */
 export type UpdateFirewallConfigRequestBody10 = {
-  action: UpdateFirewallConfigRequestBodySecurityRequest10Action;
+  action: "firewallEnabled";
   id?: string | undefined;
-  value?: any | null | undefined;
+  value: boolean;
 };
-
-export const UpdateFirewallConfigRequestBodySecurityRequest9Action = {
-  IpUpdate: "ip.update",
-} as const;
-export type UpdateFirewallConfigRequestBodySecurityRequest9Action = ClosedEnum<
-  typeof UpdateFirewallConfigRequestBodySecurityRequest9Action
->;
 
 /**
  * Remove the action for a consumed ruleset (project scope)
  */
 export type UpdateFirewallConfigRequestBody9 = {
-  action: UpdateFirewallConfigRequestBodySecurityRequest9Action;
+  action: "rulesetAction.remove";
   id: string;
   value?: string | undefined;
 };
-
-export const UpdateFirewallConfigRequestBodySecurityRequest8Action = {
-  IpInsert: "ip.insert",
-} as const;
-export type UpdateFirewallConfigRequestBodySecurityRequest8Action = ClosedEnum<
-  typeof UpdateFirewallConfigRequestBodySecurityRequest8Action
->;
 
 export const UpdateFirewallConfigRequestBodySecurityRequest8ValueAction = {
   Deny: "deny",
@@ -690,33 +696,19 @@ export type UpdateFirewallConfigRequestBodySecurityRequest8Value = {
  * Set the action for a consumed ruleset (project scope)
  */
 export type UpdateFirewallConfigRequestBody8 = {
-  action: UpdateFirewallConfigRequestBodySecurityRequest8Action;
-  id?: any | null | undefined;
+  action: "rulesetAction.update";
+  id: string;
   value: UpdateFirewallConfigRequestBodySecurityRequest8Value;
 };
-
-export const UpdateFirewallConfigRequestBodySecurityRequest7Action = {
-  CrsDisable: "crs.disable",
-} as const;
-export type UpdateFirewallConfigRequestBodySecurityRequest7Action = ClosedEnum<
-  typeof UpdateFirewallConfigRequestBodySecurityRequest7Action
->;
 
 /**
  * Remove a named condition
  */
 export type UpdateFirewallConfigRequestBody7 = {
-  action: UpdateFirewallConfigRequestBodySecurityRequest7Action;
-  id?: any | null | undefined;
-  value?: any | null | undefined;
+  action: "conditions.remove";
+  id: string;
+  value?: string | undefined;
 };
-
-export const UpdateFirewallConfigRequestBodySecurityRequest6Action = {
-  CrsUpdate: "crs.update",
-} as const;
-export type UpdateFirewallConfigRequestBodySecurityRequest6Action = ClosedEnum<
-  typeof UpdateFirewallConfigRequestBodySecurityRequest6Action
->;
 
 export const UpdateFirewallConfigRequestBodySecurityRequest6Type = {
   Host: "host",
@@ -815,17 +807,10 @@ export type UpdateFirewallConfigRequestBodySecurityRequestValue = {
  * Update a named condition
  */
 export type UpdateFirewallConfigRequestBody6 = {
-  action: UpdateFirewallConfigRequestBodySecurityRequest6Action;
+  action: "conditions.update";
   id: string;
   value: UpdateFirewallConfigRequestBodySecurityRequestValue;
 };
-
-export const UpdateFirewallConfigRequestBodySecurityRequest5Action = {
-  RulesPriority: "rules.priority",
-} as const;
-export type UpdateFirewallConfigRequestBodySecurityRequest5Action = ClosedEnum<
-  typeof UpdateFirewallConfigRequestBodySecurityRequest5Action
->;
 
 export const UpdateFirewallConfigRequestBodySecurityRequestType = {
   Host: "host",
@@ -922,49 +907,28 @@ export type UpdateFirewallConfigRequestBodySecurityValue = {
  * Add a named condition
  */
 export type UpdateFirewallConfigRequestBody5 = {
-  action: UpdateFirewallConfigRequestBodySecurityRequest5Action;
+  action: "conditions.insert";
   id?: string | undefined;
   value: UpdateFirewallConfigRequestBodySecurityValue;
 };
-
-export const UpdateFirewallConfigRequestBodySecurityRequest4Action = {
-  RulesRemove: "rules.remove",
-} as const;
-export type UpdateFirewallConfigRequestBodySecurityRequest4Action = ClosedEnum<
-  typeof UpdateFirewallConfigRequestBodySecurityRequest4Action
->;
 
 /**
  * Reorder a ruleset
  */
 export type UpdateFirewallConfigRequestBody4 = {
-  action: UpdateFirewallConfigRequestBodySecurityRequest4Action;
+  action: "rulesets.priority";
   id: string;
-  value?: any | null | undefined;
+  value: number;
 };
-
-export const UpdateFirewallConfigRequestBodySecurityRequestAction = {
-  RulesUpdate: "rules.update",
-} as const;
-export type UpdateFirewallConfigRequestBodySecurityRequestAction = ClosedEnum<
-  typeof UpdateFirewallConfigRequestBodySecurityRequestAction
->;
 
 /**
  * Remove a ruleset
  */
 export type UpdateFirewallConfigRequestBody3 = {
-  action: UpdateFirewallConfigRequestBodySecurityRequestAction;
+  action: "rulesets.remove";
   id: string;
   value?: string | undefined;
 };
-
-export const UpdateFirewallConfigRequestBodySecurityAction = {
-  RulesInsert: "rules.insert",
-} as const;
-export type UpdateFirewallConfigRequestBodySecurityAction = ClosedEnum<
-  typeof UpdateFirewallConfigRequestBodySecurityAction
->;
 
 export const UpdateFirewallConfigRequestBodySecurityType = {
   Host: "host",
@@ -1078,17 +1042,10 @@ export type UpdateFirewallConfigRequestBodyValue = {
  * Update a ruleset
  */
 export type UpdateFirewallConfigRequestBody2 = {
-  action: UpdateFirewallConfigRequestBodySecurityAction;
-  id?: any | null | undefined;
+  action: "rulesets.update";
+  id: string;
   value: UpdateFirewallConfigRequestBodyValue;
 };
-
-export const UpdateFirewallConfigRequestBodyAction = {
-  FirewallEnabled: "firewallEnabled",
-} as const;
-export type UpdateFirewallConfigRequestBodyAction = ClosedEnum<
-  typeof UpdateFirewallConfigRequestBodyAction
->;
 
 export const UpdateFirewallConfigRequestBodyType = {
   Host: "host",
@@ -1198,38 +1155,38 @@ export type RequestBodyValue = {
  * Add a ruleset
  */
 export type UpdateFirewallConfigRequestBody1 = {
-  action: UpdateFirewallConfigRequestBodyAction;
-  id?: any | null | undefined;
+  action: "rulesets.insert";
+  id?: string | undefined;
   value: RequestBodyValue;
 };
 
 export type UpdateFirewallConfigRequestBody =
-  | UpdateFirewallConfigRequestBody2
-  | UpdateFirewallConfigRequestBody4
-  | UpdateFirewallConfigRequestBody6
-  | UpdateFirewallConfigRequestBody8
-  | RequestBody12
-  | RequestBody14
-  | RequestBody15
-  | RequestBody18
-  | RequestBody20
-  | RequestBody21
-  | RequestBody24
   | UpdateFirewallConfigRequestBody1
+  | UpdateFirewallConfigRequestBody2
   | UpdateFirewallConfigRequestBody3
+  | UpdateFirewallConfigRequestBody4
   | UpdateFirewallConfigRequestBody5
+  | UpdateFirewallConfigRequestBody6
   | UpdateFirewallConfigRequestBody7
+  | UpdateFirewallConfigRequestBody8
   | UpdateFirewallConfigRequestBody9
   | UpdateFirewallConfigRequestBody10
   | RequestBody11
+  | RequestBody12
   | RequestBody13
+  | RequestBody14
+  | RequestBody15
+  | RequestBody16
   | RequestBody17
+  | RequestBody18
   | RequestBody19
+  | RequestBody20
+  | RequestBody21
   | RequestBody22
   | RequestBody23
+  | RequestBody24
   | RequestBody25
-  | RequestBody26
-  | RequestBody16;
+  | RequestBody26;
 
 export type UpdateFirewallConfigRequest = {
   projectId: string;
@@ -1242,41 +1199,72 @@ export type UpdateFirewallConfigRequest = {
    */
   slug?: string | undefined;
   requestBody:
-    | UpdateFirewallConfigRequestBody2
-    | UpdateFirewallConfigRequestBody4
-    | UpdateFirewallConfigRequestBody6
-    | UpdateFirewallConfigRequestBody8
-    | RequestBody12
-    | RequestBody14
-    | RequestBody15
-    | RequestBody18
-    | RequestBody20
-    | RequestBody21
-    | RequestBody24
     | UpdateFirewallConfigRequestBody1
+    | UpdateFirewallConfigRequestBody2
     | UpdateFirewallConfigRequestBody3
+    | UpdateFirewallConfigRequestBody4
     | UpdateFirewallConfigRequestBody5
+    | UpdateFirewallConfigRequestBody6
     | UpdateFirewallConfigRequestBody7
+    | UpdateFirewallConfigRequestBody8
     | UpdateFirewallConfigRequestBody9
     | UpdateFirewallConfigRequestBody10
     | RequestBody11
+    | RequestBody12
     | RequestBody13
+    | RequestBody14
+    | RequestBody15
+    | RequestBody16
     | RequestBody17
+    | RequestBody18
     | RequestBody19
+    | RequestBody20
+    | RequestBody21
     | RequestBody22
     | RequestBody23
+    | RequestBody24
     | RequestBody25
-    | RequestBody26
-    | RequestBody16;
+    | RequestBody26;
 };
 
 export type UpdateFirewallConfigResponseBody = {};
 
 /** @internal */
+export const Value1$outboundSchema: z.ZodNativeEnum<typeof Value1> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Value1));
+
+/** @internal */
+export type UpdateFirewallConfigRequestBodySecurityRequest26Value$Outbound =
+  | string
+  | Array<string>
+  | string;
+
+/** @internal */
+export const UpdateFirewallConfigRequestBodySecurityRequest26Value$outboundSchema:
+  z.ZodType<
+    UpdateFirewallConfigRequestBodySecurityRequest26Value$Outbound,
+    z.ZodTypeDef,
+    UpdateFirewallConfigRequestBodySecurityRequest26Value
+  > = /* @__PURE__ */ lazySchema$(() =>
+    smartUnion([Value1$outboundSchema, z.array(z.string()), z.string()])
+  );
+
+export function updateFirewallConfigRequestBodySecurityRequest26ValueToJSON(
+  updateFirewallConfigRequestBodySecurityRequest26Value:
+    UpdateFirewallConfigRequestBodySecurityRequest26Value,
+): string {
+  return JSON.stringify(
+    UpdateFirewallConfigRequestBodySecurityRequest26Value$outboundSchema.parse(
+      updateFirewallConfigRequestBodySecurityRequest26Value,
+    ),
+  );
+}
+
+/** @internal */
 export type RequestBody26$Outbound = {
-  action: string;
+  action: "logHeaders.update";
   id?: string | undefined;
-  value?: any | undefined;
+  value: string | Array<string> | string;
 };
 
 /** @internal */
@@ -1286,9 +1274,9 @@ export const RequestBody26$outboundSchema: z.ZodType<
   RequestBody26
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    action: z.string(),
+    action: z.literal("logHeaders.update"),
     id: z.string().optional(),
-    value: z.any().optional(),
+    value: smartUnion([Value1$outboundSchema, z.array(z.string()), z.string()]),
   })
 );
 
@@ -1298,7 +1286,7 @@ export function requestBody26ToJSON(requestBody26: RequestBody26): string {
 
 /** @internal */
 export type RequestBody25$Outbound = {
-  action: string;
+  action: "botIdRoutes.remove";
   id: string;
   value?: string | undefined;
 };
@@ -1310,7 +1298,7 @@ export const RequestBody25$outboundSchema: z.ZodType<
   RequestBody25
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    action: z.string(),
+    action: z.literal("botIdRoutes.remove"),
     id: z.string(),
     value: z.string().optional(),
   })
@@ -1359,7 +1347,7 @@ export function updateFirewallConfigRequestBodySecurityRequest24ValueToJSON(
 
 /** @internal */
 export type RequestBody24$Outbound = {
-  action: string;
+  action: "botIdRoutes.update";
   id: string;
   value: UpdateFirewallConfigRequestBodySecurityRequest24Value$Outbound;
 };
@@ -1371,7 +1359,7 @@ export const RequestBody24$outboundSchema: z.ZodType<
   RequestBody24
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    action: z.string(),
+    action: z.literal("botIdRoutes.update"),
     id: z.string(),
     value: z.lazy(() =>
       UpdateFirewallConfigRequestBodySecurityRequest24Value$outboundSchema
@@ -1420,7 +1408,7 @@ export function updateFirewallConfigRequestBodySecurityRequest23ValueToJSON(
 
 /** @internal */
 export type RequestBody23$Outbound = {
-  action: string;
+  action: "botIdRoutes.insert";
   id?: string | undefined;
   value: UpdateFirewallConfigRequestBodySecurityRequest23Value$Outbound;
 };
@@ -1432,7 +1420,7 @@ export const RequestBody23$outboundSchema: z.ZodType<
   RequestBody23
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    action: z.string(),
+    action: z.literal("botIdRoutes.insert"),
     id: z.string().optional(),
     value: z.lazy(() =>
       UpdateFirewallConfigRequestBodySecurityRequest23Value$outboundSchema
@@ -1446,7 +1434,7 @@ export function requestBody23ToJSON(requestBody23: RequestBody23): string {
 
 /** @internal */
 export type RequestBody22$Outbound = {
-  action: string;
+  action: "botId.toggle";
   id?: string | undefined;
   value: boolean;
 };
@@ -1458,7 +1446,7 @@ export const RequestBody22$outboundSchema: z.ZodType<
   RequestBody22
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    action: z.string(),
+    action: z.literal("botId.toggle"),
     id: z.string().optional(),
     value: z.boolean(),
   })
@@ -1476,11 +1464,11 @@ export const UpdateFirewallConfigRequestBodyId$outboundSchema: z.ZodNativeEnum<
 );
 
 /** @internal */
-export const UpdateFirewallConfigRequestBodySecurityRequest21Action$outboundSchema:
+export const UpdateFirewallConfigRequestBodySecurityRequest21ValueAction$outboundSchema:
   z.ZodNativeEnum<
-    typeof UpdateFirewallConfigRequestBodySecurityRequest21Action
+    typeof UpdateFirewallConfigRequestBodySecurityRequest21ValueAction
   > = /* @__PURE__ */ lazySchema$(() =>
-    z.nativeEnum(UpdateFirewallConfigRequestBodySecurityRequest21Action)
+    z.nativeEnum(UpdateFirewallConfigRequestBodySecurityRequest21ValueAction)
   );
 
 /** @internal */
@@ -1499,7 +1487,7 @@ export const UpdateFirewallConfigRequestBodySecurityRequest21Value$outboundSchem
     z.object({
       active: z.boolean(),
       action:
-        UpdateFirewallConfigRequestBodySecurityRequest21Action$outboundSchema
+        UpdateFirewallConfigRequestBodySecurityRequest21ValueAction$outboundSchema
           .optional(),
     })
   );
@@ -1517,7 +1505,7 @@ export function updateFirewallConfigRequestBodySecurityRequest21ValueToJSON(
 
 /** @internal */
 export type RequestBody21$Outbound = {
-  action: string;
+  action: "managedRuleGroup.update";
   id: string;
   value: {
     [k: string]: UpdateFirewallConfigRequestBodySecurityRequest21Value$Outbound;
@@ -1531,7 +1519,7 @@ export const RequestBody21$outboundSchema: z.ZodType<
   RequestBody21
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    action: z.string(),
+    action: z.literal("managedRuleGroup.update"),
     id: UpdateFirewallConfigRequestBodyId$outboundSchema,
     value: z.record(z.lazy(() =>
       UpdateFirewallConfigRequestBodySecurityRequest21Value$outboundSchema
@@ -1549,11 +1537,11 @@ export const RequestBodyId$outboundSchema: z.ZodNativeEnum<
 > = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(RequestBodyId));
 
 /** @internal */
-export const UpdateFirewallConfigRequestBodySecurityRequest20Action$outboundSchema:
+export const UpdateFirewallConfigRequestBodySecurityRequest20ValueAction$outboundSchema:
   z.ZodNativeEnum<
-    typeof UpdateFirewallConfigRequestBodySecurityRequest20Action
+    typeof UpdateFirewallConfigRequestBodySecurityRequest20ValueAction
   > = /* @__PURE__ */ lazySchema$(() =>
-    z.nativeEnum(UpdateFirewallConfigRequestBodySecurityRequest20Action)
+    z.nativeEnum(UpdateFirewallConfigRequestBodySecurityRequest20ValueAction)
   );
 
 /** @internal */
@@ -1571,7 +1559,7 @@ export const UpdateFirewallConfigRequestBodySecurityRequest20Value$outboundSchem
   > = /* @__PURE__ */ lazySchema$(() =>
     z.object({
       action:
-        UpdateFirewallConfigRequestBodySecurityRequest20Action$outboundSchema
+        UpdateFirewallConfigRequestBodySecurityRequest20ValueAction$outboundSchema
           .optional(),
       active: z.boolean(),
     })
@@ -1590,7 +1578,7 @@ export function updateFirewallConfigRequestBodySecurityRequest20ValueToJSON(
 
 /** @internal */
 export type RequestBody20$Outbound = {
-  action: string;
+  action: "managedRules.update";
   id: string;
   value: UpdateFirewallConfigRequestBodySecurityRequest20Value$Outbound;
 };
@@ -1602,7 +1590,7 @@ export const RequestBody20$outboundSchema: z.ZodType<
   RequestBody20
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    action: z.string(),
+    action: z.literal("managedRules.update"),
     id: RequestBodyId$outboundSchema,
     value: z.lazy(() =>
       UpdateFirewallConfigRequestBodySecurityRequest20Value$outboundSchema
@@ -1616,7 +1604,7 @@ export function requestBody20ToJSON(requestBody20: RequestBody20): string {
 
 /** @internal */
 export type RequestBody19$Outbound = {
-  action: string;
+  action: "ip.remove";
   id: string;
   value?: string | undefined;
 };
@@ -1628,7 +1616,7 @@ export const RequestBody19$outboundSchema: z.ZodType<
   RequestBody19
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    action: z.string(),
+    action: z.literal("ip.remove"),
     id: z.string(),
     value: z.string().optional(),
   })
@@ -1639,11 +1627,11 @@ export function requestBody19ToJSON(requestBody19: RequestBody19): string {
 }
 
 /** @internal */
-export const UpdateFirewallConfigRequestBodySecurityRequest18Action$outboundSchema:
+export const UpdateFirewallConfigRequestBodySecurityRequest18ValueAction$outboundSchema:
   z.ZodNativeEnum<
-    typeof UpdateFirewallConfigRequestBodySecurityRequest18Action
+    typeof UpdateFirewallConfigRequestBodySecurityRequest18ValueAction
   > = /* @__PURE__ */ lazySchema$(() =>
-    z.nativeEnum(UpdateFirewallConfigRequestBodySecurityRequest18Action)
+    z.nativeEnum(UpdateFirewallConfigRequestBodySecurityRequest18ValueAction)
   );
 
 /** @internal */
@@ -1666,7 +1654,7 @@ export const UpdateFirewallConfigRequestBodySecurityRequest18Value$outboundSchem
       ip: z.string(),
       notes: z.string().optional(),
       action:
-        UpdateFirewallConfigRequestBodySecurityRequest18Action$outboundSchema,
+        UpdateFirewallConfigRequestBodySecurityRequest18ValueAction$outboundSchema,
     })
   );
 
@@ -1683,7 +1671,7 @@ export function updateFirewallConfigRequestBodySecurityRequest18ValueToJSON(
 
 /** @internal */
 export type RequestBody18$Outbound = {
-  action: string;
+  action: "ip.update";
   id: string;
   value: UpdateFirewallConfigRequestBodySecurityRequest18Value$Outbound;
 };
@@ -1695,7 +1683,7 @@ export const RequestBody18$outboundSchema: z.ZodType<
   RequestBody18
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    action: z.string(),
+    action: z.literal("ip.update"),
     id: z.string(),
     value: z.lazy(() =>
       UpdateFirewallConfigRequestBodySecurityRequest18Value$outboundSchema
@@ -1708,11 +1696,11 @@ export function requestBody18ToJSON(requestBody18: RequestBody18): string {
 }
 
 /** @internal */
-export const UpdateFirewallConfigRequestBodySecurityRequest17Action$outboundSchema:
+export const UpdateFirewallConfigRequestBodySecurityRequest17ValueAction$outboundSchema:
   z.ZodNativeEnum<
-    typeof UpdateFirewallConfigRequestBodySecurityRequest17Action
+    typeof UpdateFirewallConfigRequestBodySecurityRequest17ValueAction
   > = /* @__PURE__ */ lazySchema$(() =>
-    z.nativeEnum(UpdateFirewallConfigRequestBodySecurityRequest17Action)
+    z.nativeEnum(UpdateFirewallConfigRequestBodySecurityRequest17ValueAction)
   );
 
 /** @internal */
@@ -1735,7 +1723,7 @@ export const UpdateFirewallConfigRequestBodySecurityRequest17Value$outboundSchem
       ip: z.string(),
       notes: z.string().optional(),
       action:
-        UpdateFirewallConfigRequestBodySecurityRequest17Action$outboundSchema,
+        UpdateFirewallConfigRequestBodySecurityRequest17ValueAction$outboundSchema,
     })
   );
 
@@ -1752,7 +1740,7 @@ export function updateFirewallConfigRequestBodySecurityRequest17ValueToJSON(
 
 /** @internal */
 export type RequestBody17$Outbound = {
-  action: string;
+  action: "ip.insert";
   id?: string | undefined;
   value: UpdateFirewallConfigRequestBodySecurityRequest17Value$Outbound;
 };
@@ -1764,7 +1752,7 @@ export const RequestBody17$outboundSchema: z.ZodType<
   RequestBody17
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    action: z.string(),
+    action: z.literal("ip.insert"),
     id: z.string().optional(),
     value: z.lazy(() =>
       UpdateFirewallConfigRequestBodySecurityRequest17Value$outboundSchema
@@ -1778,7 +1766,7 @@ export function requestBody17ToJSON(requestBody17: RequestBody17): string {
 
 /** @internal */
 export type RequestBody16$Outbound = {
-  action: string;
+  action: "crs.disable";
   id?: string | undefined;
   value?: string | undefined;
 };
@@ -1790,7 +1778,7 @@ export const RequestBody16$outboundSchema: z.ZodType<
   RequestBody16
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    action: z.string(),
+    action: z.literal("crs.disable"),
     id: z.string().optional(),
     value: z.string().optional(),
   })
@@ -1805,11 +1793,11 @@ export const Id$outboundSchema: z.ZodNativeEnum<typeof Id> =
   /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Id));
 
 /** @internal */
-export const UpdateFirewallConfigRequestBodySecurityRequest15Action$outboundSchema:
+export const UpdateFirewallConfigRequestBodySecurityRequest15ValueAction$outboundSchema:
   z.ZodNativeEnum<
-    typeof UpdateFirewallConfigRequestBodySecurityRequest15Action
+    typeof UpdateFirewallConfigRequestBodySecurityRequest15ValueAction
   > = /* @__PURE__ */ lazySchema$(() =>
-    z.nativeEnum(UpdateFirewallConfigRequestBodySecurityRequest15Action)
+    z.nativeEnum(UpdateFirewallConfigRequestBodySecurityRequest15ValueAction)
   );
 
 /** @internal */
@@ -1828,7 +1816,7 @@ export const UpdateFirewallConfigRequestBodySecurityRequest15Value$outboundSchem
     z.object({
       active: z.boolean(),
       action:
-        UpdateFirewallConfigRequestBodySecurityRequest15Action$outboundSchema,
+        UpdateFirewallConfigRequestBodySecurityRequest15ValueAction$outboundSchema,
     })
   );
 
@@ -1845,7 +1833,7 @@ export function updateFirewallConfigRequestBodySecurityRequest15ValueToJSON(
 
 /** @internal */
 export type RequestBody15$Outbound = {
-  action: string;
+  action: "crs.update";
   id: string;
   value: UpdateFirewallConfigRequestBodySecurityRequest15Value$Outbound;
 };
@@ -1857,7 +1845,7 @@ export const RequestBody15$outboundSchema: z.ZodType<
   RequestBody15
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    action: z.string(),
+    action: z.literal("crs.update"),
     id: Id$outboundSchema,
     value: z.lazy(() =>
       UpdateFirewallConfigRequestBodySecurityRequest15Value$outboundSchema
@@ -1871,7 +1859,7 @@ export function requestBody15ToJSON(requestBody15: RequestBody15): string {
 
 /** @internal */
 export type RequestBody14$Outbound = {
-  action: string;
+  action: "rules.priority";
   id: string;
   value: number;
 };
@@ -1883,7 +1871,7 @@ export const RequestBody14$outboundSchema: z.ZodType<
   RequestBody14
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    action: z.string(),
+    action: z.literal("rules.priority"),
     id: z.string(),
     value: z.number(),
   })
@@ -1895,7 +1883,7 @@ export function requestBody14ToJSON(requestBody14: RequestBody14): string {
 
 /** @internal */
 export type RequestBody13$Outbound = {
-  action: string;
+  action: "rules.remove";
   id: string;
   value?: string | undefined;
 };
@@ -1907,7 +1895,7 @@ export const RequestBody13$outboundSchema: z.ZodType<
   RequestBody13
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    action: z.string(),
+    action: z.literal("rules.remove"),
     id: z.string(),
     value: z.string().optional(),
   })
@@ -2027,11 +2015,13 @@ export function updateFirewallConfigRequestBodySecurityRequest12ConditionGroupTo
 }
 
 /** @internal */
-export const UpdateFirewallConfigRequestBodySecurityRequest12ValueAction$outboundSchema:
+export const UpdateFirewallConfigRequestBodySecurityRequest12ValueActionAction$outboundSchema:
   z.ZodNativeEnum<
-    typeof UpdateFirewallConfigRequestBodySecurityRequest12ValueAction
+    typeof UpdateFirewallConfigRequestBodySecurityRequest12ValueActionAction
   > = /* @__PURE__ */ lazySchema$(() =>
-    z.nativeEnum(UpdateFirewallConfigRequestBodySecurityRequest12ValueAction)
+    z.nativeEnum(
+      UpdateFirewallConfigRequestBodySecurityRequest12ValueActionAction,
+    )
   );
 
 /** @internal */
@@ -2197,6 +2187,13 @@ export function updateFirewallConfigRequestBodyRedirectToJSON(
 }
 
 /** @internal */
+export const UpdateFirewallConfigLogHeaders1$outboundSchema: z.ZodNativeEnum<
+  typeof UpdateFirewallConfigLogHeaders1
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(UpdateFirewallConfigLogHeaders1)
+);
+
+/** @internal */
 export type UpdateFirewallConfigRequestBodyLogHeaders$Outbound =
   | string
   | Array<string>;
@@ -2208,7 +2205,10 @@ export const UpdateFirewallConfigRequestBodyLogHeaders$outboundSchema:
     z.ZodTypeDef,
     UpdateFirewallConfigRequestBodyLogHeaders
   > = /* @__PURE__ */ lazySchema$(() =>
-    smartUnion([z.string(), z.array(z.string())])
+    smartUnion([
+      UpdateFirewallConfigLogHeaders1$outboundSchema,
+      z.array(z.string()),
+    ])
   );
 
 export function updateFirewallConfigRequestBodyLogHeadersToJSON(
@@ -2247,7 +2247,7 @@ export const UpdateFirewallConfigRequestBodySecurityRequestMitigate$outboundSche
   > = /* @__PURE__ */ lazySchema$(() =>
     z.object({
       action:
-        UpdateFirewallConfigRequestBodySecurityRequest12ValueAction$outboundSchema,
+        UpdateFirewallConfigRequestBodySecurityRequest12ValueActionAction$outboundSchema,
       rateLimit: smartUnion([
         z.lazy(() => UpdateFirewallConfigRateLimitSecurity1$outboundSchema),
         z.string(),
@@ -2258,7 +2258,10 @@ export const UpdateFirewallConfigRequestBodySecurityRequestMitigate$outboundSche
       ]).optional(),
       actionDuration: z.nullable(z.string()).optional(),
       bypassSystem: z.nullable(z.boolean()).optional(),
-      logHeaders: smartUnion([z.string(), z.array(z.string())]).optional(),
+      logHeaders: smartUnion([
+        UpdateFirewallConfigLogHeaders1$outboundSchema,
+        z.array(z.string()),
+      ]).optional(),
     })
   );
 
@@ -2274,18 +2277,19 @@ export function updateFirewallConfigRequestBodySecurityRequestMitigateToJSON(
 }
 
 /** @internal */
-export type UpdateFirewallConfigRequestBodySecurityRequest12Action$Outbound = {
-  mitigate?:
-    | UpdateFirewallConfigRequestBodySecurityRequestMitigate$Outbound
-    | undefined;
-};
+export type UpdateFirewallConfigRequestBodySecurityRequest12ValueAction$Outbound =
+  {
+    mitigate?:
+      | UpdateFirewallConfigRequestBodySecurityRequestMitigate$Outbound
+      | undefined;
+  };
 
 /** @internal */
-export const UpdateFirewallConfigRequestBodySecurityRequest12Action$outboundSchema:
+export const UpdateFirewallConfigRequestBodySecurityRequest12ValueAction$outboundSchema:
   z.ZodType<
-    UpdateFirewallConfigRequestBodySecurityRequest12Action$Outbound,
+    UpdateFirewallConfigRequestBodySecurityRequest12ValueAction$Outbound,
     z.ZodTypeDef,
-    UpdateFirewallConfigRequestBodySecurityRequest12Action
+    UpdateFirewallConfigRequestBodySecurityRequest12ValueAction
   > = /* @__PURE__ */ lazySchema$(() =>
     z.object({
       mitigate: z.lazy(() =>
@@ -2294,14 +2298,13 @@ export const UpdateFirewallConfigRequestBodySecurityRequest12Action$outboundSche
     })
   );
 
-export function updateFirewallConfigRequestBodySecurityRequest12ActionToJSON(
-  updateFirewallConfigRequestBodySecurityRequest12Action:
-    UpdateFirewallConfigRequestBodySecurityRequest12Action,
+export function updateFirewallConfigRequestBodySecurityRequest12ValueActionToJSON(
+  updateFirewallConfigRequestBodySecurityRequest12ValueAction:
+    UpdateFirewallConfigRequestBodySecurityRequest12ValueAction,
 ): string {
   return JSON.stringify(
-    UpdateFirewallConfigRequestBodySecurityRequest12Action$outboundSchema.parse(
-      updateFirewallConfigRequestBodySecurityRequest12Action,
-    ),
+    UpdateFirewallConfigRequestBodySecurityRequest12ValueAction$outboundSchema
+      .parse(updateFirewallConfigRequestBodySecurityRequest12ValueAction),
   );
 }
 
@@ -2338,7 +2341,7 @@ export type UpdateFirewallConfigRequestBodySecurityRequest12Value$Outbound = {
   conditionGroup: Array<
     UpdateFirewallConfigRequestBodySecurityRequest12ConditionGroup$Outbound
   >;
-  action: UpdateFirewallConfigRequestBodySecurityRequest12Action$Outbound;
+  action: UpdateFirewallConfigRequestBodySecurityRequest12ValueAction$Outbound;
   valid?: boolean | undefined;
   validationErrors?: Array<string> | string | undefined;
 };
@@ -2358,7 +2361,7 @@ export const UpdateFirewallConfigRequestBodySecurityRequest12Value$outboundSchem
         UpdateFirewallConfigRequestBodySecurityRequest12ConditionGroup$outboundSchema
       )),
       action: z.lazy(() =>
-        UpdateFirewallConfigRequestBodySecurityRequest12Action$outboundSchema
+        UpdateFirewallConfigRequestBodySecurityRequest12ValueAction$outboundSchema
       ),
       valid: z.boolean().optional(),
       validationErrors: smartUnion([z.array(z.string()), z.string()])
@@ -2379,7 +2382,7 @@ export function updateFirewallConfigRequestBodySecurityRequest12ValueToJSON(
 
 /** @internal */
 export type RequestBody12$Outbound = {
-  action: string;
+  action: "rules.update";
   id: string;
   value: UpdateFirewallConfigRequestBodySecurityRequest12Value$Outbound;
 };
@@ -2391,7 +2394,7 @@ export const RequestBody12$outboundSchema: z.ZodType<
   RequestBody12
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    action: z.string(),
+    action: z.literal("rules.update"),
     id: z.string(),
     value: z.lazy(() =>
       UpdateFirewallConfigRequestBodySecurityRequest12Value$outboundSchema
@@ -2402,14 +2405,6 @@ export const RequestBody12$outboundSchema: z.ZodType<
 export function requestBody12ToJSON(requestBody12: RequestBody12): string {
   return JSON.stringify(RequestBody12$outboundSchema.parse(requestBody12));
 }
-
-/** @internal */
-export const UpdateFirewallConfigRequestBodySecurityRequest11Action$outboundSchema:
-  z.ZodNativeEnum<
-    typeof UpdateFirewallConfigRequestBodySecurityRequest11Action
-  > = /* @__PURE__ */ lazySchema$(() =>
-    z.nativeEnum(UpdateFirewallConfigRequestBodySecurityRequest11Action)
-  );
 
 /** @internal */
 export const UpdateFirewallConfigRequestBodySecurityRequest11Type$outboundSchema:
@@ -2678,6 +2673,10 @@ export function requestBodyRedirectToJSON(
 }
 
 /** @internal */
+export const LogHeaders1$outboundSchema: z.ZodNativeEnum<typeof LogHeaders1> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(LogHeaders1));
+
+/** @internal */
 export type RequestBodyLogHeaders$Outbound = string | Array<string>;
 
 /** @internal */
@@ -2686,7 +2685,7 @@ export const RequestBodyLogHeaders$outboundSchema: z.ZodType<
   z.ZodTypeDef,
   RequestBodyLogHeaders
 > = /* @__PURE__ */ lazySchema$(() =>
-  smartUnion([z.string(), z.array(z.string())])
+  smartUnion([LogHeaders1$outboundSchema, z.array(z.string())])
 );
 
 export function requestBodyLogHeadersToJSON(
@@ -2727,7 +2726,8 @@ export const UpdateFirewallConfigRequestBodySecurityMitigate$outboundSchema:
       ]).optional(),
       actionDuration: z.nullable(z.string()).optional(),
       bypassSystem: z.nullable(z.boolean()).optional(),
-      logHeaders: smartUnion([z.string(), z.array(z.string())]).optional(),
+      logHeaders: smartUnion([LogHeaders1$outboundSchema, z.array(z.string())])
+        .optional(),
     })
   );
 
@@ -2848,7 +2848,7 @@ export function updateFirewallConfigRequestBodySecurityRequest11ValueToJSON(
 
 /** @internal */
 export type RequestBody11$Outbound = {
-  action: string;
+  action: "rules.insert";
   id?: string | undefined;
   value: UpdateFirewallConfigRequestBodySecurityRequest11Value$Outbound;
 };
@@ -2860,8 +2860,7 @@ export const RequestBody11$outboundSchema: z.ZodType<
   RequestBody11
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    action:
-      UpdateFirewallConfigRequestBodySecurityRequest11Action$outboundSchema,
+    action: z.literal("rules.insert"),
     id: z.string().optional(),
     value: z.lazy(() =>
       UpdateFirewallConfigRequestBodySecurityRequest11Value$outboundSchema
@@ -2874,18 +2873,10 @@ export function requestBody11ToJSON(requestBody11: RequestBody11): string {
 }
 
 /** @internal */
-export const UpdateFirewallConfigRequestBodySecurityRequest10Action$outboundSchema:
-  z.ZodNativeEnum<
-    typeof UpdateFirewallConfigRequestBodySecurityRequest10Action
-  > = /* @__PURE__ */ lazySchema$(() =>
-    z.nativeEnum(UpdateFirewallConfigRequestBodySecurityRequest10Action)
-  );
-
-/** @internal */
 export type UpdateFirewallConfigRequestBody10$Outbound = {
-  action: string;
+  action: "firewallEnabled";
   id?: string | undefined;
-  value?: any | null | undefined;
+  value: boolean;
 };
 
 /** @internal */
@@ -2895,10 +2886,9 @@ export const UpdateFirewallConfigRequestBody10$outboundSchema: z.ZodType<
   UpdateFirewallConfigRequestBody10
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    action:
-      UpdateFirewallConfigRequestBodySecurityRequest10Action$outboundSchema,
+    action: z.literal("firewallEnabled"),
     id: z.string().optional(),
-    value: z.nullable(z.any()).optional(),
+    value: z.boolean(),
   })
 );
 
@@ -2913,16 +2903,8 @@ export function updateFirewallConfigRequestBody10ToJSON(
 }
 
 /** @internal */
-export const UpdateFirewallConfigRequestBodySecurityRequest9Action$outboundSchema:
-  z.ZodNativeEnum<
-    typeof UpdateFirewallConfigRequestBodySecurityRequest9Action
-  > = /* @__PURE__ */ lazySchema$(() =>
-    z.nativeEnum(UpdateFirewallConfigRequestBodySecurityRequest9Action)
-  );
-
-/** @internal */
 export type UpdateFirewallConfigRequestBody9$Outbound = {
-  action: string;
+  action: "rulesetAction.remove";
   id: string;
   value?: string | undefined;
 };
@@ -2934,8 +2916,7 @@ export const UpdateFirewallConfigRequestBody9$outboundSchema: z.ZodType<
   UpdateFirewallConfigRequestBody9
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    action:
-      UpdateFirewallConfigRequestBodySecurityRequest9Action$outboundSchema,
+    action: z.literal("rulesetAction.remove"),
     id: z.string(),
     value: z.string().optional(),
   })
@@ -2950,14 +2931,6 @@ export function updateFirewallConfigRequestBody9ToJSON(
     ),
   );
 }
-
-/** @internal */
-export const UpdateFirewallConfigRequestBodySecurityRequest8Action$outboundSchema:
-  z.ZodNativeEnum<
-    typeof UpdateFirewallConfigRequestBodySecurityRequest8Action
-  > = /* @__PURE__ */ lazySchema$(() =>
-    z.nativeEnum(UpdateFirewallConfigRequestBodySecurityRequest8Action)
-  );
 
 /** @internal */
 export const UpdateFirewallConfigRequestBodySecurityRequest8ValueAction$outboundSchema:
@@ -2998,8 +2971,8 @@ export function updateFirewallConfigRequestBodySecurityRequest8ValueToJSON(
 
 /** @internal */
 export type UpdateFirewallConfigRequestBody8$Outbound = {
-  action: string;
-  id?: any | null | undefined;
+  action: "rulesetAction.update";
+  id: string;
   value: UpdateFirewallConfigRequestBodySecurityRequest8Value$Outbound;
 };
 
@@ -3010,9 +2983,8 @@ export const UpdateFirewallConfigRequestBody8$outboundSchema: z.ZodType<
   UpdateFirewallConfigRequestBody8
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    action:
-      UpdateFirewallConfigRequestBodySecurityRequest8Action$outboundSchema,
-    id: z.nullable(z.any()).optional(),
+    action: z.literal("rulesetAction.update"),
+    id: z.string(),
     value: z.lazy(() =>
       UpdateFirewallConfigRequestBodySecurityRequest8Value$outboundSchema
     ),
@@ -3030,18 +3002,10 @@ export function updateFirewallConfigRequestBody8ToJSON(
 }
 
 /** @internal */
-export const UpdateFirewallConfigRequestBodySecurityRequest7Action$outboundSchema:
-  z.ZodNativeEnum<
-    typeof UpdateFirewallConfigRequestBodySecurityRequest7Action
-  > = /* @__PURE__ */ lazySchema$(() =>
-    z.nativeEnum(UpdateFirewallConfigRequestBodySecurityRequest7Action)
-  );
-
-/** @internal */
 export type UpdateFirewallConfigRequestBody7$Outbound = {
-  action: string;
-  id?: any | null | undefined;
-  value?: any | null | undefined;
+  action: "conditions.remove";
+  id: string;
+  value?: string | undefined;
 };
 
 /** @internal */
@@ -3051,10 +3015,9 @@ export const UpdateFirewallConfigRequestBody7$outboundSchema: z.ZodType<
   UpdateFirewallConfigRequestBody7
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    action:
-      UpdateFirewallConfigRequestBodySecurityRequest7Action$outboundSchema,
-    id: z.nullable(z.any()).optional(),
-    value: z.nullable(z.any()).optional(),
+    action: z.literal("conditions.remove"),
+    id: z.string(),
+    value: z.string().optional(),
   })
 );
 
@@ -3067,14 +3030,6 @@ export function updateFirewallConfigRequestBody7ToJSON(
     ),
   );
 }
-
-/** @internal */
-export const UpdateFirewallConfigRequestBodySecurityRequest6Action$outboundSchema:
-  z.ZodNativeEnum<
-    typeof UpdateFirewallConfigRequestBodySecurityRequest6Action
-  > = /* @__PURE__ */ lazySchema$(() =>
-    z.nativeEnum(UpdateFirewallConfigRequestBodySecurityRequest6Action)
-  );
 
 /** @internal */
 export const UpdateFirewallConfigRequestBodySecurityRequest6Type$outboundSchema:
@@ -3256,7 +3211,7 @@ export function updateFirewallConfigRequestBodySecurityRequestValueToJSON(
 
 /** @internal */
 export type UpdateFirewallConfigRequestBody6$Outbound = {
-  action: string;
+  action: "conditions.update";
   id: string;
   value: UpdateFirewallConfigRequestBodySecurityRequestValue$Outbound;
 };
@@ -3268,8 +3223,7 @@ export const UpdateFirewallConfigRequestBody6$outboundSchema: z.ZodType<
   UpdateFirewallConfigRequestBody6
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    action:
-      UpdateFirewallConfigRequestBodySecurityRequest6Action$outboundSchema,
+    action: z.literal("conditions.update"),
     id: z.string(),
     value: z.lazy(() =>
       UpdateFirewallConfigRequestBodySecurityRequestValue$outboundSchema
@@ -3286,14 +3240,6 @@ export function updateFirewallConfigRequestBody6ToJSON(
     ),
   );
 }
-
-/** @internal */
-export const UpdateFirewallConfigRequestBodySecurityRequest5Action$outboundSchema:
-  z.ZodNativeEnum<
-    typeof UpdateFirewallConfigRequestBodySecurityRequest5Action
-  > = /* @__PURE__ */ lazySchema$(() =>
-    z.nativeEnum(UpdateFirewallConfigRequestBodySecurityRequest5Action)
-  );
 
 /** @internal */
 export const UpdateFirewallConfigRequestBodySecurityRequestType$outboundSchema:
@@ -3473,7 +3419,7 @@ export function updateFirewallConfigRequestBodySecurityValueToJSON(
 
 /** @internal */
 export type UpdateFirewallConfigRequestBody5$Outbound = {
-  action: string;
+  action: "conditions.insert";
   id?: string | undefined;
   value: UpdateFirewallConfigRequestBodySecurityValue$Outbound;
 };
@@ -3485,8 +3431,7 @@ export const UpdateFirewallConfigRequestBody5$outboundSchema: z.ZodType<
   UpdateFirewallConfigRequestBody5
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    action:
-      UpdateFirewallConfigRequestBodySecurityRequest5Action$outboundSchema,
+    action: z.literal("conditions.insert"),
     id: z.string().optional(),
     value: z.lazy(() =>
       UpdateFirewallConfigRequestBodySecurityValue$outboundSchema
@@ -3505,18 +3450,10 @@ export function updateFirewallConfigRequestBody5ToJSON(
 }
 
 /** @internal */
-export const UpdateFirewallConfigRequestBodySecurityRequest4Action$outboundSchema:
-  z.ZodNativeEnum<
-    typeof UpdateFirewallConfigRequestBodySecurityRequest4Action
-  > = /* @__PURE__ */ lazySchema$(() =>
-    z.nativeEnum(UpdateFirewallConfigRequestBodySecurityRequest4Action)
-  );
-
-/** @internal */
 export type UpdateFirewallConfigRequestBody4$Outbound = {
-  action: string;
+  action: "rulesets.priority";
   id: string;
-  value?: any | null | undefined;
+  value: number;
 };
 
 /** @internal */
@@ -3526,10 +3463,9 @@ export const UpdateFirewallConfigRequestBody4$outboundSchema: z.ZodType<
   UpdateFirewallConfigRequestBody4
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    action:
-      UpdateFirewallConfigRequestBodySecurityRequest4Action$outboundSchema,
+    action: z.literal("rulesets.priority"),
     id: z.string(),
-    value: z.nullable(z.any()).optional(),
+    value: z.number(),
   })
 );
 
@@ -3544,15 +3480,8 @@ export function updateFirewallConfigRequestBody4ToJSON(
 }
 
 /** @internal */
-export const UpdateFirewallConfigRequestBodySecurityRequestAction$outboundSchema:
-  z.ZodNativeEnum<typeof UpdateFirewallConfigRequestBodySecurityRequestAction> =
-    /* @__PURE__ */ lazySchema$(() =>
-      z.nativeEnum(UpdateFirewallConfigRequestBodySecurityRequestAction)
-    );
-
-/** @internal */
 export type UpdateFirewallConfigRequestBody3$Outbound = {
-  action: string;
+  action: "rulesets.remove";
   id: string;
   value?: string | undefined;
 };
@@ -3564,7 +3493,7 @@ export const UpdateFirewallConfigRequestBody3$outboundSchema: z.ZodType<
   UpdateFirewallConfigRequestBody3
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    action: UpdateFirewallConfigRequestBodySecurityRequestAction$outboundSchema,
+    action: z.literal("rulesets.remove"),
     id: z.string(),
     value: z.string().optional(),
   })
@@ -3579,13 +3508,6 @@ export function updateFirewallConfigRequestBody3ToJSON(
     ),
   );
 }
-
-/** @internal */
-export const UpdateFirewallConfigRequestBodySecurityAction$outboundSchema:
-  z.ZodNativeEnum<typeof UpdateFirewallConfigRequestBodySecurityAction> =
-    /* @__PURE__ */ lazySchema$(() =>
-      z.nativeEnum(UpdateFirewallConfigRequestBodySecurityAction)
-    );
 
 /** @internal */
 export const UpdateFirewallConfigRequestBodySecurityType$outboundSchema:
@@ -3835,8 +3757,8 @@ export function updateFirewallConfigRequestBodyValueToJSON(
 
 /** @internal */
 export type UpdateFirewallConfigRequestBody2$Outbound = {
-  action: string;
-  id?: any | null | undefined;
+  action: "rulesets.update";
+  id: string;
   value: UpdateFirewallConfigRequestBodyValue$Outbound;
 };
 
@@ -3847,8 +3769,8 @@ export const UpdateFirewallConfigRequestBody2$outboundSchema: z.ZodType<
   UpdateFirewallConfigRequestBody2
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    action: UpdateFirewallConfigRequestBodySecurityAction$outboundSchema,
-    id: z.nullable(z.any()).optional(),
+    action: z.literal("rulesets.update"),
+    id: z.string(),
     value: z.lazy(() => UpdateFirewallConfigRequestBodyValue$outboundSchema),
   })
 );
@@ -3862,13 +3784,6 @@ export function updateFirewallConfigRequestBody2ToJSON(
     ),
   );
 }
-
-/** @internal */
-export const UpdateFirewallConfigRequestBodyAction$outboundSchema:
-  z.ZodNativeEnum<typeof UpdateFirewallConfigRequestBodyAction> =
-    /* @__PURE__ */ lazySchema$(() =>
-      z.nativeEnum(UpdateFirewallConfigRequestBodyAction)
-    );
 
 /** @internal */
 export const UpdateFirewallConfigRequestBodyType$outboundSchema:
@@ -4092,8 +4007,8 @@ export function requestBodyValueToJSON(
 
 /** @internal */
 export type UpdateFirewallConfigRequestBody1$Outbound = {
-  action: string;
-  id?: any | null | undefined;
+  action: "rulesets.insert";
+  id?: string | undefined;
   value: RequestBodyValue$Outbound;
 };
 
@@ -4104,8 +4019,8 @@ export const UpdateFirewallConfigRequestBody1$outboundSchema: z.ZodType<
   UpdateFirewallConfigRequestBody1
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    action: UpdateFirewallConfigRequestBodyAction$outboundSchema,
-    id: z.nullable(z.any()).optional(),
+    action: z.literal("rulesets.insert"),
+    id: z.string().optional(),
     value: z.lazy(() => RequestBodyValue$outboundSchema),
   })
 );
@@ -4122,32 +4037,32 @@ export function updateFirewallConfigRequestBody1ToJSON(
 
 /** @internal */
 export type UpdateFirewallConfigRequestBody$Outbound =
-  | UpdateFirewallConfigRequestBody2$Outbound
-  | UpdateFirewallConfigRequestBody4$Outbound
-  | UpdateFirewallConfigRequestBody6$Outbound
-  | UpdateFirewallConfigRequestBody8$Outbound
-  | RequestBody12$Outbound
-  | RequestBody14$Outbound
-  | RequestBody15$Outbound
-  | RequestBody18$Outbound
-  | RequestBody20$Outbound
-  | RequestBody21$Outbound
-  | RequestBody24$Outbound
   | UpdateFirewallConfigRequestBody1$Outbound
+  | UpdateFirewallConfigRequestBody2$Outbound
   | UpdateFirewallConfigRequestBody3$Outbound
+  | UpdateFirewallConfigRequestBody4$Outbound
   | UpdateFirewallConfigRequestBody5$Outbound
+  | UpdateFirewallConfigRequestBody6$Outbound
   | UpdateFirewallConfigRequestBody7$Outbound
+  | UpdateFirewallConfigRequestBody8$Outbound
   | UpdateFirewallConfigRequestBody9$Outbound
   | UpdateFirewallConfigRequestBody10$Outbound
   | RequestBody11$Outbound
+  | RequestBody12$Outbound
   | RequestBody13$Outbound
+  | RequestBody14$Outbound
+  | RequestBody15$Outbound
+  | RequestBody16$Outbound
   | RequestBody17$Outbound
+  | RequestBody18$Outbound
   | RequestBody19$Outbound
+  | RequestBody20$Outbound
+  | RequestBody21$Outbound
   | RequestBody22$Outbound
   | RequestBody23$Outbound
+  | RequestBody24$Outbound
   | RequestBody25$Outbound
-  | RequestBody26$Outbound
-  | RequestBody16$Outbound;
+  | RequestBody26$Outbound;
 
 /** @internal */
 export const UpdateFirewallConfigRequestBody$outboundSchema: z.ZodType<
@@ -4155,33 +4070,33 @@ export const UpdateFirewallConfigRequestBody$outboundSchema: z.ZodType<
   z.ZodTypeDef,
   UpdateFirewallConfigRequestBody
 > = /* @__PURE__ */ lazySchema$(() =>
-  smartUnion([
-    z.lazy(() => UpdateFirewallConfigRequestBody2$outboundSchema),
-    z.lazy(() => UpdateFirewallConfigRequestBody4$outboundSchema),
-    z.lazy(() => UpdateFirewallConfigRequestBody6$outboundSchema),
-    z.lazy(() => UpdateFirewallConfigRequestBody8$outboundSchema),
-    z.lazy(() => RequestBody12$outboundSchema),
-    z.lazy(() => RequestBody14$outboundSchema),
-    z.lazy(() => RequestBody15$outboundSchema),
-    z.lazy(() => RequestBody18$outboundSchema),
-    z.lazy(() => RequestBody20$outboundSchema),
-    z.lazy(() => RequestBody21$outboundSchema),
-    z.lazy(() => RequestBody24$outboundSchema),
+  z.union([
     z.lazy(() => UpdateFirewallConfigRequestBody1$outboundSchema),
+    z.lazy(() => UpdateFirewallConfigRequestBody2$outboundSchema),
     z.lazy(() => UpdateFirewallConfigRequestBody3$outboundSchema),
+    z.lazy(() => UpdateFirewallConfigRequestBody4$outboundSchema),
     z.lazy(() => UpdateFirewallConfigRequestBody5$outboundSchema),
+    z.lazy(() => UpdateFirewallConfigRequestBody6$outboundSchema),
     z.lazy(() => UpdateFirewallConfigRequestBody7$outboundSchema),
+    z.lazy(() => UpdateFirewallConfigRequestBody8$outboundSchema),
     z.lazy(() => UpdateFirewallConfigRequestBody9$outboundSchema),
     z.lazy(() => UpdateFirewallConfigRequestBody10$outboundSchema),
     z.lazy(() => RequestBody11$outboundSchema),
+    z.lazy(() => RequestBody12$outboundSchema),
     z.lazy(() => RequestBody13$outboundSchema),
+    z.lazy(() => RequestBody14$outboundSchema),
+    z.lazy(() => RequestBody15$outboundSchema),
+    z.lazy(() => RequestBody16$outboundSchema),
     z.lazy(() => RequestBody17$outboundSchema),
+    z.lazy(() => RequestBody18$outboundSchema),
     z.lazy(() => RequestBody19$outboundSchema),
+    z.lazy(() => RequestBody20$outboundSchema),
+    z.lazy(() => RequestBody21$outboundSchema),
     z.lazy(() => RequestBody22$outboundSchema),
     z.lazy(() => RequestBody23$outboundSchema),
+    z.lazy(() => RequestBody24$outboundSchema),
     z.lazy(() => RequestBody25$outboundSchema),
     z.lazy(() => RequestBody26$outboundSchema),
-    z.lazy(() => RequestBody16$outboundSchema),
   ])
 );
 
@@ -4201,32 +4116,32 @@ export type UpdateFirewallConfigRequest$Outbound = {
   teamId?: string | undefined;
   slug?: string | undefined;
   RequestBody:
-    | UpdateFirewallConfigRequestBody2$Outbound
-    | UpdateFirewallConfigRequestBody4$Outbound
-    | UpdateFirewallConfigRequestBody6$Outbound
-    | UpdateFirewallConfigRequestBody8$Outbound
-    | RequestBody12$Outbound
-    | RequestBody14$Outbound
-    | RequestBody15$Outbound
-    | RequestBody18$Outbound
-    | RequestBody20$Outbound
-    | RequestBody21$Outbound
-    | RequestBody24$Outbound
     | UpdateFirewallConfigRequestBody1$Outbound
+    | UpdateFirewallConfigRequestBody2$Outbound
     | UpdateFirewallConfigRequestBody3$Outbound
+    | UpdateFirewallConfigRequestBody4$Outbound
     | UpdateFirewallConfigRequestBody5$Outbound
+    | UpdateFirewallConfigRequestBody6$Outbound
     | UpdateFirewallConfigRequestBody7$Outbound
+    | UpdateFirewallConfigRequestBody8$Outbound
     | UpdateFirewallConfigRequestBody9$Outbound
     | UpdateFirewallConfigRequestBody10$Outbound
     | RequestBody11$Outbound
+    | RequestBody12$Outbound
     | RequestBody13$Outbound
+    | RequestBody14$Outbound
+    | RequestBody15$Outbound
+    | RequestBody16$Outbound
     | RequestBody17$Outbound
+    | RequestBody18$Outbound
     | RequestBody19$Outbound
+    | RequestBody20$Outbound
+    | RequestBody21$Outbound
     | RequestBody22$Outbound
     | RequestBody23$Outbound
+    | RequestBody24$Outbound
     | RequestBody25$Outbound
-    | RequestBody26$Outbound
-    | RequestBody16$Outbound;
+    | RequestBody26$Outbound;
 };
 
 /** @internal */
@@ -4239,33 +4154,33 @@ export const UpdateFirewallConfigRequest$outboundSchema: z.ZodType<
     projectId: z.string(),
     teamId: z.string().optional(),
     slug: z.string().optional(),
-    requestBody: smartUnion([
-      z.lazy(() => UpdateFirewallConfigRequestBody2$outboundSchema),
-      z.lazy(() => UpdateFirewallConfigRequestBody4$outboundSchema),
-      z.lazy(() => UpdateFirewallConfigRequestBody6$outboundSchema),
-      z.lazy(() => UpdateFirewallConfigRequestBody8$outboundSchema),
-      z.lazy(() => RequestBody12$outboundSchema),
-      z.lazy(() => RequestBody14$outboundSchema),
-      z.lazy(() => RequestBody15$outboundSchema),
-      z.lazy(() => RequestBody18$outboundSchema),
-      z.lazy(() => RequestBody20$outboundSchema),
-      z.lazy(() => RequestBody21$outboundSchema),
-      z.lazy(() => RequestBody24$outboundSchema),
+    requestBody: z.union([
       z.lazy(() => UpdateFirewallConfigRequestBody1$outboundSchema),
+      z.lazy(() => UpdateFirewallConfigRequestBody2$outboundSchema),
       z.lazy(() => UpdateFirewallConfigRequestBody3$outboundSchema),
+      z.lazy(() => UpdateFirewallConfigRequestBody4$outboundSchema),
       z.lazy(() => UpdateFirewallConfigRequestBody5$outboundSchema),
+      z.lazy(() => UpdateFirewallConfigRequestBody6$outboundSchema),
       z.lazy(() => UpdateFirewallConfigRequestBody7$outboundSchema),
+      z.lazy(() => UpdateFirewallConfigRequestBody8$outboundSchema),
       z.lazy(() => UpdateFirewallConfigRequestBody9$outboundSchema),
       z.lazy(() => UpdateFirewallConfigRequestBody10$outboundSchema),
       z.lazy(() => RequestBody11$outboundSchema),
+      z.lazy(() => RequestBody12$outboundSchema),
       z.lazy(() => RequestBody13$outboundSchema),
+      z.lazy(() => RequestBody14$outboundSchema),
+      z.lazy(() => RequestBody15$outboundSchema),
+      z.lazy(() => RequestBody16$outboundSchema),
       z.lazy(() => RequestBody17$outboundSchema),
+      z.lazy(() => RequestBody18$outboundSchema),
       z.lazy(() => RequestBody19$outboundSchema),
+      z.lazy(() => RequestBody20$outboundSchema),
+      z.lazy(() => RequestBody21$outboundSchema),
       z.lazy(() => RequestBody22$outboundSchema),
       z.lazy(() => RequestBody23$outboundSchema),
+      z.lazy(() => RequestBody24$outboundSchema),
       z.lazy(() => RequestBody25$outboundSchema),
       z.lazy(() => RequestBody26$outboundSchema),
-      z.lazy(() => RequestBody16$outboundSchema),
     ]),
   }).transform((v) => {
     return remap$(v, {

@@ -8,15 +8,15 @@ Update log headers configuration
 import { RequestBody26 } from "@vercel/sdk/models/updatefirewallconfigop.js";
 
 let value: RequestBody26 = {
-  action: "<value>",
+  action: "logHeaders.update",
   value: [],
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `action`           | *string*           | :heavy_check_mark: | N/A                |
-| `id`               | *string*           | :heavy_minus_sign: | N/A                |
-| `value`            | *any*              | :heavy_check_mark: | N/A                |
+| Field                                                          | Type                                                           | Required                                                       | Description                                                    |
+| -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- |
+| `action`                                                       | *"logHeaders.update"*                                          | :heavy_check_mark:                                             | N/A                                                            |
+| `id`                                                           | *string*                                                       | :heavy_minus_sign:                                             | N/A                                                            |
+| `value`                                                        | *models.UpdateFirewallConfigRequestBodySecurityRequest26Value* | :heavy_check_mark:                                             | N/A                                                            |

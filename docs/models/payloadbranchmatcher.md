@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { PayloadBranchMatcher } from "@vercel/sdk/models/onehundred.js";
+import { PayloadBranchMatcher } from "@vercel/sdk/models/onehundredandone.js";
 
 let value: PayloadBranchMatcher = {
   pattern: "<value>",

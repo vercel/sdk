@@ -1,9 +1,11 @@
 # UserEventPayload571Next
 
+Mirrors the `security-review` setting value in `@api/api-settings`.
+
 ## Example Usage
 
 ```typescript
-import { UserEventPayload571Next } from "@vercel/sdk/models/fivehundredandfiftyone.js";
+import { UserEventPayload571Next } from "@vercel/sdk/models/fivehundredandfiftytwo.js";
 
 let value: UserEventPayload571Next = {
   enabled: true,
@@ -12,8 +14,9 @@ let value: UserEventPayload571Next = {
 
 ## Fields
 
-| Field                                                                                        | Type                                                                                         | Required                                                                                     | Description                                                                                  |
-| -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `enabled`                                                                                    | *boolean*                                                                                    | :heavy_check_mark:                                                                           | N/A                                                                                          |
-| `repositoryScope`                                                                            | [models.UserEventPayload571RepositoryScope](../models/usereventpayload571repositoryscope.md) | :heavy_minus_sign:                                                                           | N/A                                                                                          |
-| `attachScreenshots`                                                                          | *boolean*                                                                                    | :heavy_minus_sign:                                                                           | N/A                                                                                          |
+| Field                                                                                  | Type                                                                                   | Required                                                                               | Description                                                                            |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `enabled`                                                                              | *boolean*                                                                              | :heavy_check_mark:                                                                     | N/A                                                                                    |
+| `projectIds`                                                                           | *string*[]                                                                             | :heavy_minus_sign:                                                                     | N/A                                                                                    |
+| `projectScope`                                                                         | [models.UserEventPayloadProjectScope](../models/usereventpayloadprojectscope.md)       | :heavy_minus_sign:                                                                     | N/A                                                                                    |
+| `repositoryScope`                                                                      | [models.UserEventPayloadRepositoryScope](../models/usereventpayloadrepositoryscope.md) | :heavy_minus_sign:                                                                     | N/A                                                                                    |

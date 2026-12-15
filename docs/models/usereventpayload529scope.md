@@ -5,7 +5,7 @@ Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events publis
 ## Example Usage
 
 ```typescript
-import { UserEventPayload529Scope } from "@vercel/sdk/models/usereventpayload484next.js";
+import { UserEventPayload529Scope } from "@vercel/sdk/models/fourhundredandeightyfive.js";
 
 let value: UserEventPayload529Scope = "organization";
 ```

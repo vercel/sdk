@@ -8,6 +8,8 @@
 * [getRollingReleaseConfig](#getrollingreleaseconfig) - Get rolling release configuration
 * [deleteRollingReleaseConfig](#deleterollingreleaseconfig) - Delete rolling release configuration
 * [updateRollingReleaseConfig](#updaterollingreleaseconfig) - Update the rolling release settings for the project
+* [getRollingReleaseV2](#getrollingreleasev2) - Get the rolling release for a project
+* [getRollingReleaseHealthChecks](#getrollingreleasehealthchecks) - List the health checks of a rolling release stage
 * [getRollingRelease](#getrollingrelease) - Get the active rolling release information for a project
 * [approveRollingReleaseStage](#approverollingreleasestage) - Update the active rolling release to the next stage for a project
 * [startRollingRelease](#startrollingrelease) - Start a rolling release for the project
@@ -314,6 +316,168 @@ run();
 ### Response
 
 **Promise\<[models.UpdateRollingReleaseConfigResponseBody](../../models/updaterollingreleaseconfigresponsebody.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| models.SDKError | 4XX, 5XX        | \*/\*           |
+
+## getRollingReleaseV2
+
+Return the project's most recent rolling release, from whichever rolling releases version owns the project.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="getRollingReleaseV2" method="get" path="/v2/projects/{idOrName}/rolling-release" -->
+```typescript
+import { Vercel } from "@vercel/sdk";
+
+const vercel = new Vercel({
+  bearerToken: "<YOUR_BEARER_TOKEN_HERE>",
+});
+
+async function run() {
+  const result = await vercel.rollingRelease.getRollingReleaseV2({
+    idOrName: "<value>",
+    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+    slug: "my-team-url-slug",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { VercelCore } from "@vercel/sdk/core.js";
+import { rollingReleaseGetRollingReleaseV2 } from "@vercel/sdk/funcs/rollingReleaseGetRollingReleaseV2.js";
+
+// Use `VercelCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const vercel = new VercelCore({
+  bearerToken: "<YOUR_BEARER_TOKEN_HERE>",
+});
+
+async function run() {
+  const res = await rollingReleaseGetRollingReleaseV2(vercel, {
+    idOrName: "<value>",
+    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+    slug: "my-team-url-slug",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("rollingReleaseGetRollingReleaseV2 failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [models.GetRollingReleaseV2Request](../../models/getrollingreleasev2request.md)                                                                                                | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[models.GetRollingReleaseV2ResponseBody](../../models/getrollingreleasev2responsebody.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| models.SDKError | 4XX, 5XX        | \*/\*           |
+
+## getRollingReleaseHealthChecks
+
+Return the health-check runs of one stage of a rolling releases v2 release, newest first.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="getRollingReleaseHealthChecks" method="get" path="/v2/projects/{idOrName}/rolling-release/{releaseId}/stages/{stageIndex}/health-checks" -->
+```typescript
+import { Vercel } from "@vercel/sdk";
+
+const vercel = new Vercel({
+  bearerToken: "<YOUR_BEARER_TOKEN_HERE>",
+});
+
+async function run() {
+  const result = await vercel.rollingRelease.getRollingReleaseHealthChecks({
+    idOrName: "<value>",
+    releaseId: "rel_abc123",
+    stageIndex: 0,
+    limit: 20,
+    until: 21,
+    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+    slug: "my-team-url-slug",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { VercelCore } from "@vercel/sdk/core.js";
+import { rollingReleaseGetRollingReleaseHealthChecks } from "@vercel/sdk/funcs/rollingReleaseGetRollingReleaseHealthChecks.js";
+
+// Use `VercelCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const vercel = new VercelCore({
+  bearerToken: "<YOUR_BEARER_TOKEN_HERE>",
+});
+
+async function run() {
+  const res = await rollingReleaseGetRollingReleaseHealthChecks(vercel, {
+    idOrName: "<value>",
+    releaseId: "rel_abc123",
+    stageIndex: 0,
+    limit: 20,
+    until: 21,
+    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+    slug: "my-team-url-slug",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("rollingReleaseGetRollingReleaseHealthChecks failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [models.GetRollingReleaseHealthChecksRequest](../../models/getrollingreleasehealthchecksrequest.md)                                                                            | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[models.GetRollingReleaseHealthChecksResponseBody](../../models/getrollingreleasehealthchecksresponsebody.md)\>**
 
 ### Errors
 

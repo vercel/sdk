@@ -1,0 +1,22 @@
+# ModifyTeamFirewallConfigDraftRequestBodySecurityRequest16Value
+
+## Example Usage
+
+```typescript
+import { ModifyTeamFirewallConfigDraftRequestBodySecurityRequest16Value } from "@vercel/sdk/models/modifyteamfirewallconfigdraftbotprotection.js";
+
+let value: ModifyTeamFirewallConfigDraftRequestBodySecurityRequest16Value = {
+  hostname: "woeful-costume.com",
+  ip: "8e5f:cfb8:af41:f3b6:cf0e:94cf:9faa:f847",
+  action: "deny",
+};
+```
+
+## Fields
+
+| Field                                                                                                                                                            | Type                                                                                                                                                             | Required                                                                                                                                                         | Description                                                                                                                                                      |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `hostname`                                                                                                                                                       | *string*                                                                                                                                                         | :heavy_check_mark:                                                                                                                                               | N/A                                                                                                                                                              |
+| `ip`                                                                                                                                                             | *string*                                                                                                                                                         | :heavy_check_mark:                                                                                                                                               | N/A                                                                                                                                                              |
+| `notes`                                                                                                                                                          | *string*                                                                                                                                                         | :heavy_minus_sign:                                                                                                                                               | N/A                                                                                                                                                              |
+| `action`                                                                                                                                                         | [models.ModifyTeamFirewallConfigDraftRequestBodySecurityRequest16ValueAction](../models/modifyteamfirewallconfigdraftrequestbodysecurityrequest16valueaction.md) | :heavy_check_mark:                                                                                                                                               | N/A                                                                                                                                                              |

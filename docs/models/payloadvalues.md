@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { PayloadValues } from "@vercel/sdk/models/fivehundredandfiftyone.js";
+import { PayloadValues } from "@vercel/sdk/models/fivehundredandfiftytwo.js";
 
 let value: PayloadValues = {
   value: "<value>",

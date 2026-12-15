@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { DeployHook } from "@vercel/sdk/models/usereventviatype.js";
+import { DeployHook } from "@vercel/sdk/models/via3.js";
 
 let value: DeployHook = {
   createdAt: 4160.67,

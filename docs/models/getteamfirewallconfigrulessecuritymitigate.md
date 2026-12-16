@@ -1,0 +1,22 @@
+# GetTeamFirewallConfigRulesSecurityMitigate
+
+## Example Usage
+
+```typescript
+import { GetTeamFirewallConfigRulesSecurityMitigate } from "@vercel/sdk/models/getteamfirewallconfigop.js";
+
+let value: GetTeamFirewallConfigRulesSecurityMitigate = {
+  action: "bypass",
+};
+```
+
+## Fields
+
+| Field                                                                                                                    | Type                                                                                                                     | Required                                                                                                                 | Description                                                                                                              |
+| ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| `action`                                                                                                                 | [models.GetTeamFirewallConfigRulesSecurityResponseAction](../models/getteamfirewallconfigrulessecurityresponseaction.md) | :heavy_check_mark:                                                                                                       | N/A                                                                                                                      |
+| `actionDuration`                                                                                                         | *string*                                                                                                                 | :heavy_minus_sign:                                                                                                       | N/A                                                                                                                      |
+| `bypassSystem`                                                                                                           | *boolean*                                                                                                                | :heavy_minus_sign:                                                                                                       | N/A                                                                                                                      |
+| `logHeaders`                                                                                                             | *models.GetTeamFirewallConfigRulesSecurityLogHeaders*                                                                    | :heavy_minus_sign:                                                                                                       | N/A                                                                                                                      |
+| `rateLimit`                                                                                                              | [models.GetTeamFirewallConfigRulesSecurityRateLimit](../models/getteamfirewallconfigrulessecurityratelimit.md)           | :heavy_minus_sign:                                                                                                       | N/A                                                                                                                      |
+| `redirect`                                                                                                               | [models.GetTeamFirewallConfigRulesSecurityRedirect](../models/getteamfirewallconfigrulessecurityredirect.md)             | :heavy_minus_sign:                                                                                                       | N/A                                                                                                                      |

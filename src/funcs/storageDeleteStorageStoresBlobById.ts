@@ -3,12 +3,13 @@
  */
 
 import { VercelCore } from "../core.js";
-import { encodeSimple } from "../lib/encodings.js";
+import { encodeFormQuery, encodeSimple } from "../lib/encodings.js";
 import { matchStatusCode } from "../lib/http.js";
 import * as M from "../lib/matchers.js";
 import { compactMap } from "../lib/primitives.js";
 import { safeParse } from "../lib/schemas.js";
 import { encodePath, RequestOptions } from "../lib/sdks.js";
+import { extractSecurity, resolveGlobalSecurity } from "../lib/security.js";
 import {
   DeleteStorageStoresBlobByIdRequest,
   DeleteStorageStoresBlobByIdRequest$outboundSchema,
@@ -30,6 +31,8 @@ import { Result } from "../types/fp.js";
 
 /**
  * Delete a Blob store
+ *
+ * If set, this operation will use {@link Security.bearerToken} from the global security.
  */
 export function storageDeleteStorageStoresBlobById(
   client: VercelCore,
@@ -98,9 +101,18 @@ async function $do(
   }
   const path = pathResult.value;
 
+  const query = encodeFormQuery({
+    "slug": payload.slug,
+    "teamId": payload.teamId,
+  });
+
   const headers = new Headers(compactMap({
     Accept: "application/json",
   }));
+
+  const secConfig = await extractSecurity(client._options.bearerToken);
+  const securityInput = secConfig == null ? {} : { bearerToken: secConfig };
+  const requestSecurity = resolveGlobalSecurity(securityInput, [0]);
 
   const context = {
     options: client._options,
@@ -108,9 +120,9 @@ async function $do(
     operationID: "deleteStorageStoresBlobById",
     oAuth2Scopes: null,
 
-    resolvedSecurity: null,
+    resolvedSecurity: requestSecurity,
 
-    securitySource: null,
+    securitySource: client._options.bearerToken,
     retryConfig: options?.retries
       || client._options.retryConfig
       || { strategy: "none" },
@@ -118,10 +130,12 @@ async function $do(
   };
 
   const requestRes = client._createRequest(context, {
+    security: requestSecurity,
     method: "DELETE",
     baseURL: options?.serverURL,
     path: path,
     headers: headers,
+    query: query,
     body: body,
     userAgent: client._options.userAgent,
     timeoutMs: options?.timeoutMs || client._options.timeoutMs || -1,

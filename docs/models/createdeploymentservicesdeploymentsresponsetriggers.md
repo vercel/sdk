@@ -30,3 +30,11 @@ const value: models.CreateDeploymentTriggersDeploymentsResponse2003 = {
 };
 ```
 
+### `models.CreateDeploymentTriggersDeploymentsResponse2004`
+
+```typescript
+const value: models.CreateDeploymentTriggersDeploymentsResponse2004 = {
+  type: "queue/v1",
+};
+```
+

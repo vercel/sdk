@@ -5,7 +5,7 @@ Set when a Vercel App or Integration acts on behalf of a {@link User}. Captures 
 ## Example Usage
 
 ```typescript
-import { UserEventVia2 } from "@vercel/sdk/models/onehundredandsixtyseven.js";
+import { UserEventVia2 } from "@vercel/sdk/models/onehundredandsixtynine.js";
 
 let value: UserEventVia2 = {
   integration: {

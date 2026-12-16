@@ -18,11 +18,15 @@ Get a store
 ```typescript
 import { Vercel } from "@vercel/sdk";
 
-const vercel = new Vercel();
+const vercel = new Vercel({
+  bearerToken: "<YOUR_BEARER_TOKEN_HERE>",
+});
 
 async function run() {
   const result = await vercel.storage.getStorageStoresById({
     id: "<id>",
+    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+    slug: "my-team-url-slug",
   });
 
   console.log(result);
@@ -41,11 +45,15 @@ import { storageGetStorageStoresById } from "@vercel/sdk/funcs/storageGetStorage
 
 // Use `VercelCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
-const vercel = new VercelCore();
+const vercel = new VercelCore({
+  bearerToken: "<YOUR_BEARER_TOKEN_HERE>",
+});
 
 async function run() {
   const res = await storageGetStorageStoresById(vercel, {
     id: "<id>",
+    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+    slug: "my-team-url-slug",
   });
   if (res.ok) {
     const { value: result } = res;
@@ -87,10 +95,15 @@ Create a Blob store
 ```typescript
 import { Vercel } from "@vercel/sdk";
 
-const vercel = new Vercel();
+const vercel = new Vercel({
+  bearerToken: "<YOUR_BEARER_TOKEN_HERE>",
+});
 
 async function run() {
-  const result = await vercel.storage.createStorageStoresBlob();
+  const result = await vercel.storage.createStorageStoresBlob({
+    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+    slug: "my-team-url-slug",
+  });
 
   console.log(result);
 }
@@ -108,10 +121,15 @@ import { storageCreateStorageStoresBlob } from "@vercel/sdk/funcs/storageCreateS
 
 // Use `VercelCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
-const vercel = new VercelCore();
+const vercel = new VercelCore({
+  bearerToken: "<YOUR_BEARER_TOKEN_HERE>",
+});
 
 async function run() {
-  const res = await storageCreateStorageStoresBlob(vercel);
+  const res = await storageCreateStorageStoresBlob(vercel, {
+    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+    slug: "my-team-url-slug",
+  });
   if (res.ok) {
     const { value: result } = res;
     console.log(result);
@@ -127,7 +145,7 @@ run();
 
 | Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `request`                                                                                                                                                                      | [models.CreateStorageStoresBlobRequestBody](../../models/createstoragestoresblobrequestbody.md)                                                                                | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `request`                                                                                                                                                                      | [models.CreateStorageStoresBlobRequest](../../models/createstoragestoresblobrequest.md)                                                                                        | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
 | `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
 | `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
 | `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
@@ -152,11 +170,15 @@ Delete a Blob store
 ```typescript
 import { Vercel } from "@vercel/sdk";
 
-const vercel = new Vercel();
+const vercel = new Vercel({
+  bearerToken: "<YOUR_BEARER_TOKEN_HERE>",
+});
 
 async function run() {
   const result = await vercel.storage.deleteStorageStoresBlobById({
     id: "<id>",
+    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+    slug: "my-team-url-slug",
   });
 
   console.log(result);
@@ -175,11 +197,15 @@ import { storageDeleteStorageStoresBlobById } from "@vercel/sdk/funcs/storageDel
 
 // Use `VercelCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
-const vercel = new VercelCore();
+const vercel = new VercelCore({
+  bearerToken: "<YOUR_BEARER_TOKEN_HERE>",
+});
 
 async function run() {
   const res = await storageDeleteStorageStoresBlobById(vercel, {
     id: "<id>",
+    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+    slug: "my-team-url-slug",
   });
   if (res.ok) {
     const { value: result } = res;

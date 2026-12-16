@@ -15,6 +15,14 @@ export type GetStorageStoresByIdRequest = {
   id: string;
   skipMetadata?: boolean | undefined;
   includeGuides?: boolean | undefined;
+  /**
+   * The Team identifier to perform the request on behalf of.
+   */
+  teamId?: string | undefined;
+  /**
+   * The Team slug to perform the request on behalf of.
+   */
+  slug?: string | undefined;
 };
 
 export const Providers2 = {
@@ -176,6 +184,8 @@ export type GetStorageStoresByIdRequest$Outbound = {
   id: string;
   "skip-metadata"?: boolean | undefined;
   "include-guides"?: boolean | undefined;
+  teamId?: string | undefined;
+  slug?: string | undefined;
 };
 
 /** @internal */
@@ -188,6 +198,8 @@ export const GetStorageStoresByIdRequest$outboundSchema: z.ZodType<
     id: z.string(),
     skipMetadata: z.boolean().optional(),
     includeGuides: z.boolean().optional(),
+    teamId: z.string().optional(),
+    slug: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       skipMetadata: "skip-metadata",

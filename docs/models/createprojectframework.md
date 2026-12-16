@@ -1,6 +1,6 @@
 # CreateProjectFramework
 
-The framework for this project. If you do not send this field, Vercel detects the framework on the first deployment. If you send `null`, the project uses the \"Other\" preset and Vercel does not detect the framework.
+The framework for this project. If you do not send this field, Vercel detects the framework on the first deployment. If you send `null`, the project uses the "Other" preset and Vercel does not detect the framework.
 
 ## Example Usage
 

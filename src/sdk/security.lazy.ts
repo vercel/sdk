@@ -4,17 +4,49 @@
 
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import {
+  ActivateTeamFirewallConfigRequest,
+  ActivateTeamFirewallConfigResponseBody,
+} from "../models/activateteamfirewallconfigop.js";
+import {
   AddBypassIpRequest,
   AddBypassIpResponseBody,
 } from "../models/addbypassipop.js";
+import {
+  ApprovePageIntegrityItemRequest,
+  ApprovePageIntegrityItemResponseBody,
+} from "../models/approvepageintegrityitemop.js";
+import {
+  BatchApprovePageIntegrityItemsRequest,
+  BatchApprovePageIntegrityItemsResponseBody,
+} from "../models/batchapprovepageintegrityitemsop.js";
+import {
+  BatchDeletePageIntegrityItemsRequest,
+  BatchDeletePageIntegrityItemsResponseBody,
+} from "../models/batchdeletepageintegrityitemsop.js";
+import {
+  BatchRejectPageIntegrityItemsRequest,
+  BatchRejectPageIntegrityItemsResponseBody,
+} from "../models/batchrejectpageintegrityitemsop.js";
+import {
+  ClearPageIntegrityInventoryRequest,
+  ClearPageIntegrityInventoryResponseBody,
+} from "../models/clearpageintegrityinventoryop.js";
 import {
   CreateSecurityFirewallConfigByConfigVersionActivateRequest,
   CreateSecurityFirewallConfigByConfigVersionActivateResponseBody,
 } from "../models/createsecurityfirewallconfigbyconfigversionactivateop.js";
 import {
+  DeletePageIntegrityResourceRequest,
+  DeletePageIntegrityResourceResponseBody,
+} from "../models/deletepageintegrityresourceop.js";
+import {
   DeleteSecurityFirewallConfigByConfigVersionRequest,
   DeleteSecurityFirewallConfigByConfigVersionResponseBody,
 } from "../models/deletesecurityfirewallconfigbyconfigversionop.js";
+import {
+  DeleteTeamFirewallConfigRequest,
+  DeleteTeamFirewallConfigResponseBody,
+} from "../models/deleteteamfirewallconfigop.js";
 import {
   GenerateFirewallRuleRequest,
   GenerateFirewallRuleResponseBody,
@@ -31,6 +63,14 @@ import {
   GetFirewallConfigRequest,
   GetFirewallConfigResponseBody,
 } from "../models/getfirewallconfigop.js";
+import {
+  GetPageIntegrityConfigRequest,
+  GetPageIntegrityConfigResponseBody,
+} from "../models/getpageintegrityconfigop.js";
+import {
+  GetPageIntegrityScriptSrcPreviewRequest,
+  GetPageIntegrityScriptSrcPreviewResponseBody,
+} from "../models/getpageintegrityscriptsrcpreviewop.js";
 import { GetSecurityFirewallConfigResponseBody } from "../models/getsecurityfirewallconfigresponsebody.js";
 import {
   GetSecurityFirewallEventsRequest,
@@ -41,9 +81,41 @@ import {
   GetSecurityFirewallEventsSummaryResponseBody,
 } from "../models/getsecurityfirewalleventssummaryop.js";
 import {
+  GetTeamFirewallConfigRequest,
+  GetTeamFirewallConfigResponseBody,
+} from "../models/getteamfirewallconfigop.js";
+import {
+  GetTeamFirewallConfigProjectsRequest,
+  GetTeamFirewallConfigProjectsResponseBody,
+} from "../models/getteamfirewallconfigprojectsop.js";
+import {
+  ListPageIntegrityItemsRequest,
+  ListPageIntegrityItemsResponseBody,
+} from "../models/listpageintegrityitemsop.js";
+import {
+  ListSuggestedConnectSrcPatternsRequest,
+  ListSuggestedConnectSrcPatternsResponseBody,
+} from "../models/listsuggestedconnectsrcpatternsop.js";
+import {
+  ListSuggestedScriptApprovalPatternsRequest,
+  ListSuggestedScriptApprovalPatternsResponseBody,
+} from "../models/listsuggestedscriptapprovalpatternsop.js";
+import { ListTeamFirewallConfigsResponseBody } from "../models/listteamfirewallconfigsresponsebody.js";
+import { ListTeamFirewallConfigsRequest } from "../models/listteamfirewallconfigssecurityowasp.js";
+import { ModifyTeamFirewallConfigDraftRequest } from "../models/modifyteamfirewallconfigdraftbotprotection.js";
+import { ModifyTeamFirewallConfigDraftResponseBody } from "../models/modifyteamfirewallconfigdraftresponsebody.js";
+import {
   PutFirewallConfigRequest,
   PutFirewallConfigResponseBody,
 } from "../models/putfirewallconfigop.js";
+import {
+  PutPageIntegrityConfigRequest,
+  PutPageIntegrityConfigResponseBody,
+} from "../models/putpageintegrityconfigop.js";
+import {
+  RejectPageIntegrityItemRequest,
+  RejectPageIntegrityItemResponseBody,
+} from "../models/rejectpageintegrityitemop.js";
 import {
   RemoveBypassIpRequest,
   RemoveBypassIpResponseBody,
@@ -56,6 +128,8 @@ import {
   UpdateFirewallConfigRequest,
   UpdateFirewallConfigResponseBody,
 } from "../models/updatefirewallconfigop.js";
+import { UpdateTeamFirewallConfigRequest } from "../models/updateteamfirewallconfigbotprotection.js";
+import { UpdateTeamFirewallConfigResponseBody } from "../models/updateteamfirewallconfigresponsebody.js";
 import { APIPromise } from "../types/async.js";
 import { unwrapAsync } from "../types/fp.js";
 
@@ -181,6 +255,146 @@ const securityDeleteSecurityFirewallConfigByConfigVersion =
           .$inspect()
       ),
     )) as typeof import("../funcs/securityDeleteSecurityFirewallConfigByConfigVersion.js").securityDeleteSecurityFirewallConfigByConfigVersion;
+
+let securityListTeamFirewallConfigs$module:
+  | Promise<typeof import("../funcs/securityListTeamFirewallConfigs.js")>
+  | undefined;
+const securityListTeamFirewallConfigs =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/securityListTeamFirewallConfigs.js").securityListTeamFirewallConfigs
+    >
+  ) =>
+    new APIPromise(
+      (securityListTeamFirewallConfigs$module ??= import(
+        "../funcs/securityListTeamFirewallConfigs.js"
+      ).catch((error: unknown) => {
+        securityListTeamFirewallConfigs$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.securityListTeamFirewallConfigs(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/securityListTeamFirewallConfigs.js").securityListTeamFirewallConfigs;
+
+let securityUpdateTeamFirewallConfig$module:
+  | Promise<typeof import("../funcs/securityUpdateTeamFirewallConfig.js")>
+  | undefined;
+const securityUpdateTeamFirewallConfig =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/securityUpdateTeamFirewallConfig.js").securityUpdateTeamFirewallConfig
+    >
+  ) =>
+    new APIPromise(
+      (securityUpdateTeamFirewallConfig$module ??= import(
+        "../funcs/securityUpdateTeamFirewallConfig.js"
+      ).catch((error: unknown) => {
+        securityUpdateTeamFirewallConfig$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.securityUpdateTeamFirewallConfig(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/securityUpdateTeamFirewallConfig.js").securityUpdateTeamFirewallConfig;
+
+let securityGetTeamFirewallConfigProjects$module:
+  | Promise<typeof import("../funcs/securityGetTeamFirewallConfigProjects.js")>
+  | undefined;
+const securityGetTeamFirewallConfigProjects =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/securityGetTeamFirewallConfigProjects.js").securityGetTeamFirewallConfigProjects
+    >
+  ) =>
+    new APIPromise(
+      (securityGetTeamFirewallConfigProjects$module ??= import(
+        "../funcs/securityGetTeamFirewallConfigProjects.js"
+      ).catch((error: unknown) => {
+        securityGetTeamFirewallConfigProjects$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.securityGetTeamFirewallConfigProjects(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/securityGetTeamFirewallConfigProjects.js").securityGetTeamFirewallConfigProjects;
+
+let securityGetTeamFirewallConfig$module:
+  | Promise<typeof import("../funcs/securityGetTeamFirewallConfig.js")>
+  | undefined;
+const securityGetTeamFirewallConfig =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/securityGetTeamFirewallConfig.js").securityGetTeamFirewallConfig
+    >
+  ) =>
+    new APIPromise(
+      (securityGetTeamFirewallConfig$module ??= import(
+        "../funcs/securityGetTeamFirewallConfig.js"
+      ).catch((error: unknown) => {
+        securityGetTeamFirewallConfig$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.securityGetTeamFirewallConfig(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/securityGetTeamFirewallConfig.js").securityGetTeamFirewallConfig;
+
+let securityModifyTeamFirewallConfigDraft$module:
+  | Promise<typeof import("../funcs/securityModifyTeamFirewallConfigDraft.js")>
+  | undefined;
+const securityModifyTeamFirewallConfigDraft =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/securityModifyTeamFirewallConfigDraft.js").securityModifyTeamFirewallConfigDraft
+    >
+  ) =>
+    new APIPromise(
+      (securityModifyTeamFirewallConfigDraft$module ??= import(
+        "../funcs/securityModifyTeamFirewallConfigDraft.js"
+      ).catch((error: unknown) => {
+        securityModifyTeamFirewallConfigDraft$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.securityModifyTeamFirewallConfigDraft(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/securityModifyTeamFirewallConfigDraft.js").securityModifyTeamFirewallConfigDraft;
+
+let securityDeleteTeamFirewallConfig$module:
+  | Promise<typeof import("../funcs/securityDeleteTeamFirewallConfig.js")>
+  | undefined;
+const securityDeleteTeamFirewallConfig =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/securityDeleteTeamFirewallConfig.js").securityDeleteTeamFirewallConfig
+    >
+  ) =>
+    new APIPromise(
+      (securityDeleteTeamFirewallConfig$module ??= import(
+        "../funcs/securityDeleteTeamFirewallConfig.js"
+      ).catch((error: unknown) => {
+        securityDeleteTeamFirewallConfig$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.securityDeleteTeamFirewallConfig(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/securityDeleteTeamFirewallConfig.js").securityDeleteTeamFirewallConfig;
+
+let securityActivateTeamFirewallConfig$module:
+  | Promise<typeof import("../funcs/securityActivateTeamFirewallConfig.js")>
+  | undefined;
+const securityActivateTeamFirewallConfig =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/securityActivateTeamFirewallConfig.js").securityActivateTeamFirewallConfig
+    >
+  ) =>
+    new APIPromise(
+      (securityActivateTeamFirewallConfig$module ??= import(
+        "../funcs/securityActivateTeamFirewallConfig.js"
+      ).catch((error: unknown) => {
+        securityActivateTeamFirewallConfig$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.securityActivateTeamFirewallConfig(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/securityActivateTeamFirewallConfig.js").securityActivateTeamFirewallConfig;
 
 let securityCreateSecurityFirewallConfigByConfigVersionActivate$module:
   | Promise<
@@ -342,6 +556,272 @@ const securityGenerateFirewallRule =
       ),
     )) as typeof import("../funcs/securityGenerateFirewallRule.js").securityGenerateFirewallRule;
 
+let securityGetPageIntegrityConfig$module:
+  | Promise<typeof import("../funcs/securityGetPageIntegrityConfig.js")>
+  | undefined;
+const securityGetPageIntegrityConfig =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/securityGetPageIntegrityConfig.js").securityGetPageIntegrityConfig
+    >
+  ) =>
+    new APIPromise(
+      (securityGetPageIntegrityConfig$module ??= import(
+        "../funcs/securityGetPageIntegrityConfig.js"
+      ).catch((error: unknown) => {
+        securityGetPageIntegrityConfig$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.securityGetPageIntegrityConfig(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/securityGetPageIntegrityConfig.js").securityGetPageIntegrityConfig;
+
+let securityPutPageIntegrityConfig$module:
+  | Promise<typeof import("../funcs/securityPutPageIntegrityConfig.js")>
+  | undefined;
+const securityPutPageIntegrityConfig =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/securityPutPageIntegrityConfig.js").securityPutPageIntegrityConfig
+    >
+  ) =>
+    new APIPromise(
+      (securityPutPageIntegrityConfig$module ??= import(
+        "../funcs/securityPutPageIntegrityConfig.js"
+      ).catch((error: unknown) => {
+        securityPutPageIntegrityConfig$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.securityPutPageIntegrityConfig(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/securityPutPageIntegrityConfig.js").securityPutPageIntegrityConfig;
+
+let securityGetPageIntegrityScriptSrcPreview$module:
+  | Promise<
+    typeof import("../funcs/securityGetPageIntegrityScriptSrcPreview.js")
+  >
+  | undefined;
+const securityGetPageIntegrityScriptSrcPreview =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/securityGetPageIntegrityScriptSrcPreview.js").securityGetPageIntegrityScriptSrcPreview
+    >
+  ) =>
+    new APIPromise(
+      (securityGetPageIntegrityScriptSrcPreview$module ??= import(
+        "../funcs/securityGetPageIntegrityScriptSrcPreview.js"
+      ).catch((error: unknown) => {
+        securityGetPageIntegrityScriptSrcPreview$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.securityGetPageIntegrityScriptSrcPreview(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/securityGetPageIntegrityScriptSrcPreview.js").securityGetPageIntegrityScriptSrcPreview;
+
+let securityClearPageIntegrityInventory$module:
+  | Promise<typeof import("../funcs/securityClearPageIntegrityInventory.js")>
+  | undefined;
+const securityClearPageIntegrityInventory =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/securityClearPageIntegrityInventory.js").securityClearPageIntegrityInventory
+    >
+  ) =>
+    new APIPromise(
+      (securityClearPageIntegrityInventory$module ??= import(
+        "../funcs/securityClearPageIntegrityInventory.js"
+      ).catch((error: unknown) => {
+        securityClearPageIntegrityInventory$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.securityClearPageIntegrityInventory(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/securityClearPageIntegrityInventory.js").securityClearPageIntegrityInventory;
+
+let securityDeletePageIntegrityResource$module:
+  | Promise<typeof import("../funcs/securityDeletePageIntegrityResource.js")>
+  | undefined;
+const securityDeletePageIntegrityResource =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/securityDeletePageIntegrityResource.js").securityDeletePageIntegrityResource
+    >
+  ) =>
+    new APIPromise(
+      (securityDeletePageIntegrityResource$module ??= import(
+        "../funcs/securityDeletePageIntegrityResource.js"
+      ).catch((error: unknown) => {
+        securityDeletePageIntegrityResource$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.securityDeletePageIntegrityResource(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/securityDeletePageIntegrityResource.js").securityDeletePageIntegrityResource;
+
+let securityListPageIntegrityItems$module:
+  | Promise<typeof import("../funcs/securityListPageIntegrityItems.js")>
+  | undefined;
+const securityListPageIntegrityItems =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/securityListPageIntegrityItems.js").securityListPageIntegrityItems
+    >
+  ) =>
+    new APIPromise(
+      (securityListPageIntegrityItems$module ??= import(
+        "../funcs/securityListPageIntegrityItems.js"
+      ).catch((error: unknown) => {
+        securityListPageIntegrityItems$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.securityListPageIntegrityItems(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/securityListPageIntegrityItems.js").securityListPageIntegrityItems;
+
+let securityListSuggestedConnectSrcPatterns$module:
+  | Promise<
+    typeof import("../funcs/securityListSuggestedConnectSrcPatterns.js")
+  >
+  | undefined;
+const securityListSuggestedConnectSrcPatterns =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/securityListSuggestedConnectSrcPatterns.js").securityListSuggestedConnectSrcPatterns
+    >
+  ) =>
+    new APIPromise(
+      (securityListSuggestedConnectSrcPatterns$module ??= import(
+        "../funcs/securityListSuggestedConnectSrcPatterns.js"
+      ).catch((error: unknown) => {
+        securityListSuggestedConnectSrcPatterns$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.securityListSuggestedConnectSrcPatterns(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/securityListSuggestedConnectSrcPatterns.js").securityListSuggestedConnectSrcPatterns;
+
+let securityListSuggestedScriptApprovalPatterns$module:
+  | Promise<
+    typeof import("../funcs/securityListSuggestedScriptApprovalPatterns.js")
+  >
+  | undefined;
+const securityListSuggestedScriptApprovalPatterns =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/securityListSuggestedScriptApprovalPatterns.js").securityListSuggestedScriptApprovalPatterns
+    >
+  ) =>
+    new APIPromise(
+      (securityListSuggestedScriptApprovalPatterns$module ??= import(
+        "../funcs/securityListSuggestedScriptApprovalPatterns.js"
+      ).catch((error: unknown) => {
+        securityListSuggestedScriptApprovalPatterns$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.securityListSuggestedScriptApprovalPatterns(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/securityListSuggestedScriptApprovalPatterns.js").securityListSuggestedScriptApprovalPatterns;
+
+let securityApprovePageIntegrityItem$module:
+  | Promise<typeof import("../funcs/securityApprovePageIntegrityItem.js")>
+  | undefined;
+const securityApprovePageIntegrityItem =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/securityApprovePageIntegrityItem.js").securityApprovePageIntegrityItem
+    >
+  ) =>
+    new APIPromise(
+      (securityApprovePageIntegrityItem$module ??= import(
+        "../funcs/securityApprovePageIntegrityItem.js"
+      ).catch((error: unknown) => {
+        securityApprovePageIntegrityItem$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.securityApprovePageIntegrityItem(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/securityApprovePageIntegrityItem.js").securityApprovePageIntegrityItem;
+
+let securityRejectPageIntegrityItem$module:
+  | Promise<typeof import("../funcs/securityRejectPageIntegrityItem.js")>
+  | undefined;
+const securityRejectPageIntegrityItem =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/securityRejectPageIntegrityItem.js").securityRejectPageIntegrityItem
+    >
+  ) =>
+    new APIPromise(
+      (securityRejectPageIntegrityItem$module ??= import(
+        "../funcs/securityRejectPageIntegrityItem.js"
+      ).catch((error: unknown) => {
+        securityRejectPageIntegrityItem$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.securityRejectPageIntegrityItem(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/securityRejectPageIntegrityItem.js").securityRejectPageIntegrityItem;
+
+let securityBatchApprovePageIntegrityItems$module:
+  | Promise<typeof import("../funcs/securityBatchApprovePageIntegrityItems.js")>
+  | undefined;
+const securityBatchApprovePageIntegrityItems =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/securityBatchApprovePageIntegrityItems.js").securityBatchApprovePageIntegrityItems
+    >
+  ) =>
+    new APIPromise(
+      (securityBatchApprovePageIntegrityItems$module ??= import(
+        "../funcs/securityBatchApprovePageIntegrityItems.js"
+      ).catch((error: unknown) => {
+        securityBatchApprovePageIntegrityItems$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.securityBatchApprovePageIntegrityItems(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/securityBatchApprovePageIntegrityItems.js").securityBatchApprovePageIntegrityItems;
+
+let securityBatchRejectPageIntegrityItems$module:
+  | Promise<typeof import("../funcs/securityBatchRejectPageIntegrityItems.js")>
+  | undefined;
+const securityBatchRejectPageIntegrityItems =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/securityBatchRejectPageIntegrityItems.js").securityBatchRejectPageIntegrityItems
+    >
+  ) =>
+    new APIPromise(
+      (securityBatchRejectPageIntegrityItems$module ??= import(
+        "../funcs/securityBatchRejectPageIntegrityItems.js"
+      ).catch((error: unknown) => {
+        securityBatchRejectPageIntegrityItems$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.securityBatchRejectPageIntegrityItems(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/securityBatchRejectPageIntegrityItems.js").securityBatchRejectPageIntegrityItems;
+
+let securityBatchDeletePageIntegrityItems$module:
+  | Promise<typeof import("../funcs/securityBatchDeletePageIntegrityItems.js")>
+  | undefined;
+const securityBatchDeletePageIntegrityItems =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/securityBatchDeletePageIntegrityItems.js").securityBatchDeletePageIntegrityItems
+    >
+  ) =>
+    new APIPromise(
+      (securityBatchDeletePageIntegrityItems$module ??= import(
+        "../funcs/securityBatchDeletePageIntegrityItems.js"
+      ).catch((error: unknown) => {
+        securityBatchDeletePageIntegrityItems$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.securityBatchDeletePageIntegrityItems(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/securityBatchDeletePageIntegrityItems.js").securityBatchDeletePageIntegrityItems;
+
 export class Security extends ClientSDK {
   /**
    * Update Attack Challenge mode
@@ -437,6 +917,125 @@ export class Security extends ClientSDK {
     options?: RequestOptions,
   ): Promise<DeleteSecurityFirewallConfigByConfigVersionResponseBody> {
     return unwrapAsync(securityDeleteSecurityFirewallConfigByConfigVersion(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Read Team Firewall Configuration
+   *
+   * @remarks
+   * List the team-scoped WAF config: returns the `active` and `draft` versions in a single call (the shape the editor consumes). Team-scoped mirror of list-firewall-config.
+   */
+  async listTeamFirewallConfigs(
+    request: ListTeamFirewallConfigsRequest,
+    options?: RequestOptions,
+  ): Promise<ListTeamFirewallConfigsResponseBody> {
+    return unwrapAsync(securityListTeamFirewallConfigs(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update Team Firewall Configuration
+   *
+   * @remarks
+   * Apply a single patch to the team-scoped WAF config, publishing straight to active and projecting it to the team security config metadata row via {@link applyToTeam} — bypassing the draft → modify-team-firewall-config → activate-team-firewall-config flow. Any existing draft is preserved (its staged changes are re-applied on top of the new version). Team-scoped mirror of update-config (the single-patch counterpart to put-team-firewall-config).
+   */
+  async updateTeamFirewallConfig(
+    request: UpdateTeamFirewallConfigRequest,
+    options?: RequestOptions,
+  ): Promise<UpdateTeamFirewallConfigResponseBody> {
+    return unwrapAsync(securityUpdateTeamFirewallConfig(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Read Project Firewall Configurations for a Team
+   *
+   * @remarks
+   * Batch-read of the active firewall config for a set of the team's projects. Accepts a comma-separated list of project ids and returns a map of project id to the joined project (id, name, slug, avatar) and its public active firewall config (`null` when the project has none). Projects that are unknown to the team, deleted, or not readable by the caller are omitted from the map.
+   */
+  async getTeamFirewallConfigProjects(
+    request: GetTeamFirewallConfigProjectsRequest,
+    options?: RequestOptions,
+  ): Promise<{ [k: string]: GetTeamFirewallConfigProjectsResponseBody }> {
+    return unwrapAsync(securityGetTeamFirewallConfigProjects(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Read Team Firewall Configuration Version
+   *
+   * @remarks
+   * Read a single team-scoped WAF config version (`active`, `draft`, or `{n}`) from the `:configVersion` path segment. Team-scoped mirror of get-firewall-config; use list-team-firewall-config to fetch active + draft together.
+   */
+  async getTeamFirewallConfig(
+    request: GetTeamFirewallConfigRequest,
+    options?: RequestOptions,
+  ): Promise<GetTeamFirewallConfigResponseBody> {
+    return unwrapAsync(securityGetTeamFirewallConfig(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Modify Team Firewall Draft Configuration
+   *
+   * @remarks
+   * Modify the team-scoped WAF draft config (e.g. add a custom rule). Mirrors the project-scoped modify-firewall-config endpoint but persists to the team's security config draft (`v1_sc#draft`) instead of a project config. The draft is authored only; it is not projected to the proxy metadata row here.
+   */
+  async modifyTeamFirewallConfigDraft(
+    request: ModifyTeamFirewallConfigDraftRequest,
+    options?: RequestOptions,
+  ): Promise<ModifyTeamFirewallConfigDraftResponseBody> {
+    return unwrapAsync(securityModifyTeamFirewallConfigDraft(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Delete Team Firewall Configuration Version
+   *
+   * @remarks
+   * Delete a team-scoped WAF config version — typically the draft, discarding any staged (unpublished) changes. The active version can never be deleted here. Team-scoped mirror of remove-firewall-config.
+   */
+  async deleteTeamFirewallConfig(
+    request: DeleteTeamFirewallConfigRequest,
+    options?: RequestOptions,
+  ): Promise<DeleteTeamFirewallConfigResponseBody> {
+    return unwrapAsync(securityDeleteTeamFirewallConfig(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Activate Team Firewall Configuration
+   *
+   * @remarks
+   * Promotes a team-scoped WAF draft (or a previously published version) to active and projects it to the team security config (`PK=team_<id>`, `SK=v1_sc`) row in the proxy metadata table via {@link applyToTeam}. Team-scoped mirror of activate-firewall-config; there is no project apply or seawall replication.
+   */
+  async activateTeamFirewallConfig(
+    request: ActivateTeamFirewallConfigRequest,
+    options?: RequestOptions,
+  ): Promise<ActivateTeamFirewallConfigResponseBody> {
+    return unwrapAsync(securityActivateTeamFirewallConfig(
       this,
       request,
       options,
@@ -575,6 +1174,227 @@ export class Security extends ClientSDK {
     options?: RequestOptions,
   ): Promise<GenerateFirewallRuleResponseBody> {
     return unwrapAsync(securityGenerateFirewallRule(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Read Page Integrity Config
+   *
+   * @remarks
+   * Retrieve the Page Integrity configuration for a project
+   */
+  async getPageIntegrityConfig(
+    request: GetPageIntegrityConfigRequest,
+    options?: RequestOptions,
+  ): Promise<GetPageIntegrityConfigResponseBody> {
+    return unwrapAsync(securityGetPageIntegrityConfig(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update Page Integrity Config
+   *
+   * @remarks
+   * Create or update the Page Integrity configuration for a project
+   */
+  async putPageIntegrityConfig(
+    request: PutPageIntegrityConfigRequest,
+    options?: RequestOptions,
+  ): Promise<PutPageIntegrityConfigResponseBody> {
+    return unwrapAsync(securityPutPageIntegrityConfig(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Preview Page Integrity Enforced CSP
+   *
+   * @remarks
+   * Preview the CSP directives Page Integrity would enforce for a project.
+   */
+  async getPageIntegrityScriptSrcPreview(
+    request: GetPageIntegrityScriptSrcPreviewRequest,
+    options?: RequestOptions,
+  ): Promise<GetPageIntegrityScriptSrcPreviewResponseBody> {
+    return unwrapAsync(securityGetPageIntegrityScriptSrcPreview(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Clear Page Integrity Inventory
+   *
+   * @remarks
+   * Clear all Page Integrity inventory resources for a project.
+   */
+  async clearPageIntegrityInventory(
+    request: ClearPageIntegrityInventoryRequest,
+    options?: RequestOptions,
+  ): Promise<ClearPageIntegrityInventoryResponseBody> {
+    return unwrapAsync(securityClearPageIntegrityInventory(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Delete Page Integrity Resource
+   *
+   * @remarks
+   * Delete a resource (script or header) from the Page Integrity inventory
+   */
+  async deletePageIntegrityResource(
+    request: DeletePageIntegrityResourceRequest,
+    options?: RequestOptions,
+  ): Promise<DeletePageIntegrityResourceResponseBody> {
+    return unwrapAsync(securityDeletePageIntegrityResource(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List Page Integrity Inventory Items
+   *
+   * @remarks
+   * List Page Integrity inventory items (scripts and headers) for a project. The optional `environment` query param (`production` | `preview`) filters script and connect-src items by their sticky seen-in flags; header items carry no environment flags and are always returned.
+   */
+  async listPageIntegrityItems(
+    request: ListPageIntegrityItemsRequest,
+    options?: RequestOptions,
+  ): Promise<ListPageIntegrityItemsResponseBody> {
+    return unwrapAsync(securityListPageIntegrityItems(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List Suggested Connect-Src Patterns
+   *
+   * @remarks
+   * List suggested connect-src normalization patterns for a project's pending connections, with match counts. Without `url`, returns grouped winners (`count >= 2`). With `url`, returns every selectable alternative for that connection.
+   */
+  async listSuggestedConnectSrcPatterns(
+    request: ListSuggestedConnectSrcPatternsRequest,
+    options?: RequestOptions,
+  ): Promise<ListSuggestedConnectSrcPatternsResponseBody> {
+    return unwrapAsync(securityListSuggestedConnectSrcPatterns(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List Suggested Script Approval Patterns
+   *
+   * @remarks
+   * Suggest tightly-scoped script approval patterns from the full inventory.
+   */
+  async listSuggestedScriptApprovalPatterns(
+    request: ListSuggestedScriptApprovalPatternsRequest,
+    options?: RequestOptions,
+  ): Promise<ListSuggestedScriptApprovalPatternsResponseBody> {
+    return unwrapAsync(securityListSuggestedScriptApprovalPatterns(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Approve Page Integrity Inventory Item
+   *
+   * @remarks
+   * Approve a Page Integrity inventory item (script or header).
+   */
+  async approvePageIntegrityItem(
+    request: ApprovePageIntegrityItemRequest,
+    options?: RequestOptions,
+  ): Promise<ApprovePageIntegrityItemResponseBody> {
+    return unwrapAsync(securityApprovePageIntegrityItem(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Reject Page Integrity Inventory Item
+   *
+   * @remarks
+   * Reject a Page Integrity inventory item (script or header). For headers, reject moves the hash into `rejectedHashes` and deletes the embedded pending observation entry in one atomic header-row mutation.
+   */
+  async rejectPageIntegrityItem(
+    request: RejectPageIntegrityItemRequest,
+    options?: RequestOptions,
+  ): Promise<RejectPageIntegrityItemResponseBody> {
+    return unwrapAsync(securityRejectPageIntegrityItem(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Batch Approve Page Integrity Inventory Items
+   *
+   * @remarks
+   * Approve multiple Page Integrity inventory items of a single kind with one shared justification. Items are processed best-effort: `results` is index-aligned with the request's `items`, and each entry is either the per-item success payload or an `error`. The computed CSP source is recomputed once at the end instead of per item.
+   */
+  async batchApprovePageIntegrityItems(
+    request: BatchApprovePageIntegrityItemsRequest,
+    options?: RequestOptions,
+  ): Promise<BatchApprovePageIntegrityItemsResponseBody> {
+    return unwrapAsync(securityBatchApprovePageIntegrityItems(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Batch Reject Page Integrity Inventory Items
+   *
+   * @remarks
+   * Reject multiple Page Integrity inventory items of a single kind with one shared justification. Items are processed best-effort: `results` is index-aligned with the request's `items`, and each entry is either the per-item success payload or an `error`. The computed CSP source is recomputed once at the end instead of per item.
+   */
+  async batchRejectPageIntegrityItems(
+    request: BatchRejectPageIntegrityItemsRequest,
+    options?: RequestOptions,
+  ): Promise<BatchRejectPageIntegrityItemsResponseBody> {
+    return unwrapAsync(securityBatchRejectPageIntegrityItems(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Batch Delete Page Integrity Inventory Items
+   *
+   * @remarks
+   * Delete multiple Page Integrity inventory items of a single kind in one request. Items are processed best-effort: `results` is index-aligned with the request's `items`, and each entry is either the per-item success payload or an `error`. The computed CSP source is recomputed once at the end instead of per item.
+   */
+  async batchDeletePageIntegrityItems(
+    request: BatchDeletePageIntegrityItemsRequest,
+    options?: RequestOptions,
+  ): Promise<BatchDeletePageIntegrityItemsResponseBody> {
+    return unwrapAsync(securityBatchDeletePageIntegrityItems(
       this,
       request,
       options,

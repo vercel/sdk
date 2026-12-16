@@ -5,16 +5,22 @@
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import { CreateNetworkRequest } from "../models/createnetworkop.js";
 import { CreatePrivateLinkEndpointRequest } from "../models/createprivatelinkendpointop.js";
+import { CreatePrivateLinkNetworkEndpointRequest } from "../models/createprivatelinknetworkendpointop.js";
 import { DeleteNetworkRequest } from "../models/deletenetworkop.js";
 import { DeletePrivateLinkEndpointRequest } from "../models/deleteprivatelinkendpointop.js";
+import { DeletePrivateLinkNetworkEndpointRequest } from "../models/deleteprivatelinknetworkendpointop.js";
 import { ListNetworksRequest } from "../models/listnetworksop.js";
 import { ListPrivateLinkEndpointsRequest } from "../models/listprivatelinkendpointsop.js";
+import { ListPrivateLinkNetworkEndpointsRequest } from "../models/listprivatelinknetworkendpointsop.js";
 import { Network } from "../models/network.js";
 import { PrivateLinkEndpoint } from "../models/privatelinkendpoint.js";
+import { PrivateLinkNetworkEndpoint } from "../models/privatelinknetworkendpoint.js";
 import { ReadNetworkRequest } from "../models/readnetworkop.js";
 import { ReadPrivateLinkEndpointRequest } from "../models/readprivatelinkendpointop.js";
+import { ReadPrivateLinkNetworkEndpointRequest } from "../models/readprivatelinknetworkendpointop.js";
 import { UpdateNetworkRequest } from "../models/updatenetworkop.js";
 import { UpdatePrivateLinkEndpointRequest } from "../models/updateprivatelinkendpointop.js";
+import { UpdatePrivateLinkNetworkEndpointRequest } from "../models/updateprivatelinknetworkendpointop.js";
 import {
   UpdateStaticIpsRequest,
   UpdateStaticIpsResponseBody,
@@ -212,6 +218,116 @@ const networkingUpdatePrivateLinkEndpoint =
       ),
     )) as typeof import("../funcs/networkingUpdatePrivateLinkEndpoint.js").networkingUpdatePrivateLinkEndpoint;
 
+let networkingCreatePrivateLinkNetworkEndpoint$module:
+  | Promise<
+    typeof import("../funcs/networkingCreatePrivateLinkNetworkEndpoint.js")
+  >
+  | undefined;
+const networkingCreatePrivateLinkNetworkEndpoint =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/networkingCreatePrivateLinkNetworkEndpoint.js").networkingCreatePrivateLinkNetworkEndpoint
+    >
+  ) =>
+    new APIPromise(
+      (networkingCreatePrivateLinkNetworkEndpoint$module ??= import(
+        "../funcs/networkingCreatePrivateLinkNetworkEndpoint.js"
+      ).catch((error: unknown) => {
+        networkingCreatePrivateLinkNetworkEndpoint$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.networkingCreatePrivateLinkNetworkEndpoint(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/networkingCreatePrivateLinkNetworkEndpoint.js").networkingCreatePrivateLinkNetworkEndpoint;
+
+let networkingListPrivateLinkNetworkEndpoints$module:
+  | Promise<
+    typeof import("../funcs/networkingListPrivateLinkNetworkEndpoints.js")
+  >
+  | undefined;
+const networkingListPrivateLinkNetworkEndpoints =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/networkingListPrivateLinkNetworkEndpoints.js").networkingListPrivateLinkNetworkEndpoints
+    >
+  ) =>
+    new APIPromise(
+      (networkingListPrivateLinkNetworkEndpoints$module ??= import(
+        "../funcs/networkingListPrivateLinkNetworkEndpoints.js"
+      ).catch((error: unknown) => {
+        networkingListPrivateLinkNetworkEndpoints$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.networkingListPrivateLinkNetworkEndpoints(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/networkingListPrivateLinkNetworkEndpoints.js").networkingListPrivateLinkNetworkEndpoints;
+
+let networkingReadPrivateLinkNetworkEndpoint$module:
+  | Promise<
+    typeof import("../funcs/networkingReadPrivateLinkNetworkEndpoint.js")
+  >
+  | undefined;
+const networkingReadPrivateLinkNetworkEndpoint =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/networkingReadPrivateLinkNetworkEndpoint.js").networkingReadPrivateLinkNetworkEndpoint
+    >
+  ) =>
+    new APIPromise(
+      (networkingReadPrivateLinkNetworkEndpoint$module ??= import(
+        "../funcs/networkingReadPrivateLinkNetworkEndpoint.js"
+      ).catch((error: unknown) => {
+        networkingReadPrivateLinkNetworkEndpoint$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.networkingReadPrivateLinkNetworkEndpoint(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/networkingReadPrivateLinkNetworkEndpoint.js").networkingReadPrivateLinkNetworkEndpoint;
+
+let networkingUpdatePrivateLinkNetworkEndpoint$module:
+  | Promise<
+    typeof import("../funcs/networkingUpdatePrivateLinkNetworkEndpoint.js")
+  >
+  | undefined;
+const networkingUpdatePrivateLinkNetworkEndpoint =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/networkingUpdatePrivateLinkNetworkEndpoint.js").networkingUpdatePrivateLinkNetworkEndpoint
+    >
+  ) =>
+    new APIPromise(
+      (networkingUpdatePrivateLinkNetworkEndpoint$module ??= import(
+        "../funcs/networkingUpdatePrivateLinkNetworkEndpoint.js"
+      ).catch((error: unknown) => {
+        networkingUpdatePrivateLinkNetworkEndpoint$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.networkingUpdatePrivateLinkNetworkEndpoint(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/networkingUpdatePrivateLinkNetworkEndpoint.js").networkingUpdatePrivateLinkNetworkEndpoint;
+
+let networkingDeletePrivateLinkNetworkEndpoint$module:
+  | Promise<
+    typeof import("../funcs/networkingDeletePrivateLinkNetworkEndpoint.js")
+  >
+  | undefined;
+const networkingDeletePrivateLinkNetworkEndpoint =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/networkingDeletePrivateLinkNetworkEndpoint.js").networkingDeletePrivateLinkNetworkEndpoint
+    >
+  ) =>
+    new APIPromise(
+      (networkingDeletePrivateLinkNetworkEndpoint$module ??= import(
+        "../funcs/networkingDeletePrivateLinkNetworkEndpoint.js"
+      ).catch((error: unknown) => {
+        networkingDeletePrivateLinkNetworkEndpoint$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.networkingDeletePrivateLinkNetworkEndpoint(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/networkingDeletePrivateLinkNetworkEndpoint.js").networkingDeletePrivateLinkNetworkEndpoint;
+
 let networkingUpdateStaticIps$module:
   | Promise<typeof import("../funcs/networkingUpdateStaticIps.js")>
   | undefined;
@@ -397,6 +513,91 @@ export class Networking extends ClientSDK {
     options?: RequestOptions,
   ): Promise<PrivateLinkEndpoint> {
     return unwrapAsync(networkingUpdatePrivateLinkEndpoint(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Create a Secure Compute network PrivateLink endpoint
+   *
+   * @remarks
+   * Creates a PrivateLink endpoint on a dedicated Secure Compute network. Changes to endpoints of the same network are serialized. If another change holds them for too long, the request fails with `503 service_unavailable` and can be retried. If the change may have completed but the outcome is unknown, it fails with `409 uncertain_outcome`; read the endpoint before retrying.
+   */
+  async createPrivateLinkNetworkEndpoint(
+    request: CreatePrivateLinkNetworkEndpointRequest,
+    options?: RequestOptions,
+  ): Promise<PrivateLinkNetworkEndpoint> {
+    return unwrapAsync(networkingCreatePrivateLinkNetworkEndpoint(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List Secure Compute network PrivateLink endpoints
+   *
+   * @remarks
+   * Lists the PrivateLink endpoints of a dedicated Secure Compute network.
+   */
+  async listPrivateLinkNetworkEndpoints(
+    request: ListPrivateLinkNetworkEndpointsRequest,
+    options?: RequestOptions,
+  ): Promise<Array<PrivateLinkNetworkEndpoint>> {
+    return unwrapAsync(networkingListPrivateLinkNetworkEndpoints(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Read a Secure Compute network PrivateLink endpoint
+   *
+   * @remarks
+   * Reads a PrivateLink endpoint of a dedicated Secure Compute network.
+   */
+  async readPrivateLinkNetworkEndpoint(
+    request: ReadPrivateLinkNetworkEndpointRequest,
+    options?: RequestOptions,
+  ): Promise<PrivateLinkNetworkEndpoint> {
+    return unwrapAsync(networkingReadPrivateLinkNetworkEndpoint(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update a Secure Compute network PrivateLink endpoint
+   *
+   * @remarks
+   * Updates a PrivateLink endpoint of a dedicated Secure Compute network. The name can only be changed while the endpoint is `pending-acceptance`, `available` or `rejected`, and private DNS only while it is `available`. Changes to endpoints of the same network are serialized. If another change holds them for too long, the request fails with `503 service_unavailable` and can be retried. If the change may have completed but the outcome is unknown, it fails with `409 uncertain_outcome`; read the endpoint before retrying.
+   */
+  async updatePrivateLinkNetworkEndpoint(
+    request: UpdatePrivateLinkNetworkEndpointRequest,
+    options?: RequestOptions,
+  ): Promise<PrivateLinkNetworkEndpoint> {
+    return unwrapAsync(networkingUpdatePrivateLinkNetworkEndpoint(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Delete a Secure Compute network PrivateLink endpoint
+   *
+   * @remarks
+   * Deletes a PrivateLink endpoint of a dedicated Secure Compute network. The endpoint is removed asynchronously. Repeating the request for an endpoint that is already being deleted retries its cleanup and also returns `204`. Changes to endpoints of the same network are serialized. If another change holds them for too long, the request fails with `503 service_unavailable` and can be retried. If the change may have completed but the outcome is unknown, it fails with `409 uncertain_outcome`; read the endpoint before retrying.
+   */
+  async deletePrivateLinkNetworkEndpoint(
+    request: DeletePrivateLinkNetworkEndpointRequest,
+    options?: RequestOptions,
+  ): Promise<void> {
+    return unwrapAsync(networkingDeletePrivateLinkNetworkEndpoint(
       this,
       request,
       options,

@@ -90,6 +90,10 @@ export type GetProjectsRequest = {
    */
   search?: string | undefined;
   /**
+   * Filter results by project IDs. Accepts up to 100 comma-separated IDs. Without `limit`, returns every requested project.
+   */
+  ids?: string | undefined;
+  /**
    * Filter results by repo. Also used for project count
    */
   repo?: string | undefined;
@@ -123,7 +127,7 @@ export type GetProjectsRequest = {
    */
   staticIpsEnabled?: StaticIpsEnabled | undefined;
   /**
-   * Filter results by effective build machine types. Accepts comma-separated values. Use \"elastic\" for projects with elastic selection and \"default\" for projects without a build machine type set.
+   * Filter results by effective build machine types. Accepts comma-separated values. Use "elastic" for projects with elastic selection and "default" for projects without a build machine type set.
    */
   buildMachineTypes?: string | undefined;
   /**
@@ -260,6 +264,7 @@ export type GetProjectsResponseBodyProjectsResponse200ApplicationJson3ProjectsAl
     plan?: string | undefined;
     project: string;
     projectId: string;
+    projectTier?: string | undefined;
     scope: string;
     sub: string;
   };
@@ -1627,6 +1632,7 @@ export type GetProjectsRequest$Outbound = {
   gitForkProtection?: string | undefined;
   limit?: string | undefined;
   search?: string | undefined;
+  ids?: string | undefined;
   repo?: string | undefined;
   repoId?: string | undefined;
   repoUrl?: string | undefined;
@@ -1655,6 +1661,7 @@ export const GetProjectsRequest$outboundSchema: z.ZodType<
     gitForkProtection: GitForkProtection$outboundSchema.optional(),
     limit: z.string().optional(),
     search: z.string().optional(),
+    ids: z.string().optional(),
     repo: z.string().optional(),
     repoId: z.string().optional(),
     repoUrl: z.string().optional(),
@@ -1929,6 +1936,7 @@ export const GetProjectsResponseBodyProjectsResponse200ApplicationJson3ProjectsA
       plan: types.optional(types.string()),
       project: types.string(),
       project_id: types.string(),
+      project_tier: types.optional(types.string()),
       scope: types.string(),
       sub: types.string(),
     }).transform((v) => {
@@ -1938,6 +1946,7 @@ export const GetProjectsResponseBodyProjectsResponse200ApplicationJson3ProjectsA
         "mfe_group_ids": "mfeGroupIds",
         "owner_id": "ownerId",
         "project_id": "projectId",
+        "project_tier": "projectTier",
       });
     })
   );

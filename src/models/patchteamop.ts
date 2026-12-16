@@ -507,7 +507,7 @@ export type PatchTeamRequestBody = {
    */
   name?: string | undefined;
   /**
-   * Suffix that will be used for all preview deployments.
+   * Custom Domain Suffix (formerly Preview Deployment Suffix) that will be used for all preview deployments.
    */
   previewDeploymentSuffix?: string | null | undefined;
   /**

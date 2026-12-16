@@ -1,0 +1,28 @@
+# UpdateTeamFirewallConfigRequestBodySecurityRequest6Value
+
+## Example Usage
+
+```typescript
+import { UpdateTeamFirewallConfigRequestBodySecurityRequest6Value } from "@vercel/sdk/models/updateteamfirewallconfigbotprotection.js";
+
+let value: UpdateTeamFirewallConfigRequestBodySecurityRequest6Value = {
+  name: "<value>",
+  active: true,
+  conditionGroup: [
+    {
+      conditions: [],
+    },
+  ],
+};
+```
+
+## Fields
+
+| Field                                                                                                                                                        | Type                                                                                                                                                         | Required                                                                                                                                                     | Description                                                                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `name`                                                                                                                                                       | *string*                                                                                                                                                     | :heavy_check_mark:                                                                                                                                           | N/A                                                                                                                                                          |
+| `description`                                                                                                                                                | *string*                                                                                                                                                     | :heavy_minus_sign:                                                                                                                                           | N/A                                                                                                                                                          |
+| `active`                                                                                                                                                     | *boolean*                                                                                                                                                    | :heavy_check_mark:                                                                                                                                           | N/A                                                                                                                                                          |
+| `conditionGroup`                                                                                                                                             | [models.UpdateTeamFirewallConfigRequestBodySecurityRequest6ConditionGroup](../models/updateteamfirewallconfigrequestbodysecurityrequest6conditiongroup.md)[] | :heavy_check_mark:                                                                                                                                           | N/A                                                                                                                                                          |
+| `valid`                                                                                                                                                      | *boolean*                                                                                                                                                    | :heavy_minus_sign:                                                                                                                                           | N/A                                                                                                                                                          |
+| `validationErrors`                                                                                                                                           | *models.UpdateTeamFirewallConfigRequestBodySecurityRequest6ValidationErrors*                                                                                 | :heavy_minus_sign:                                                                                                                                           | N/A                                                                                                                                                          |

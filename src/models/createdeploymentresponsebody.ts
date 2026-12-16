@@ -9,44 +9,6 @@ import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { smartUnion } from "../types/smartUnion.js";
 import {
-  CreateDeploymentResponseBodyDeploymentsReadyState,
-  CreateDeploymentResponseBodyDeploymentsReadyState$inboundSchema,
-  CreateDeploymentResponseBodyGitSource,
-  CreateDeploymentResponseBodyGitSource$inboundSchema,
-  CreateDeploymentResponseBodyLambdas,
-  CreateDeploymentResponseBodyLambdas$inboundSchema,
-  CreateDeploymentResponseBodyManualProvisioning,
-  CreateDeploymentResponseBodyManualProvisioning$inboundSchema,
-  CreateDeploymentResponseBodyNodeVersion,
-  CreateDeploymentResponseBodyNodeVersion$inboundSchema,
-  CreateDeploymentResponseBodyOidcTokenClaims,
-  CreateDeploymentResponseBodyOidcTokenClaims$inboundSchema,
-  CreateDeploymentResponseBodyOomReport,
-  CreateDeploymentResponseBodyOomReport$inboundSchema,
-  CreateDeploymentResponseBodyProject,
-  CreateDeploymentResponseBodyProject$inboundSchema,
-  CreateDeploymentResponseBodyProjectSettings,
-  CreateDeploymentResponseBodyProjectSettings$inboundSchema,
-  CreateDeploymentResponseBodyReadySubstate,
-  CreateDeploymentResponseBodyReadySubstate$inboundSchema,
-  CreateDeploymentResponseBodyRoutes,
-  CreateDeploymentResponseBodyRoutes$inboundSchema,
-  ResponseBodyImages,
-  ResponseBodyImages$inboundSchema,
-  ResponseBodyIntegrations,
-  ResponseBodyIntegrations$inboundSchema,
-  ResponseBodyMicrofrontends,
-  ResponseBodyMicrofrontends$inboundSchema,
-  ResponseBodyPlan,
-  ResponseBodyPlan$inboundSchema,
-  ResponseBodyPlatform,
-  ResponseBodyPlatform$inboundSchema,
-  ResponseBodyResourceConfig,
-  ResponseBodyResourceConfig$inboundSchema,
-  ResponseBodySeatBlock,
-  ResponseBodySeatBlock$inboundSchema,
-} from "./createdeploymentexperimentaltriggersdeployments2.js";
-import {
   CreateDeploymentResponseBodyChecks,
   CreateDeploymentResponseBodyChecks$inboundSchema,
   CreateDeploymentResponseBodyChecksConclusion,
@@ -85,18 +47,178 @@ import {
   ResponseBodyGitRepo$inboundSchema,
 } from "./createdeploymentgitsourcedeploymentsresponse200applicationjsonresponsebody26type.js";
 import {
+  CreateDeploymentResponseBodyDeploymentsReadyState,
+  CreateDeploymentResponseBodyDeploymentsReadyState$inboundSchema,
+  CreateDeploymentResponseBodyGitSource,
+  CreateDeploymentResponseBodyGitSource$inboundSchema,
+  CreateDeploymentResponseBodyLambdas,
+  CreateDeploymentResponseBodyLambdas$inboundSchema,
+  CreateDeploymentResponseBodyManualProvisioning,
+  CreateDeploymentResponseBodyManualProvisioning$inboundSchema,
+  CreateDeploymentResponseBodyNodeVersion,
+  CreateDeploymentResponseBodyNodeVersion$inboundSchema,
+  CreateDeploymentResponseBodyOidcTokenClaims,
+  CreateDeploymentResponseBodyOidcTokenClaims$inboundSchema,
+  CreateDeploymentResponseBodyOomReport,
+  CreateDeploymentResponseBodyOomReport$inboundSchema,
+  CreateDeploymentResponseBodyProject,
+  CreateDeploymentResponseBodyProject$inboundSchema,
+  CreateDeploymentResponseBodyProjectSettings,
+  CreateDeploymentResponseBodyProjectSettings$inboundSchema,
+  CreateDeploymentResponseBodyReadySubstate,
+  CreateDeploymentResponseBodyReadySubstate$inboundSchema,
+  CreateDeploymentResponseBodyRoutes,
+  CreateDeploymentResponseBodyRoutes$inboundSchema,
+  ResponseBodyImages,
+  ResponseBodyImages$inboundSchema,
+  ResponseBodyIntegrations,
+  ResponseBodyIntegrations$inboundSchema,
+  ResponseBodyMicrofrontends,
+  ResponseBodyMicrofrontends$inboundSchema,
+  ResponseBodyPlan,
+  ResponseBodyPlan$inboundSchema,
+  ResponseBodyPlatform,
+  ResponseBodyPlatform$inboundSchema,
+  ResponseBodyResourceConfig,
+  ResponseBodyResourceConfig$inboundSchema,
+  ResponseBodySeatBlock,
+  ResponseBodySeatBlock$inboundSchema,
+} from "./createdeploymentservicesarchitecture.js";
+import {
   CreateDeploymentServices2,
   CreateDeploymentServices2$inboundSchema,
   CreateDeploymentServicesDaemon,
   CreateDeploymentServicesDaemon$inboundSchema,
-  CreateDeploymentServicesDeploymentsResponseFunctions,
-  CreateDeploymentServicesDeploymentsResponseFunctions$inboundSchema,
+  CreateDeploymentServicesDeploymentsResponseAffinity,
+  CreateDeploymentServicesDeploymentsResponseAffinity$inboundSchema,
+  CreateDeploymentServicesDeploymentsResponseArchitecture,
+  CreateDeploymentServicesDeploymentsResponseArchitecture$inboundSchema,
+  CreateDeploymentServicesDeploymentsResponseExperimentalTriggers,
+  CreateDeploymentServicesDeploymentsResponseExperimentalTriggers$inboundSchema,
+  CreateDeploymentServicesDeploymentsResponseMaxDuration,
+  CreateDeploymentServicesDeploymentsResponseMaxDuration$inboundSchema,
   CreateDeploymentServicesExcludeFiles,
   CreateDeploymentServicesExcludeFiles$inboundSchema,
-  CreateDeploymentServicesIncludeFiles,
-  CreateDeploymentServicesIncludeFiles$inboundSchema,
-} from "./createdeploymentservicesincludefiles.js";
+  CreateDeploymentTriggersDeploymentsResponse2004,
+  CreateDeploymentTriggersDeploymentsResponse2004$inboundSchema,
+} from "./createdeploymenttriggersdeploymentsresponse2004.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
+
+export type CreateDeploymentTriggersDeploymentsResponse2003 = {
+  /**
+   * Event type - must be "schedule/v1beta" (REQUIRED)
+   */
+  type: "schedule/v1beta";
+};
+
+/**
+ * Queue trigger input event for v2beta (from vercel.json config). Consumer name is implicitly derived from the function path. Only one trigger per function is allowed.
+ */
+export type CreateDeploymentTriggersDeploymentsResponse2002 = {
+  /**
+   * Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+   */
+  initialDelaySeconds?: number | undefined;
+  /**
+   * Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+   */
+  maxConcurrency?: number | undefined;
+  /**
+   * Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+   */
+  maxDeliveries?: number | undefined;
+  /**
+   * Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+   */
+  retryAfterSeconds?: number | undefined;
+  /**
+   * Name of the queue topic to consume from (REQUIRED)
+   */
+  topic: string;
+  /**
+   * Event type - must be "queue/v2beta" (REQUIRED)
+   */
+  type: "queue/v2beta";
+};
+
+/**
+ * Queue trigger input event for v1beta (from vercel.json config). Requires explicit consumer name.
+ */
+export type CreateDeploymentTriggersDeploymentsResponse2001 = {
+  /**
+   * Name of the consumer group for this trigger (REQUIRED)
+   */
+  consumer: string;
+  /**
+   * Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+   */
+  initialDelaySeconds?: number | undefined;
+  /**
+   * Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+   */
+  maxConcurrency?: number | undefined;
+  /**
+   * Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+   */
+  maxDeliveries?: number | undefined;
+  /**
+   * Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+   */
+  retryAfterSeconds?: number | undefined;
+  /**
+   * Name of the queue topic to consume from (REQUIRED)
+   */
+  topic: string;
+  /**
+   * Event type - must be "queue/v1beta" (REQUIRED)
+   */
+  type: "queue/v1beta";
+};
+
+export type CreateDeploymentServicesDeploymentsResponseTriggers =
+  | CreateDeploymentTriggersDeploymentsResponse2001
+  | CreateDeploymentTriggersDeploymentsResponse2002
+  | CreateDeploymentTriggersDeploymentsResponse2003
+  | CreateDeploymentTriggersDeploymentsResponse2004;
+
+export type CreateDeploymentServicesDeploymentsResponseFunctions = {
+  affinity?: CreateDeploymentServicesDeploymentsResponseAffinity | undefined;
+  architecture?:
+    | CreateDeploymentServicesDeploymentsResponseArchitecture
+    | undefined;
+  excludeFiles?: string | undefined;
+  /**
+   * Deprecated alias of `triggers`.
+   */
+  experimentalTriggers?:
+    | Array<CreateDeploymentServicesDeploymentsResponseExperimentalTriggers>
+    | undefined;
+  functionFailoverRegions?: Array<string> | undefined;
+  includeFiles?: string | undefined;
+  /**
+   * Overrides how dependencies are installed for this function. An empty string skips the install. Only honored by `@vercel/node`.
+   */
+  installCommand?: string | undefined;
+  maxConcurrency?: number | undefined;
+  maxDuration?:
+    | CreateDeploymentServicesDeploymentsResponseMaxDuration
+    | undefined;
+  memory?: number | undefined;
+  perimeter?: string | undefined;
+  regions?: Array<string> | undefined;
+  runtime?: string | undefined;
+  supportsCancellation?: boolean | undefined;
+  triggers?:
+    | Array<
+      | CreateDeploymentTriggersDeploymentsResponse2001
+      | CreateDeploymentTriggersDeploymentsResponse2002
+      | CreateDeploymentTriggersDeploymentsResponse2003
+      | CreateDeploymentTriggersDeploymentsResponse2004
+    >
+    | undefined;
+};
+
+export type CreateDeploymentServicesIncludeFiles = string | Array<string>;
 
 export type CreateDeploymentServicesMiddlewareMatcher = string | Array<string>;
 
@@ -163,7 +285,7 @@ export type CreateDeploymentServicesConfig = {
   } | undefined;
   helpers?: boolean | undefined;
   import?: { [k: string]: string } | undefined;
-  includeFiles?: CreateDeploymentServicesIncludeFiles | undefined;
+  includeFiles?: string | Array<string> | undefined;
   installCommand?: string | undefined;
   ldsflags?: string | undefined;
   maxLambdaSize?: string | undefined;
@@ -177,7 +299,7 @@ export type CreateDeploymentServicesConfig = {
   outputDirectory?: string | undefined;
   projectSettings?: CreateDeploymentServicesProjectSettings | undefined;
   /**
-   * When `true`, pushes container images built from Dockerfiles and Next.js `route.go` handlers to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.
+   * When `true`, also pushes Dockerfile images to Vercel Container Registry when the deployment uses Build Output OCI layouts.
    */
   publishContainerImages?: boolean | undefined;
   rust?: string | undefined;
@@ -682,6 +804,221 @@ export type CreateDeploymentResponseBody =
   | CreateDeploymentResponseBody1;
 
 /** @internal */
+export const CreateDeploymentTriggersDeploymentsResponse2003$inboundSchema:
+  z.ZodType<
+    CreateDeploymentTriggersDeploymentsResponse2003,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      type: types.literal("schedule/v1beta"),
+    })
+  );
+
+export function createDeploymentTriggersDeploymentsResponse2003FromJSON(
+  jsonString: string,
+): SafeParseResult<
+  CreateDeploymentTriggersDeploymentsResponse2003,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      CreateDeploymentTriggersDeploymentsResponse2003$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'CreateDeploymentTriggersDeploymentsResponse2003' from JSON`,
+  );
+}
+
+/** @internal */
+export const CreateDeploymentTriggersDeploymentsResponse2002$inboundSchema:
+  z.ZodType<
+    CreateDeploymentTriggersDeploymentsResponse2002,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      initialDelaySeconds: types.optional(types.number()),
+      maxConcurrency: types.optional(types.number()),
+      maxDeliveries: types.optional(types.number()),
+      retryAfterSeconds: types.optional(types.number()),
+      topic: types.string(),
+      type: types.literal("queue/v2beta"),
+    })
+  );
+
+export function createDeploymentTriggersDeploymentsResponse2002FromJSON(
+  jsonString: string,
+): SafeParseResult<
+  CreateDeploymentTriggersDeploymentsResponse2002,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      CreateDeploymentTriggersDeploymentsResponse2002$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'CreateDeploymentTriggersDeploymentsResponse2002' from JSON`,
+  );
+}
+
+/** @internal */
+export const CreateDeploymentTriggersDeploymentsResponse2001$inboundSchema:
+  z.ZodType<
+    CreateDeploymentTriggersDeploymentsResponse2001,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      consumer: types.string(),
+      initialDelaySeconds: types.optional(types.number()),
+      maxConcurrency: types.optional(types.number()),
+      maxDeliveries: types.optional(types.number()),
+      retryAfterSeconds: types.optional(types.number()),
+      topic: types.string(),
+      type: types.literal("queue/v1beta"),
+    })
+  );
+
+export function createDeploymentTriggersDeploymentsResponse2001FromJSON(
+  jsonString: string,
+): SafeParseResult<
+  CreateDeploymentTriggersDeploymentsResponse2001,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      CreateDeploymentTriggersDeploymentsResponse2001$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'CreateDeploymentTriggersDeploymentsResponse2001' from JSON`,
+  );
+}
+
+/** @internal */
+export const CreateDeploymentServicesDeploymentsResponseTriggers$inboundSchema:
+  z.ZodType<
+    CreateDeploymentServicesDeploymentsResponseTriggers,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.lazy(() =>
+        CreateDeploymentTriggersDeploymentsResponse2001$inboundSchema
+      ),
+      z.lazy(() =>
+        CreateDeploymentTriggersDeploymentsResponse2002$inboundSchema
+      ),
+      z.lazy(() =>
+        CreateDeploymentTriggersDeploymentsResponse2003$inboundSchema
+      ),
+      CreateDeploymentTriggersDeploymentsResponse2004$inboundSchema,
+    ])
+  );
+
+export function createDeploymentServicesDeploymentsResponseTriggersFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  CreateDeploymentServicesDeploymentsResponseTriggers,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      CreateDeploymentServicesDeploymentsResponseTriggers$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'CreateDeploymentServicesDeploymentsResponseTriggers' from JSON`,
+  );
+}
+
+/** @internal */
+export const CreateDeploymentServicesDeploymentsResponseFunctions$inboundSchema:
+  z.ZodType<
+    CreateDeploymentServicesDeploymentsResponseFunctions,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      affinity: types.optional(
+        CreateDeploymentServicesDeploymentsResponseAffinity$inboundSchema,
+      ),
+      architecture: types.optional(
+        CreateDeploymentServicesDeploymentsResponseArchitecture$inboundSchema,
+      ),
+      excludeFiles: types.optional(types.string()),
+      experimentalTriggers: types.optional(
+        z.array(
+          CreateDeploymentServicesDeploymentsResponseExperimentalTriggers$inboundSchema,
+        ),
+      ),
+      functionFailoverRegions: types.optional(z.array(types.string())),
+      includeFiles: types.optional(types.string()),
+      installCommand: types.optional(types.string()),
+      maxConcurrency: types.optional(types.number()),
+      maxDuration: types.optional(
+        CreateDeploymentServicesDeploymentsResponseMaxDuration$inboundSchema,
+      ),
+      memory: types.optional(types.number()),
+      perimeter: types.optional(types.string()),
+      regions: types.optional(z.array(types.string())),
+      runtime: types.optional(types.string()),
+      supportsCancellation: types.optional(types.boolean()),
+      triggers: types.optional(z.array(z.union([
+        z.lazy(() =>
+          CreateDeploymentTriggersDeploymentsResponse2001$inboundSchema
+        ),
+        z.lazy(() =>
+          CreateDeploymentTriggersDeploymentsResponse2002$inboundSchema
+        ),
+        z.lazy(() =>
+          CreateDeploymentTriggersDeploymentsResponse2003$inboundSchema
+        ),
+        CreateDeploymentTriggersDeploymentsResponse2004$inboundSchema,
+      ]))),
+    })
+  );
+
+export function createDeploymentServicesDeploymentsResponseFunctionsFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  CreateDeploymentServicesDeploymentsResponseFunctions,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      CreateDeploymentServicesDeploymentsResponseFunctions$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'CreateDeploymentServicesDeploymentsResponseFunctions' from JSON`,
+  );
+}
+
+/** @internal */
+export const CreateDeploymentServicesIncludeFiles$inboundSchema: z.ZodType<
+  CreateDeploymentServicesIncludeFiles,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([types.string(), z.array(types.string())])
+);
+
+export function createDeploymentServicesIncludeFilesFromJSON(
+  jsonString: string,
+): SafeParseResult<CreateDeploymentServicesIncludeFiles, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      CreateDeploymentServicesIncludeFiles$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CreateDeploymentServicesIncludeFiles' from JSON`,
+  );
+}
+
+/** @internal */
 export const CreateDeploymentServicesMiddlewareMatcher$inboundSchema: z.ZodType<
   CreateDeploymentServicesMiddlewareMatcher,
   z.ZodTypeDef,
@@ -823,15 +1160,13 @@ export const CreateDeploymentServicesConfig$inboundSchema: z.ZodType<
       CreateDeploymentServicesExcludeFiles$inboundSchema,
     ),
     framework: z.nullable(types.string()).optional(),
-    functions: types.optional(
-      z.record(
-        CreateDeploymentServicesDeploymentsResponseFunctions$inboundSchema,
-      ),
-    ),
+    functions: types.optional(z.record(z.lazy(() =>
+      CreateDeploymentServicesDeploymentsResponseFunctions$inboundSchema
+    ))),
     helpers: types.optional(types.boolean()),
     import: types.optional(z.record(types.string())),
     includeFiles: types.optional(
-      CreateDeploymentServicesIncludeFiles$inboundSchema,
+      smartUnion([types.string(), z.array(types.string())]),
     ),
     installCommand: types.optional(types.string()),
     ldsflags: types.optional(types.string()),
@@ -845,15 +1180,15 @@ export const CreateDeploymentServicesConfig$inboundSchema: z.ZodType<
     ),
     nodeVersion: types.optional(types.string()),
     outputDirectory: types.optional(types.string()),
-    projectSettings: types.optional(
-      z.lazy(() => CreateDeploymentServicesProjectSettings$inboundSchema),
-    ),
+    projectSettings: types.optional(z.lazy(() =>
+      CreateDeploymentServicesProjectSettings$inboundSchema
+    )),
     publishContainerImages: types.optional(types.boolean()),
     rust: types.optional(types.string()),
     schedulesEntrypoint: types.optional(types.boolean()),
-    schedulesModule: types.optional(
-      z.lazy(() => CreateDeploymentServicesSchedulesModule$inboundSchema),
-    ),
+    schedulesModule: types.optional(z.lazy(() =>
+      CreateDeploymentServicesSchedulesModule$inboundSchema
+    )),
     serviceName: types.optional(types.string()),
     zeroConfig: types.optional(types.boolean()),
   })

@@ -15,7 +15,7 @@ import {
   Details$inboundSchema,
   Entities,
   Entities$inboundSchema,
-} from "./fivehundredandfiftyone.js";
+} from "./fivehundredandfiftytwo.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
 import {
   Payload,
@@ -26,15 +26,32 @@ import {
   User$inboundSchema,
   UserEventType,
   UserEventType$inboundSchema,
-  UserEventViaType,
-  UserEventViaType$inboundSchema,
-  Via3,
-  Via3$inboundSchema,
+  UserEventVia3Type,
+  UserEventVia3Type$inboundSchema,
   Via4,
   Via4$inboundSchema,
   Via5,
   Via5$inboundSchema,
-} from "./usereventviatype.js";
+} from "./usereventvia3type.js";
+
+/**
+ * Metadata for {@link viaIds}.
+ */
+export type Via3 = {
+  avatar?: string | undefined;
+  /**
+   * The OAuth2 integration ID.
+   */
+  id: string;
+  name: string;
+  slug?: string | undefined;
+  type: UserEventVia3Type;
+};
+
+export const UserEventViaType = {
+  App: "app",
+} as const;
+export type UserEventViaType = ClosedEnum<typeof UserEventViaType>;
 
 /**
  * Metadata for {@link viaIds}.
@@ -141,6 +158,33 @@ export type UserEvent = {
 };
 
 /** @internal */
+export const Via3$inboundSchema: z.ZodType<Via3, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      avatar: types.optional(types.string()),
+      id: types.string(),
+      name: types.string(),
+      slug: types.optional(types.string()),
+      type: UserEventVia3Type$inboundSchema,
+    })
+  );
+
+export function via3FromJSON(
+  jsonString: string,
+): SafeParseResult<Via3, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => Via3$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'Via3' from JSON`,
+  );
+}
+
+/** @internal */
+export const UserEventViaType$inboundSchema: z.ZodNativeEnum<
+  typeof UserEventViaType
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserEventViaType));
+
+/** @internal */
 export const Via2$inboundSchema: z.ZodType<Via2, z.ZodTypeDef, unknown> =
   /* @__PURE__ */ lazySchema$(() =>
     z.object({
@@ -194,7 +238,7 @@ export const Via$inboundSchema: z.ZodType<Via, z.ZodTypeDef, unknown> =
     smartUnion([
       z.lazy(() => Via1$inboundSchema),
       z.lazy(() => Via2$inboundSchema),
-      Via3$inboundSchema,
+      z.lazy(() => Via3$inboundSchema),
       Via4$inboundSchema,
       Via5$inboundSchema,
     ])
@@ -238,7 +282,7 @@ export const UserEvent$inboundSchema: z.ZodType<
       z.lazy(() =>
         Via2$inboundSchema
       ),
-      Via3$inboundSchema,
+      z.lazy(() => Via3$inboundSchema),
       Via4$inboundSchema,
       Via5$inboundSchema,
     ]))),

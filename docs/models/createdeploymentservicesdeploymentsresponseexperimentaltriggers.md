@@ -33,3 +33,12 @@ const value:
   };
 ```
 
+### `models.CreateDeploymentExperimentalTriggersDeploymentsResponse2004`
+
+```typescript
+const value:
+  models.CreateDeploymentExperimentalTriggersDeploymentsResponse2004 = {
+    type: "queue/v1",
+  };
+```
+

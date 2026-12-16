@@ -7,7 +7,6 @@ import { UpdateAttackChallengeModeRequestBody2 } from "@vercel/sdk/models/update
 
 let value: UpdateAttackChallengeModeRequestBody2 = {
   projectId: "<id>",
-  attackModeEnabled: true,
 };
 ```
 
@@ -16,4 +15,4 @@ let value: UpdateAttackChallengeModeRequestBody2 = {
 | Field               | Type                | Required            | Description         |
 | ------------------- | ------------------- | ------------------- | ------------------- |
 | `projectId`         | *string*            | :heavy_check_mark:  | N/A                 |
-| `attackModeEnabled` | *boolean*           | :heavy_check_mark:  | N/A                 |
+| `attackModeEnabled` | *false*             | :heavy_minus_sign:  | N/A                 |

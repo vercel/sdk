@@ -55,7 +55,7 @@ export type AddBypassIpRequest = {
    * The Team slug to perform the request on behalf of.
    */
   slug?: string | undefined;
-  requestBody?: AddBypassIpRequestBody1 | AddBypassIpRequestBody2 | undefined;
+  requestBody: AddBypassIpRequestBody1 | AddBypassIpRequestBody2;
 };
 
 export const ResponseBodyAction = {
@@ -204,10 +204,9 @@ export type AddBypassIpRequest$Outbound = {
   projectId: string;
   teamId?: string | undefined;
   slug?: string | undefined;
-  RequestBody?:
+  RequestBody:
     | AddBypassIpRequestBody1$Outbound
-    | AddBypassIpRequestBody2$Outbound
-    | undefined;
+    | AddBypassIpRequestBody2$Outbound;
 };
 
 /** @internal */
@@ -223,7 +222,7 @@ export const AddBypassIpRequest$outboundSchema: z.ZodType<
     requestBody: smartUnion([
       z.lazy(() => AddBypassIpRequestBody1$outboundSchema),
       z.lazy(() => AddBypassIpRequestBody2$outboundSchema),
-    ]).optional(),
+    ]),
   }).transform((v) => {
     return remap$(v, {
       requestBody: "RequestBody",

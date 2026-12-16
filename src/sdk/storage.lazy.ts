@@ -4,7 +4,7 @@
 
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import {
-  CreateStorageStoresBlobRequestBody,
+  CreateStorageStoresBlobRequest,
   CreateStorageStoresBlobResponseBody,
 } from "../models/createstoragestoresblobop.js";
 import {
@@ -97,7 +97,7 @@ export class Storage extends ClientSDK {
    * Create a Blob store
    */
   async createStorageStoresBlob(
-    request?: CreateStorageStoresBlobRequestBody | undefined,
+    request: CreateStorageStoresBlobRequest,
     options?: RequestOptions,
   ): Promise<CreateStorageStoresBlobResponseBody> {
     return unwrapAsync(storageCreateStorageStoresBlob(

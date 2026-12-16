@@ -169,7 +169,7 @@ async function $do(
   >(
     M.json(200, CreateDeploymentResponseBody$inboundSchema),
     M.fail([400, 401, 402, 403, 404, 409, 410, 426, 429, "4XX"]),
-    M.fail([500, 503, "5XX"]),
+    M.fail([500, 502, 503, "5XX"]),
   )(response, req);
   if (!result.ok) {
     return [result, { status: "complete", request: req, response }];

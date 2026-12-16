@@ -9,6 +9,7 @@ import * as M from "../lib/matchers.js";
 import { compactMap } from "../lib/primitives.js";
 import { safeParse } from "../lib/schemas.js";
 import { encodePath, RequestOptions } from "../lib/sdks.js";
+import { extractSecurity, resolveGlobalSecurity } from "../lib/security.js";
 import {
   GetStorageStoresByIdRequest,
   GetStorageStoresByIdRequest$outboundSchema,
@@ -30,6 +31,8 @@ import { Result } from "../types/fp.js";
 
 /**
  * Get a store
+ *
+ * If set, this operation will use {@link Security.bearerToken} from the global security.
  */
 export function storageGetStorageStoresById(
   client: VercelCore,
@@ -101,11 +104,17 @@ async function $do(
   const query = encodeFormQuery({
     "include-guides": payload["include-guides"],
     "skip-metadata": payload["skip-metadata"],
+    "slug": payload.slug,
+    "teamId": payload.teamId,
   });
 
   const headers = new Headers(compactMap({
     Accept: "application/json",
   }));
+
+  const secConfig = await extractSecurity(client._options.bearerToken);
+  const securityInput = secConfig == null ? {} : { bearerToken: secConfig };
+  const requestSecurity = resolveGlobalSecurity(securityInput, [0]);
 
   const context = {
     options: client._options,
@@ -113,9 +122,9 @@ async function $do(
     operationID: "getStorageStoresById",
     oAuth2Scopes: null,
 
-    resolvedSecurity: null,
+    resolvedSecurity: requestSecurity,
 
-    securitySource: null,
+    securitySource: client._options.bearerToken,
     retryConfig: options?.retries
       || client._options.retryConfig
       || { strategy: "none" },
@@ -123,6 +132,7 @@ async function $do(
   };
 
   const requestRes = client._createRequest(context, {
+    security: requestSecurity,
     method: "GET",
     baseURL: options?.serverURL,
     path: path,

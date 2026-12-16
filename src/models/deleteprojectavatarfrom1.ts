@@ -53,6 +53,7 @@ export type DeleteProjectAvatarOidcTokenClaims = {
   plan?: string | undefined;
   project: string;
   projectId: string;
+  projectTier?: string | undefined;
   scope: string;
   sub: string;
 };
@@ -2693,6 +2694,7 @@ export type DeleteProjectAvatarProjectsOidcTokenClaims = {
   plan?: string | undefined;
   project: string;
   projectId: string;
+  projectTier?: string | undefined;
   scope: string;
   sub: string;
 };
@@ -3007,6 +3009,7 @@ export const DeleteProjectAvatarOidcTokenClaims$inboundSchema: z.ZodType<
     plan: types.optional(types.string()),
     project: types.string(),
     project_id: types.string(),
+    project_tier: types.optional(types.string()),
     scope: types.string(),
     sub: types.string(),
   }).transform((v) => {
@@ -3016,6 +3019,7 @@ export const DeleteProjectAvatarOidcTokenClaims$inboundSchema: z.ZodType<
       "mfe_group_ids": "mfeGroupIds",
       "owner_id": "ownerId",
       "project_id": "projectId",
+      "project_tier": "projectTier",
     });
   })
 );
@@ -6068,6 +6072,7 @@ export const DeleteProjectAvatarProjectsOidcTokenClaims$inboundSchema:
         plan: types.optional(types.string()),
         project: types.string(),
         project_id: types.string(),
+        project_tier: types.optional(types.string()),
         scope: types.string(),
         sub: types.string(),
       }).transform((v) => {
@@ -6077,6 +6082,7 @@ export const DeleteProjectAvatarProjectsOidcTokenClaims$inboundSchema:
           "mfe_group_ids": "mfeGroupIds",
           "owner_id": "ownerId",
           "project_id": "projectId",
+          "project_tier": "projectTier",
         });
       })
     );

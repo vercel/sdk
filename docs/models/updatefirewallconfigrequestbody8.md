@@ -1,6 +1,6 @@
 # UpdateFirewallConfigRequestBody8
 
-Set the action for a consumed ruleset (project scope)
+Enable a managed rule
 
 ## Example Usage
 
@@ -8,9 +8,10 @@ Set the action for a consumed ruleset (project scope)
 import { UpdateFirewallConfigRequestBody8 } from "@vercel/sdk/models/updatefirewallconfigop.js";
 
 let value: UpdateFirewallConfigRequestBody8 = {
-  action: "ip.insert",
-  id: "<id>",
+  action: "crs.update",
+  id: "gen",
   value: {
+    active: false,
     action: "log",
   },
 };
@@ -18,8 +19,8 @@ let value: UpdateFirewallConfigRequestBody8 = {
 
 ## Fields
 
-| Field                                                                                                                              | Type                                                                                                                               | Required                                                                                                                           | Description                                                                                                                        |
-| ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `action`                                                                                                                           | [models.UpdateFirewallConfigRequestBodySecurityRequest8Action](../models/updatefirewallconfigrequestbodysecurityrequest8action.md) | :heavy_check_mark:                                                                                                                 | N/A                                                                                                                                |
-| `id`                                                                                                                               | *any*                                                                                                                              | :heavy_check_mark:                                                                                                                 | N/A                                                                                                                                |
-| `value`                                                                                                                            | [models.UpdateFirewallConfigRequestBodySecurityRequest8Value](../models/updatefirewallconfigrequestbodysecurityrequest8value.md)   | :heavy_check_mark:                                                                                                                 | N/A                                                                                                                                |
+| Field                                                                                                                          | Type                                                                                                                           | Required                                                                                                                       | Description                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| `action`                                                                                                                       | *"crs.update"*                                                                                                                 | :heavy_check_mark:                                                                                                             | N/A                                                                                                                            |
+| `id`                                                                                                                           | [models.Id](../models/id.md)                                                                                                   | :heavy_check_mark:                                                                                                             | N/A                                                                                                                            |
+| `value`                                                                                                                        | [models.UpdateFirewallConfigRequestBodySecurityRequestValue](../models/updatefirewallconfigrequestbodysecurityrequestvalue.md) | :heavy_check_mark:                                                                                                             | N/A                                                                                                                            |

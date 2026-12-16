@@ -107,6 +107,7 @@ async function $do(
     "excludeRepos": payload.excludeRepos,
     "from": payload.from,
     "gitForkProtection": payload.gitForkProtection,
+    "ids": payload.ids,
     "limit": payload.limit,
     "repo": payload.repo,
     "repoId": payload.repoId,

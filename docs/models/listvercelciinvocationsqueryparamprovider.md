@@ -1,6 +1,6 @@
 # ListVercelCiInvocationsQueryParamProvider
 
-Repository provider (e.g., \"github\").
+Repository provider (e.g., "github").
 
 ## Example Usage
 

@@ -1,17 +1,23 @@
 # ListVercelCiInvocationAttemptsRaisedBy
 
-## Example Usage
+The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+
+
+## Supported Types
+
+### `models.ListVercelCiInvocationAttemptsRaisedBy1`
 
 ```typescript
-import { ListVercelCiInvocationAttemptsRaisedBy } from "@vercel/sdk/models/listvercelciinvocationattemptsop.js";
-
-let value: ListVercelCiInvocationAttemptsRaisedBy = {
+const value: models.ListVercelCiInvocationAttemptsRaisedBy1 = {
   userId: "<id>",
 };
 ```
 
-## Fields
+### `models.ListVercelCiInvocationAttemptsRaisedBy2`
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `userId`           | *string*           | :heavy_check_mark: | N/A                |
+```typescript
+const value: models.ListVercelCiInvocationAttemptsRaisedBy2 = {
+  staff: true,
+};
+```
+

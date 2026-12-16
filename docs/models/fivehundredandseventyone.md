@@ -5,7 +5,7 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndSeventyOne } from "@vercel/sdk/models/fivehundredandfiftyone.js";
+import { FiveHundredAndSeventyOne } from "@vercel/sdk/models/fivehundredandfiftytwo.js";
 
 let value: FiveHundredAndSeventyOne = {
   next: {
@@ -21,5 +21,5 @@ let value: FiveHundredAndSeventyOne = {
 
 | Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
 | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| `next`                                                                         | [models.UserEventPayload571Next](../models/usereventpayload571next.md)         | :heavy_check_mark:                                                             | N/A                                                                            |
-| `previous`                                                                     | [models.UserEventPayload571Previous](../models/usereventpayload571previous.md) | :heavy_check_mark:                                                             | N/A                                                                            |
+| `next`                                                                         | [models.UserEventPayload571Next](../models/usereventpayload571next.md)         | :heavy_check_mark:                                                             | Mirrors the `security-review` setting value in `@api/api-settings`.            |
+| `previous`                                                                     | [models.UserEventPayload571Previous](../models/usereventpayload571previous.md) | :heavy_check_mark:                                                             | Mirrors the `security-review` setting value in `@api/api-settings`.            |

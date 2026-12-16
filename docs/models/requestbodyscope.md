@@ -1,25 +1,15 @@
 # RequestBodyScope
 
-Instructions for creating a user scoped protection bypass
-
-
-## Supported Types
-
-### `models.Scope1`
+## Example Usage
 
 ```typescript
-const value: models.Scope1 = {
-  userId: "<id>",
-  access: "granted",
-};
+import { RequestBodyScope } from "@vercel/sdk/models/approvepageintegrityitemop.js";
+
+let value: RequestBodyScope = "all";
 ```
 
-### `models.Scope2`
+## Values
 
 ```typescript
-const value: models.Scope2 = {
-  email: "Haven82@hotmail.com",
-  access: "granted",
-};
+"all" | "preview"
 ```
-

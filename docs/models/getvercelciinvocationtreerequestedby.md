@@ -1,17 +1,23 @@
 # GetVercelCiInvocationTreeRequestedBy
 
-## Example Usage
+The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+
+
+## Supported Types
+
+### `models.GetVercelCiInvocationTreeRequestedBy1`
 
 ```typescript
-import { GetVercelCiInvocationTreeRequestedBy } from "@vercel/sdk/models/getvercelciinvocationtreeop.js";
-
-let value: GetVercelCiInvocationTreeRequestedBy = {
+const value: models.GetVercelCiInvocationTreeRequestedBy1 = {
   userId: "<id>",
 };
 ```
 
-## Fields
+### `models.GetVercelCiInvocationTreeRequestedBy2`
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `userId`           | *string*           | :heavy_check_mark: | N/A                |
+```typescript
+const value: models.GetVercelCiInvocationTreeRequestedBy2 = {
+  staff: true,
+};
+```
+

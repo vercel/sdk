@@ -7,11 +7,12 @@ import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { ClosedEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
+import { smartUnion } from "../types/smartUnion.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
 import { VercelError } from "./vercelerror.js";
 
 /**
- * Repository provider (e.g., \"github\").
+ * Repository provider (e.g., "github").
  */
 export const ListVercelCiInvocationsQueryParamProvider = {
   Github: "github",
@@ -22,7 +23,7 @@ export const ListVercelCiInvocationsQueryParamProvider = {
   Entire: "entire",
 } as const;
 /**
- * Repository provider (e.g., \"github\").
+ * Repository provider (e.g., "github").
  */
 export type ListVercelCiInvocationsQueryParamProvider = ClosedEnum<
   typeof ListVercelCiInvocationsQueryParamProvider
@@ -66,15 +67,15 @@ export type ListVercelCiInvocationsQueryParamSource = ClosedEnum<
 
 export type ListVercelCiInvocationsRequest = {
   /**
-   * Repository provider (e.g., \"github\").
+   * Repository provider (e.g., "github").
    */
   provider?: ListVercelCiInvocationsQueryParamProvider | undefined;
   /**
-   * Repository slug (e.g., \"vercel/next.js\").
+   * Repository slug (e.g., "vercel/next.js").
    */
   repository?: string | undefined;
   /**
-   * Branch name (e.g., \"main\").
+   * Branch name (e.g., "main").
    */
   branchName?: string | undefined;
   /**
@@ -361,20 +362,41 @@ export type ListVercelCiInvocationsMode = ClosedEnum<
   typeof ListVercelCiInvocationsMode
 >;
 
-export type RequestedBy = {
+export type RequestedBy2 = {
+  staff: true;
+};
+
+export type RequestedBy1 = {
   userId: string;
 };
 
-export type RaisedBy = {
+/**
+ * The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+ */
+export type RequestedBy = RequestedBy1 | RequestedBy2;
+
+export type RaisedBy2 = {
+  staff: true;
+};
+
+export type RaisedBy1 = {
   userId: string;
 };
+
+/**
+ * The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+ */
+export type RaisedBy = RaisedBy1 | RaisedBy2;
 
 /**
  * Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.
  */
 export type RaisedToStop = {
   raisedAt: number;
-  raisedBy: RaisedBy;
+  /**
+   * The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+   */
+  raisedBy: RaisedBy1 | RaisedBy2;
 };
 
 /**
@@ -386,7 +408,10 @@ export type Cancellation = {
    */
   mode: ListVercelCiInvocationsMode;
   requestedAt: number;
-  requestedBy: RequestedBy;
+  /**
+   * The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+   */
+  requestedBy: RequestedBy1 | RequestedBy2;
   /**
    * Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.
    */
@@ -1041,14 +1066,57 @@ export const ListVercelCiInvocationsMode$inboundSchema: z.ZodNativeEnum<
 );
 
 /** @internal */
-export const RequestedBy$inboundSchema: z.ZodType<
-  RequestedBy,
+export const RequestedBy2$inboundSchema: z.ZodType<
+  RequestedBy2,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    staff: types.literal(true),
+  })
+);
+
+export function requestedBy2FromJSON(
+  jsonString: string,
+): SafeParseResult<RequestedBy2, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => RequestedBy2$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'RequestedBy2' from JSON`,
+  );
+}
+
+/** @internal */
+export const RequestedBy1$inboundSchema: z.ZodType<
+  RequestedBy1,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     userId: types.string(),
   })
+);
+
+export function requestedBy1FromJSON(
+  jsonString: string,
+): SafeParseResult<RequestedBy1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => RequestedBy1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'RequestedBy1' from JSON`,
+  );
+}
+
+/** @internal */
+export const RequestedBy$inboundSchema: z.ZodType<
+  RequestedBy,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([
+    z.lazy(() => RequestedBy1$inboundSchema),
+    z.lazy(() => RequestedBy2$inboundSchema),
+  ])
 );
 
 export function requestedByFromJSON(
@@ -1062,14 +1130,57 @@ export function requestedByFromJSON(
 }
 
 /** @internal */
-export const RaisedBy$inboundSchema: z.ZodType<
-  RaisedBy,
+export const RaisedBy2$inboundSchema: z.ZodType<
+  RaisedBy2,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    staff: types.literal(true),
+  })
+);
+
+export function raisedBy2FromJSON(
+  jsonString: string,
+): SafeParseResult<RaisedBy2, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => RaisedBy2$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'RaisedBy2' from JSON`,
+  );
+}
+
+/** @internal */
+export const RaisedBy1$inboundSchema: z.ZodType<
+  RaisedBy1,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     userId: types.string(),
   })
+);
+
+export function raisedBy1FromJSON(
+  jsonString: string,
+): SafeParseResult<RaisedBy1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => RaisedBy1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'RaisedBy1' from JSON`,
+  );
+}
+
+/** @internal */
+export const RaisedBy$inboundSchema: z.ZodType<
+  RaisedBy,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([
+    z.lazy(() => RaisedBy1$inboundSchema),
+    z.lazy(() => RaisedBy2$inboundSchema),
+  ])
 );
 
 export function raisedByFromJSON(
@@ -1090,7 +1201,10 @@ export const RaisedToStop$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     raisedAt: types.number(),
-    raisedBy: z.lazy(() => RaisedBy$inboundSchema),
+    raisedBy: smartUnion([
+      z.lazy(() => RaisedBy1$inboundSchema),
+      z.lazy(() => RaisedBy2$inboundSchema),
+    ]),
   })
 );
 
@@ -1113,7 +1227,10 @@ export const Cancellation$inboundSchema: z.ZodType<
   z.object({
     mode: ListVercelCiInvocationsMode$inboundSchema,
     requestedAt: types.number(),
-    requestedBy: z.lazy(() => RequestedBy$inboundSchema),
+    requestedBy: smartUnion([
+      z.lazy(() => RequestedBy1$inboundSchema),
+      z.lazy(() => RequestedBy2$inboundSchema),
+    ]),
     raisedToStop: types.optional(z.lazy(() => RaisedToStop$inboundSchema)),
   })
 );

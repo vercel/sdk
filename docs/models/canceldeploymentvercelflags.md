@@ -5,7 +5,7 @@ Vercel Flags activation metadata copied from the project at deployment creation.
 ## Example Usage
 
 ```typescript
-import { CancelDeploymentVercelFlags } from "@vercel/sdk/models/canceldeploymentvaluedeploymentsresponse200applicationjsonresponsebodyservices2redirects2.js";
+import { CancelDeploymentVercelFlags } from "@vercel/sdk/models/matcher.js";
 
 let value: CancelDeploymentVercelFlags = {};
 ```

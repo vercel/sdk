@@ -93,7 +93,7 @@ export type EnvironmentVariables = {
 };
 
 /**
- * The framework for this project. If you do not send this field, Vercel detects the framework on the first deployment. If you send `null`, the project uses the \"Other\" preset and Vercel does not detect the framework.
+ * The framework for this project. If you do not send this field, Vercel detects the framework on the first deployment. If you send `null`, the project uses the "Other" preset and Vercel does not detect the framework.
  */
 export const CreateProjectFramework = {
   Container: "container",
@@ -172,7 +172,7 @@ export const CreateProjectFramework = {
   Mastra: "mastra",
 } as const;
 /**
- * The framework for this project. If you do not send this field, Vercel detects the framework on the first deployment. If you send `null`, the project uses the \"Other\" preset and Vercel does not detect the framework.
+ * The framework for this project. If you do not send this field, Vercel detects the framework on the first deployment. If you send `null`, the project uses the "Other" preset and Vercel does not detect the framework.
  */
 export type CreateProjectFramework = ClosedEnum<typeof CreateProjectFramework>;
 
@@ -200,7 +200,7 @@ export type CreateProjectProjectsType = ClosedEnum<
  */
 export type GitRepository = {
   /**
-   * The name of the git repository. For example: \"vercel/next.js\"
+   * The name of the git repository. For example: "vercel/next.js"
    */
   repo: string;
   /**
@@ -220,7 +220,7 @@ export type CreateProjectDeploymentType = ClosedEnum<
 >;
 
 /**
- * The Vercel Auth setting for the project (historically named \"SSO Protection\")
+ * The Vercel Auth setting for the project (historically named "SSO Protection")
  */
 export type CreateProjectSsoProtection = {
   deploymentType: CreateProjectDeploymentType;
@@ -434,7 +434,7 @@ export type CreateProjectRequestBody = {
    */
   previewDeploymentsDisabled?: boolean | null | undefined;
   /**
-   * Custom domain suffix for preview deployments. Takes precedence over team-level suffix. Must be a domain owned by the team.
+   * Custom Domain Suffix (formerly Preview Deployment Suffix) for preview deployments of this project. Takes precedence over the team-level suffix. Must be a domain owned by the team.
    */
   previewDeploymentSuffix?: string | null | undefined;
   /**
@@ -451,7 +451,7 @@ export type CreateProjectRequestBody = {
    */
   environmentVariables?: Array<EnvironmentVariables> | undefined;
   /**
-   * The framework for this project. If you do not send this field, Vercel detects the framework on the first deployment. If you send `null`, the project uses the \"Other\" preset and Vercel does not detect the framework.
+   * The framework for this project. If you do not send this field, Vercel detects the framework on the first deployment. If you send `null`, the project uses the "Other" preset and Vercel does not detect the framework.
    */
   framework?: CreateProjectFramework | undefined;
   /**
@@ -473,7 +473,7 @@ export type CreateProjectRequestBody = {
    */
   skipGitConnectDuringLink?: boolean | undefined;
   /**
-   * The Vercel Auth setting for the project (historically named \"SSO Protection\")
+   * The Vercel Auth setting for the project (historically named "SSO Protection")
    */
   ssoProtection?: CreateProjectSsoProtection | null | undefined;
   /**
@@ -619,6 +619,7 @@ export type CreateProjectProjectsResponseOidcTokenClaims = {
   plan?: string | undefined;
   project: string;
   projectId: string;
+  projectTier?: string | undefined;
   scope: string;
   sub: string;
 };
@@ -2419,6 +2420,7 @@ export const CreateProjectProjectsResponseOidcTokenClaims$inboundSchema:
       plan: types.optional(types.string()),
       project: types.string(),
       project_id: types.string(),
+      project_tier: types.optional(types.string()),
       scope: types.string(),
       sub: types.string(),
     }).transform((v) => {
@@ -2428,6 +2430,7 @@ export const CreateProjectProjectsResponseOidcTokenClaims$inboundSchema:
         "mfe_group_ids": "mfeGroupIds",
         "owner_id": "ownerId",
         "project_id": "projectId",
+        "project_tier": "projectTier",
       });
     })
   );

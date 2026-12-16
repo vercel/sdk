@@ -3,10 +3,10 @@
 
 ## Supported Types
 
-### `string`
+### `models.UpdateFirewallConfigLogHeaders1`
 
 ```typescript
-const value: string = "<value>";
+const value: models.UpdateFirewallConfigLogHeaders1 = "*";
 ```
 
 ### `string[]`

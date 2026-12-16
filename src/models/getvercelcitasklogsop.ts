@@ -41,7 +41,7 @@ export type GetVercelCiTaskLogsRequest = {
   invocationId: string;
   attempt: string;
   /**
-   * Only return tasks with one of these names (e.g., \"web#test\").
+   * Only return tasks with one of these names (e.g., "web#test").
    */
   task?: Array<string> | undefined;
   /**

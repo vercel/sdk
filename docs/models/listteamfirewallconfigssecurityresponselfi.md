@@ -1,0 +1,19 @@
+# ListTeamFirewallConfigsSecurityResponseLfi
+
+## Example Usage
+
+```typescript
+import { ListTeamFirewallConfigsSecurityResponseLfi } from "@vercel/sdk/models/listteamfirewallconfigsrulesetssecurityresponseop.js";
+
+let value: ListTeamFirewallConfigsSecurityResponseLfi = {
+  action: "deny",
+  active: true,
+};
+```
+
+## Fields
+
+| Field                                                                                                                                                                                                      | Type                                                                                                                                                                                                       | Required                                                                                                                                                                                                   | Description                                                                                                                                                                                                |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `action`                                                                                                                                                                                                   | [models.ListTeamFirewallConfigsSecurityResponse200ApplicationJSONResponseBodyVersionsCrsLfiAction](../models/listteamfirewallconfigssecurityresponse200applicationjsonresponsebodyversionscrslfiaction.md) | :heavy_check_mark:                                                                                                                                                                                         | N/A                                                                                                                                                                                                        |
+| `active`                                                                                                                                                                                                   | *boolean*                                                                                                                                                                                                  | :heavy_check_mark:                                                                                                                                                                                         | N/A                                                                                                                                                                                                        |

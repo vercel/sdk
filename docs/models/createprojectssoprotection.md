@@ -1,6 +1,6 @@
 # CreateProjectSsoProtection
 
-The Vercel Auth setting for the project (historically named \"SSO Protection\")
+The Vercel Auth setting for the project (historically named "SSO Protection")
 
 ## Example Usage
 

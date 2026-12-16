@@ -1078,7 +1078,7 @@ export type Team = {
    */
   platform?: boolean | undefined;
   /**
-   * The hostname that is current set as preview deployment suffix.
+   * The hostname that is currently set as the Custom Domain Suffix (formerly Preview Deployment Suffix).
    */
   previewDeploymentSuffix?: string | null | undefined;
   /**

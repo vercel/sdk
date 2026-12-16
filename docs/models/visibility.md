@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { Visibility } from "@vercel/sdk/models/usereventjobnsnbsideeffect.js";
+import { Visibility } from "@vercel/sdk/models/usereventjobpayloadheadinfo.js";
 
 let value: Visibility = "config";
 ```

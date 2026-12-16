@@ -30,3 +30,11 @@ const value: models.GetDeploymentExperimentalTriggersDeploymentsResponse3 = {
 };
 ```
 
+### `models.GetDeploymentExperimentalTriggersDeploymentsResponse4`
+
+```typescript
+const value: models.GetDeploymentExperimentalTriggersDeploymentsResponse4 = {
+  type: "queue/v1",
+};
+```
+

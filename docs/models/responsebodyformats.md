@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ResponseBodyFormats } from "@vercel/sdk/models/createdeploymentexperimentaltriggersdeployments2.js";
+import { ResponseBodyFormats } from "@vercel/sdk/models/createdeploymentservicesarchitecture.js";
 
 let value: ResponseBodyFormats = "image/avif";
 ```

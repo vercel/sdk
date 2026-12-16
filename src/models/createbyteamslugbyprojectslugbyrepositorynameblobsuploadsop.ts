@@ -59,22 +59,14 @@ export const CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsRequest$ou
             "Value must match pattern ^[a-z0-9](?:[a-z0-9_-]{0,46}[a-z0-9])?$",
         },
       ),
-      projectSlug: z.string().refine(withinMaxLength$(255), {
-        message: "Value must be at most 255 characters long",
-      }).refine(
-        matchesPattern$("^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$", 255),
-        {
-          message:
-            "Value must match pattern ^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$",
-        },
-      ),
+      projectSlug: z.string(),
       repositoryName: z.string().refine(withinMaxLength$(255), {
         message: "Value must be at most 255 characters long",
       }).refine(
-        matchesPattern$("^[a-z0-9]+(?:(?:\\\\.|_|__|-+)[a-z0-9]+)*$", 255),
+        matchesPattern$("^[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$", 255),
         {
           message:
-            "Value must match pattern ^[a-z0-9]+(?:(?:\\\\.|_|__|-+)[a-z0-9]+)*$",
+            "Value must match pattern ^[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$",
         },
       ),
       mount: z.string().refine(withinMaxLength$(255), {
@@ -82,18 +74,7 @@ export const CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsRequest$ou
       }).refine(matchesPattern$("^[A-Za-z0-9_+.-]+:[A-Fa-f0-9]+$", 255), {
         message: "Value must match pattern ^[A-Za-z0-9_+.-]+:[A-Fa-f0-9]+$",
       }).optional(),
-      from: z.string().refine(withinMaxLength$(255), {
-        message: "Value must be at most 255 characters long",
-      }).refine(
-        matchesPattern$(
-          "^[a-z0-9](?:[a-z0-9_-]{0,46}[a-z0-9])?\\\\/[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?\\\\/[a-z0-9]+(?:(?:\\\\.|_|__|-+)[a-z0-9]+)*$",
-          255,
-        ),
-        {
-          message:
-            "Value must match pattern ^[a-z0-9](?:[a-z0-9_-]{0,46}[a-z0-9])?\\\\/[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?\\\\/[a-z0-9]+(?:(?:\\\\.|_|__|-+)[a-z0-9]+)*$",
-        },
-      ).optional(),
+      from: z.string().optional(),
     })
   );
 

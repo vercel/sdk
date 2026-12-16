@@ -5,7 +5,7 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndSeventyFive } from "@vercel/sdk/models/fivehundredandfiftyone.js";
+import { FiveHundredAndSeventyFive } from "@vercel/sdk/models/fivehundredandfiftytwo.js";
 
 let value: FiveHundredAndSeventyFive = {
   eventId: "<id>",
@@ -29,8 +29,6 @@ let value: FiveHundredAndSeventyFive = {
   planId: "<id>",
   requestedScopeCount: 1848.12,
   requestedScopes: [],
-  outcome: "cancelled",
-  reason: "<value>",
 };
 ```
 
@@ -52,5 +50,3 @@ let value: FiveHundredAndSeventyFive = {
 | `planId`                                                                         | *string*                                                                         | :heavy_check_mark:                                                               | N/A                                                                              |
 | `requestedScopeCount`                                                            | *number*                                                                         | :heavy_check_mark:                                                               | N/A                                                                              |
 | `requestedScopes`                                                                | *string*[]                                                                       | :heavy_check_mark:                                                               | Scopes requested by the model-authored plan.                                     |
-| `outcome`                                                                        | [models.UserEventPayloadOutcome](../models/usereventpayloadoutcome.md)           | :heavy_check_mark:                                                               | N/A                                                                              |
-| `reason`                                                                         | *string*                                                                         | :heavy_check_mark:                                                               | N/A                                                                              |

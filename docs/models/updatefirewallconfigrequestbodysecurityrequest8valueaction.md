@@ -5,11 +5,11 @@
 ```typescript
 import { UpdateFirewallConfigRequestBodySecurityRequest8ValueAction } from "@vercel/sdk/models/updatefirewallconfigop.js";
 
-let value: UpdateFirewallConfigRequestBodySecurityRequest8ValueAction = "allow";
+let value: UpdateFirewallConfigRequestBodySecurityRequest8ValueAction = "log";
 ```
 
 ## Values
 
 ```typescript
-"deny" | "challenge" | "log" | "allow"
+"deny" | "log"
 ```

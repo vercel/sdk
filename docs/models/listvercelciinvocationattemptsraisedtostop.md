@@ -10,14 +10,14 @@ import { ListVercelCiInvocationAttemptsRaisedToStop } from "@vercel/sdk/models/l
 let value: ListVercelCiInvocationAttemptsRaisedToStop = {
   raisedAt: 3820.66,
   raisedBy: {
-    userId: "<id>",
+    staff: true,
   },
 };
 ```
 
 ## Fields
 
-| Field                                                                                                | Type                                                                                                 | Required                                                                                             | Description                                                                                          |
-| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `raisedAt`                                                                                           | *number*                                                                                             | :heavy_check_mark:                                                                                   | N/A                                                                                                  |
-| `raisedBy`                                                                                           | [models.ListVercelCiInvocationAttemptsRaisedBy](../models/listvercelciinvocationattemptsraisedby.md) | :heavy_check_mark:                                                                                   | N/A                                                                                                  |
+| Field                                                                    | Type                                                                     | Required                                                                 | Description                                                              |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| `raisedAt`                                                               | *number*                                                                 | :heavy_check_mark:                                                       | N/A                                                                      |
+| `raisedBy`                                                               | *models.ListVercelCiInvocationAttemptsRaisedBy*                          | :heavy_check_mark:                                                       | The team user who asked, or `{ "staff": true }` when Vercel staff asked. |

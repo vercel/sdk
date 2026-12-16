@@ -7,7 +7,6 @@ import { remap as remap$ } from "../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
-import { smartUnion } from "../types/smartUnion.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
 
 export type GetActiveAttackStatusRequest = {
@@ -51,15 +50,9 @@ export type Anomalies = {
   state?: string | undefined;
 };
 
-export type GetActiveAttackStatusResponseBody2 = {
+export type GetActiveAttackStatusResponseBody = {
   anomalies: Array<Anomalies>;
 };
-
-export type GetActiveAttackStatusResponseBody1 = {};
-
-export type GetActiveAttackStatusResponseBody =
-  | GetActiveAttackStatusResponseBody2
-  | GetActiveAttackStatusResponseBody1;
 
 /** @internal */
 export type GetActiveAttackStatusRequest$Outbound = {
@@ -201,55 +194,14 @@ export function anomaliesFromJSON(
 }
 
 /** @internal */
-export const GetActiveAttackStatusResponseBody2$inboundSchema: z.ZodType<
-  GetActiveAttackStatusResponseBody2,
+export const GetActiveAttackStatusResponseBody$inboundSchema: z.ZodType<
+  GetActiveAttackStatusResponseBody,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     anomalies: z.array(z.lazy(() => Anomalies$inboundSchema)),
   })
-);
-
-export function getActiveAttackStatusResponseBody2FromJSON(
-  jsonString: string,
-): SafeParseResult<GetActiveAttackStatusResponseBody2, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) =>
-      GetActiveAttackStatusResponseBody2$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'GetActiveAttackStatusResponseBody2' from JSON`,
-  );
-}
-
-/** @internal */
-export const GetActiveAttackStatusResponseBody1$inboundSchema: z.ZodType<
-  GetActiveAttackStatusResponseBody1,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() => z.object({}));
-
-export function getActiveAttackStatusResponseBody1FromJSON(
-  jsonString: string,
-): SafeParseResult<GetActiveAttackStatusResponseBody1, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) =>
-      GetActiveAttackStatusResponseBody1$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'GetActiveAttackStatusResponseBody1' from JSON`,
-  );
-}
-
-/** @internal */
-export const GetActiveAttackStatusResponseBody$inboundSchema: z.ZodType<
-  GetActiveAttackStatusResponseBody,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  smartUnion([
-    z.lazy(() => GetActiveAttackStatusResponseBody2$inboundSchema),
-    z.lazy(() => GetActiveAttackStatusResponseBody1$inboundSchema),
-  ])
 );
 
 export function getActiveAttackStatusResponseBodyFromJSON(

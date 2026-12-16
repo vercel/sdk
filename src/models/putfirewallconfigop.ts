@@ -385,7 +385,7 @@ export type PutFirewallConfigRules = {
   conditionGroup: Array<ConditionGroup>;
   action: PutFirewallConfigSecurityRequestRequestBodyRulesAction;
   valid?: boolean | undefined;
-  validationErrors?: Array<string> | string | undefined;
+  validationErrors?: Array<string> | string | null | undefined;
 };
 
 export const PutFirewallConfigRulesetsSecurityAction = {
@@ -500,7 +500,7 @@ export type Rulesets1 = {
   conditionGroup: Array<RulesetsConditionGroup>;
   action?: RulesetsAction | undefined;
   valid?: boolean | undefined;
-  validationErrors?: Array<string> | string | undefined;
+  validationErrors?: Array<string> | string | null | undefined;
 };
 
 export type Rulesets = Array<Rulesets1> | { [k: string]: Rulesets2 };
@@ -535,6 +535,9 @@ export type PutFirewallConfigRequestBody = {
   rules?: Array<PutFirewallConfigRules> | undefined;
   rulesets?: Array<Rulesets1> | { [k: string]: Rulesets2 } | undefined;
   ips?: Array<Ips> | undefined;
+  /**
+   * Enable BotID Deep Analysis on Pro or Enterprise. When omitted, the existing setting is preserved. This field is ignored on Hobby, where Basic BotID is available.
+   */
   botIdEnabled?: boolean | undefined;
   logHeaders?: string | Array<string> | undefined;
 };
@@ -2343,7 +2346,7 @@ export type PutFirewallConfigRules$Outbound = {
   conditionGroup: Array<ConditionGroup$Outbound>;
   action: PutFirewallConfigSecurityRequestRequestBodyRulesAction$Outbound;
   valid?: boolean | undefined;
-  validationErrors?: Array<string> | string | undefined;
+  validationErrors?: Array<string> | string | null | undefined;
 };
 
 /** @internal */
@@ -2362,7 +2365,8 @@ export const PutFirewallConfigRules$outboundSchema: z.ZodType<
       PutFirewallConfigSecurityRequestRequestBodyRulesAction$outboundSchema
     ),
     valid: z.boolean().optional(),
-    validationErrors: smartUnion([z.array(z.string()), z.string()]).optional(),
+    validationErrors: z.nullable(smartUnion([z.array(z.string()), z.string()]))
+      .optional(),
   })
 );
 
@@ -2561,7 +2565,7 @@ export type Rulesets1$Outbound = {
   conditionGroup: Array<RulesetsConditionGroup$Outbound>;
   action?: RulesetsAction$Outbound | undefined;
   valid?: boolean | undefined;
-  validationErrors?: Array<string> | string | undefined;
+  validationErrors?: Array<string> | string | null | undefined;
 };
 
 /** @internal */
@@ -2580,7 +2584,8 @@ export const Rulesets1$outboundSchema: z.ZodType<
     ),
     action: z.lazy(() => RulesetsAction$outboundSchema).optional(),
     valid: z.boolean().optional(),
-    validationErrors: smartUnion([z.array(z.string()), z.string()]).optional(),
+    validationErrors: z.nullable(smartUnion([z.array(z.string()), z.string()]))
+      .optional(),
   })
 );
 

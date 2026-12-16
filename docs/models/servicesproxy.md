@@ -5,7 +5,7 @@ Routing Middleware for this service.
 ## Example Usage
 
 ```typescript
-import { ServicesProxy } from "@vercel/sdk/models/canceldeploymentvaluedeploymentsresponse200applicationjsonresponsebodyservices2redirects2.js";
+import { ServicesProxy } from "@vercel/sdk/models/canceldeploymentresponsebody.js";
 
 let value: ServicesProxy = {
   entrypoint: "<value>",

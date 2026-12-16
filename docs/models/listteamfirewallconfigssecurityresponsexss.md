@@ -1,0 +1,19 @@
+# ListTeamFirewallConfigsSecurityResponseXss
+
+## Example Usage
+
+```typescript
+import { ListTeamFirewallConfigsSecurityResponseXss } from "@vercel/sdk/models/listteamfirewallconfigsrulesetssecurityresponseop.js";
+
+let value: ListTeamFirewallConfigsSecurityResponseXss = {
+  action: "log",
+  active: true,
+};
+```
+
+## Fields
+
+| Field                                                                                                                                                                                                      | Type                                                                                                                                                                                                       | Required                                                                                                                                                                                                   | Description                                                                                                                                                                                                |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `action`                                                                                                                                                                                                   | [models.ListTeamFirewallConfigsSecurityResponse200ApplicationJSONResponseBodyVersionsCrsXssAction](../models/listteamfirewallconfigssecurityresponse200applicationjsonresponsebodyversionscrsxssaction.md) | :heavy_check_mark:                                                                                                                                                                                         | N/A                                                                                                                                                                                                        |
+| `active`                                                                                                                                                                                                   | *boolean*                                                                                                                                                                                                  | :heavy_check_mark:                                                                                                                                                                                         | N/A                                                                                                                                                                                                        |

@@ -10,14 +10,14 @@ import { RaisedToStop } from "@vercel/sdk/models/listvercelciinvocationsop.js";
 let value: RaisedToStop = {
   raisedAt: 9221.33,
   raisedBy: {
-    userId: "<id>",
+    staff: true,
   },
 };
 ```
 
 ## Fields
 
-| Field                                    | Type                                     | Required                                 | Description                              |
-| ---------------------------------------- | ---------------------------------------- | ---------------------------------------- | ---------------------------------------- |
-| `raisedAt`                               | *number*                                 | :heavy_check_mark:                       | N/A                                      |
-| `raisedBy`                               | [models.RaisedBy](../models/raisedby.md) | :heavy_check_mark:                       | N/A                                      |
+| Field                                                                    | Type                                                                     | Required                                                                 | Description                                                              |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| `raisedAt`                                                               | *number*                                                                 | :heavy_check_mark:                                                       | N/A                                                                      |
+| `raisedBy`                                                               | *models.RaisedBy*                                                        | :heavy_check_mark:                                                       | The team user who asked, or `{ "staff": true }` when Vercel staff asked. |

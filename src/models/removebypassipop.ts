@@ -40,10 +40,7 @@ export type RemoveBypassIpRequest = {
    * The Team slug to perform the request on behalf of.
    */
   slug?: string | undefined;
-  requestBody?:
-    | RemoveBypassIpRequestBody1
-    | RemoveBypassIpRequestBody2
-    | undefined;
+  requestBody: RemoveBypassIpRequestBody1 | RemoveBypassIpRequestBody2;
 };
 
 export type RemoveBypassIpResponseBody = {
@@ -144,10 +141,9 @@ export type RemoveBypassIpRequest$Outbound = {
   projectId: string;
   teamId?: string | undefined;
   slug?: string | undefined;
-  RequestBody?:
+  RequestBody:
     | RemoveBypassIpRequestBody1$Outbound
-    | RemoveBypassIpRequestBody2$Outbound
-    | undefined;
+    | RemoveBypassIpRequestBody2$Outbound;
 };
 
 /** @internal */
@@ -163,7 +159,7 @@ export const RemoveBypassIpRequest$outboundSchema: z.ZodType<
     requestBody: smartUnion([
       z.lazy(() => RemoveBypassIpRequestBody1$outboundSchema),
       z.lazy(() => RemoveBypassIpRequestBody2$outboundSchema),
-    ]).optional(),
+    ]),
   }).transform((v) => {
     return remap$(v, {
       requestBody: "RequestBody",

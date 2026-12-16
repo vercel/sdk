@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ResponseBodyResourceConfig } from "@vercel/sdk/models/createdeploymentexperimentaltriggersdeployments2.js";
+import { ResponseBodyResourceConfig } from "@vercel/sdk/models/createdeploymentservicesarchitecture.js";
 
 let value: ResponseBodyResourceConfig = {};
 ```

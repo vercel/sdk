@@ -12,7 +12,7 @@ import { smartUnion } from "../types/smartUnion.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
 
 /**
- * The framework for this project. If you do not send this field, the project keeps its current framework. If you send `null`, the project uses the \"Other\" preset and Vercel does not detect the framework.
+ * The framework for this project. If you do not send this field, the project keeps its current framework. If you send `null`, the project uses the "Other" preset and Vercel does not detect the framework.
  */
 export const UpdateProjectFramework = {
   Container: "container",
@@ -91,7 +91,7 @@ export const UpdateProjectFramework = {
   Mastra: "mastra",
 } as const;
 /**
- * The framework for this project. If you do not send this field, the project keeps its current framework. If you send `null`, the project uses the \"Other\" preset and Vercel does not detect the framework.
+ * The framework for this project. If you do not send this field, the project keeps its current framework. If you send `null`, the project uses the "Other" preset and Vercel does not detect the framework.
  */
 export type UpdateProjectFramework = ClosedEnum<typeof UpdateProjectFramework>;
 
@@ -879,7 +879,7 @@ export type UpdateProjectRequestBody = {
   devCommand?: string | null | undefined;
   directoryListing?: boolean | undefined;
   /**
-   * The framework for this project. If you do not send this field, the project keeps its current framework. If you send `null`, the project uses the \"Other\" preset and Vercel does not detect the framework.
+   * The framework for this project. If you do not send this field, the project keeps its current framework. If you send `null`, the project uses the "Other" preset and Vercel does not detect the framework.
    */
   framework?: UpdateProjectFramework | null | undefined;
   /**
@@ -912,7 +912,7 @@ export type UpdateProjectRequestBody = {
    */
   previewDeploymentsDisabled?: boolean | null | undefined;
   /**
-   * Custom domain suffix for preview deployments. Takes precedence over team-level suffix. Must be a domain owned by the team.
+   * Custom Domain Suffix (formerly Preview Deployment Suffix) for preview deployments of this project. Takes precedence over the team-level suffix. Must be a domain owned by the team.
    */
   previewDeploymentSuffix?: string | null | undefined;
   /**
@@ -938,11 +938,11 @@ export type UpdateProjectRequestBody = {
    */
   serverlessFunctionZeroConfigFailover?: boolean | undefined;
   /**
-   * Deployments created before this absolute datetime have Skew Protection disabled. Value is in milliseconds since epoch to match \"createdAt\" fields.
+   * Deployments created before this absolute datetime have Skew Protection disabled. Value is in milliseconds since epoch to match "createdAt" fields.
    */
   skewProtectionBoundaryAt?: number | undefined;
   /**
-   * Deployments created before this rolling window have Skew Protection disabled. Value is in seconds to match \"revalidate\" fields.
+   * Deployments created before this rolling window have Skew Protection disabled. Value is in seconds to match "revalidate" fields.
    */
   skewProtectionMaxAge?: number | undefined;
   /**
@@ -1140,6 +1140,7 @@ export type UpdateProjectProjectsResponseOidcTokenClaims = {
   plan?: string | undefined;
   project: string;
   projectId: string;
+  projectTier?: string | undefined;
   scope: string;
   sub: string;
 };
@@ -3640,6 +3641,7 @@ export const UpdateProjectProjectsResponseOidcTokenClaims$inboundSchema:
       plan: types.optional(types.string()),
       project: types.string(),
       project_id: types.string(),
+      project_tier: types.optional(types.string()),
       scope: types.string(),
       sub: types.string(),
     }).transform((v) => {
@@ -3649,6 +3651,7 @@ export const UpdateProjectProjectsResponseOidcTokenClaims$inboundSchema:
         "mfe_group_ids": "mfeGroupIds",
         "owner_id": "ownerId",
         "project_id": "projectId",
+        "project_tier": "projectTier",
       });
     })
   );

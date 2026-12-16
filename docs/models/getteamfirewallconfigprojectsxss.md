@@ -1,0 +1,19 @@
+# GetTeamFirewallConfigProjectsXss
+
+## Example Usage
+
+```typescript
+import { GetTeamFirewallConfigProjectsXss } from "@vercel/sdk/models/getteamfirewallconfigprojectsop.js";
+
+let value: GetTeamFirewallConfigProjectsXss = {
+  action: "deny",
+  active: false,
+};
+```
+
+## Fields
+
+| Field                                                                                                                                                                                                              | Type                                                                                                                                                                                                               | Required                                                                                                                                                                                                           | Description                                                                                                                                                                                                        |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `action`                                                                                                                                                                                                           | [models.GetTeamFirewallConfigProjectsSecurityResponse200ApplicationJSONResponseBodyConfigCrsXssAction](../models/getteamfirewallconfigprojectssecurityresponse200applicationjsonresponsebodyconfigcrsxssaction.md) | :heavy_check_mark:                                                                                                                                                                                                 | N/A                                                                                                                                                                                                                |
+| `active`                                                                                                                                                                                                           | *boolean*                                                                                                                                                                                                          | :heavy_check_mark:                                                                                                                                                                                                 | N/A                                                                                                                                                                                                                |

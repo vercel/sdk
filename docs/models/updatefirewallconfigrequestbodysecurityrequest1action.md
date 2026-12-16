@@ -5,11 +5,11 @@
 ```typescript
 import { UpdateFirewallConfigRequestBodySecurityRequest1Action } from "@vercel/sdk/models/updatefirewallconfigop.js";
 
-let value: UpdateFirewallConfigRequestBodySecurityRequest1Action = {};
+let value: UpdateFirewallConfigRequestBodySecurityRequest1Action = "challenge";
 ```
 
-## Fields
+## Values
 
-| Field                                                          | Type                                                           | Required                                                       | Description                                                    |
-| -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- |
-| `mitigate`                                                     | [models.RequestBodyMitigate](../models/requestbodymitigate.md) | :heavy_minus_sign:                                             | N/A                                                            |
+```typescript
+"deny" | "challenge" | "log" | "allow"
+```

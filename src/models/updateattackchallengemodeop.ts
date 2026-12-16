@@ -12,12 +12,12 @@ import { SDKValidationError } from "./sdkvalidationerror.js";
 
 export type UpdateAttackChallengeModeRequestBody2 = {
   projectId: string;
-  attackModeEnabled: boolean;
+  attackModeEnabled?: false | undefined;
 };
 
 export type UpdateAttackChallengeModeRequestBody1 = {
   projectId: string;
-  attackModeEnabled: boolean;
+  attackModeEnabled: true;
   attackModeActiveUntil: number;
 };
 
@@ -47,7 +47,7 @@ export type UpdateAttackChallengeModeResponseBody = {
 /** @internal */
 export type UpdateAttackChallengeModeRequestBody2$Outbound = {
   projectId: string;
-  attackModeEnabled: boolean;
+  attackModeEnabled: false;
 };
 
 /** @internal */
@@ -58,7 +58,7 @@ export const UpdateAttackChallengeModeRequestBody2$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     projectId: z.string(),
-    attackModeEnabled: z.boolean(),
+    attackModeEnabled: z.literal(false).default(false as const),
   })
 );
 
@@ -75,7 +75,7 @@ export function updateAttackChallengeModeRequestBody2ToJSON(
 /** @internal */
 export type UpdateAttackChallengeModeRequestBody1$Outbound = {
   projectId: string;
-  attackModeEnabled: boolean;
+  attackModeEnabled: true;
   attackModeActiveUntil: number;
 };
 
@@ -87,7 +87,7 @@ export const UpdateAttackChallengeModeRequestBody1$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     projectId: z.string(),
-    attackModeEnabled: z.boolean(),
+    attackModeEnabled: z.literal(true),
     attackModeActiveUntil: z.number(),
   })
 );

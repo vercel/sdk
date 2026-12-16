@@ -27,3 +27,11 @@ const value: models.Data2 = {
 };
 ```
 
+### `models.Data2`
+
+```typescript
+const value: models.Data2 = {
+  planSlug: "hobby",
+};
+```
+

@@ -1,7 +1,5 @@
 # PurchaseIntent
 
-The created purchase intent
-
 ## Example Usage
 
 ```typescript

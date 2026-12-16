@@ -3,10 +3,10 @@
 
 ## Supported Types
 
-### `string`
+### `models.LogHeaders1`
 
 ```typescript
-const value: string = "<value>";
+const value: models.LogHeaders1 = "*";
 ```
 
 ### `string[]`

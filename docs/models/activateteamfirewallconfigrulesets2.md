@@ -1,0 +1,22 @@
+# ActivateTeamFirewallConfigRulesets2
+
+## Example Usage
+
+```typescript
+import { ActivateTeamFirewallConfigRulesets2 } from "@vercel/sdk/models/activateteamfirewallconfigop.js";
+
+let value: ActivateTeamFirewallConfigRulesets2 = {
+  action: "allow",
+};
+```
+
+## Fields
+
+| Field                                                                                                                    | Type                                                                                                                     | Required                                                                                                                 | Description                                                                                                              |
+| ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| `action`                                                                                                                 | [models.ActivateTeamFirewallConfigRulesetsSecurityAction](../models/activateteamfirewallconfigrulesetssecurityaction.md) | :heavy_check_mark:                                                                                                       | N/A                                                                                                                      |
+| `actionDuration`                                                                                                         | *string*                                                                                                                 | :heavy_minus_sign:                                                                                                       | N/A                                                                                                                      |
+| `bypassSystem`                                                                                                           | *boolean*                                                                                                                | :heavy_minus_sign:                                                                                                       | N/A                                                                                                                      |
+| `logHeaders`                                                                                                             | *models.ActivateTeamFirewallConfigRulesetsLogHeaders*                                                                    | :heavy_minus_sign:                                                                                                       | N/A                                                                                                                      |
+| `rateLimit`                                                                                                              | [models.ActivateTeamFirewallConfigRulesetsRateLimit](../models/activateteamfirewallconfigrulesetsratelimit.md)           | :heavy_minus_sign:                                                                                                       | N/A                                                                                                                      |
+| `redirect`                                                                                                               | [models.ActivateTeamFirewallConfigRulesetsRedirect](../models/activateteamfirewallconfigrulesetsredirect.md)             | :heavy_minus_sign:                                                                                                       | N/A                                                                                                                      |

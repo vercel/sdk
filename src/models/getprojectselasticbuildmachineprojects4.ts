@@ -577,6 +577,7 @@ export type GetProjectsResponseBodyProjectsResponse200ApplicationJson2OidcTokenC
     plan?: string | undefined;
     project: string;
     projectId: string;
+    projectTier?: string | undefined;
     scope: string;
     sub: string;
   };
@@ -1398,6 +1399,7 @@ export type GetProjectsResponseBodyProjectsResponse200OidcTokenClaims = {
   plan?: string | undefined;
   project: string;
   projectId: string;
+  projectTier?: string | undefined;
   scope: string;
   sub: string;
 };
@@ -2799,6 +2801,7 @@ export const GetProjectsResponseBodyProjectsResponse200ApplicationJson2OidcToken
       plan: types.optional(types.string()),
       project: types.string(),
       project_id: types.string(),
+      project_tier: types.optional(types.string()),
       scope: types.string(),
       sub: types.string(),
     }).transform((v) => {
@@ -2808,6 +2811,7 @@ export const GetProjectsResponseBodyProjectsResponse200ApplicationJson2OidcToken
         "mfe_group_ids": "mfeGroupIds",
         "owner_id": "ownerId",
         "project_id": "projectId",
+        "project_tier": "projectTier",
       });
     })
   );
@@ -4682,6 +4686,7 @@ export const GetProjectsResponseBodyProjectsResponse200OidcTokenClaims$inboundSc
       plan: types.optional(types.string()),
       project: types.string(),
       project_id: types.string(),
+      project_tier: types.optional(types.string()),
       scope: types.string(),
       sub: types.string(),
     }).transform((v) => {
@@ -4691,6 +4696,7 @@ export const GetProjectsResponseBodyProjectsResponse200OidcTokenClaims$inboundSc
         "mfe_group_ids": "mfeGroupIds",
         "owner_id": "ownerId",
         "project_id": "projectId",
+        "project_tier": "projectTier",
       });
     })
   );

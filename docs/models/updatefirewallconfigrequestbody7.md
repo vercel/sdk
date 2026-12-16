@@ -1,6 +1,6 @@
 # UpdateFirewallConfigRequestBody7
 
-Remove a named condition
+Reorder a custom rule
 
 ## Example Usage
 
@@ -8,15 +8,16 @@ Remove a named condition
 import { UpdateFirewallConfigRequestBody7 } from "@vercel/sdk/models/updatefirewallconfigop.js";
 
 let value: UpdateFirewallConfigRequestBody7 = {
-  action: "crs.disable",
-  id: null,
+  action: "rules.priority",
+  id: "<id>",
+  value: 822.73,
 };
 ```
 
 ## Fields
 
-| Field                                                                                                                              | Type                                                                                                                               | Required                                                                                                                           | Description                                                                                                                        |
-| ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `action`                                                                                                                           | [models.UpdateFirewallConfigRequestBodySecurityRequest7Action](../models/updatefirewallconfigrequestbodysecurityrequest7action.md) | :heavy_check_mark:                                                                                                                 | N/A                                                                                                                                |
-| `id`                                                                                                                               | *any*                                                                                                                              | :heavy_check_mark:                                                                                                                 | N/A                                                                                                                                |
-| `value`                                                                                                                            | *any*                                                                                                                              | :heavy_minus_sign:                                                                                                                 | N/A                                                                                                                                |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `action`           | *"rules.priority"* | :heavy_check_mark: | N/A                |
+| `id`               | *string*           | :heavy_check_mark: | N/A                |
+| `value`            | *number*           | :heavy_check_mark: | N/A                |

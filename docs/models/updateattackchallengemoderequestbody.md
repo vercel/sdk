@@ -8,8 +8,8 @@
 ```typescript
 const value: models.UpdateAttackChallengeModeRequestBody1 = {
   projectId: "<id>",
-  attackModeEnabled: false,
-  attackModeActiveUntil: 2363.23,
+  attackModeEnabled: true,
+  attackModeActiveUntil: 8191.61,
 };
 ```
 
@@ -18,7 +18,6 @@ const value: models.UpdateAttackChallengeModeRequestBody1 = {
 ```typescript
 const value: models.UpdateAttackChallengeModeRequestBody2 = {
   projectId: "<id>",
-  attackModeEnabled: true,
 };
 ```
 

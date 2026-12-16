@@ -1,0 +1,22 @@
+# ModifyTeamFirewallConfigDraftRequestBodySecurityRequest15Value
+
+## Example Usage
+
+```typescript
+import { ModifyTeamFirewallConfigDraftRequestBodySecurityRequest15Value } from "@vercel/sdk/models/modifyteamfirewallconfigdraftbotprotection.js";
+
+let value: ModifyTeamFirewallConfigDraftRequestBodySecurityRequest15Value = {
+  hostname: "youthful-cinema.com",
+  ip: "50.240.231.214",
+  action: "bypass",
+};
+```
+
+## Fields
+
+| Field                                                                                                                                                            | Type                                                                                                                                                             | Required                                                                                                                                                         | Description                                                                                                                                                      |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `hostname`                                                                                                                                                       | *string*                                                                                                                                                         | :heavy_check_mark:                                                                                                                                               | N/A                                                                                                                                                              |
+| `ip`                                                                                                                                                             | *string*                                                                                                                                                         | :heavy_check_mark:                                                                                                                                               | N/A                                                                                                                                                              |
+| `notes`                                                                                                                                                          | *string*                                                                                                                                                         | :heavy_minus_sign:                                                                                                                                               | N/A                                                                                                                                                              |
+| `action`                                                                                                                                                         | [models.ModifyTeamFirewallConfigDraftRequestBodySecurityRequest15ValueAction](../models/modifyteamfirewallconfigdraftrequestbodysecurityrequest15valueaction.md) | :heavy_check_mark:                                                                                                                                               | N/A                                                                                                                                                              |

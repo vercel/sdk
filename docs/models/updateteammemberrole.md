@@ -1,6 +1,6 @@
 # UpdateTeamMemberRole
 
-The project role of the member that will be added. \"null\" will remove this project level role.
+The project role of the member that will be added. "null" will remove this project level role.
 
 ## Example Usage
 

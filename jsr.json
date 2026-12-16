@@ -2,7 +2,7 @@
 
 {
   "name": "@vercel/sdk",
-  "version": "1.28.76",
+  "version": "1.28.77",
   "exports": {
     ".": "./src/index.ts",
     "./node": "./src/node.ts",

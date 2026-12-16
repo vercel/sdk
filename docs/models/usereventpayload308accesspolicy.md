@@ -5,7 +5,7 @@ Access policy bound to the key at creation.
 ## Example Usage
 
 ```typescript
-import { UserEventPayload308AccessPolicy } from "@vercel/sdk/models/threehundredandfive.js";
+import { UserEventPayload308AccessPolicy } from "@vercel/sdk/models/payloadparentaccesspolicy.js";
 
 let value: UserEventPayload308AccessPolicy = {
   id: "<id>",

@@ -727,7 +727,7 @@ export type UserAuthorization = {
    */
   enabled: boolean;
   /**
-   * Default scopes to request when token params specify scopes: [\"*\"].
+   * Default scopes to request when token params specify scopes: ["*"].
    */
   scopes?: Array<string> | undefined;
 };
@@ -751,7 +751,7 @@ export type ClientCredentials = {
    */
   enabled: boolean;
   /**
-   * Default scopes to request when token params specify scopes: [\"*\"].
+   * Default scopes to request when token params specify scopes: ["*"].
    */
   scopes?: Array<string> | undefined;
 };
@@ -775,7 +775,7 @@ export type JwtBearer = {
    */
   enabled?: boolean | undefined;
   /**
-   * Default scopes to request when token params specify scopes: [\"*\"].
+   * Default scopes to request when token params specify scopes: ["*"].
    */
   scopes?: Array<string> | undefined;
   /**

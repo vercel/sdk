@@ -5,7 +5,7 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { EightyEight } from "@vercel/sdk/models/usereventjobnsnbsideeffect.js";
+import { EightyEight } from "@vercel/sdk/models/usereventjobpayloadheadinfo.js";
 
 let value: EightyEight = {
   drainUrl: "https://sleepy-invite.com",

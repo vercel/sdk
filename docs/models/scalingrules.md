@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ScalingRules } from "@vercel/sdk/models/onehundredandsixtyseven.js";
+import { ScalingRules } from "@vercel/sdk/models/onehundredandsixtynine.js";
 
 let value: ScalingRules = {
   max: 7732.79,

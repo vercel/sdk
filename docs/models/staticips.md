@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { StaticIps } from "@vercel/sdk/models/onehundredandsixtyseven.js";
+import { StaticIps } from "@vercel/sdk/models/onehundredandsixtynine.js";
 
 let value: StaticIps = {
   enabled: false,

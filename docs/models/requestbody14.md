@@ -1,6 +1,6 @@
 # RequestBody14
 
-Reorder a custom rule
+Update a managed rule group
 
 ## Example Usage
 
@@ -8,16 +8,20 @@ Reorder a custom rule
 import { RequestBody14 } from "@vercel/sdk/models/updatefirewallconfigop.js";
 
 let value: RequestBody14 = {
-  action: "<value>",
-  id: "<id>",
-  value: 3740.8,
+  action: "managedRuleGroup.update",
+  id: "bot_protection",
+  value: {
+    "key": {
+      active: false,
+    },
+  },
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `action`           | *string*           | :heavy_check_mark: | N/A                |
-| `id`               | *string*           | :heavy_check_mark: | N/A                |
-| `value`            | *number*           | :heavy_check_mark: | N/A                |
+| Field                                                                                                                                              | Type                                                                                                                                               | Required                                                                                                                                           | Description                                                                                                                                        |
+| -------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `action`                                                                                                                                           | *"managedRuleGroup.update"*                                                                                                                        | :heavy_check_mark:                                                                                                                                 | N/A                                                                                                                                                |
+| `id`                                                                                                                                               | [models.UpdateFirewallConfigRequestBodyId](../models/updatefirewallconfigrequestbodyid.md)                                                         | :heavy_check_mark:                                                                                                                                 | N/A                                                                                                                                                |
+| `value`                                                                                                                                            | Record<string, [models.UpdateFirewallConfigRequestBodySecurityRequest14Value](../models/updatefirewallconfigrequestbodysecurityrequest14value.md)> | :heavy_check_mark:                                                                                                                                 | N/A                                                                                                                                                |

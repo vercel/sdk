@@ -1,6 +1,6 @@
 # UpdateFirewallConfigRequestBody10
 
-Enable Firewall
+Add an IP Blocking rule
 
 ## Example Usage
 
@@ -8,15 +8,19 @@ Enable Firewall
 import { UpdateFirewallConfigRequestBody10 } from "@vercel/sdk/models/updatefirewallconfigop.js";
 
 let value: UpdateFirewallConfigRequestBody10 = {
-  action: "ip.remove",
-  value: "<value>",
+  action: "ip.insert",
+  value: {
+    hostname: "second-formation.biz",
+    ip: "2443:b13f:c4f6:aff3:13bd:a709:3cac:a6ae",
+    action: "deny",
+  },
 };
 ```
 
 ## Fields
 
-| Field                                                                                                                                | Type                                                                                                                                 | Required                                                                                                                             | Description                                                                                                                          |
-| ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `action`                                                                                                                             | [models.UpdateFirewallConfigRequestBodySecurityRequest10Action](../models/updatefirewallconfigrequestbodysecurityrequest10action.md) | :heavy_check_mark:                                                                                                                   | N/A                                                                                                                                  |
-| `id`                                                                                                                                 | *string*                                                                                                                             | :heavy_minus_sign:                                                                                                                   | N/A                                                                                                                                  |
-| `value`                                                                                                                              | *any*                                                                                                                                | :heavy_check_mark:                                                                                                                   | N/A                                                                                                                                  |
+| Field                                                                                                                              | Type                                                                                                                               | Required                                                                                                                           | Description                                                                                                                        |
+| ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `action`                                                                                                                           | *"ip.insert"*                                                                                                                      | :heavy_check_mark:                                                                                                                 | N/A                                                                                                                                |
+| `id`                                                                                                                               | *null*                                                                                                                             | :heavy_minus_sign:                                                                                                                 | N/A                                                                                                                                |
+| `value`                                                                                                                            | [models.UpdateFirewallConfigRequestBodySecurityRequest10Value](../models/updatefirewallconfigrequestbodysecurityrequest10value.md) | :heavy_check_mark:                                                                                                                 | N/A                                                                                                                                |

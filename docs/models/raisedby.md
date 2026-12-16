@@ -1,17 +1,23 @@
 # RaisedBy
 
-## Example Usage
+The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+
+
+## Supported Types
+
+### `models.RaisedBy1`
 
 ```typescript
-import { RaisedBy } from "@vercel/sdk/models/listvercelciinvocationsop.js";
-
-let value: RaisedBy = {
+const value: models.RaisedBy1 = {
   userId: "<id>",
 };
 ```
 
-## Fields
+### `models.RaisedBy2`
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `userId`           | *string*           | :heavy_check_mark: | N/A                |
+```typescript
+const value: models.RaisedBy2 = {
+  staff: true,
+};
+```
+

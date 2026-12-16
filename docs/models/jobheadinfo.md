@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { JobHeadInfo } from "@vercel/sdk/models/usereventviatype.js";
+import { JobHeadInfo } from "@vercel/sdk/models/usereventvia3type.js";
 
 let value: JobHeadInfo = {
   owner: "<value>",

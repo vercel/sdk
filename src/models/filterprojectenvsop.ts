@@ -12,7 +12,7 @@ import { Pagination, Pagination$inboundSchema } from "./pagination.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
 
 /**
- * If true, the environment variable value will be decrypted
+ * Deprecated. Use `GET /v1/projects/{idOrName}/env/{id}` to read the decrypted value of one `encrypted` variable. API v9 and later ignore `decrypt`: values of `encrypted` variables stay encrypted, and the `decrypted` field is `false`.
  *
  * @deprecated enum: This will be removed in a future release, please migrate away from it as soon as possible.
  */
@@ -21,7 +21,7 @@ export const QueryParamDecrypt = {
   False: "false",
 } as const;
 /**
- * If true, the environment variable value will be decrypted
+ * Deprecated. Use `GET /v1/projects/{idOrName}/env/{id}` to read the decrypted value of one `encrypted` variable. API v9 and later ignore `decrypt`: values of `encrypted` variables stay encrypted, and the `decrypted` field is `false`.
  *
  * @deprecated enum: This will be removed in a future release, please migrate away from it as soon as possible.
  */
@@ -37,7 +37,7 @@ export type FilterProjectEnvsRequest = {
    */
   gitBranch?: string | undefined;
   /**
-   * If true, the environment variable value will be decrypted
+   * Deprecated. Use `GET /v1/projects/{idOrName}/env/{id}` to read the decrypted value of one `encrypted` variable. API v9 and later ignore `decrypt`: values of `encrypted` variables stay encrypted, and the `decrypted` field is `false`.
    */
   decrypt?: QueryParamDecrypt | undefined;
   /**

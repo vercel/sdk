@@ -66,7 +66,7 @@ export type GetEdgeConfigBackupResponseBody2 = {
   user: GetEdgeConfigBackupResponseBodyUser;
 };
 
-export type ResponseBodyItems = {
+export type GetEdgeConfigBackupResponseBodyGlobalConfigItems = {
   createdAt: number;
   description?: string | undefined;
   updatedAt: number;
@@ -75,7 +75,7 @@ export type ResponseBodyItems = {
 
 export type Backup = {
   digest: string;
-  items: { [k: string]: ResponseBodyItems };
+  items: { [k: string]: GetEdgeConfigBackupResponseBodyGlobalConfigItems };
   /**
    * Name for the Global Config Names are not unique. Must start with an alphabetic character and can contain only alphanumeric characters and underscores).
    */
@@ -284,26 +284,33 @@ export function getEdgeConfigBackupResponseBody2FromJSON(
 }
 
 /** @internal */
-export const ResponseBodyItems$inboundSchema: z.ZodType<
-  ResponseBodyItems,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    createdAt: types.number(),
-    description: types.optional(types.string()),
-    updatedAt: types.number(),
-    value: types.nullable(GlobalConfigItemValue$inboundSchema),
-  })
-);
+export const GetEdgeConfigBackupResponseBodyGlobalConfigItems$inboundSchema:
+  z.ZodType<
+    GetEdgeConfigBackupResponseBodyGlobalConfigItems,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      createdAt: types.number(),
+      description: types.optional(types.string()),
+      updatedAt: types.number(),
+      value: types.nullable(GlobalConfigItemValue$inboundSchema),
+    })
+  );
 
-export function responseBodyItemsFromJSON(
+export function getEdgeConfigBackupResponseBodyGlobalConfigItemsFromJSON(
   jsonString: string,
-): SafeParseResult<ResponseBodyItems, SDKValidationError> {
+): SafeParseResult<
+  GetEdgeConfigBackupResponseBodyGlobalConfigItems,
+  SDKValidationError
+> {
   return safeParse(
     jsonString,
-    (x) => ResponseBodyItems$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'ResponseBodyItems' from JSON`,
+    (x) =>
+      GetEdgeConfigBackupResponseBodyGlobalConfigItems$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'GetEdgeConfigBackupResponseBodyGlobalConfigItems' from JSON`,
   );
 }
 
@@ -312,7 +319,9 @@ export const Backup$inboundSchema: z.ZodType<Backup, z.ZodTypeDef, unknown> =
   /* @__PURE__ */ lazySchema$(() =>
     z.object({
       digest: types.string(),
-      items: z.record(z.lazy(() => ResponseBodyItems$inboundSchema)),
+      items: z.record(z.lazy(() =>
+        GetEdgeConfigBackupResponseBodyGlobalConfigItems$inboundSchema
+      )),
       slug: types.string(),
       updatedAt: types.number(),
     })

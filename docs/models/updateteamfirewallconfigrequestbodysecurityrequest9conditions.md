@@ -1,0 +1,22 @@
+# UpdateTeamFirewallConfigRequestBodySecurityRequest9Conditions
+
+## Example Usage
+
+```typescript
+import { UpdateTeamFirewallConfigRequestBodySecurityRequest9Conditions } from "@vercel/sdk/models/updateteamfirewallconfigbotprotection.js";
+
+let value: UpdateTeamFirewallConfigRequestBodySecurityRequest9Conditions = {
+  type: "path",
+  op: "re",
+};
+```
+
+## Fields
+
+| Field                                                                                                                                  | Type                                                                                                                                   | Required                                                                                                                               | Description                                                                                                                            |
+| -------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `type`                                                                                                                                 | [models.UpdateTeamFirewallConfigRequestBodySecurityRequest9Type](../models/updateteamfirewallconfigrequestbodysecurityrequest9type.md) | :heavy_check_mark:                                                                                                                     | N/A                                                                                                                                    |
+| `op`                                                                                                                                   | [models.UpdateTeamFirewallConfigRequestBodySecurityRequest9Op](../models/updateteamfirewallconfigrequestbodysecurityrequest9op.md)     | :heavy_check_mark:                                                                                                                     | N/A                                                                                                                                    |
+| `neg`                                                                                                                                  | *boolean*                                                                                                                              | :heavy_minus_sign:                                                                                                                     | N/A                                                                                                                                    |
+| `key`                                                                                                                                  | *string*                                                                                                                               | :heavy_minus_sign:                                                                                                                     | N/A                                                                                                                                    |
+| `value`                                                                                                                                | *models.UpdateTeamFirewallConfigRequestBodySecurityRequest9ValueValue*                                                                 | :heavy_minus_sign:                                                                                                                     | N/A                                                                                                                                    |

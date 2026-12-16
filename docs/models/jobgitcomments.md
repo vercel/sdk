@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { JobGitComments } from "@vercel/sdk/models/usereventviatype.js";
+import { JobGitComments } from "@vercel/sdk/models/usereventvia3type.js";
 
 let value: JobGitComments = {
   onCommit: true,

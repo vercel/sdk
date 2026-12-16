@@ -1,17 +1,23 @@
 # RequestedBy
 
-## Example Usage
+The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+
+
+## Supported Types
+
+### `models.RequestedBy1`
 
 ```typescript
-import { RequestedBy } from "@vercel/sdk/models/listvercelciinvocationsop.js";
-
-let value: RequestedBy = {
+const value: models.RequestedBy1 = {
   userId: "<id>",
 };
 ```
 
-## Fields
+### `models.RequestedBy2`
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `userId`           | *string*           | :heavy_check_mark: | N/A                |
+```typescript
+const value: models.RequestedBy2 = {
+  staff: true,
+};
+```
+

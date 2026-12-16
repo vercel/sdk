@@ -1,22 +1,23 @@
 # RequestBody19
 
-Remove an IP Blocking rule
+Update a managed rule group
 
 ## Example Usage
 
 ```typescript
-import { RequestBody19 } from "@vercel/sdk/models/updatefirewallconfigop.js";
+import { RequestBody19 } from "@vercel/sdk/models/updateteamfirewallconfigbotprotection.js";
 
 let value: RequestBody19 = {
-  action: "<value>",
-  id: "<id>",
+  action: "managedRuleGroup.update",
+  id: "owasp",
+  value: {},
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `action`           | *string*           | :heavy_check_mark: | N/A                |
-| `id`               | *string*           | :heavy_check_mark: | N/A                |
-| `value`            | *string*           | :heavy_minus_sign: | N/A                |
+| Field                                                                                                                                                      | Type                                                                                                                                                       | Required                                                                                                                                                   | Description                                                                                                                                                |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `action`                                                                                                                                                   | *"managedRuleGroup.update"*                                                                                                                                | :heavy_check_mark:                                                                                                                                         | N/A                                                                                                                                                        |
+| `id`                                                                                                                                                       | [models.UpdateTeamFirewallConfigRequestBodySecurityRequestId](../models/updateteamfirewallconfigrequestbodysecurityrequestid.md)                           | :heavy_check_mark:                                                                                                                                         | N/A                                                                                                                                                        |
+| `value`                                                                                                                                                    | Record<string, [models.UpdateTeamFirewallConfigRequestBodySecurityRequest19Value](../models/updateteamfirewallconfigrequestbodysecurityrequest19value.md)> | :heavy_check_mark:                                                                                                                                         | N/A                                                                                                                                                        |

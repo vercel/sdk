@@ -5,7 +5,7 @@
 ```typescript
 import {
   CreateDeploymentValueDeploymentsResponse200ApplicationJSONResponseBody2Services22,
-} from "@vercel/sdk/models/createdeploymentservicesincludefiles.js";
+} from "@vercel/sdk/models/createdeploymenttriggersdeploymentsresponse2004.js";
 
 let value:
   CreateDeploymentValueDeploymentsResponse200ApplicationJSONResponseBody2Services22 =

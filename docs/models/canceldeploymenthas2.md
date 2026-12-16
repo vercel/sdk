@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { CancelDeploymentHas2 } from "@vercel/sdk/models/canceldeploymentvaluedeploymentsresponse200applicationjsonresponsebodyservices2redirects2.js";
+import { CancelDeploymentHas2 } from "@vercel/sdk/models/matcher.js";
 
 let value: CancelDeploymentHas2 = {
   key: "<key>",

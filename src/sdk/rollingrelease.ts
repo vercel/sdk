@@ -8,6 +8,8 @@ import { rollingReleaseDeleteRollingReleaseConfig } from "../funcs/rollingReleas
 import { rollingReleaseGetRollingRelease } from "../funcs/rollingReleaseGetRollingRelease.js";
 import { rollingReleaseGetRollingReleaseBillingStatus } from "../funcs/rollingReleaseGetRollingReleaseBillingStatus.js";
 import { rollingReleaseGetRollingReleaseConfig } from "../funcs/rollingReleaseGetRollingReleaseConfig.js";
+import { rollingReleaseGetRollingReleaseHealthChecks } from "../funcs/rollingReleaseGetRollingReleaseHealthChecks.js";
+import { rollingReleaseGetRollingReleaseV2 } from "../funcs/rollingReleaseGetRollingReleaseV2.js";
 import { rollingReleaseStartRollingRelease } from "../funcs/rollingReleaseStartRollingRelease.js";
 import { rollingReleaseUpdateRollingReleaseConfig } from "../funcs/rollingReleaseUpdateRollingReleaseConfig.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
@@ -32,9 +34,17 @@ import {
   GetRollingReleaseConfigResponseBody,
 } from "../models/getrollingreleaseconfigop.js";
 import {
+  GetRollingReleaseHealthChecksRequest,
+  GetRollingReleaseHealthChecksResponseBody,
+} from "../models/getrollingreleasehealthchecksop.js";
+import {
   GetRollingReleaseRequest,
   GetRollingReleaseResponseBody,
 } from "../models/getrollingreleaseop.js";
+import {
+  GetRollingReleaseV2Request,
+  GetRollingReleaseV2ResponseBody,
+} from "../models/getrollingreleasev2op.js";
 import {
   StartRollingReleaseRequest,
   StartRollingReleaseResponseBody,
@@ -108,6 +118,40 @@ export class RollingRelease extends ClientSDK {
     options?: RequestOptions,
   ): Promise<UpdateRollingReleaseConfigResponseBody> {
     return unwrapAsync(rollingReleaseUpdateRollingReleaseConfig(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Get the rolling release for a project
+   *
+   * @remarks
+   * Return the project's most recent rolling release, from whichever rolling releases version owns the project.
+   */
+  async getRollingReleaseV2(
+    request: GetRollingReleaseV2Request,
+    options?: RequestOptions,
+  ): Promise<GetRollingReleaseV2ResponseBody> {
+    return unwrapAsync(rollingReleaseGetRollingReleaseV2(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List the health checks of a rolling release stage
+   *
+   * @remarks
+   * Return the health-check runs of one stage of a rolling releases v2 release, newest first.
+   */
+  async getRollingReleaseHealthChecks(
+    request: GetRollingReleaseHealthChecksRequest,
+    options?: RequestOptions,
+  ): Promise<GetRollingReleaseHealthChecksResponseBody> {
+    return unwrapAsync(rollingReleaseGetRollingReleaseHealthChecks(
       this,
       request,
       options,

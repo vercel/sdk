@@ -1,0 +1,19 @@
+# ListTeamFirewallConfigsSecurityResponsePhp
+
+## Example Usage
+
+```typescript
+import { ListTeamFirewallConfigsSecurityResponsePhp } from "@vercel/sdk/models/listteamfirewallconfigsrulesetssecurityresponseop.js";
+
+let value: ListTeamFirewallConfigsSecurityResponsePhp = {
+  action: "log",
+  active: false,
+};
+```
+
+## Fields
+
+| Field                                                                                                                                                                                                      | Type                                                                                                                                                                                                       | Required                                                                                                                                                                                                   | Description                                                                                                                                                                                                |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `action`                                                                                                                                                                                                   | [models.ListTeamFirewallConfigsSecurityResponse200ApplicationJSONResponseBodyVersionsCrsPhpAction](../models/listteamfirewallconfigssecurityresponse200applicationjsonresponsebodyversionscrsphpaction.md) | :heavy_check_mark:                                                                                                                                                                                         | N/A                                                                                                                                                                                                        |
+| `active`                                                                                                                                                                                                   | *boolean*                                                                                                                                                                                                  | :heavy_check_mark:                                                                                                                                                                                         | N/A                                                                                                                                                                                                        |

@@ -10,8 +10,6 @@ let value: UpdateAttackChallengeModeRequest = {
   slug: "my-team-url-slug",
   requestBody: {
     projectId: "<id>",
-    attackModeEnabled: true,
-    attackModeActiveUntil: 4214.91,
   },
 };
 ```

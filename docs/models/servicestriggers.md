@@ -30,3 +30,11 @@ const value: models.CancelDeploymentTriggers3 = {
 };
 ```
 
+### `models.CancelDeploymentTriggers4`
+
+```typescript
+const value: models.CancelDeploymentTriggers4 = {
+  type: "queue/v1",
+};
+```
+

@@ -5,7 +5,7 @@ Since 6 Nov 2025 The verification status of the commit. - 'verified' if the comm
 ## Example Usage
 
 ```typescript
-import { CommitVerification } from "@vercel/sdk/models/usereventviatype.js";
+import { CommitVerification } from "@vercel/sdk/models/usereventvia3type.js";
 
 let value: CommitVerification = "unknown";
 ```

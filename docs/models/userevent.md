@@ -17,8 +17,10 @@ let value: UserEvent = {
   payload: {
     store: {
       id: "<id>",
-      type: "edge-config",
+      type: "blob",
     },
+    destinationTeamId: "<id>",
+    destinationTeamName: "<value>",
   },
   principalId: "<id>",
   text: "You logged in via GitHub",

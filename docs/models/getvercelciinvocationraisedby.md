@@ -1,17 +1,23 @@
 # GetVercelCiInvocationRaisedBy
 
-## Example Usage
+The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+
+
+## Supported Types
+
+### `models.GetVercelCiInvocationRaisedBy1`
 
 ```typescript
-import { GetVercelCiInvocationRaisedBy } from "@vercel/sdk/models/getvercelciinvocationop.js";
-
-let value: GetVercelCiInvocationRaisedBy = {
+const value: models.GetVercelCiInvocationRaisedBy1 = {
   userId: "<id>",
 };
 ```
 
-## Fields
+### `models.GetVercelCiInvocationRaisedBy2`
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `userId`           | *string*           | :heavy_check_mark: | N/A                |
+```typescript
+const value: models.GetVercelCiInvocationRaisedBy2 = {
+  staff: true,
+};
+```
+

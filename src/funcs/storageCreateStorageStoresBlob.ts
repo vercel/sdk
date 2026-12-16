@@ -3,16 +3,17 @@
  */
 
 import { VercelCore } from "../core.js";
-import { encodeJSON } from "../lib/encodings.js";
+import { encodeFormQuery, encodeJSON } from "../lib/encodings.js";
 import { matchStatusCode } from "../lib/http.js";
 import * as M from "../lib/matchers.js";
 import { compactMap } from "../lib/primitives.js";
 import { safeParse } from "../lib/schemas.js";
 import { RequestOptions } from "../lib/sdks.js";
+import { extractSecurity, resolveGlobalSecurity } from "../lib/security.js";
 import { pathToFunc } from "../lib/url.js";
 import {
-  CreateStorageStoresBlobRequestBody,
-  CreateStorageStoresBlobRequestBody$outboundSchema,
+  CreateStorageStoresBlobRequest,
+  CreateStorageStoresBlobRequest$outboundSchema,
   CreateStorageStoresBlobResponseBody,
   CreateStorageStoresBlobResponseBody$inboundSchema,
 } from "../models/createstoragestoresblobop.js";
@@ -31,10 +32,12 @@ import { Result } from "../types/fp.js";
 
 /**
  * Create a Blob store
+ *
+ * If set, this operation will use {@link Security.bearerToken} from the global security.
  */
 export function storageCreateStorageStoresBlob(
   client: VercelCore,
-  request?: CreateStorageStoresBlobRequestBody | undefined,
+  request: CreateStorageStoresBlobRequest,
   options?: RequestOptions,
 ): APIPromise<
   Result<
@@ -58,7 +61,7 @@ export function storageCreateStorageStoresBlob(
 
 async function $do(
   client: VercelCore,
-  request?: CreateStorageStoresBlobRequestBody | undefined,
+  request: CreateStorageStoresBlobRequest,
   options?: RequestOptions,
 ): Promise<
   [
@@ -78,24 +81,30 @@ async function $do(
 > {
   const parsed = safeParse(
     request,
-    (value) =>
-      CreateStorageStoresBlobRequestBody$outboundSchema.optional().parse(value),
+    (value) => CreateStorageStoresBlobRequest$outboundSchema.parse(value),
     "Input validation failed",
   );
   if (!parsed.ok) {
     return [parsed, { status: "invalid" }];
   }
   const payload = parsed.value;
-  const body = payload === undefined
-    ? null
-    : encodeJSON("body", payload, { explode: true });
+  const body = encodeJSON("body", payload.RequestBody, { explode: true });
 
   const path = pathToFunc("/storage/stores/blob")();
+
+  const query = encodeFormQuery({
+    "slug": payload.slug,
+    "teamId": payload.teamId,
+  });
 
   const headers = new Headers(compactMap({
     "Content-Type": "application/json",
     Accept: "application/json",
   }));
+
+  const secConfig = await extractSecurity(client._options.bearerToken);
+  const securityInput = secConfig == null ? {} : { bearerToken: secConfig };
+  const requestSecurity = resolveGlobalSecurity(securityInput, [0]);
 
   const context = {
     options: client._options,
@@ -103,9 +112,9 @@ async function $do(
     operationID: "createStorageStoresBlob",
     oAuth2Scopes: null,
 
-    resolvedSecurity: null,
+    resolvedSecurity: requestSecurity,
 
-    securitySource: null,
+    securitySource: client._options.bearerToken,
     retryConfig: options?.retries
       || client._options.retryConfig
       || { strategy: "none" },
@@ -113,10 +122,12 @@ async function $do(
   };
 
   const requestRes = client._createRequest(context, {
+    security: requestSecurity,
     method: "POST",
     baseURL: options?.serverURL,
     path: path,
     headers: headers,
+    query: query,
     body: body,
     userAgent: client._options.userAgent,
     timeoutMs: options?.timeoutMs || client._options.timeoutMs || -1,

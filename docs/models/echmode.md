@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { EchMode } from "@vercel/sdk/models/usereventjobnsnbsideeffect.js";
+import { EchMode } from "@vercel/sdk/models/usereventjobpayloadheadinfo.js";
 
 let value: EchMode = "enabled";
 ```

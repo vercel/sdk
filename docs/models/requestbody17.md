@@ -1,26 +1,22 @@
 # RequestBody17
 
-Add an IP Blocking rule
+Remove an IP Blocking rule
 
 ## Example Usage
 
 ```typescript
-import { RequestBody17 } from "@vercel/sdk/models/updatefirewallconfigop.js";
+import { RequestBody17 } from "@vercel/sdk/models/updateteamfirewallconfigbotprotection.js";
 
 let value: RequestBody17 = {
-  action: "<value>",
-  value: {
-    hostname: "wavy-bob.org",
-    ip: "b1f6:cbcb:1f8a:c3d0:9461:4e6f:e6dd:d8e4",
-    action: "bypass",
-  },
+  action: "ip.remove",
+  id: "<id>",
 };
 ```
 
 ## Fields
 
-| Field                                                                                                                              | Type                                                                                                                               | Required                                                                                                                           | Description                                                                                                                        |
-| ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `action`                                                                                                                           | *string*                                                                                                                           | :heavy_check_mark:                                                                                                                 | N/A                                                                                                                                |
-| `id`                                                                                                                               | *string*                                                                                                                           | :heavy_minus_sign:                                                                                                                 | N/A                                                                                                                                |
-| `value`                                                                                                                            | [models.UpdateFirewallConfigRequestBodySecurityRequest17Value](../models/updatefirewallconfigrequestbodysecurityrequest17value.md) | :heavy_check_mark:                                                                                                                 | N/A                                                                                                                                |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `action`           | *"ip.remove"*      | :heavy_check_mark: | N/A                |
+| `id`               | *string*           | :heavy_check_mark: | N/A                |
+| `value`            | *null*             | :heavy_minus_sign: | N/A                |

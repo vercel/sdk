@@ -1,0 +1,22 @@
+# GetTeamFirewallConfigProjectsRulesets2
+
+## Example Usage
+
+```typescript
+import { GetTeamFirewallConfigProjectsRulesets2 } from "@vercel/sdk/models/getteamfirewallconfigprojectsop.js";
+
+let value: GetTeamFirewallConfigProjectsRulesets2 = {
+  action: "redirect",
+};
+```
+
+## Fields
+
+| Field                                                                                                                          | Type                                                                                                                           | Required                                                                                                                       | Description                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| `action`                                                                                                                       | [models.GetTeamFirewallConfigProjectsRulesetsSecurityAction](../models/getteamfirewallconfigprojectsrulesetssecurityaction.md) | :heavy_check_mark:                                                                                                             | N/A                                                                                                                            |
+| `actionDuration`                                                                                                               | *string*                                                                                                                       | :heavy_minus_sign:                                                                                                             | N/A                                                                                                                            |
+| `bypassSystem`                                                                                                                 | *boolean*                                                                                                                      | :heavy_minus_sign:                                                                                                             | N/A                                                                                                                            |
+| `logHeaders`                                                                                                                   | *models.GetTeamFirewallConfigProjectsRulesetsLogHeaders*                                                                       | :heavy_minus_sign:                                                                                                             | N/A                                                                                                                            |
+| `rateLimit`                                                                                                                    | [models.GetTeamFirewallConfigProjectsRulesetsRateLimit](../models/getteamfirewallconfigprojectsrulesetsratelimit.md)           | :heavy_minus_sign:                                                                                                             | N/A                                                                                                                            |
+| `redirect`                                                                                                                     | [models.GetTeamFirewallConfigProjectsRulesetsRedirect](../models/getteamfirewallconfigprojectsrulesetsredirect.md)             | :heavy_minus_sign:                                                                                                             | N/A                                                                                                                            |

@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { CreateDeploymentTriggersDeploymentsResponse2003 } from "@vercel/sdk/models/createdeploymentservicesincludefiles.js";
+import { CreateDeploymentTriggersDeploymentsResponse2003 } from "@vercel/sdk/models/createdeploymentresponsebody.js";
 
 let value: CreateDeploymentTriggersDeploymentsResponse2003 = {
   type: "schedule/v1beta",

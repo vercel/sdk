@@ -24,9 +24,17 @@ import {
   GetRollingReleaseConfigResponseBody,
 } from "../models/getrollingreleaseconfigop.js";
 import {
+  GetRollingReleaseHealthChecksRequest,
+  GetRollingReleaseHealthChecksResponseBody,
+} from "../models/getrollingreleasehealthchecksop.js";
+import {
   GetRollingReleaseRequest,
   GetRollingReleaseResponseBody,
 } from "../models/getrollingreleaseop.js";
+import {
+  GetRollingReleaseV2Request,
+  GetRollingReleaseV2ResponseBody,
+} from "../models/getrollingreleasev2op.js";
 import {
   StartRollingReleaseRequest,
   StartRollingReleaseResponseBody,
@@ -123,6 +131,48 @@ const rollingReleaseUpdateRollingReleaseConfig =
         module.rollingReleaseUpdateRollingReleaseConfig(...args).$inspect()
       ),
     )) as typeof import("../funcs/rollingReleaseUpdateRollingReleaseConfig.js").rollingReleaseUpdateRollingReleaseConfig;
+
+let rollingReleaseGetRollingReleaseV2$module:
+  | Promise<typeof import("../funcs/rollingReleaseGetRollingReleaseV2.js")>
+  | undefined;
+const rollingReleaseGetRollingReleaseV2 =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/rollingReleaseGetRollingReleaseV2.js").rollingReleaseGetRollingReleaseV2
+    >
+  ) =>
+    new APIPromise(
+      (rollingReleaseGetRollingReleaseV2$module ??= import(
+        "../funcs/rollingReleaseGetRollingReleaseV2.js"
+      ).catch((error: unknown) => {
+        rollingReleaseGetRollingReleaseV2$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.rollingReleaseGetRollingReleaseV2(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/rollingReleaseGetRollingReleaseV2.js").rollingReleaseGetRollingReleaseV2;
+
+let rollingReleaseGetRollingReleaseHealthChecks$module:
+  | Promise<
+    typeof import("../funcs/rollingReleaseGetRollingReleaseHealthChecks.js")
+  >
+  | undefined;
+const rollingReleaseGetRollingReleaseHealthChecks =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/rollingReleaseGetRollingReleaseHealthChecks.js").rollingReleaseGetRollingReleaseHealthChecks
+    >
+  ) =>
+    new APIPromise(
+      (rollingReleaseGetRollingReleaseHealthChecks$module ??= import(
+        "../funcs/rollingReleaseGetRollingReleaseHealthChecks.js"
+      ).catch((error: unknown) => {
+        rollingReleaseGetRollingReleaseHealthChecks$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.rollingReleaseGetRollingReleaseHealthChecks(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/rollingReleaseGetRollingReleaseHealthChecks.js").rollingReleaseGetRollingReleaseHealthChecks;
 
 let rollingReleaseGetRollingRelease$module:
   | Promise<typeof import("../funcs/rollingReleaseGetRollingRelease.js")>
@@ -269,6 +319,40 @@ export class RollingRelease extends ClientSDK {
     options?: RequestOptions,
   ): Promise<UpdateRollingReleaseConfigResponseBody> {
     return unwrapAsync(rollingReleaseUpdateRollingReleaseConfig(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Get the rolling release for a project
+   *
+   * @remarks
+   * Return the project's most recent rolling release, from whichever rolling releases version owns the project.
+   */
+  async getRollingReleaseV2(
+    request: GetRollingReleaseV2Request,
+    options?: RequestOptions,
+  ): Promise<GetRollingReleaseV2ResponseBody> {
+    return unwrapAsync(rollingReleaseGetRollingReleaseV2(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List the health checks of a rolling release stage
+   *
+   * @remarks
+   * Return the health-check runs of one stage of a rolling releases v2 release, newest first.
+   */
+  async getRollingReleaseHealthChecks(
+    request: GetRollingReleaseHealthChecksRequest,
+    options?: RequestOptions,
+  ): Promise<GetRollingReleaseHealthChecksResponseBody> {
+    return unwrapAsync(rollingReleaseGetRollingReleaseHealthChecks(
       this,
       request,
       options,

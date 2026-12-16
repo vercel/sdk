@@ -41,4 +41,4 @@ let value: BuyCreditsResponseBody2 = {
 
 | Field                                                | Type                                                 | Required                                             | Description                                          |
 | ---------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------- |
-| `purchaseIntent`                                     | [models.PurchaseIntent](../models/purchaseintent.md) | :heavy_check_mark:                                   | The created purchase intent                          |
+| `purchaseIntent`                                     | [models.PurchaseIntent](../models/purchaseintent.md) | :heavy_check_mark:                                   | N/A                                                  |

@@ -1,27 +1,25 @@
 # RequestBody18
 
-Update an IP Blocking rule
+Update a managed ruleset
 
 ## Example Usage
 
 ```typescript
-import { RequestBody18 } from "@vercel/sdk/models/updatefirewallconfigop.js";
+import { RequestBody18 } from "@vercel/sdk/models/updateteamfirewallconfigbotprotection.js";
 
 let value: RequestBody18 = {
-  action: "<value>",
-  id: "<id>",
+  action: "managedRules.update",
+  id: "bot_filter",
   value: {
-    hostname: "gentle-monasticism.org",
-    ip: "128.99.14.212",
-    action: "bypass",
+    active: false,
   },
 };
 ```
 
 ## Fields
 
-| Field                                                                                                                              | Type                                                                                                                               | Required                                                                                                                           | Description                                                                                                                        |
-| ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `action`                                                                                                                           | *string*                                                                                                                           | :heavy_check_mark:                                                                                                                 | N/A                                                                                                                                |
-| `id`                                                                                                                               | *string*                                                                                                                           | :heavy_check_mark:                                                                                                                 | N/A                                                                                                                                |
-| `value`                                                                                                                            | [models.UpdateFirewallConfigRequestBodySecurityRequest18Value](../models/updatefirewallconfigrequestbodysecurityrequest18value.md) | :heavy_check_mark:                                                                                                                 | N/A                                                                                                                                |
+| Field                                                                                                                                      | Type                                                                                                                                       | Required                                                                                                                                   | Description                                                                                                                                |
+| ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `action`                                                                                                                                   | *"managedRules.update"*                                                                                                                    | :heavy_check_mark:                                                                                                                         | N/A                                                                                                                                        |
+| `id`                                                                                                                                       | [models.UpdateTeamFirewallConfigRequestBodySecurityId](../models/updateteamfirewallconfigrequestbodysecurityid.md)                         | :heavy_check_mark:                                                                                                                         | N/A                                                                                                                                        |
+| `value`                                                                                                                                    | [models.UpdateTeamFirewallConfigRequestBodySecurityRequest18Value](../models/updateteamfirewallconfigrequestbodysecurityrequest18value.md) | :heavy_check_mark:                                                                                                                         | N/A                                                                                                                                        |

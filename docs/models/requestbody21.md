@@ -1,23 +1,22 @@
 # RequestBody21
 
-Update a managed rule group
+Clear log headers configuration
 
 ## Example Usage
 
 ```typescript
-import { RequestBody21 } from "@vercel/sdk/models/updatefirewallconfigop.js";
+import { RequestBody21 } from "@vercel/sdk/models/updateteamfirewallconfigbotprotection.js";
 
 let value: RequestBody21 = {
-  action: "<value>",
-  id: "bot_protection",
-  value: {},
+  action: "logHeaders.update",
+  value: null,
 };
 ```
 
 ## Fields
 
-| Field                                                                                                                                              | Type                                                                                                                                               | Required                                                                                                                                           | Description                                                                                                                                        |
-| -------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `action`                                                                                                                                           | *string*                                                                                                                                           | :heavy_check_mark:                                                                                                                                 | N/A                                                                                                                                                |
-| `id`                                                                                                                                               | [models.UpdateFirewallConfigRequestBodyId](../models/updatefirewallconfigrequestbodyid.md)                                                         | :heavy_check_mark:                                                                                                                                 | N/A                                                                                                                                                |
-| `value`                                                                                                                                            | Record<string, [models.UpdateFirewallConfigRequestBodySecurityRequest21Value](../models/updatefirewallconfigrequestbodysecurityrequest21value.md)> | :heavy_check_mark:                                                                                                                                 | N/A                                                                                                                                                |
+| Field                 | Type                  | Required              | Description           |
+| --------------------- | --------------------- | --------------------- | --------------------- |
+| `action`              | *"logHeaders.update"* | :heavy_check_mark:    | N/A                   |
+| `id`                  | *null*                | :heavy_minus_sign:    | N/A                   |
+| `value`               | *null*                | :heavy_check_mark:    | N/A                   |

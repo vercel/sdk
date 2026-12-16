@@ -1,0 +1,22 @@
+# UpdateTeamFirewallConfigRulesSecurityMitigate
+
+## Example Usage
+
+```typescript
+import { UpdateTeamFirewallConfigRulesSecurityMitigate } from "@vercel/sdk/models/updateteamfirewallconfigresponsebody.js";
+
+let value: UpdateTeamFirewallConfigRulesSecurityMitigate = {
+  action: "deny",
+};
+```
+
+## Fields
+
+| Field                                                                                                                          | Type                                                                                                                           | Required                                                                                                                       | Description                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| `action`                                                                                                                       | [models.UpdateTeamFirewallConfigRulesSecurityResponseAction](../models/updateteamfirewallconfigrulessecurityresponseaction.md) | :heavy_check_mark:                                                                                                             | N/A                                                                                                                            |
+| `actionDuration`                                                                                                               | *string*                                                                                                                       | :heavy_minus_sign:                                                                                                             | N/A                                                                                                                            |
+| `bypassSystem`                                                                                                                 | *boolean*                                                                                                                      | :heavy_minus_sign:                                                                                                             | N/A                                                                                                                            |
+| `logHeaders`                                                                                                                   | *models.UpdateTeamFirewallConfigRulesSecurityLogHeaders*                                                                       | :heavy_minus_sign:                                                                                                             | N/A                                                                                                                            |
+| `rateLimit`                                                                                                                    | [models.UpdateTeamFirewallConfigRulesSecurityRateLimit](../models/updateteamfirewallconfigrulessecurityratelimit.md)           | :heavy_minus_sign:                                                                                                             | N/A                                                                                                                            |
+| `redirect`                                                                                                                     | [models.UpdateTeamFirewallConfigRulesSecurityRedirect](../models/updateteamfirewallconfigrulessecurityredirect.md)             | :heavy_minus_sign:                                                                                                             | N/A                                                                                                                            |

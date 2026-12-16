@@ -1,6 +1,6 @@
 # RequestBody16
 
-Disable a managed rule
+Update log headers configuration
 
 ## Example Usage
 
@@ -8,14 +8,15 @@ Disable a managed rule
 import { RequestBody16 } from "@vercel/sdk/models/updatefirewallconfigop.js";
 
 let value: RequestBody16 = {
-  action: "<value>",
+  action: "logHeaders.update",
+  value: "<value>",
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `action`           | *string*           | :heavy_check_mark: | N/A                |
-| `id`               | *string*           | :heavy_minus_sign: | N/A                |
-| `value`            | *string*           | :heavy_minus_sign: | N/A                |
+| Field                                                          | Type                                                           | Required                                                       | Description                                                    |
+| -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- |
+| `action`                                                       | *"logHeaders.update"*                                          | :heavy_check_mark:                                             | N/A                                                            |
+| `id`                                                           | *null*                                                         | :heavy_minus_sign:                                             | N/A                                                            |
+| `value`                                                        | *models.UpdateFirewallConfigRequestBodySecurityRequest16Value* | :heavy_check_mark:                                             | N/A                                                            |

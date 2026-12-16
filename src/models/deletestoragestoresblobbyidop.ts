@@ -10,6 +10,14 @@ import { SDKValidationError } from "./sdkvalidationerror.js";
 
 export type DeleteStorageStoresBlobByIdRequest = {
   id: string;
+  /**
+   * The Team identifier to perform the request on behalf of.
+   */
+  teamId?: string | undefined;
+  /**
+   * The Team slug to perform the request on behalf of.
+   */
+  slug?: string | undefined;
 };
 
 export type DeleteStorageStoresBlobByIdResponseBody = {
@@ -19,6 +27,8 @@ export type DeleteStorageStoresBlobByIdResponseBody = {
 /** @internal */
 export type DeleteStorageStoresBlobByIdRequest$Outbound = {
   id: string;
+  teamId?: string | undefined;
+  slug?: string | undefined;
 };
 
 /** @internal */
@@ -29,6 +39,8 @@ export const DeleteStorageStoresBlobByIdRequest$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     id: z.string(),
+    teamId: z.string().optional(),
+    slug: z.string().optional(),
   })
 );
 

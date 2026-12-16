@@ -5,7 +5,7 @@ Represents a budget for tracking and notifying teams on their spending.
 ## Example Usage
 
 ```typescript
-import { PrevBudget } from "@vercel/sdk/models/usereventpayload484next.js";
+import { PrevBudget } from "@vercel/sdk/models/fourhundredandeightysix.js";
 
 let value: PrevBudget = {
   createdAt: 8873.84,

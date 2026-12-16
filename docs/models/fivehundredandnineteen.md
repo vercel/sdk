@@ -5,12 +5,12 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndNineteen } from "@vercel/sdk/models/usereventpayload484next.js";
+import { FiveHundredAndNineteen } from "@vercel/sdk/models/fourhundredandeightysix.js";
 
 let value: FiveHundredAndNineteen = {
   action: "resume_plan",
   data: {
-    planSlug: "v0_teams",
+    planSlug: "v0_business",
   },
 };
 ```

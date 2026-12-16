@@ -55,7 +55,7 @@ export const QueryParamStatus = {
 export type QueryParamStatus = ClosedEnum<typeof QueryParamStatus>;
 
 /**
- * Filter sandboxes by tag. Format: \"key:value\". Only one tag filter is supported at a time.
+ * Filter sandboxes by tag. Format: "key:value". Only one tag filter is supported at a time.
  */
 export type QueryParamTags = string | Array<string>;
 
@@ -89,7 +89,7 @@ export type ListNamedSandboxesRequest = {
    */
   status?: QueryParamStatus | undefined;
   /**
-   * Filter sandboxes by tag. Format: \"key:value\". Only one tag filter is supported at a time.
+   * Filter sandboxes by tag. Format: "key:value". Only one tag filter is supported at a time.
    */
   tags?: string | Array<string> | undefined;
   /**

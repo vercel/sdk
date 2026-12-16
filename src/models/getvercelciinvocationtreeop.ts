@@ -8,6 +8,7 @@ import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { ClosedEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
+import { smartUnion } from "../types/smartUnion.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
 import { VercelError } from "./vercelerror.js";
 
@@ -286,20 +287,47 @@ export type GetVercelCiInvocationTreeMode = ClosedEnum<
   typeof GetVercelCiInvocationTreeMode
 >;
 
-export type GetVercelCiInvocationTreeRequestedBy = {
+export type GetVercelCiInvocationTreeRequestedBy2 = {
+  staff: true;
+};
+
+export type GetVercelCiInvocationTreeRequestedBy1 = {
   userId: string;
 };
 
-export type GetVercelCiInvocationTreeRaisedBy = {
+/**
+ * The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+ */
+export type GetVercelCiInvocationTreeRequestedBy =
+  | GetVercelCiInvocationTreeRequestedBy1
+  | GetVercelCiInvocationTreeRequestedBy2;
+
+export type GetVercelCiInvocationTreeRaisedBy2 = {
+  staff: true;
+};
+
+export type GetVercelCiInvocationTreeRaisedBy1 = {
   userId: string;
 };
+
+/**
+ * The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+ */
+export type GetVercelCiInvocationTreeRaisedBy =
+  | GetVercelCiInvocationTreeRaisedBy1
+  | GetVercelCiInvocationTreeRaisedBy2;
 
 /**
  * Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.
  */
 export type GetVercelCiInvocationTreeRaisedToStop = {
   raisedAt: number;
-  raisedBy: GetVercelCiInvocationTreeRaisedBy;
+  /**
+   * The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+   */
+  raisedBy:
+    | GetVercelCiInvocationTreeRaisedBy1
+    | GetVercelCiInvocationTreeRaisedBy2;
 };
 
 /**
@@ -311,7 +339,12 @@ export type GetVercelCiInvocationTreeCancellation = {
    */
   mode: GetVercelCiInvocationTreeMode;
   requestedAt: number;
-  requestedBy: GetVercelCiInvocationTreeRequestedBy;
+  /**
+   * The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+   */
+  requestedBy:
+    | GetVercelCiInvocationTreeRequestedBy1
+    | GetVercelCiInvocationTreeRequestedBy2;
   /**
    * Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.
    */
@@ -1130,14 +1163,59 @@ export const GetVercelCiInvocationTreeMode$inboundSchema: z.ZodNativeEnum<
 );
 
 /** @internal */
-export const GetVercelCiInvocationTreeRequestedBy$inboundSchema: z.ZodType<
-  GetVercelCiInvocationTreeRequestedBy,
+export const GetVercelCiInvocationTreeRequestedBy2$inboundSchema: z.ZodType<
+  GetVercelCiInvocationTreeRequestedBy2,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    staff: types.literal(true),
+  })
+);
+
+export function getVercelCiInvocationTreeRequestedBy2FromJSON(
+  jsonString: string,
+): SafeParseResult<GetVercelCiInvocationTreeRequestedBy2, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetVercelCiInvocationTreeRequestedBy2$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetVercelCiInvocationTreeRequestedBy2' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetVercelCiInvocationTreeRequestedBy1$inboundSchema: z.ZodType<
+  GetVercelCiInvocationTreeRequestedBy1,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     userId: types.string(),
   })
+);
+
+export function getVercelCiInvocationTreeRequestedBy1FromJSON(
+  jsonString: string,
+): SafeParseResult<GetVercelCiInvocationTreeRequestedBy1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetVercelCiInvocationTreeRequestedBy1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetVercelCiInvocationTreeRequestedBy1' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetVercelCiInvocationTreeRequestedBy$inboundSchema: z.ZodType<
+  GetVercelCiInvocationTreeRequestedBy,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([
+    z.lazy(() => GetVercelCiInvocationTreeRequestedBy1$inboundSchema),
+    z.lazy(() => GetVercelCiInvocationTreeRequestedBy2$inboundSchema),
+  ])
 );
 
 export function getVercelCiInvocationTreeRequestedByFromJSON(
@@ -1152,14 +1230,59 @@ export function getVercelCiInvocationTreeRequestedByFromJSON(
 }
 
 /** @internal */
-export const GetVercelCiInvocationTreeRaisedBy$inboundSchema: z.ZodType<
-  GetVercelCiInvocationTreeRaisedBy,
+export const GetVercelCiInvocationTreeRaisedBy2$inboundSchema: z.ZodType<
+  GetVercelCiInvocationTreeRaisedBy2,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    staff: types.literal(true),
+  })
+);
+
+export function getVercelCiInvocationTreeRaisedBy2FromJSON(
+  jsonString: string,
+): SafeParseResult<GetVercelCiInvocationTreeRaisedBy2, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetVercelCiInvocationTreeRaisedBy2$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetVercelCiInvocationTreeRaisedBy2' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetVercelCiInvocationTreeRaisedBy1$inboundSchema: z.ZodType<
+  GetVercelCiInvocationTreeRaisedBy1,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     userId: types.string(),
   })
+);
+
+export function getVercelCiInvocationTreeRaisedBy1FromJSON(
+  jsonString: string,
+): SafeParseResult<GetVercelCiInvocationTreeRaisedBy1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetVercelCiInvocationTreeRaisedBy1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetVercelCiInvocationTreeRaisedBy1' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetVercelCiInvocationTreeRaisedBy$inboundSchema: z.ZodType<
+  GetVercelCiInvocationTreeRaisedBy,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([
+    z.lazy(() => GetVercelCiInvocationTreeRaisedBy1$inboundSchema),
+    z.lazy(() => GetVercelCiInvocationTreeRaisedBy2$inboundSchema),
+  ])
 );
 
 export function getVercelCiInvocationTreeRaisedByFromJSON(
@@ -1180,7 +1303,10 @@ export const GetVercelCiInvocationTreeRaisedToStop$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     raisedAt: types.number(),
-    raisedBy: z.lazy(() => GetVercelCiInvocationTreeRaisedBy$inboundSchema),
+    raisedBy: smartUnion([
+      z.lazy(() => GetVercelCiInvocationTreeRaisedBy1$inboundSchema),
+      z.lazy(() => GetVercelCiInvocationTreeRaisedBy2$inboundSchema),
+    ]),
   })
 );
 
@@ -1204,9 +1330,10 @@ export const GetVercelCiInvocationTreeCancellation$inboundSchema: z.ZodType<
   z.object({
     mode: GetVercelCiInvocationTreeMode$inboundSchema,
     requestedAt: types.number(),
-    requestedBy: z.lazy(() =>
-      GetVercelCiInvocationTreeRequestedBy$inboundSchema
-    ),
+    requestedBy: smartUnion([
+      z.lazy(() => GetVercelCiInvocationTreeRequestedBy1$inboundSchema),
+      z.lazy(() => GetVercelCiInvocationTreeRequestedBy2$inboundSchema),
+    ]),
     raisedToStop: types.optional(
       z.lazy(() => GetVercelCiInvocationTreeRaisedToStop$inboundSchema),
     ),

@@ -5,7 +5,7 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { TwoHundredAndSixtyFive } from "@vercel/sdk/models/twohundredandtwentynine.js";
+import { TwoHundredAndSixtyFive } from "@vercel/sdk/models/twohundredandthirty.js";
 
 let value: TwoHundredAndSixtyFive = {
   username: "Jaden.Christiansen-Schmitt41",

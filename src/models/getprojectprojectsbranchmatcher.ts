@@ -118,6 +118,7 @@ export type GetProjectProjectsResponseOidcTokenClaims = {
   plan?: string | undefined;
   project: string;
   projectId: string;
+  projectTier?: string | undefined;
   scope: string;
   sub: string;
 };
@@ -1629,6 +1630,7 @@ export const GetProjectProjectsResponseOidcTokenClaims$inboundSchema: z.ZodType<
     plan: types.optional(types.string()),
     project: types.string(),
     project_id: types.string(),
+    project_tier: types.optional(types.string()),
     scope: types.string(),
     sub: types.string(),
   }).transform((v) => {
@@ -1638,6 +1640,7 @@ export const GetProjectProjectsResponseOidcTokenClaims$inboundSchema: z.ZodType<
       "mfe_group_ids": "mfeGroupIds",
       "owner_id": "ownerId",
       "project_id": "projectId",
+      "project_tier": "projectTier",
     });
   })
 );

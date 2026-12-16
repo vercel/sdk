@@ -38,7 +38,7 @@ export type UpdateTeamMemberTeamPermissions = ClosedEnum<
 >;
 
 /**
- * The project role of the member that will be added. \"null\" will remove this project level role.
+ * The project role of the member that will be added. "null" will remove this project level role.
  */
 export const UpdateTeamMemberRole = {
   Admin: "ADMIN",
@@ -46,7 +46,7 @@ export const UpdateTeamMemberRole = {
   ProjectDeveloper: "PROJECT_DEVELOPER",
 } as const;
 /**
- * The project role of the member that will be added. \"null\" will remove this project level role.
+ * The project role of the member that will be added. "null" will remove this project level role.
  */
 export type UpdateTeamMemberRole = ClosedEnum<typeof UpdateTeamMemberRole>;
 
@@ -56,7 +56,7 @@ export type UpdateTeamMemberProjects = {
    */
   projectId: string;
   /**
-   * The project role of the member that will be added. \"null\" will remove this project level role.
+   * The project role of the member that will be added. "null" will remove this project level role.
    */
   role: UpdateTeamMemberRole | null;
 };
@@ -75,7 +75,7 @@ export type UpdateTeamMemberRequestBody = {
    */
   role?: string | undefined;
   /**
-   * The team permissions to set for the member. Permissions must be available to the team and compatible with the team roles assigned to the member.
+   * The team permissions to set for the member. Permissions must be available to the team and compatible with the team roles assigned to the member. For confirmed Directory Sync members, omit this field or send the unchanged permission set.
    */
   teamPermissions?: Array<UpdateTeamMemberTeamPermissions> | undefined;
   projects?: Array<UpdateTeamMemberProjects> | undefined;

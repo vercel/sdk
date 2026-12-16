@@ -1,6 +1,6 @@
 # RequestBody12
 
-Update a custom rule
+Remove an IP Blocking rule
 
 ## Example Usage
 
@@ -8,21 +8,15 @@ Update a custom rule
 import { RequestBody12 } from "@vercel/sdk/models/updatefirewallconfigop.js";
 
 let value: RequestBody12 = {
-  action: "<value>",
+  action: "ip.remove",
   id: "<id>",
-  value: {
-    name: "<value>",
-    active: false,
-    conditionGroup: [],
-    action: {},
-  },
 };
 ```
 
 ## Fields
 
-| Field                                                                                                                              | Type                                                                                                                               | Required                                                                                                                           | Description                                                                                                                        |
-| ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `action`                                                                                                                           | *string*                                                                                                                           | :heavy_check_mark:                                                                                                                 | N/A                                                                                                                                |
-| `id`                                                                                                                               | *string*                                                                                                                           | :heavy_check_mark:                                                                                                                 | N/A                                                                                                                                |
-| `value`                                                                                                                            | [models.UpdateFirewallConfigRequestBodySecurityRequest12Value](../models/updatefirewallconfigrequestbodysecurityrequest12value.md) | :heavy_check_mark:                                                                                                                 | N/A                                                                                                                                |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `action`           | *"ip.remove"*      | :heavy_check_mark: | N/A                |
+| `id`               | *string*           | :heavy_check_mark: | N/A                |
+| `value`            | *null*             | :heavy_minus_sign: | N/A                |

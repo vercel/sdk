@@ -1,0 +1,19 @@
+# GetTeamFirewallConfigProjectsSqli
+
+## Example Usage
+
+```typescript
+import { GetTeamFirewallConfigProjectsSqli } from "@vercel/sdk/models/getteamfirewallconfigprojectsop.js";
+
+let value: GetTeamFirewallConfigProjectsSqli = {
+  action: "deny",
+  active: true,
+};
+```
+
+## Fields
+
+| Field                                                                                                                                                                                                                | Type                                                                                                                                                                                                                 | Required                                                                                                                                                                                                             | Description                                                                                                                                                                                                          |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `action`                                                                                                                                                                                                             | [models.GetTeamFirewallConfigProjectsSecurityResponse200ApplicationJSONResponseBodyConfigCrsSqliAction](../models/getteamfirewallconfigprojectssecurityresponse200applicationjsonresponsebodyconfigcrssqliaction.md) | :heavy_check_mark:                                                                                                                                                                                                   | N/A                                                                                                                                                                                                                  |
+| `active`                                                                                                                                                                                                             | *boolean*                                                                                                                                                                                                            | :heavy_check_mark:                                                                                                                                                                                                   | N/A                                                                                                                                                                                                                  |

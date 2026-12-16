@@ -1,18 +1,11 @@
 # GetActiveAttackStatusResponseBody
 
-
-## Supported Types
-
-### `models.GetActiveAttackStatusResponseBody1`
+## Example Usage
 
 ```typescript
-const value: models.GetActiveAttackStatusResponseBody1 = {};
-```
+import { GetActiveAttackStatusResponseBody } from "@vercel/sdk/models/getactiveattackstatusop.js";
 
-### `models.GetActiveAttackStatusResponseBody2`
-
-```typescript
-const value: models.GetActiveAttackStatusResponseBody2 = {
+let value: GetActiveAttackStatusResponseBody = {
   anomalies: [
     {
       affectedHostMap: {},
@@ -26,3 +19,8 @@ const value: models.GetActiveAttackStatusResponseBody2 = {
 };
 ```
 
+## Fields
+
+| Field                                        | Type                                         | Required                                     | Description                                  |
+| -------------------------------------------- | -------------------------------------------- | -------------------------------------------- | -------------------------------------------- |
+| `anomalies`                                  | [models.Anomalies](../models/anomalies.md)[] | :heavy_check_mark:                           | N/A                                          |

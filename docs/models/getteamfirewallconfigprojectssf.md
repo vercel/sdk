@@ -1,0 +1,19 @@
+# GetTeamFirewallConfigProjectsSf
+
+## Example Usage
+
+```typescript
+import { GetTeamFirewallConfigProjectsSf } from "@vercel/sdk/models/getteamfirewallconfigprojectsop.js";
+
+let value: GetTeamFirewallConfigProjectsSf = {
+  action: "log",
+  active: false,
+};
+```
+
+## Fields
+
+| Field                                                                                                                                                                                                            | Type                                                                                                                                                                                                             | Required                                                                                                                                                                                                         | Description                                                                                                                                                                                                      |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `action`                                                                                                                                                                                                         | [models.GetTeamFirewallConfigProjectsSecurityResponse200ApplicationJSONResponseBodyConfigCrsSfAction](../models/getteamfirewallconfigprojectssecurityresponse200applicationjsonresponsebodyconfigcrssfaction.md) | :heavy_check_mark:                                                                                                                                                                                               | N/A                                                                                                                                                                                                              |
+| `active`                                                                                                                                                                                                         | *boolean*                                                                                                                                                                                                        | :heavy_check_mark:                                                                                                                                                                                               | N/A                                                                                                                                                                                                              |

@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { remap as remap$ } from "../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { ClosedEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
@@ -52,6 +53,18 @@ export type CreateStorageStoresBlobRequestBody = {
    * ID of a project to connect to the new store in the Production, Preview, and Development environments. This connection adds the Blob environment variables of the store to the project. To see the connection, call `GET /storage/stores/{id}` with the ID of the new store and read `projectsMetadata`.
    */
   projectId?: string | undefined;
+};
+
+export type CreateStorageStoresBlobRequest = {
+  /**
+   * The Team identifier to perform the request on behalf of.
+   */
+  teamId?: string | undefined;
+  /**
+   * The Team slug to perform the request on behalf of.
+   */
+  slug?: string | undefined;
+  requestBody?: CreateStorageStoresBlobRequestBody | undefined;
 };
 
 export const CreateStorageStoresBlobProviders2 = {
@@ -319,6 +332,41 @@ export function createStorageStoresBlobRequestBodyToJSON(
   return JSON.stringify(
     CreateStorageStoresBlobRequestBody$outboundSchema.parse(
       createStorageStoresBlobRequestBody,
+    ),
+  );
+}
+
+/** @internal */
+export type CreateStorageStoresBlobRequest$Outbound = {
+  teamId?: string | undefined;
+  slug?: string | undefined;
+  RequestBody?: CreateStorageStoresBlobRequestBody$Outbound | undefined;
+};
+
+/** @internal */
+export const CreateStorageStoresBlobRequest$outboundSchema: z.ZodType<
+  CreateStorageStoresBlobRequest$Outbound,
+  z.ZodTypeDef,
+  CreateStorageStoresBlobRequest
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    teamId: z.string().optional(),
+    slug: z.string().optional(),
+    requestBody: z.lazy(() => CreateStorageStoresBlobRequestBody$outboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      requestBody: "RequestBody",
+    });
+  })
+);
+
+export function createStorageStoresBlobRequestToJSON(
+  createStorageStoresBlobRequest: CreateStorageStoresBlobRequest,
+): string {
+  return JSON.stringify(
+    CreateStorageStoresBlobRequest$outboundSchema.parse(
+      createStorageStoresBlobRequest,
     ),
   );
 }

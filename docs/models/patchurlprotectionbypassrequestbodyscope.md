@@ -1,16 +1,25 @@
 # PatchUrlProtectionBypassRequestBodyScope
 
-## Example Usage
+Instructions for creating a user scoped protection bypass
+
+
+## Supported Types
+
+### `models.Scope1`
 
 ```typescript
-import { PatchUrlProtectionBypassRequestBodyScope } from "@vercel/sdk/models/patchurlprotectionbypassop.js";
-
-let value: PatchUrlProtectionBypassRequestBodyScope =
-  "alias-protection-override";
+const value: models.Scope1 = {
+  userId: "<id>",
+  access: "granted",
+};
 ```
 
-## Values
+### `models.Scope2`
 
 ```typescript
-"alias-protection-override"
+const value: models.Scope2 = {
+  email: "Haven82@hotmail.com",
+  access: "granted",
+};
 ```
+

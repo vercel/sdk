@@ -1,6 +1,6 @@
 # UpdateFirewallConfigRequestBody2
 
-Update a ruleset
+Remove the action for a consumed ruleset (project scope)
 
 ## Example Usage
 
@@ -8,20 +8,15 @@ Update a ruleset
 import { UpdateFirewallConfigRequestBody2 } from "@vercel/sdk/models/updatefirewallconfigop.js";
 
 let value: UpdateFirewallConfigRequestBody2 = {
-  action: "rules.insert",
+  action: "rulesetAction.remove",
   id: "<id>",
-  value: {
-    name: "<value>",
-    active: true,
-    conditionGroup: [],
-  },
 };
 ```
 
 ## Fields
 
-| Field                                                                                                              | Type                                                                                                               | Required                                                                                                           | Description                                                                                                        |
-| ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
-| `action`                                                                                                           | [models.UpdateFirewallConfigRequestBodySecurityAction](../models/updatefirewallconfigrequestbodysecurityaction.md) | :heavy_check_mark:                                                                                                 | N/A                                                                                                                |
-| `id`                                                                                                               | *any*                                                                                                              | :heavy_check_mark:                                                                                                 | N/A                                                                                                                |
-| `value`                                                                                                            | [models.UpdateFirewallConfigRequestBodyValue](../models/updatefirewallconfigrequestbodyvalue.md)                   | :heavy_check_mark:                                                                                                 | N/A                                                                                                                |
+| Field                    | Type                     | Required                 | Description              |
+| ------------------------ | ------------------------ | ------------------------ | ------------------------ |
+| `action`                 | *"rulesetAction.remove"* | :heavy_check_mark:       | N/A                      |
+| `id`                     | *string*                 | :heavy_check_mark:       | N/A                      |
+| `value`                  | *null*                   | :heavy_minus_sign:       | N/A                      |

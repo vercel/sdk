@@ -10,14 +10,14 @@ import { GetVercelCiInvocationRaisedToStop } from "@vercel/sdk/models/getvercelc
 let value: GetVercelCiInvocationRaisedToStop = {
   raisedAt: 3407.01,
   raisedBy: {
-    userId: "<id>",
+    staff: true,
   },
 };
 ```
 
 ## Fields
 
-| Field                                                                              | Type                                                                               | Required                                                                           | Description                                                                        |
-| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| `raisedAt`                                                                         | *number*                                                                           | :heavy_check_mark:                                                                 | N/A                                                                                |
-| `raisedBy`                                                                         | [models.GetVercelCiInvocationRaisedBy](../models/getvercelciinvocationraisedby.md) | :heavy_check_mark:                                                                 | N/A                                                                                |
+| Field                                                                    | Type                                                                     | Required                                                                 | Description                                                              |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| `raisedAt`                                                               | *number*                                                                 | :heavy_check_mark:                                                       | N/A                                                                      |
+| `raisedBy`                                                               | *models.GetVercelCiInvocationRaisedBy*                                   | :heavy_check_mark:                                                       | The team user who asked, or `{ "staff": true }` when Vercel staff asked. |

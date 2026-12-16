@@ -5,7 +5,7 @@ Set when this build produces the named daemon.
 ## Example Usage
 
 ```typescript
-import { CreateDeploymentServicesDaemon } from "@vercel/sdk/models/createdeploymentservicesincludefiles.js";
+import { CreateDeploymentServicesDaemon } from "@vercel/sdk/models/createdeploymenttriggersdeploymentsresponse2004.js";
 
 let value: CreateDeploymentServicesDaemon = {
   name: "<value>",
@@ -22,6 +22,7 @@ let value: CreateDeploymentServicesDaemon = {
 | `image`                                                                                            | *string*                                                                                           | :heavy_minus_sign:                                                                                 | Prebuilt Vercel Container Registry image to run instead of building one.                           |
 | `instances`                                                                                        | Record<string, *number*>                                                                           | :heavy_minus_sign:                                                                                 | Instance counts by region.                                                                         |
 | `livenessProbe`                                                                                    | [models.CreateDeploymentServicesLivenessProbe](../models/createdeploymentserviceslivenessprobe.md) | :heavy_minus_sign:                                                                                 | A Kubernetes-style HTTP liveness probe.                                                            |
+| `perimeter`                                                                                        | *string*                                                                                           | :heavy_minus_sign:                                                                                 | ID of the perimeter (`pmtr_...`) the daemon runs inside.                                           |
 | `replicas`                                                                                         | Record<string, *number*>                                                                           | :heavy_minus_sign:                                                                                 | Instance counts by region.                                                                         |
 | `resources`                                                                                        | [models.CreateDeploymentServicesResources](../models/createdeploymentservicesresources.md)         | :heavy_minus_sign:                                                                                 | N/A                                                                                                |
 | `root`                                                                                             | *string*                                                                                           | :heavy_minus_sign:                                                                                 | N/A                                                                                                |

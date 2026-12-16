@@ -19,7 +19,7 @@ export type GetInvoiceRequest = {
  */
 export type GetInvoiceDiscounts = {
   /**
-   * Discount amount. A dollar-based decimal string.
+   * Discount amount as submitted by the partner (unrounded). A dollar-based decimal string.
    */
   amount: string;
   /**
@@ -69,7 +69,7 @@ export type GetInvoiceItems = {
    */
   name: string;
   /**
-   * Item price. A dollar-based decimal string.
+   * Item price as submitted by the partner (unrounded). A dollar-based decimal string.
    */
   price: string;
   /**
@@ -85,7 +85,7 @@ export type GetInvoiceItems = {
    */
   start?: string | undefined;
   /**
-   * Item total. A dollar-based decimal string.
+   * Item total as submitted by the partner (unrounded). Use the top-level "total" field for Vercel's computed cent-rounded invoice total. A dollar-based decimal string.
    */
   total: string;
   /**
@@ -199,7 +199,7 @@ export type GetInvoiceResponseBody = {
    */
   test?: boolean | undefined;
   /**
-   * Invoice total amount. A dollar-based decimal string.
+   * Vercel's computed pre-tax USD invoice total (sum of cent-rounded items minus sum of cent-rounded discounts), formatted to two decimal places.
    */
   total: string;
   /**

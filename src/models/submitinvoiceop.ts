@@ -38,13 +38,13 @@ export type SubmitInvoiceItems = {
   name: string;
   details?: string | undefined;
   /**
-   * Currency amount as a decimal string.
+   * Non-negative unit price in USD as a decimal string. Fractional cents are accepted; Vercel computes the billed line amount from unrounded `price * quantity` and then rounds that line total to integer cents (`Math.round(price * quantity * 100)`).
    */
   price: string;
   quantity: number;
   units: string;
   /**
-   * Currency amount as a decimal string.
+   * Expected line item total in USD as a decimal string. Must match `price * quantity` within $0.01 (`|price * quantity - total| <= 0.01`). Billed line totals are computed from `price * quantity` rounded to integer cents, not from this field.
    */
   total: string;
 };
@@ -69,23 +69,35 @@ export type SubmitInvoiceDiscounts = {
   name: string;
   details?: string | undefined;
   /**
-   * Currency amount as a decimal string.
+   * Non-negative discount amount in USD as a decimal string. Rounded independently to integer cents (`Math.round(amount * 100)`) and subtracted from the sum of rounded items. Whole cents are recommended.
    */
   amount: string;
 };
 
+/**
+ * Optional simulated payment outcome webhook to emit after `marketplace.invoice.created` (delivering `marketplace.invoice.overdue` requires overdue webhooks to be enabled for the integration).
+ */
 export const Result = {
   Paid: "paid",
   Notpaid: "notpaid",
   Overdue: "overdue",
 } as const;
+/**
+ * Optional simulated payment outcome webhook to emit after `marketplace.invoice.created` (delivering `marketplace.invoice.overdue` requires overdue webhooks to be enabled for the integration).
+ */
 export type Result = ClosedEnum<typeof Result>;
 
 /**
- * Test mode
+ * Test mode. Creates a `test_mi_...` invoice record without creating a payment-processor invoice or charging the customer. The computed total can be read from the `total` field on Get Invoice (`GET /v1/installations/{integrationConfigurationId}/billing/invoices/{invoiceId}`) and is emitted as `invoiceTotal` in `marketplace.invoice.created` (identified by the `test_` prefix on `invoiceId`). Note: `externalId` uniqueness is still enforced in the same namespace as live invoices for the installation.
  */
 export type Test = {
+  /**
+   * When `true` (default), validation errors return HTTP 400 without creating a test invoice. When `false`, business-rule validation still runs and returns `validationErrors` in the HTTP 200 response while creating the test invoice; request schema errors, invalid `final: true`, and duplicate `externalId` values still return HTTP 400 without creating a record.
+   */
   validate?: boolean | undefined;
+  /**
+   * Optional simulated payment outcome webhook to emit after `marketplace.invoice.created` (delivering `marketplace.invoice.overdue` requires overdue webhooks to be enabled for the integration).
+   */
   result?: Result | undefined;
 };
 
@@ -107,13 +119,16 @@ export type SubmitInvoiceRequestBody = {
    */
   period: SubmitInvoicePeriod;
   items: Array<SubmitInvoiceItems>;
+  /**
+   * Invoice discounts. Each discount amount is rounded independently to integer cents and applied as a separate negative line item. The sum of rounded discounts may not exceed the sum of rounded line items.
+   */
   discounts?: Array<SubmitInvoiceDiscounts> | undefined;
   /**
    * Set this to `true` if this is the final invoice for the installation. Can only be set when the installation is pending deletion.
    */
   final?: boolean | undefined;
   /**
-   * Test mode
+   * Test mode. Creates a `test_mi_...` invoice record without creating a payment-processor invoice or charging the customer. The computed total can be read from the `total` field on Get Invoice (`GET /v1/installations/{integrationConfigurationId}/billing/invoices/{invoiceId}`) and is emitted as `invoiceTotal` in `marketplace.invoice.created` (identified by the `test_` prefix on `invoiceId`). Note: `externalId` uniqueness is still enforced in the same namespace as live invoices for the installation.
    */
   test?: Test | undefined;
 };

@@ -33,5 +33,6 @@ let value: CreateProjectProjectsResponseOidcTokenClaims = {
 | `plan`                | *string*              | :heavy_minus_sign:    | N/A                   |
 | `project`             | *string*              | :heavy_check_mark:    | N/A                   |
 | `projectId`           | *string*              | :heavy_check_mark:    | N/A                   |
+| `projectTier`         | *string*              | :heavy_minus_sign:    | N/A                   |
 | `scope`               | *string*              | :heavy_check_mark:    | N/A                   |
 | `sub`                 | *string*              | :heavy_check_mark:    | N/A                   |

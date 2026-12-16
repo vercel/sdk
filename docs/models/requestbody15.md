@@ -1,6 +1,6 @@
 # RequestBody15
 
-Enable a managed rule
+Toggle bot ID
 
 ## Example Usage
 
@@ -8,19 +8,15 @@ Enable a managed rule
 import { RequestBody15 } from "@vercel/sdk/models/updatefirewallconfigop.js";
 
 let value: RequestBody15 = {
-  action: "<value>",
-  id: "ma",
-  value: {
-    active: false,
-    action: "log",
-  },
+  action: "botId.toggle",
+  value: true,
 };
 ```
 
 ## Fields
 
-| Field                                                                                                                              | Type                                                                                                                               | Required                                                                                                                           | Description                                                                                                                        |
-| ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `action`                                                                                                                           | *string*                                                                                                                           | :heavy_check_mark:                                                                                                                 | N/A                                                                                                                                |
-| `id`                                                                                                                               | [models.Id](../models/id.md)                                                                                                       | :heavy_check_mark:                                                                                                                 | N/A                                                                                                                                |
-| `value`                                                                                                                            | [models.UpdateFirewallConfigRequestBodySecurityRequest15Value](../models/updatefirewallconfigrequestbodysecurityrequest15value.md) | :heavy_check_mark:                                                                                                                 | N/A                                                                                                                                |
+| Field                                                                                                         | Type                                                                                                          | Required                                                                                                      | Description                                                                                                   |
+| ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `action`                                                                                                      | *"botId.toggle"*                                                                                              | :heavy_check_mark:                                                                                            | N/A                                                                                                           |
+| `id`                                                                                                          | *null*                                                                                                        | :heavy_minus_sign:                                                                                            | N/A                                                                                                           |
+| `value`                                                                                                       | *boolean*                                                                                                     | :heavy_check_mark:                                                                                            | Set to true for Deep Analysis (requires Pro or Enterprise) or false for Basic BotID (available on all plans). |

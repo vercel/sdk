@@ -28,15 +28,15 @@ export type ArchiveAiGatewayBudgetRequest = {
    */
   scopeType: ArchiveAiGatewayBudgetQueryParamScopeType;
   /**
-   * Required when scopeType is \"project\".
+   * Required when scopeType is "project".
    */
   projectId?: string | undefined;
   /**
-   * Required when scopeType is \"user\".
+   * Required when scopeType is "user".
    */
   userId?: string | undefined;
   /**
-   * Required when scopeType is \"app\". The id of a Vercel App (`cl_…`).
+   * Required when scopeType is "app". The id of a Vercel App (`cl_…`).
    */
   appId?: string | undefined;
   /**

@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { Data2 } from "@vercel/sdk/models/usereventpayload484next.js";
+import { Data2 } from "@vercel/sdk/models/fourhundredandeightysix.js";
 
 let value: Data2 = {
   planSlug: "hobby",
@@ -12,6 +12,6 @@ let value: Data2 = {
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `planSlug`         | *"hobby"*          | :heavy_check_mark: | N/A                |
+| Field                                            | Type                                             | Required                                         | Description                                      |
+| ------------------------------------------------ | ------------------------------------------------ | ------------------------------------------------ | ------------------------------------------------ |
+| `planSlug`                                       | [models.DataPlanSlug](../models/dataplanslug.md) | :heavy_check_mark:                               | N/A                                              |

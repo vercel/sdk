@@ -1,6 +1,6 @@
 # UpdateFirewallConfigRequestBody1
 
-Add a ruleset
+Set the action for a consumed ruleset (project scope)
 
 ## Example Usage
 
@@ -8,19 +8,18 @@ Add a ruleset
 import { UpdateFirewallConfigRequestBody1 } from "@vercel/sdk/models/updatefirewallconfigop.js";
 
 let value: UpdateFirewallConfigRequestBody1 = {
-  action: "firewallEnabled",
+  action: "rulesetAction.update",
+  id: "<id>",
   value: {
-    name: "<value>",
-    active: false,
-    conditionGroup: [],
+    action: "log",
   },
 };
 ```
 
 ## Fields
 
-| Field                                                                                              | Type                                                                                               | Required                                                                                           | Description                                                                                        |
-| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `action`                                                                                           | [models.UpdateFirewallConfigRequestBodyAction](../models/updatefirewallconfigrequestbodyaction.md) | :heavy_check_mark:                                                                                 | N/A                                                                                                |
-| `id`                                                                                               | *any*                                                                                              | :heavy_minus_sign:                                                                                 | N/A                                                                                                |
-| `value`                                                                                            | [models.RequestBodyValue](../models/requestbodyvalue.md)                                           | :heavy_check_mark:                                                                                 | N/A                                                                                                |
+| Field                                                    | Type                                                     | Required                                                 | Description                                              |
+| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
+| `action`                                                 | *"rulesetAction.update"*                                 | :heavy_check_mark:                                       | N/A                                                      |
+| `id`                                                     | *string*                                                 | :heavy_check_mark:                                       | N/A                                                      |
+| `value`                                                  | [models.RequestBodyValue](../models/requestbodyvalue.md) | :heavy_check_mark:                                       | N/A                                                      |

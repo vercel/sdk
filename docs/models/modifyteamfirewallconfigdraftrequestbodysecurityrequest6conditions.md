@@ -1,0 +1,23 @@
+# ModifyTeamFirewallConfigDraftRequestBodySecurityRequest6Conditions
+
+## Example Usage
+
+```typescript
+import { ModifyTeamFirewallConfigDraftRequestBodySecurityRequest6Conditions } from "@vercel/sdk/models/modifyteamfirewallconfigdraftbotprotection.js";
+
+let value: ModifyTeamFirewallConfigDraftRequestBodySecurityRequest6Conditions =
+  {
+    type: "query",
+    op: "ex",
+  };
+```
+
+## Fields
+
+| Field                                                                                                                                            | Type                                                                                                                                             | Required                                                                                                                                         | Description                                                                                                                                      |
+| ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `type`                                                                                                                                           | [models.ModifyTeamFirewallConfigDraftRequestBodySecurityRequest6Type](../models/modifyteamfirewallconfigdraftrequestbodysecurityrequest6type.md) | :heavy_check_mark:                                                                                                                               | N/A                                                                                                                                              |
+| `op`                                                                                                                                             | [models.ModifyTeamFirewallConfigDraftRequestBodySecurityRequest6Op](../models/modifyteamfirewallconfigdraftrequestbodysecurityrequest6op.md)     | :heavy_check_mark:                                                                                                                               | N/A                                                                                                                                              |
+| `neg`                                                                                                                                            | *boolean*                                                                                                                                        | :heavy_minus_sign:                                                                                                                               | N/A                                                                                                                                              |
+| `key`                                                                                                                                            | *string*                                                                                                                                         | :heavy_minus_sign:                                                                                                                               | N/A                                                                                                                                              |
+| `value`                                                                                                                                          | *models.ModifyTeamFirewallConfigDraftRequestBodySecurityRequest6ValueValue*                                                                      | :heavy_minus_sign:                                                                                                                               | N/A                                                                                                                                              |

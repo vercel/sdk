@@ -30,7 +30,8 @@ import { APICall, APIPromise } from "../types/async.js";
 import { Result } from "../types/fp.js";
 
 /**
- * Get a single check
+ * Deprecated:
+ * . Get a single check
  *
  * @remarks
  * Return a detailed response for a single check.

@@ -30,7 +30,8 @@ import { APICall, APIPromise } from "../types/async.js";
 import { Result } from "../types/fp.js";
 
 /**
- * Update a check
+ * Deprecated:
+ * . Update a check
  *
  * @remarks
  * Update an existing check. This endpoint must be called with an OAuth2 or it will produce a 400 error.

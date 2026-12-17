@@ -6,12 +6,12 @@
 import { One7 } from "@vercel/sdk/models/getorderop.js";
 
 let value: One7 = {
-  code: "account-transfer-required",
+  code: "domain-mismatch",
 };
 ```
 
 ## Fields
 
-| Field                         | Type                          | Required                      | Description                   |
-| ----------------------------- | ----------------------------- | ----------------------------- | ----------------------------- |
-| `code`                        | *"account-transfer-required"* | :heavy_check_mark:            | N/A                           |
+| Field               | Type                | Required            | Description         |
+| ------------------- | ------------------- | ------------------- | ------------------- |
+| `code`              | *"domain-mismatch"* | :heavy_check_mark:  | N/A                 |

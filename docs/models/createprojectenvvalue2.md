@@ -5,11 +5,11 @@
 ```typescript
 import { CreateProjectEnvValue2 } from "@vercel/sdk/models/createprojectenvop.js";
 
-let value: CreateProjectEnvValue2 = "production";
+let value: CreateProjectEnvValue2 = "development";
 ```
 
 ## Values
 
 ```typescript
-"production" | "preview" | "development"
+"development" | "preview" | "production"
 ```

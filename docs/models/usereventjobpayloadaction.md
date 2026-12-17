@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { UserEventJobPayloadAction } from "@vercel/sdk/models/usereventvia3type.js";
+import { UserEventJobPayloadAction } from "@vercel/sdk/models/actasreferences2.js";
 
 let value: UserEventJobPayloadAction = "auto-approved-pending-invite";
 ```

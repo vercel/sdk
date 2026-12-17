@@ -30,7 +30,8 @@ import { APICall, APIPromise } from "../types/async.js";
 import { Result } from "../types/fp.js";
 
 /**
- * Retrieve a list of all checks
+ * Deprecated:
+ * . Retrieve a list of all checks
  *
  * @remarks
  * List all of the checks created for a deployment.

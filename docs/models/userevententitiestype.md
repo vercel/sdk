@@ -5,7 +5,7 @@ The type of entity.
 ## Example Usage
 
 ```typescript
-import { UserEventEntitiesType } from "@vercel/sdk/models/fivehundredandfiftytwo.js";
+import { UserEventEntitiesType } from "@vercel/sdk/models/fivehundredandsixty.js";
 
 let value: UserEventEntitiesType = "author";
 ```

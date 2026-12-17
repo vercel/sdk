@@ -1583,6 +1583,14 @@ export type UpdateMicrofrontendsPermissions = {
   /**
    * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
    */
+  schedulePayload?: Array<ACLAction> | undefined;
+  /**
+   * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+   */
+  schedulePayloadPreview?: Array<ACLAction> | undefined;
+  /**
+   * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+   */
   schedulePreview?: Array<ACLAction> | undefined;
   /**
    * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -4320,6 +4328,8 @@ export const UpdateMicrofrontendsPermissions$inboundSchema: z.ZodType<
     repository: types.optional(z.array(ACLAction$inboundSchema)),
     samlConfig: types.optional(z.array(ACLAction$inboundSchema)),
     schedule: types.optional(z.array(ACLAction$inboundSchema)),
+    schedulePayload: types.optional(z.array(ACLAction$inboundSchema)),
+    schedulePayloadPreview: types.optional(z.array(ACLAction$inboundSchema)),
     schedulePreview: types.optional(z.array(ACLAction$inboundSchema)),
     seawallConfig: types.optional(z.array(ACLAction$inboundSchema)),
     secret: types.optional(z.array(ACLAction$inboundSchema)),

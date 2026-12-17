@@ -15,6 +15,7 @@ import { SDKValidationError } from "./sdkvalidationerror.js";
  */
 export const PathParamKind = {
   ProjectGrant: "project-grant",
+  OidcGrant: "oidc-grant",
 } as const;
 /**
  * The issuer policy kind.
@@ -27,7 +28,7 @@ export type UpdateKmsIssuerPolicyRequestBody = {
    */
   environments?: Array<string> | undefined;
   /**
-   * The claims that KMS should include in signed JWTs for this policy. Pass null to remove them.
+   * The claims that KMS should include in signed JWTs for this policy, at most 16 KiB as JSON. Pass null to remove them.
    */
   tokenClaims?: { [k: string]: any } | null | undefined;
 };
@@ -42,7 +43,7 @@ export type UpdateKmsIssuerPolicyRequest = {
    */
   kind: PathParamKind;
   /**
-   * The policy identifier.
+   * The kind's public ID: the project ID, Connect client ID, integration ID, or OIDC grant's grantId.
    */
   policyKey: string;
   /**

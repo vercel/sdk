@@ -5,25 +5,26 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndFiftySix } from "@vercel/sdk/models/usereventpayload415prev.js";
+import { FourHundredAndFiftySix } from "@vercel/sdk/models/usereventpayload423prev.js";
 
 let value: FourHundredAndFiftySix = {
-  bitbucketEmail: "<value>",
-  bitbucketLogin: "<value>",
-  bitbucketName: "<value>",
-  email: "Luther_Stokes@yahoo.com",
-  zeitAccount: "<value>",
-  zeitAccountType: "<value>",
+  connectionId: "<id>",
+  certificateFingerprints: [
+    "<value 1>",
+  ],
+  liveCertificateFingerprints: [
+    "<value 1>",
+    "<value 2>",
+  ],
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `bitbucketEmail`   | *string*           | :heavy_check_mark: | N/A                |
-| `bitbucketLogin`   | *string*           | :heavy_check_mark: | N/A                |
-| `bitbucketName`    | *string*           | :heavy_check_mark: | N/A                |
-| `email`            | *string*           | :heavy_check_mark: | N/A                |
-| `zeitAccount`      | *string*           | :heavy_check_mark: | N/A                |
-| `zeitAccountType`  | *string*           | :heavy_check_mark: | N/A                |
+| Field                         | Type                          | Required                      | Description                   |
+| ----------------------------- | ----------------------------- | ----------------------------- | ----------------------------- |
+| `connectionId`                | *string*                      | :heavy_check_mark:            | N/A                           |
+| `certificateFingerprints`     | *string*[]                    | :heavy_check_mark:            | N/A                           |
+| `attributeMappingChanged`     | *true*                        | :heavy_minus_sign:            | N/A                           |
+| `attributeMappingOnly`        | *true*                        | :heavy_minus_sign:            | N/A                           |
+| `liveCertificateFingerprints` | *string*[]                    | :heavy_check_mark:            | N/A                           |

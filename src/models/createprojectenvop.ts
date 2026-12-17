@@ -385,16 +385,25 @@ export type CreateProjectEnvCreatedInternalContentHint = {
 };
 
 export const CreateProjectEnvTargetProjects2 = {
-  Production: "production",
-  Preview: "preview",
   Development: "development",
+  Preview: "preview",
+  Production: "production",
 } as const;
 export type CreateProjectEnvTargetProjects2 = ClosedEnum<
   typeof CreateProjectEnvTargetProjects2
 >;
 
+export const CreateProjectEnvTargetProjects1 = {
+  Development: "development",
+  Preview: "preview",
+  Production: "production",
+} as const;
+export type CreateProjectEnvTargetProjects1 = ClosedEnum<
+  typeof CreateProjectEnvTargetProjects1
+>;
+
 export type CreateProjectEnvCreatedTarget =
-  | Array<string>
+  | Array<CreateProjectEnvTargetProjects1>
   | CreateProjectEnvTargetProjects2;
 
 export const CreateProjectEnvCreatedType = {
@@ -469,7 +478,10 @@ export type Created2 = {
    * This is used to identify variables that have been migrated from type secret to sensitive.
    */
   sunsetSecretId?: string | undefined;
-  target?: Array<string> | CreateProjectEnvTargetProjects2 | undefined;
+  target?:
+    | Array<CreateProjectEnvTargetProjects1>
+    | CreateProjectEnvTargetProjects2
+    | undefined;
   type: CreateProjectEnvCreatedType;
   updatedAt?: number | undefined;
   updatedBy?: string | null | undefined;
@@ -608,18 +620,18 @@ export type CreatedInternalContentHint = {
 };
 
 export const CreateProjectEnvTarget2 = {
-  Production: "production",
-  Preview: "preview",
   Development: "development",
+  Preview: "preview",
+  Production: "production",
 } as const;
 export type CreateProjectEnvTarget2 = ClosedEnum<
   typeof CreateProjectEnvTarget2
 >;
 
 export const CreateProjectEnvTarget1 = {
-  Production: "production",
-  Preview: "preview",
   Development: "development",
+  Preview: "preview",
+  Production: "production",
 } as const;
 export type CreateProjectEnvTarget1 = ClosedEnum<
   typeof CreateProjectEnvTarget1
@@ -710,31 +722,31 @@ export type Created1 = {
 export type CreateProjectEnvCreated = Created1 | Array<Created2>;
 
 export const CreateProjectEnvTargetProjectsResponse2 = {
-  Production: "production",
-  Preview: "preview",
   Development: "development",
+  Preview: "preview",
+  Production: "production",
 } as const;
 export type CreateProjectEnvTargetProjectsResponse2 = ClosedEnum<
   typeof CreateProjectEnvTargetProjectsResponse2
 >;
 
-export const CreateProjectEnvTargetProjects1 = {
+export const CreateProjectEnvTargetProjectsResponse1 = {
   Development: "development",
   Preview: "preview",
   Production: "production",
 } as const;
-export type CreateProjectEnvTargetProjects1 = ClosedEnum<
-  typeof CreateProjectEnvTargetProjects1
+export type CreateProjectEnvTargetProjectsResponse1 = ClosedEnum<
+  typeof CreateProjectEnvTargetProjectsResponse1
 >;
 
 export type CreateProjectEnvTarget =
-  | Array<CreateProjectEnvTargetProjects1>
+  | Array<CreateProjectEnvTargetProjectsResponse1>
   | CreateProjectEnvTargetProjectsResponse2;
 
 export const CreateProjectEnvValue2 = {
-  Production: "production",
-  Preview: "preview",
   Development: "development",
+  Preview: "preview",
+  Production: "production",
 } as const;
 export type CreateProjectEnvValue2 = ClosedEnum<typeof CreateProjectEnvValue2>;
 
@@ -751,7 +763,7 @@ export type CreateProjectEnvError = {
   message: string;
   project?: string | undefined;
   target?:
-    | Array<CreateProjectEnvTargetProjects1>
+    | Array<CreateProjectEnvTargetProjectsResponse1>
     | CreateProjectEnvTargetProjectsResponse2
     | undefined;
   value?: string | Array<CreateProjectEnvValue2> | undefined;
@@ -1562,13 +1574,20 @@ export const CreateProjectEnvTargetProjects2$inboundSchema: z.ZodNativeEnum<
 );
 
 /** @internal */
+export const CreateProjectEnvTargetProjects1$inboundSchema: z.ZodNativeEnum<
+  typeof CreateProjectEnvTargetProjects1
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(CreateProjectEnvTargetProjects1)
+);
+
+/** @internal */
 export const CreateProjectEnvCreatedTarget$inboundSchema: z.ZodType<
   CreateProjectEnvCreatedTarget,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   smartUnion([
-    z.array(types.string()),
+    z.array(CreateProjectEnvTargetProjects1$inboundSchema),
     CreateProjectEnvTargetProjects2$inboundSchema,
   ])
 );
@@ -1641,7 +1660,7 @@ export const Created2$inboundSchema: z.ZodType<
     sunsetSecretId: types.optional(types.string()),
     target: types.optional(
       smartUnion([
-        z.array(types.string()),
+        z.array(CreateProjectEnvTargetProjects1$inboundSchema),
         CreateProjectEnvTargetProjects2$inboundSchema,
       ]),
     ),
@@ -2247,11 +2266,11 @@ export const CreateProjectEnvTargetProjectsResponse2$inboundSchema:
     );
 
 /** @internal */
-export const CreateProjectEnvTargetProjects1$inboundSchema: z.ZodNativeEnum<
-  typeof CreateProjectEnvTargetProjects1
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.nativeEnum(CreateProjectEnvTargetProjects1)
-);
+export const CreateProjectEnvTargetProjectsResponse1$inboundSchema:
+  z.ZodNativeEnum<typeof CreateProjectEnvTargetProjectsResponse1> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(CreateProjectEnvTargetProjectsResponse1)
+    );
 
 /** @internal */
 export const CreateProjectEnvTarget$inboundSchema: z.ZodType<
@@ -2260,7 +2279,7 @@ export const CreateProjectEnvTarget$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   smartUnion([
-    z.array(CreateProjectEnvTargetProjects1$inboundSchema),
+    z.array(CreateProjectEnvTargetProjectsResponse1$inboundSchema),
     CreateProjectEnvTargetProjectsResponse2$inboundSchema,
   ])
 );
@@ -2317,7 +2336,7 @@ export const CreateProjectEnvError$inboundSchema: z.ZodType<
     project: types.optional(types.string()),
     target: types.optional(
       smartUnion([
-        z.array(CreateProjectEnvTargetProjects1$inboundSchema),
+        z.array(CreateProjectEnvTargetProjectsResponse1$inboundSchema),
         CreateProjectEnvTargetProjectsResponse2$inboundSchema,
       ]),
     ),

@@ -29,7 +29,7 @@ import { Result } from "../types/fp.js";
  * Returns activated WAF config
  *
  * @remarks
- * Lists WAF configs for a project
+ * Lists WAF configs for a project. Before the first publish, `active` is an empty config with version 0, an empty `id`, and `updatedAt` set to the Unix epoch. This default is not stored or included on `fromVersion` pages. `draft` is null when no draft exists.
  */
 export function securityGetSecurityFirewallConfig(
   client: VercelCore,

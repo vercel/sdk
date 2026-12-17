@@ -5,21 +5,21 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndSixtyEight } from "@vercel/sdk/models/payloadparentaccesspolicy.js";
+import { ThreeHundredAndSixtyEight } from "@vercel/sdk/models/threehundredandeleven.js";
 
 let value: ThreeHundredAndSixtyEight = {
-  documentId: "<id>",
-  fingerprint: "<value>",
-  slug: "<value>",
-  title: "<value>",
+  edgeConfigDigest: "<value>",
+  edgeConfigId: "<id>",
+  edgeConfigSlug: "<value>",
+  edgeConfigBackupVersionId: "<id>",
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `documentId`       | *string*           | :heavy_check_mark: | N/A                |
-| `fingerprint`      | *string*           | :heavy_check_mark: | N/A                |
-| `slug`             | *string*           | :heavy_check_mark: | N/A                |
-| `title`            | *string*           | :heavy_check_mark: | N/A                |
+| Field                       | Type                        | Required                    | Description                 |
+| --------------------------- | --------------------------- | --------------------------- | --------------------------- |
+| `edgeConfigDigest`          | *string*                    | :heavy_check_mark:          | N/A                         |
+| `edgeConfigId`              | *string*                    | :heavy_check_mark:          | N/A                         |
+| `edgeConfigSlug`            | *string*                    | :heavy_check_mark:          | N/A                         |
+| `edgeConfigBackupVersionId` | *string*                    | :heavy_check_mark:          | N/A                         |

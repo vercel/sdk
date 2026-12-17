@@ -5,24 +5,33 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndThirtySeven } from "@vercel/sdk/models/fourhundredandeightysix.js";
+import { FiveHundredAndThirtySeven } from "@vercel/sdk/models/fourhundredandninetyfour.js";
 
 let value: FiveHundredAndThirtySeven = {
-  actionId: "<id>",
-  groupId: "<id>",
-  occurredAt: 1795.88,
-  projectId: "<id>",
+  budget: {
+    budgetItem: {
+      createdAt: 33.22,
+      fixedBudget: 3612.57,
+      id: "<id>",
+      isActive: true,
+      notifiedAt: [
+        5346.29,
+        6898,
+      ],
+      previousSpend: [
+        6474.33,
+      ],
+      teamId: "<id>",
+      type: "fixed",
+    },
+  },
 };
 ```
 
 ## Fields
 
-| Field                                              | Type                                               | Required                                           | Description                                        |
-| -------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- |
-| `actionId`                                         | *string*                                           | :heavy_check_mark:                                 | N/A                                                |
-| `detectionId`                                      | *string*                                           | :heavy_minus_sign:                                 | N/A                                                |
-| `expiresAt`                                        | *number*                                           | :heavy_minus_sign:                                 | N/A                                                |
-| `groupId`                                          | *string*                                           | :heavy_check_mark:                                 | N/A                                                |
-| `occurredAt`                                       | *number*                                           | :heavy_check_mark:                                 | N/A                                                |
-| `projectId`                                        | *string*                                           | :heavy_check_mark:                                 | N/A                                                |
-| `rules`                                            | [models.PayloadRules](../models/payloadrules.md)[] | :heavy_minus_sign:                                 | N/A                                                |
+| Field                                                                      | Type                                                                       | Required                                                                   | Description                                                                |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `budget`                                                                   | [models.UserEventPayload537Budget](../models/usereventpayload537budget.md) | :heavy_check_mark:                                                         | N/A                                                                        |
+| `projectId`                                                                | *string*                                                                   | :heavy_minus_sign:                                                         | Stored for project budgets. Same value as `budget.scopeId`.                |
+| `projectName`                                                              | *string*                                                                   | :heavy_minus_sign:                                                         | N/A                                                                        |

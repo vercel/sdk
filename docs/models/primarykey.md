@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { PrimaryKey } from "@vercel/sdk/models/fourhundredandeightysix.js";
+import { PrimaryKey } from "@vercel/sdk/models/fourhundredandninetyfour.js";
 
 let value: PrimaryKey = {
   column: "<value>",

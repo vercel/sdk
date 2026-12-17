@@ -112,7 +112,8 @@ const checksRerequestCheck =
 
 export class Checks extends ClientSDK {
   /**
-   * Creates a new Check
+   * Deprecated:
+   * . Creates a new Check
    *
    * @remarks
    * Creates a new check. This endpoint must be called with an OAuth2 or it will produce a 400 error.
@@ -131,7 +132,8 @@ export class Checks extends ClientSDK {
   }
 
   /**
-   * Retrieve a list of all checks
+   * Deprecated:
+   * . Retrieve a list of all checks
    *
    * @remarks
    * List all of the checks created for a deployment.
@@ -150,7 +152,8 @@ export class Checks extends ClientSDK {
   }
 
   /**
-   * Get a single check
+   * Deprecated:
+   * . Get a single check
    *
    * @remarks
    * Return a detailed response for a single check.
@@ -169,7 +172,8 @@ export class Checks extends ClientSDK {
   }
 
   /**
-   * Update a check
+   * Deprecated:
+   * . Update a check
    *
    * @remarks
    * Update an existing check. This endpoint must be called with an OAuth2 or it will produce a 400 error.
@@ -188,7 +192,8 @@ export class Checks extends ClientSDK {
   }
 
   /**
-   * Rerequest a check
+   * Deprecated:
+   * . Rerequest a check
    *
    * @remarks
    * Rerequest a selected check that has failed.

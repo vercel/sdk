@@ -5,19 +5,21 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { OneHundredAndNinetyThree } from "@vercel/sdk/models/onehundredandsixtynine.js";
+import { OneHundredAndNinetyThree } from "@vercel/sdk/models/onehundredandseventynine.js";
 
 let value: OneHundredAndNinetyThree = {
+  next: [],
+  previous: [],
   projectId: "<id>",
   projectName: "<value>",
-  removeVercelRequestHeaders: true,
 };
 ```
 
 ## Fields
 
-| Field                        | Type                         | Required                     | Description                  |
-| ---------------------------- | ---------------------------- | ---------------------------- | ---------------------------- |
-| `projectId`                  | *string*                     | :heavy_check_mark:           | N/A                          |
-| `projectName`                | *string*                     | :heavy_check_mark:           | N/A                          |
-| `removeVercelRequestHeaders` | *boolean*                    | :heavy_check_mark:           | N/A                          |
+| Field                                                                            | Type                                                                             | Required                                                                         | Description                                                                      |
+| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `next`                                                                           | [models.UserEventPayload193Next](../models/usereventpayload193next.md)[]         | :heavy_check_mark:                                                               | N/A                                                                              |
+| `previous`                                                                       | [models.UserEventPayload193Previous](../models/usereventpayload193previous.md)[] | :heavy_check_mark:                                                               | N/A                                                                              |
+| `projectId`                                                                      | *string*                                                                         | :heavy_check_mark:                                                               | N/A                                                                              |
+| `projectName`                                                                    | *string*                                                                         | :heavy_check_mark:                                                               | N/A                                                                              |

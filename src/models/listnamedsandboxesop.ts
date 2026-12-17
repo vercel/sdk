@@ -61,7 +61,7 @@ export type QueryParamTags = string | Array<string>;
 
 export type ListNamedSandboxesRequest = {
   /**
-   * The unique identifier or name of the project to list named sandboxes for.
+   * The unique identifier or name of the project to list named sandboxes for. Required unless using a Vercel OIDC token scoped to a project.
    */
   project?: string | undefined;
   /**

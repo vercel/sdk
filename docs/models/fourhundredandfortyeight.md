@@ -5,25 +5,20 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndFortyEight } from "@vercel/sdk/models/usereventpayload415prev.js";
+import { FourHundredAndFortyEight } from "@vercel/sdk/models/usereventpayload423prev.js";
 
 let value: FourHundredAndFortyEight = {
-  connectionId: "<id>",
-  certificateFingerprints: [
-    "<value 1>",
-    "<value 2>",
-    "<value 3>",
-  ],
-  liveCertificateFingerprints: [],
+  project: {
+    id: "<id>",
+    name: "<value>",
+  },
+  projectMembership: {},
 };
 ```
 
 ## Fields
 
-| Field                         | Type                          | Required                      | Description                   |
-| ----------------------------- | ----------------------------- | ----------------------------- | ----------------------------- |
-| `connectionId`                | *string*                      | :heavy_check_mark:            | N/A                           |
-| `certificateFingerprints`     | *string*[]                    | :heavy_check_mark:            | N/A                           |
-| `attributeMappingChanged`     | *true*                        | :heavy_minus_sign:            | N/A                           |
-| `attributeMappingOnly`        | *true*                        | :heavy_minus_sign:            | N/A                           |
-| `liveCertificateFingerprints` | *string*[]                    | :heavy_check_mark:            | N/A                           |
+| Field                                                                        | Type                                                                         | Required                                                                     | Description                                                                  |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `project`                                                                    | [models.UserEventPayload448Project](../models/usereventpayload448project.md) | :heavy_check_mark:                                                           | N/A                                                                          |
+| `projectMembership`                                                          | [models.PayloadProjectMembership](../models/payloadprojectmembership.md)     | :heavy_check_mark:                                                           | N/A                                                                          |

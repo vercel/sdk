@@ -5,12 +5,13 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { OneHundredAndNineteen } from "@vercel/sdk/models/onehundredandtwo.js";
+import { OneHundredAndNineteen } from "@vercel/sdk/models/microfrontends1.js";
 
 let value: OneHundredAndNineteen = {
-  headerName: "<value>",
+  justification: "<value>",
+  previousStatus: "<value>",
   projectId: "<id>",
-  type: "header",
+  url: "https://messy-providence.info/",
 };
 ```
 
@@ -18,6 +19,9 @@ let value: OneHundredAndNineteen = {
 
 | Field                                                                  | Type                                                                   | Required                                                               | Description                                                            |
 | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `headerName`                                                           | *string*                                                               | :heavy_check_mark:                                                     | N/A                                                                    |
+| `approvalScope`                                                        | [models.ApprovalScope](../models/approvalscope.md)                     | :heavy_minus_sign:                                                     | N/A                                                                    |
+| `justification`                                                        | *string*                                                               | :heavy_check_mark:                                                     | N/A                                                                    |
+| `kind`                                                                 | [models.UserEventPayload119Kind](../models/usereventpayload119kind.md) | :heavy_minus_sign:                                                     | N/A                                                                    |
+| `previousStatus`                                                       | *string*                                                               | :heavy_check_mark:                                                     | N/A                                                                    |
 | `projectId`                                                            | *string*                                                               | :heavy_check_mark:                                                     | N/A                                                                    |
-| `type`                                                                 | [models.UserEventPayload119Type](../models/usereventpayload119type.md) | :heavy_check_mark:                                                     | N/A                                                                    |
+| `url`                                                                  | *string*                                                               | :heavy_check_mark:                                                     | N/A                                                                    |

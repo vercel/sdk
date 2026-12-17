@@ -161,9 +161,9 @@ export type RemoveProjectEnvResponseBodyProjectsResponseInternalContentHint = {
 };
 
 export const RemoveProjectEnvTargetProjectsResponse2 = {
-  Production: "production",
-  Preview: "preview",
   Development: "development",
+  Preview: "preview",
+  Production: "production",
 } as const;
 export type RemoveProjectEnvTargetProjectsResponse2 = ClosedEnum<
   typeof RemoveProjectEnvTargetProjectsResponse2
@@ -398,9 +398,9 @@ export type RemoveProjectEnvResponseBodyProjectsInternalContentHint = {
 };
 
 export const RemoveProjectEnvTargetProjects2 = {
-  Production: "production",
-  Preview: "preview",
   Development: "development",
+  Preview: "preview",
+  Production: "production",
 } as const;
 export type RemoveProjectEnvTargetProjects2 = ClosedEnum<
   typeof RemoveProjectEnvTargetProjects2
@@ -491,7 +491,7 @@ export type RemoveProjectEnvResponseBody2 = {
    * This is used to identify variables that have been migrated from type secret to sensitive.
    */
   sunsetSecretId?: string | undefined;
-  system?: boolean | undefined;
+  system: boolean;
   target?:
     | Array<RemoveProjectEnvTargetProjects1>
     | RemoveProjectEnvTargetProjects2
@@ -632,9 +632,9 @@ export type RemoveProjectEnvResponseBodyInternalContentHint = {
 };
 
 export const RemoveProjectEnvTarget2 = {
-  Production: "production",
-  Preview: "preview",
   Development: "development",
+  Preview: "preview",
+  Production: "production",
 } as const;
 export type RemoveProjectEnvTarget2 = ClosedEnum<
   typeof RemoveProjectEnvTarget2
@@ -742,7 +742,7 @@ export type RemoveProjectEnvResponseBody1 = {
 export type RemoveProjectEnvResponseBody =
   | RemoveProjectEnvResponseBody2
   | RemoveProjectEnvResponseBody3
-  | Array<RemoveProjectEnvResponseBody1 | null>;
+  | Array<RemoveProjectEnvResponseBody1>;
 
 /** @internal */
 export type RemoveProjectEnvRequest$Outbound = {
@@ -2053,7 +2053,7 @@ export const RemoveProjectEnvResponseBody2$inboundSchema: z.ZodType<
     key: types.string(),
     legacyValue: types.optional(types.string()),
     sunsetSecretId: types.optional(types.string()),
-    system: types.optional(types.boolean()),
+    system: types.boolean(),
     target: types.optional(
       smartUnion([
         z.array(RemoveProjectEnvTargetProjects1$inboundSchema),
@@ -2660,9 +2660,7 @@ export const RemoveProjectEnvResponseBody$inboundSchema: z.ZodType<
   smartUnion([
     z.lazy(() => RemoveProjectEnvResponseBody2$inboundSchema),
     z.lazy(() => RemoveProjectEnvResponseBody3$inboundSchema),
-    z.array(
-      types.nullable(z.lazy(() => RemoveProjectEnvResponseBody1$inboundSchema)),
-    ),
+    z.array(z.lazy(() => RemoveProjectEnvResponseBody1$inboundSchema)),
   ])
 );
 

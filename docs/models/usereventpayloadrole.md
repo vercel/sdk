@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { UserEventPayloadRole } from "@vercel/sdk/models/onehundredandsixtynine.js";
+import { UserEventPayloadRole } from "@vercel/sdk/models/onehundredandseventynine.js";
 
 let value: UserEventPayloadRole = "ADMIN";
 ```

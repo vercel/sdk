@@ -375,7 +375,7 @@ export type One8 = {
   code: "price-change";
 };
 
-export type One7 = {
+export type GetOrder1DomainsRegistrarResponse7 = {
   code: "account-transfer-required";
 };
 
@@ -431,7 +431,7 @@ export type GetOrderErrorDomainsRegistrarResponse1 =
   | GetOrder1DomainsRegistrarResponse4
   | GetOrder1DomainsRegistrarResponse5
   | GetOrder1DomainsRegistrarResponse6
-  | One7
+  | GetOrder1DomainsRegistrarResponse7
   | One8
   | One9
   | One10;
@@ -444,7 +444,7 @@ export type DomainsError =
   | GetOrder1DomainsRegistrarResponse4
   | GetOrder1DomainsRegistrarResponse5
   | GetOrder1DomainsRegistrarResponse6
-  | One7
+  | GetOrder1DomainsRegistrarResponse7
   | One8
   | One9
   | One10;
@@ -470,7 +470,7 @@ export type Domains1 = {
     | GetOrder1DomainsRegistrarResponse4
     | GetOrder1DomainsRegistrarResponse5
     | GetOrder1DomainsRegistrarResponse6
-    | One7
+    | GetOrder1DomainsRegistrarResponse7
     | One8
     | One9
     | One10
@@ -492,7 +492,7 @@ export type Error2 = {
   details?: any | undefined;
 };
 
-export type One6 = {
+export type One7 = {
   code: "domain-mismatch";
 };
 
@@ -501,12 +501,12 @@ export type GetOrder1DomainsRegistrarDetails = {
   domainNames: Array<string>;
 };
 
-export type One5 = {
+export type One6 = {
   code: "claims-required";
   details: GetOrder1DomainsRegistrarDetails;
 };
 
-export type GetOrder14 = {
+export type One5 = {
   code: "unexpected-error";
 };
 
@@ -515,7 +515,7 @@ export type GetOrder1Details = {
   actualPrice?: number | undefined;
 };
 
-export type GetOrder13 = {
+export type GetOrder14 = {
   code: "price-mismatch";
   details: GetOrder1Details;
 };
@@ -529,9 +529,16 @@ export type OneDetails = {
   tlds: Array<Tlds>;
 };
 
-export type GetOrder12 = {
+export type GetOrder13 = {
   code: "tld-outage";
   details: OneDetails;
+};
+
+/**
+ * The order could not be processed right now. Wait a few seconds, then place the order again.
+ */
+export type GetOrder12 = {
+  code: "retry-later";
 };
 
 export const OneReason = {
@@ -554,7 +561,8 @@ export type Error1 =
   | GetOrder13
   | GetOrder14
   | One5
-  | One6;
+  | One6
+  | One7;
 
 export type GetOrderError =
   | Error2
@@ -563,7 +571,8 @@ export type GetOrderError =
   | GetOrder13
   | GetOrder14
   | One5
-  | One6;
+  | One6
+  | One7;
 
 /**
  * Success
@@ -583,6 +592,7 @@ export type GetOrderResponseBody = {
     | GetOrder14
     | One5
     | One6
+    | One7
     | undefined;
 };
 
@@ -1691,20 +1701,24 @@ export function one8FromJSON(
 }
 
 /** @internal */
-export const One7$inboundSchema: z.ZodType<One7, z.ZodTypeDef, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.object({
-      code: types.literal("account-transfer-required"),
-    })
-  );
+export const GetOrder1DomainsRegistrarResponse7$inboundSchema: z.ZodType<
+  GetOrder1DomainsRegistrarResponse7,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    code: types.literal("account-transfer-required"),
+  })
+);
 
-export function one7FromJSON(
+export function getOrder1DomainsRegistrarResponse7FromJSON(
   jsonString: string,
-): SafeParseResult<One7, SDKValidationError> {
+): SafeParseResult<GetOrder1DomainsRegistrarResponse7, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => One7$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'One7' from JSON`,
+    (x) =>
+      GetOrder1DomainsRegistrarResponse7$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetOrder1DomainsRegistrarResponse7' from JSON`,
   );
 }
 
@@ -1943,7 +1957,7 @@ export const GetOrderErrorDomainsRegistrarResponse1$inboundSchema: z.ZodType<
     z.lazy(() => GetOrder1DomainsRegistrarResponse4$inboundSchema),
     z.lazy(() => GetOrder1DomainsRegistrarResponse5$inboundSchema),
     z.lazy(() => GetOrder1DomainsRegistrarResponse6$inboundSchema),
-    z.lazy(() => One7$inboundSchema),
+    z.lazy(() => GetOrder1DomainsRegistrarResponse7$inboundSchema),
     z.lazy(() => One8$inboundSchema),
     z.lazy(() => One9$inboundSchema),
     z.lazy(() => One10$inboundSchema),
@@ -1976,7 +1990,7 @@ export const DomainsError$inboundSchema: z.ZodType<
       z.lazy(() => GetOrder1DomainsRegistrarResponse4$inboundSchema),
       z.lazy(() => GetOrder1DomainsRegistrarResponse5$inboundSchema),
       z.lazy(() => GetOrder1DomainsRegistrarResponse6$inboundSchema),
-      z.lazy(() => One7$inboundSchema),
+      z.lazy(() => GetOrder1DomainsRegistrarResponse7$inboundSchema),
       z.lazy(() => One8$inboundSchema),
       z.lazy(() => One9$inboundSchema),
       z.lazy(() => One10$inboundSchema),
@@ -2016,7 +2030,7 @@ export const Domains1$inboundSchema: z.ZodType<
         z.lazy(() => GetOrder1DomainsRegistrarResponse4$inboundSchema),
         z.lazy(() => GetOrder1DomainsRegistrarResponse5$inboundSchema),
         z.lazy(() => GetOrder1DomainsRegistrarResponse6$inboundSchema),
-        z.lazy(() => One7$inboundSchema),
+        z.lazy(() => GetOrder1DomainsRegistrarResponse7$inboundSchema),
         z.lazy(() => One8$inboundSchema),
         z.lazy(() => One9$inboundSchema),
         z.lazy(() => One10$inboundSchema),
@@ -2083,20 +2097,20 @@ export function error2FromJSON(
 }
 
 /** @internal */
-export const One6$inboundSchema: z.ZodType<One6, z.ZodTypeDef, unknown> =
+export const One7$inboundSchema: z.ZodType<One7, z.ZodTypeDef, unknown> =
   /* @__PURE__ */ lazySchema$(() =>
     z.object({
       code: types.literal("domain-mismatch"),
     })
   );
 
-export function one6FromJSON(
+export function one7FromJSON(
   jsonString: string,
-): SafeParseResult<One6, SDKValidationError> {
+): SafeParseResult<One7, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => One6$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'One6' from JSON`,
+    (x) => One7$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'One7' from JSON`,
   );
 }
 
@@ -2123,11 +2137,29 @@ export function getOrder1DomainsRegistrarDetailsFromJSON(
 }
 
 /** @internal */
-export const One5$inboundSchema: z.ZodType<One5, z.ZodTypeDef, unknown> =
+export const One6$inboundSchema: z.ZodType<One6, z.ZodTypeDef, unknown> =
   /* @__PURE__ */ lazySchema$(() =>
     z.object({
       code: types.literal("claims-required"),
       details: z.lazy(() => GetOrder1DomainsRegistrarDetails$inboundSchema),
+    })
+  );
+
+export function one6FromJSON(
+  jsonString: string,
+): SafeParseResult<One6, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => One6$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'One6' from JSON`,
+  );
+}
+
+/** @internal */
+export const One5$inboundSchema: z.ZodType<One5, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      code: types.literal("unexpected-error"),
     })
   );
 
@@ -2138,27 +2170,6 @@ export function one5FromJSON(
     jsonString,
     (x) => One5$inboundSchema.parse(JSON.parse(x)),
     `Failed to parse 'One5' from JSON`,
-  );
-}
-
-/** @internal */
-export const GetOrder14$inboundSchema: z.ZodType<
-  GetOrder14,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    code: types.literal("unexpected-error"),
-  })
-);
-
-export function getOrder14FromJSON(
-  jsonString: string,
-): SafeParseResult<GetOrder14, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => GetOrder14$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'GetOrder14' from JSON`,
   );
 }
 
@@ -2185,8 +2196,8 @@ export function getOrder1DetailsFromJSON(
 }
 
 /** @internal */
-export const GetOrder13$inboundSchema: z.ZodType<
-  GetOrder13,
+export const GetOrder14$inboundSchema: z.ZodType<
+  GetOrder14,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -2196,13 +2207,13 @@ export const GetOrder13$inboundSchema: z.ZodType<
   })
 );
 
-export function getOrder13FromJSON(
+export function getOrder14FromJSON(
   jsonString: string,
-): SafeParseResult<GetOrder13, SDKValidationError> {
+): SafeParseResult<GetOrder14, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => GetOrder13$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'GetOrder13' from JSON`,
+    (x) => GetOrder14$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetOrder14' from JSON`,
   );
 }
 
@@ -2247,14 +2258,35 @@ export function oneDetailsFromJSON(
 }
 
 /** @internal */
-export const GetOrder12$inboundSchema: z.ZodType<
-  GetOrder12,
+export const GetOrder13$inboundSchema: z.ZodType<
+  GetOrder13,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     code: types.literal("tld-outage"),
     details: z.lazy(() => OneDetails$inboundSchema),
+  })
+);
+
+export function getOrder13FromJSON(
+  jsonString: string,
+): SafeParseResult<GetOrder13, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetOrder13$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetOrder13' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetOrder12$inboundSchema: z.ZodType<
+  GetOrder12,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    code: types.literal("retry-later"),
   })
 );
 
@@ -2333,6 +2365,7 @@ export const Error1$inboundSchema: z.ZodType<Error1, z.ZodTypeDef, unknown> =
       z.lazy(() => GetOrder14$inboundSchema),
       z.lazy(() => One5$inboundSchema),
       z.lazy(() => One6$inboundSchema),
+      z.lazy(() => One7$inboundSchema),
     ])
   );
 
@@ -2361,6 +2394,7 @@ export const GetOrderError$inboundSchema: z.ZodType<
       z.lazy(() => GetOrder14$inboundSchema),
       z.lazy(() => One5$inboundSchema),
       z.lazy(() => One6$inboundSchema),
+      z.lazy(() => One7$inboundSchema),
     ]),
   ])
 );
@@ -2400,6 +2434,7 @@ export const GetOrderResponseBody$inboundSchema: z.ZodType<
         z.lazy(() => GetOrder14$inboundSchema),
         z.lazy(() => One5$inboundSchema),
         z.lazy(() => One6$inboundSchema),
+        z.lazy(() => One7$inboundSchema),
       ]),
     ])),
   })

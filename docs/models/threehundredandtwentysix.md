@@ -5,16 +5,17 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndTwentySix } from "@vercel/sdk/models/payloadparentaccesspolicy.js";
+import { ThreeHundredAndTwentySix } from "@vercel/sdk/models/threehundredandeleven.js";
 
-let value: ThreeHundredAndTwentySix = {};
+let value: ThreeHundredAndTwentySix = {
+  kind: "custom",
+  previousKind: "vercel",
+};
 ```
 
 ## Fields
 
 | Field                                                            | Type                                                             | Required                                                         | Description                                                      |
 | ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
-| `failureMode`                                                    | [models.FailureMode](../models/failuremode.md)                   | :heavy_minus_sign:                                               | N/A                                                              |
-| `mode`                                                           | [models.UserEventPayloadMode](../models/usereventpayloadmode.md) | :heavy_minus_sign:                                               | N/A                                                              |
-| `rolloutPercent`                                                 | *number*                                                         | :heavy_minus_sign:                                               | N/A                                                              |
-| `timeoutMs`                                                      | *number*                                                         | :heavy_minus_sign:                                               | N/A                                                              |
+| `kind`                                                           | [models.UserEventPayloadKind](../models/usereventpayloadkind.md) | :heavy_check_mark:                                               | N/A                                                              |
+| `previousKind`                                                   | [models.PreviousKind](../models/previouskind.md)                 | :heavy_check_mark:                                               | `null` when there was no config before: a set-up, not a switch.  |

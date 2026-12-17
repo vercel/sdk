@@ -5,17 +5,18 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndThirtyFive } from "@vercel/sdk/models/payloadparentaccesspolicy.js";
+import { ThreeHundredAndThirtyFive } from "@vercel/sdk/models/threehundredandeleven.js";
 
 let value: ThreeHundredAndThirtyFive = {
-  router: {
-    id: "<id>",
+  privateModel: {
+    providerSlug: "<value>",
+    slug: "<value>",
   },
 };
 ```
 
 ## Fields
 
-| Field                                | Type                                 | Required                             | Description                          |
-| ------------------------------------ | ------------------------------------ | ------------------------------------ | ------------------------------------ |
-| `router`                             | [models.Router](../models/router.md) | :heavy_check_mark:                   | N/A                                  |
+| Field                                            | Type                                             | Required                                         | Description                                      |
+| ------------------------------------------------ | ------------------------------------------------ | ------------------------------------------------ | ------------------------------------------------ |
+| `privateModel`                                   | [models.PrivateModel](../models/privatemodel.md) | :heavy_check_mark:                               | N/A                                              |

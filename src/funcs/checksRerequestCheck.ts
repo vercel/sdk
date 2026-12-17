@@ -30,7 +30,8 @@ import { APICall, APIPromise } from "../types/async.js";
 import { Result } from "../types/fp.js";
 
 /**
- * Rerequest a check
+ * Deprecated:
+ * . Rerequest a check
  *
  * @remarks
  * Rerequest a selected check that has failed.

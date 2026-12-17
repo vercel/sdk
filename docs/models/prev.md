@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { Prev } from "@vercel/sdk/models/onehundredandtwo.js";
+import { Prev } from "@vercel/sdk/models/microfrontends1.js";
 
 let value: Prev = {
   project: {},
@@ -14,4 +14,4 @@ let value: Prev = {
 
 | Field                                                                                | Type                                                                                 | Required                                                                             | Description                                                                          |
 | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
-| `project`                                                                            | [models.UserEventPayload106PrevProject](../models/usereventpayload106prevproject.md) | :heavy_check_mark:                                                                   | N/A                                                                                  |
+| `project`                                                                            | [models.UserEventPayload108PrevProject](../models/usereventpayload108prevproject.md) | :heavy_check_mark:                                                                   | N/A                                                                                  |

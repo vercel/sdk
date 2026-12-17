@@ -173,6 +173,10 @@ export type GetDrainDelivery2 = {
   endpoint: GetDrainDeliveryEndpoint;
   headers: { [k: string]: string };
   secret?: GetDrainSecret2 | string | undefined;
+  /**
+   * See {@link DrainDeliveryHttp.staticIp}.
+   */
+  staticIp?: boolean | undefined;
   type: "otlphttp";
 };
 
@@ -248,6 +252,10 @@ export type GetDrainDelivery1 = {
   endpoint: string;
   headers: { [k: string]: string };
   secret?: Secret2 | string | undefined;
+  /**
+   * Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`.
+   */
+  staticIp?: boolean | undefined;
   type: "http";
 };
 
@@ -809,6 +817,7 @@ export const GetDrainDelivery2$inboundSchema: z.ZodType<
     secret: types.optional(
       smartUnion([z.lazy(() => GetDrainSecret2$inboundSchema), types.string()]),
     ),
+    staticIp: types.optional(types.boolean()),
     type: types.literal("otlphttp"),
   })
 );
@@ -974,6 +983,7 @@ export const GetDrainDelivery1$inboundSchema: z.ZodType<
       z.lazy(() => Secret2$inboundSchema),
       types.string(),
     ])),
+    staticIp: types.optional(types.boolean()),
     type: types.literal("http"),
   })
 );

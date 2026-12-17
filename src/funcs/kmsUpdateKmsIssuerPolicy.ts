@@ -33,7 +33,7 @@ import { Result } from "../types/fp.js";
  * Update an issuer policy
  *
  * @remarks
- * Update an existing KMS issuer policy's environments or token claims.
+ * Update an existing KMS issuer policy. A project grant's environments, an OIDC grant's claim matchers, and either kind's token claims can change. An OIDC grant keeps its `grantId` when its matchers change; its issuer URL can't change, so changing issuers is a delete and a create.
  *
  * If set, this operation will use {@link Security.bearerToken} from the global security.
  */
@@ -184,8 +184,8 @@ async function $do(
     | SDKValidationError
   >(
     M.json(200, UpdateKmsIssuerPolicyResponseBody$inboundSchema),
-    M.fail([400, 401, 403, 404, 410, "4XX"]),
-    M.fail("5XX"),
+    M.fail([400, 401, 403, 404, 409, 410, "4XX"]),
+    M.fail([500, "5XX"]),
   )(response, req);
   if (!result.ok) {
     return [result, { status: "complete", request: req, response }];

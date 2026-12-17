@@ -5,20 +5,14 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndEighteen } from "@vercel/sdk/models/fourhundredandeightysix.js";
+import { FiveHundredAndEighteen } from "@vercel/sdk/models/fourhundredandninetyfour.js";
 
-let value: FiveHundredAndEighteen = {
-  action: "cancel_plan",
-  data: {
-    planSlug: "pro",
-  },
-};
+let value: FiveHundredAndEighteen = {};
 ```
 
 ## Fields
 
-| Field                                                                      | Type                                                                       | Required                                                                   | Description                                                                |
-| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| `subscriptionId`                                                           | *string*                                                                   | :heavy_minus_sign:                                                         | N/A                                                                        |
-| `action`                                                                   | [models.UserEventPayload518Action](../models/usereventpayload518action.md) | :heavy_check_mark:                                                         | N/A                                                                        |
-| `data`                                                                     | *models.UserEventPayloadData*                                              | :heavy_check_mark:                                                         | N/A                                                                        |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `currency`         | *string*           | :heavy_minus_sign: | N/A                |
+| `price`            | *number*           | :heavy_minus_sign: | N/A                |

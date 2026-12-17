@@ -15,6 +15,14 @@ const value: models.GetOrder11 = {
 
 ```typescript
 const value: models.GetOrder12 = {
+  code: "retry-later",
+};
+```
+
+### `models.GetOrder13`
+
+```typescript
+const value: models.GetOrder13 = {
   code: "tld-outage",
   details: {
     tlds: [
@@ -27,22 +35,14 @@ const value: models.GetOrder12 = {
 };
 ```
 
-### `models.GetOrder13`
-
-```typescript
-const value: models.GetOrder13 = {
-  code: "price-mismatch",
-  details: {
-    expectedPrice: 6230.96,
-  },
-};
-```
-
 ### `models.GetOrder14`
 
 ```typescript
 const value: models.GetOrder14 = {
-  code: "unexpected-error",
+  code: "price-mismatch",
+  details: {
+    expectedPrice: 8639.69,
+  },
 };
 ```
 
@@ -50,13 +50,7 @@ const value: models.GetOrder14 = {
 
 ```typescript
 const value: models.One5 = {
-  code: "claims-required",
-  details: {
-    message: "<value>",
-    domainNames: [
-      "<value 1>",
-    ],
-  },
+  code: "unexpected-error",
 };
 ```
 
@@ -64,6 +58,18 @@ const value: models.One5 = {
 
 ```typescript
 const value: models.One6 = {
+  code: "claims-required",
+  details: {
+    message: "<value>",
+    domainNames: [],
+  },
+};
+```
+
+### `models.One7`
+
+```typescript
+const value: models.One7 = {
   code: "domain-mismatch",
 };
 ```

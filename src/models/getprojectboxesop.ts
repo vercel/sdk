@@ -107,6 +107,10 @@ export type GetProjectBoxesConfig = {
   image: Image;
   instances: number | { [k: string]: number };
   livenessProbe?: LivenessProbe | undefined;
+  /**
+   * ID of the perimeter the daemon runs in. Absent when it runs in none.
+   */
+  perimeter?: string | undefined;
   resources: GetProjectBoxesResources;
   terminationGracePeriodSeconds?: number | undefined;
 };
@@ -436,6 +440,7 @@ export const GetProjectBoxesConfig$inboundSchema: z.ZodType<
     image: z.lazy(() => Image$inboundSchema),
     instances: smartUnion([types.number(), z.record(types.number())]),
     livenessProbe: types.optional(z.lazy(() => LivenessProbe$inboundSchema)),
+    perimeter: types.optional(types.string()),
     resources: z.lazy(() => GetProjectBoxesResources$inboundSchema),
     terminationGracePeriodSeconds: types.optional(types.number()),
   })

@@ -5,27 +5,25 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndFiftyFive } from "@vercel/sdk/models/fivehundredandfiftytwo.js";
+import { FiveHundredAndFiftyFive } from "@vercel/sdk/models/fourhundredandninetyfour.js";
 
 let value: FiveHundredAndFiftyFive = {
-  digest: "<value>",
+  driveName: "<value>",
+  projectId: "<id>",
   projectName: "<value>",
-  pullingTeamId: "<id>",
-  reference: "<value>",
-  repositoryName: "<value>",
-  repositoryOwnerTeamId: "<id>",
+  region: "<value>",
+  snapshotId: "<id>",
+  snapshotName: "<value>",
 };
 ```
 
 ## Fields
 
-| Field                   | Type                    | Required                | Description             |
-| ----------------------- | ----------------------- | ----------------------- | ----------------------- |
-| `digest`                | *string*                | :heavy_check_mark:      | N/A                     |
-| `projectId`             | *string*                | :heavy_minus_sign:      | N/A                     |
-| `projectName`           | *string*                | :heavy_check_mark:      | N/A                     |
-| `pullingTeamId`         | *string*                | :heavy_check_mark:      | N/A                     |
-| `reference`             | *string*                | :heavy_check_mark:      | N/A                     |
-| `repositoryName`        | *string*                | :heavy_check_mark:      | N/A                     |
-| `repositoryOwnerTeamId` | *string*                | :heavy_check_mark:      | N/A                     |
-| `repositoryProjectId`   | *string*                | :heavy_minus_sign:      | N/A                     |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `driveName`        | *string*           | :heavy_check_mark: | N/A                |
+| `projectId`        | *string*           | :heavy_check_mark: | N/A                |
+| `projectName`      | *string*           | :heavy_check_mark: | N/A                |
+| `region`           | *string*           | :heavy_check_mark: | N/A                |
+| `snapshotId`       | *string*           | :heavy_check_mark: | N/A                |
+| `snapshotName`     | *string*           | :heavy_check_mark: | N/A                |

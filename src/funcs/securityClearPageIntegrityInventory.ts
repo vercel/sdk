@@ -34,7 +34,7 @@ import { Result } from "../types/fp.js";
  * Clear Page Integrity Inventory
  *
  * @remarks
- * Clear all Page Integrity inventory resources for a project.
+ * Clear all Page Integrity inventory items for a project. Even if the inventory is already empty, this operation deletes saved `connect-src` normalization rules and disables blocking by switching enforcement to `report-only`.
  *
  * If set, this operation will use {@link Security.bearerToken} from the global security.
  */

@@ -33,7 +33,7 @@ import { Result } from "../types/fp.js";
  * Create an issuer policy
  *
  * @remarks
- * Attach a policy to a KMS issuer that grants a project's deployments permission to sign with it.
+ * Attach a policy to a KMS issuer. A project grant lets a project's deployments sign with the issuer using their Vercel OIDC token; an OIDC grant lets workloads holding a token from an external OIDC issuer sign with it when the token's claims match.
  *
  * If set, this operation will use {@link Security.bearerToken} from the global security.
  */
@@ -176,8 +176,8 @@ async function $do(
     | SDKValidationError
   >(
     M.json(201, CreateKmsIssuerPolicyResponseBody$inboundSchema),
-    M.fail([400, 401, 403, 404, 410, "4XX"]),
-    M.fail("5XX"),
+    M.fail([400, 401, 403, 404, 409, 410, "4XX"]),
+    M.fail([500, "5XX"]),
   )(response, req);
   if (!result.ok) {
     return [result, { status: "complete", request: req, response }];

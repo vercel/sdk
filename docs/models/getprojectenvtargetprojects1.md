@@ -11,5 +11,5 @@ let value: GetProjectEnvTargetProjects1 = "preview";
 ## Values
 
 ```typescript
-"production" | "preview" | "development"
+"development" | "preview" | "production"
 ```

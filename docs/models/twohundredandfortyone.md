@@ -5,22 +5,21 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { TwoHundredAndFortyOne } from "@vercel/sdk/models/twohundredandthirty.js";
+import { TwoHundredAndFortyOne } from "@vercel/sdk/models/payloadenvironment.js";
 
 let value: TwoHundredAndFortyOne = {
-  requestedTeamName: "<value>",
+  entitlement: "<value>",
+  user: {
+    id: "<id>",
+    username: "Macey.Kovacek",
+  },
 };
 ```
 
 ## Fields
 
-| Field                                              | Type                                               | Required                                           | Description                                        |
-| -------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- |
-| `bitbucketUsername`                                | *string*                                           | :heavy_minus_sign:                                 | N/A                                                |
-| `githubUsername`                                   | *string*                                           | :heavy_minus_sign:                                 | N/A                                                |
-| `gitlabUsername`                                   | *string*                                           | :heavy_minus_sign:                                 | N/A                                                |
-| `gitUsername`                                      | *string*                                           | :heavy_minus_sign:                                 | N/A                                                |
-| `requestedTeamName`                                | *string*                                           | :heavy_check_mark:                                 | N/A                                                |
-| `requestedTeamSlug`                                | *string*                                           | :heavy_minus_sign:                                 | N/A                                                |
-| `requestedUserName`                                | *string*                                           | :heavy_minus_sign:                                 | N/A                                                |
-| `source`                                           | [models.PayloadSource](../models/payloadsource.md) | :heavy_minus_sign:                                 | N/A                                                |
+| Field                                                            | Type                                                             | Required                                                         | Description                                                      |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
+| `entitlement`                                                    | *string*                                                         | :heavy_check_mark:                                               | N/A                                                              |
+| `previousCanceledAt`                                             | *string*                                                         | :heavy_minus_sign:                                               | N/A                                                              |
+| `user`                                                           | [models.UserEventPayloadUser](../models/usereventpayloaduser.md) | :heavy_check_mark:                                               | N/A                                                              |

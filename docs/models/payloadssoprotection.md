@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { PayloadSsoProtection } from "@vercel/sdk/models/threehundredandseventyone.js";
+import { PayloadSsoProtection } from "@vercel/sdk/models/usereventpayload378configuration.js";
 
 let value: PayloadSsoProtection = {
   deploymentType: "preview",
@@ -16,4 +16,4 @@ let value: PayloadSsoProtection = {
 | -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
 | `april2026SecurityIncidentMigrationAppliedFrom`                                                                                  | [models.PayloadApril2026SecurityIncidentMigrationAppliedFrom](../models/payloadapril2026securityincidentmigrationappliedfrom.md) | :heavy_minus_sign:                                                                                                               | N/A                                                                                                                              |
 | `cve55182MigrationAppliedFrom`                                                                                                   | [models.PayloadCve55182MigrationAppliedFrom](../models/payloadcve55182migrationappliedfrom.md)                                   | :heavy_minus_sign:                                                                                                               | N/A                                                                                                                              |
-| `deploymentType`                                                                                                                 | [models.UserEventPayload402DeploymentType](../models/usereventpayload402deploymenttype.md)                                       | :heavy_check_mark:                                                                                                               | N/A                                                                                                                              |
+| `deploymentType`                                                                                                                 | [models.UserEventPayload409DeploymentType](../models/usereventpayload409deploymenttype.md)                                       | :heavy_check_mark:                                                                                                               | N/A                                                                                                                              |

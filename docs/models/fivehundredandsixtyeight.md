@@ -5,43 +5,23 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndSixtyEight } from "@vercel/sdk/models/fivehundredandfiftytwo.js";
+import { FiveHundredAndSixtyEight } from "@vercel/sdk/models/fivehundredandsixty.js";
 
 let value: FiveHundredAndSixtyEight = {
-  action: "enable",
-  codeReviewEnabled: false,
-  cumulativeBalance: "<value>",
-  endpoint: "/v1/vade/usage-billing",
-  ledgerId: "<id>",
-  next: {
-    enabled: false,
-    maximumOverdraft: null,
-  },
-  previous: {
-    enabled: true,
-    maximumOverdraft: null,
-  },
-  removedTopupIds: [
+  projectId: "<id>",
+  projectName: "<value>",
+  removedTeamIds: [
     "<value 1>",
-    "<value 2>",
   ],
-  source: "<value>",
-  topupCleanupCompleted: true,
+  repositoryName: "<value>",
 };
 ```
 
 ## Fields
 
-| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
-| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| `action`                                                                       | [models.UserEventPayload568Action](../models/usereventpayload568action.md)     | :heavy_check_mark:                                                             | N/A                                                                            |
-| `codeReviewEnabled`                                                            | *boolean*                                                                      | :heavy_check_mark:                                                             | N/A                                                                            |
-| `codeReviewSelection`                                                          | [models.CodeReviewSelection](../models/codereviewselection.md)                 | :heavy_minus_sign:                                                             | N/A                                                                            |
-| `cumulativeBalance`                                                            | *string*                                                                       | :heavy_check_mark:                                                             | N/A                                                                            |
-| `endpoint`                                                                     | [models.UserEventPayloadEndpoint](../models/usereventpayloadendpoint.md)       | :heavy_check_mark:                                                             | N/A                                                                            |
-| `ledgerId`                                                                     | *string*                                                                       | :heavy_check_mark:                                                             | N/A                                                                            |
-| `next`                                                                         | [models.UserEventPayload568Next](../models/usereventpayload568next.md)         | :heavy_check_mark:                                                             | N/A                                                                            |
-| `previous`                                                                     | [models.UserEventPayload568Previous](../models/usereventpayload568previous.md) | :heavy_check_mark:                                                             | N/A                                                                            |
-| `removedTopupIds`                                                              | *string*[]                                                                     | :heavy_check_mark:                                                             | N/A                                                                            |
-| `source`                                                                       | *string*                                                                       | :heavy_check_mark:                                                             | N/A                                                                            |
-| `topupCleanupCompleted`                                                        | *boolean*                                                                      | :heavy_check_mark:                                                             | N/A                                                                            |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `projectId`        | *string*           | :heavy_check_mark: | N/A                |
+| `projectName`      | *string*           | :heavy_check_mark: | N/A                |
+| `removedTeamIds`   | *string*[]         | :heavy_check_mark: | N/A                |
+| `repositoryName`   | *string*           | :heavy_check_mark: | N/A                |

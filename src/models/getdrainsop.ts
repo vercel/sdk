@@ -192,6 +192,10 @@ export type GetDrainsDeliveryDrains2 = {
   endpoint: GetDrainsDeliveryDrainsEndpoint;
   headers: { [k: string]: string };
   secret?: GetDrainsSecretDrainsResponse2002 | string | undefined;
+  /**
+   * See {@link DrainDeliveryHttp.staticIp}.
+   */
+  staticIp?: boolean | undefined;
   type: "otlphttp";
 };
 
@@ -281,6 +285,10 @@ export type GetDrainsDeliveryDrains1 = {
   endpoint: string;
   headers: { [k: string]: string };
   secret?: GetDrainsSecretDrainsResponse2 | string | undefined;
+  /**
+   * Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`.
+   */
+  staticIp?: boolean | undefined;
   type: "http";
 };
 
@@ -717,6 +725,10 @@ export type GetDrainsDelivery2 = {
   endpoint: GetDrainsDeliveryEndpoint;
   headers: { [k: string]: string };
   secret?: GetDrainsSecretDrains2 | string | undefined;
+  /**
+   * See {@link DrainDeliveryHttp.staticIp}.
+   */
+  staticIp?: boolean | undefined;
   type: "otlphttp";
 };
 
@@ -794,6 +806,10 @@ export type GetDrainsDelivery1 = {
   endpoint: string;
   headers: { [k: string]: string };
   secret?: GetDrainsSecret2 | string | undefined;
+  /**
+   * Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`.
+   */
+  staticIp?: boolean | undefined;
   type: "http";
 };
 
@@ -1398,6 +1414,7 @@ export const GetDrainsDeliveryDrains2$inboundSchema: z.ZodType<
       z.lazy(() => GetDrainsSecretDrainsResponse2002$inboundSchema),
       types.string(),
     ])),
+    staticIp: types.optional(types.boolean()),
     type: types.literal("otlphttp"),
   })
 );
@@ -1588,6 +1605,7 @@ export const GetDrainsDeliveryDrains1$inboundSchema: z.ZodType<
       z.lazy(() => GetDrainsSecretDrainsResponse2$inboundSchema),
       types.string(),
     ])),
+    staticIp: types.optional(types.boolean()),
     type: types.literal("http"),
   })
 );
@@ -2621,6 +2639,7 @@ export const GetDrainsDelivery2$inboundSchema: z.ZodType<
       z.lazy(() => GetDrainsSecretDrains2$inboundSchema),
       types.string(),
     ])),
+    staticIp: types.optional(types.boolean()),
     type: types.literal("otlphttp"),
   })
 );
@@ -2794,6 +2813,7 @@ export const GetDrainsDelivery1$inboundSchema: z.ZodType<
       z.lazy(() => GetDrainsSecret2$inboundSchema),
       types.string(),
     ])),
+    staticIp: types.optional(types.boolean()),
     type: types.literal("http"),
   })
 );

@@ -5,22 +5,19 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndSeven } from "@vercel/sdk/models/payloadparentaccesspolicy.js";
+import { ThreeHundredAndSeven } from "@vercel/sdk/models/payloadenvironment.js";
 
 let value: ThreeHundredAndSeven = {
   accessPolicy: {
     id: "<id>",
-  },
-  member: {
-    id: "<id>",
-    kind: "project",
+    name: "<value>",
   },
 };
 ```
 
 ## Fields
 
-| Field                                                                                  | Type                                                                                   | Required                                                                               | Description                                                                            |
-| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| `accessPolicy`                                                                         | [models.UserEventPayload307AccessPolicy](../models/usereventpayload307accesspolicy.md) | :heavy_check_mark:                                                                     | N/A                                                                                    |
-| `member`                                                                               | [models.Member](../models/member.md)                                                   | :heavy_check_mark:                                                                     | N/A                                                                                    |
+| Field                                                        | Type                                                         | Required                                                     | Description                                                  |
+| ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| `accessPolicy`                                               | [models.AccessPolicy](../models/accesspolicy.md)             | :heavy_check_mark:                                           | N/A                                                          |
+| `parentAccessPolicy`                                         | [models.ParentAccessPolicy](../models/parentaccesspolicy.md) | :heavy_minus_sign:                                           | N/A                                                          |

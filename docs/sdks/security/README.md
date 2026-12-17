@@ -124,7 +124,7 @@ run();
 
 ## getSecurityFirewallConfig
 
-Lists WAF configs for a project
+Lists WAF configs for a project. Before the first publish, `active` is an empty config with version 0, an empty `id`, and `updatedAt` set to the Unix epoch. This default is not stored or included on `fromVersion` pages. `draft` is null when no draft exists.
 
 ### Example Usage
 
@@ -510,7 +510,7 @@ run();
 
 ## listTeamFirewallConfigs
 
-List the team-scoped WAF config: returns the `active` and `draft` versions in a single call (the shape the editor consumes). Team-scoped mirror of list-firewall-config.
+Lists WAF configs for a team. Before the first publish, `active` is an empty config with version 0, an empty `id`, and `updatedAt` set to the Unix epoch. This default is not stored or included on `fromVersion` pages. `draft` is null when no draft exists.
 
 ### Example Usage
 
@@ -1950,7 +1950,7 @@ run();
 
 ## clearPageIntegrityInventory
 
-Clear all Page Integrity inventory resources for a project.
+Clear all Page Integrity inventory items for a project. Even if the inventory is already empty, this operation deletes saved `connect-src` normalization rules and disables blocking by switching enforcement to `report-only`.
 
 ### Example Usage
 

@@ -155,16 +155,25 @@ export type ResponseBodyInternalContentHint = {
 };
 
 export const GetProjectEnvTargetProjectsResponse2 = {
-  Production: "production",
-  Preview: "preview",
   Development: "development",
+  Preview: "preview",
+  Production: "production",
 } as const;
 export type GetProjectEnvTargetProjectsResponse2 = ClosedEnum<
   typeof GetProjectEnvTargetProjectsResponse2
 >;
 
+export const GetProjectEnvTargetProjectsResponse1 = {
+  Development: "development",
+  Preview: "preview",
+  Production: "production",
+} as const;
+export type GetProjectEnvTargetProjectsResponse1 = ClosedEnum<
+  typeof GetProjectEnvTargetProjectsResponse1
+>;
+
 export type GetProjectEnvResponseBodyProjectsResponseTarget =
-  | Array<string>
+  | Array<GetProjectEnvTargetProjectsResponse1>
   | GetProjectEnvTargetProjectsResponse2;
 
 export const GetProjectEnvResponseBodyProjectsResponseType = {
@@ -236,7 +245,10 @@ export type GetProjectEnvResponseBody3 = {
    * This is used to identify variables that have been migrated from type secret to sensitive.
    */
   sunsetSecretId?: string | undefined;
-  target?: Array<string> | GetProjectEnvTargetProjectsResponse2 | undefined;
+  target?:
+    | Array<GetProjectEnvTargetProjectsResponse1>
+    | GetProjectEnvTargetProjectsResponse2
+    | undefined;
   type: GetProjectEnvResponseBodyProjectsResponseType;
   updatedAt?: number | undefined;
   updatedBy?: string | null | undefined;
@@ -355,18 +367,18 @@ export type GetProjectEnvResponseBodyProjectsContentHint =
   | GetProjectEnvContentHintProjects17;
 
 export const GetProjectEnvTargetProjects2 = {
-  Production: "production",
-  Preview: "preview",
   Development: "development",
+  Preview: "preview",
+  Production: "production",
 } as const;
 export type GetProjectEnvTargetProjects2 = ClosedEnum<
   typeof GetProjectEnvTargetProjects2
 >;
 
 export const GetProjectEnvTargetProjects1 = {
-  Production: "production",
-  Preview: "preview",
   Development: "development",
+  Preview: "preview",
+  Production: "production",
 } as const;
 export type GetProjectEnvTargetProjects1 = ClosedEnum<
   typeof GetProjectEnvTargetProjects1
@@ -559,9 +571,9 @@ export type GetProjectEnvResponseBodyContentHint =
   | GetProjectEnvContentHint17;
 
 export const GetProjectEnvTarget2 = {
-  Production: "production",
-  Preview: "preview",
   Development: "development",
+  Preview: "preview",
+  Production: "production",
 } as const;
 export type GetProjectEnvTarget2 = ClosedEnum<typeof GetProjectEnvTarget2>;
 
@@ -1226,6 +1238,13 @@ export const GetProjectEnvTargetProjectsResponse2$inboundSchema:
     );
 
 /** @internal */
+export const GetProjectEnvTargetProjectsResponse1$inboundSchema:
+  z.ZodNativeEnum<typeof GetProjectEnvTargetProjectsResponse1> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetProjectEnvTargetProjectsResponse1)
+    );
+
+/** @internal */
 export const GetProjectEnvResponseBodyProjectsResponseTarget$inboundSchema:
   z.ZodType<
     GetProjectEnvResponseBodyProjectsResponseTarget,
@@ -1233,7 +1252,7 @@ export const GetProjectEnvResponseBodyProjectsResponseTarget$inboundSchema:
     unknown
   > = /* @__PURE__ */ lazySchema$(() =>
     smartUnion([
-      z.array(types.string()),
+      z.array(GetProjectEnvTargetProjectsResponse1$inboundSchema),
       GetProjectEnvTargetProjectsResponse2$inboundSchema,
     ])
   );
@@ -1312,7 +1331,7 @@ export const GetProjectEnvResponseBody3$inboundSchema: z.ZodType<
     sunsetSecretId: types.optional(types.string()),
     target: types.optional(
       smartUnion([
-        z.array(types.string()),
+        z.array(GetProjectEnvTargetProjectsResponse1$inboundSchema),
         GetProjectEnvTargetProjectsResponse2$inboundSchema,
       ]),
     ),

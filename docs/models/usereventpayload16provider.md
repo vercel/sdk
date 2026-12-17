@@ -5,7 +5,7 @@ Present on new events only. Equivalent to "stripe" when absent.
 ## Example Usage
 
 ```typescript
-import { UserEventPayload16Provider } from "@vercel/sdk/models/usereventvia3type.js";
+import { UserEventPayload16Provider } from "@vercel/sdk/models/actasreferences2.js";
 
 let value: UserEventPayload16Provider = "stripe";
 ```

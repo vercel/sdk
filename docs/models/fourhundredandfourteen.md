@@ -5,17 +5,15 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndFourteen } from "@vercel/sdk/models/threehundredandseventyone.js";
+import { FourHundredAndFourteen } from "@vercel/sdk/models/usereventpayload378configuration.js";
 
-let value: FourHundredAndFourteen = {
-  login: "Joseph_Zieme87",
-  provider: "bitbucket",
-};
+let value: FourHundredAndFourteen = {};
 ```
 
 ## Fields
 
-| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
-| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| `login`                                                                        | *string*                                                                       | :heavy_check_mark:                                                             | N/A                                                                            |
-| `provider`                                                                     | [models.UserEventPayload414Provider](../models/usereventpayload414provider.md) | :heavy_check_mark:                                                             | N/A                                                                            |
+| Field                                                        | Type                                                         | Required                                                     | Description                                                  |
+| ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| `deletedUid`                                                 | *string*                                                     | :heavy_minus_sign:                                           | N/A                                                          |
+| `deletedUser`                                                | [models.PayloadDeletedUser](../models/payloaddeleteduser.md) | :heavy_minus_sign:                                           | N/A                                                          |
+| `emailDomain`                                                | *string*                                                     | :heavy_minus_sign:                                           | N/A                                                          |

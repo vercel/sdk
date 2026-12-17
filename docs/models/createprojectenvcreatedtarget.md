@@ -3,18 +3,15 @@
 
 ## Supported Types
 
-### `string[]`
+### `models.CreateProjectEnvTargetProjects1[]`
 
 ```typescript
-const value: string[] = [
-  "<value 1>",
-  "<value 2>",
-];
+const value: models.CreateProjectEnvTargetProjects1[] = [];
 ```
 
 ### `models.CreateProjectEnvTargetProjects2`
 
 ```typescript
-const value: models.CreateProjectEnvTargetProjects2 = "development";
+const value: models.CreateProjectEnvTargetProjects2 = "production";
 ```
 

@@ -5,25 +5,25 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { TwoHundredAndNinetySeven } from "@vercel/sdk/models/twohundredandthirty.js";
+import { TwoHundredAndNinetySeven } from "@vercel/sdk/models/payloadenvironment.js";
 
 let value: TwoHundredAndNinetySeven = {
   boardId: "<id>",
-  channelId: "<id>",
-  environment: "<value>",
+  fields: [
+    "<value 1>",
+  ],
+  name: "<value>",
   operationId: "<id>",
-  projectId: "<id>",
+  previousName: "<value>",
 };
 ```
 
 ## Fields
 
-| Field                                                                                     | Type                                                                                      | Required                                                                                  | Description                                                                               |
-| ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `boardId`                                                                                 | *string*                                                                                  | :heavy_check_mark:                                                                        | N/A                                                                                       |
-| `channelId`                                                                               | *string*                                                                                  | :heavy_check_mark:                                                                        | N/A                                                                                       |
-| `environment`                                                                             | *string*                                                                                  | :heavy_check_mark:                                                                        | N/A                                                                                       |
-| `name`                                                                                    | *string*                                                                                  | :heavy_minus_sign:                                                                        | Left out when the board no longer lets the team in, though its log still shows the board. |
-| `operationId`                                                                             | *string*                                                                                  | :heavy_check_mark:                                                                        | N/A                                                                                       |
-| `projectId`                                                                               | *string*                                                                                  | :heavy_check_mark:                                                                        | N/A                                                                                       |
-| `userId`                                                                                  | *string*                                                                                  | :heavy_minus_sign:                                                                        | N/A                                                                                       |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `boardId`          | *string*           | :heavy_check_mark: | N/A                |
+| `fields`           | *string*[]         | :heavy_check_mark: | N/A                |
+| `name`             | *string*           | :heavy_check_mark: | N/A                |
+| `operationId`      | *string*           | :heavy_check_mark: | N/A                |
+| `previousName`     | *string*           | :heavy_check_mark: | N/A                |

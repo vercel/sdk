@@ -986,9 +986,9 @@ export type GetProjectInternalContentHint = {
 };
 
 export const GetProjectTarget2 = {
-  Production: "production",
-  Preview: "preview",
   Development: "development",
+  Preview: "preview",
+  Production: "production",
 } as const;
 export type GetProjectTarget2 = ClosedEnum<typeof GetProjectTarget2>;
 

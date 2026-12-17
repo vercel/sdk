@@ -5,27 +5,23 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { TwoHundredAndNinety } from "@vercel/sdk/models/twohundredandthirty.js";
+import { TwoHundredAndNinety } from "@vercel/sdk/models/payloadenvironment.js";
 
 let value: TwoHundredAndNinety = {
-  gitOwnerName: "<value>",
-  gitRepositoryName: "<value>",
-  next: {
-    autoAddReviewers: true,
-    enabled: true,
-  },
-  previous: {
-    autoAddReviewers: false,
-    enabled: true,
-  },
+  attempt: 2000.02,
+  invocationId: "<id>",
+  mode: "cancel",
+  organizationId: "<id>",
+  repository: "<value>",
 };
 ```
 
 ## Fields
 
-| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
-| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| `gitOwnerName`                                                                 | *string*                                                                       | :heavy_check_mark:                                                             | N/A                                                                            |
-| `gitRepositoryName`                                                            | *string*                                                                       | :heavy_check_mark:                                                             | N/A                                                                            |
-| `next`                                                                         | [models.UserEventPayload290Next](../models/usereventpayload290next.md)         | :heavy_check_mark:                                                             | N/A                                                                            |
-| `previous`                                                                     | [models.UserEventPayload290Previous](../models/usereventpayload290previous.md) | :heavy_check_mark:                                                             | N/A                                                                            |
+| Field                                                                  | Type                                                                   | Required                                                               | Description                                                            |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `attempt`                                                              | *number*                                                               | :heavy_check_mark:                                                     | N/A                                                                    |
+| `invocationId`                                                         | *string*                                                               | :heavy_check_mark:                                                     | N/A                                                                    |
+| `mode`                                                                 | [models.UserEventPayload290Mode](../models/usereventpayload290mode.md) | :heavy_check_mark:                                                     | N/A                                                                    |
+| `organizationId`                                                       | *string*                                                               | :heavy_check_mark:                                                     | N/A                                                                    |
+| `repository`                                                           | *string*                                                               | :heavy_check_mark:                                                     | N/A                                                                    |

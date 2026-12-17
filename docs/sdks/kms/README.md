@@ -782,7 +782,7 @@ run();
 
 ## createKmsIssuerPolicy
 
-Attach a policy to a KMS issuer that grants a project's deployments permission to sign with it.
+Attach a policy to a KMS issuer. A project grant lets a project's deployments sign with the issuer using their Vercel OIDC token; an OIDC grant lets workloads holding a token from an external OIDC issuer sign with it when the token's claims match.
 
 ### Example Usage
 
@@ -859,7 +859,7 @@ run();
 
 ## updateKmsIssuerPolicy
 
-Update an existing KMS issuer policy's environments or token claims.
+Update an existing KMS issuer policy. A project grant's environments, an OIDC grant's claim matchers, and either kind's token claims can change. An OIDC grant keeps its `grantId` when its matchers change; its issuer URL can't change, so changing issuers is a delete and a create.
 
 ### Example Usage
 

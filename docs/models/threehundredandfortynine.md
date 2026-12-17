@@ -5,19 +5,40 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndFortyNine } from "@vercel/sdk/models/payloadparentaccesspolicy.js";
+import { ThreeHundredAndFortyNine } from "@vercel/sdk/models/threehundredandeleven.js";
 
 let value: ThreeHundredAndFortyNine = {
+  databaseId: "<id>",
+  environment: "<value>",
   projectId: "<id>",
-  scope: "<value>",
-  source: "<value>",
+  projectName: "<value>",
+  errorCode: "<value>",
+  failedQueryIndex: null,
+  queries: [
+    {
+      command: "<value>",
+    },
+  ],
+  queryCount: 5564.01,
+  queryType: "schema",
+  readonly: false,
+  rolledBack: true,
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `projectId`        | *string*           | :heavy_check_mark: | N/A                |
-| `scope`            | *string*           | :heavy_check_mark: | N/A                |
-| `source`           | *string*           | :heavy_check_mark: | N/A                |
+| Field                                                                                  | Type                                                                                   | Required                                                                               | Description                                                                            |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `branch`                                                                               | *string*                                                                               | :heavy_minus_sign:                                                                     | N/A                                                                                    |
+| `databaseId`                                                                           | *string*                                                                               | :heavy_check_mark:                                                                     | N/A                                                                                    |
+| `environment`                                                                          | *string*                                                                               | :heavy_check_mark:                                                                     | N/A                                                                                    |
+| `projectId`                                                                            | *string*                                                                               | :heavy_check_mark:                                                                     | N/A                                                                                    |
+| `projectName`                                                                          | *string*                                                                               | :heavy_check_mark:                                                                     | N/A                                                                                    |
+| `errorCode`                                                                            | *string*                                                                               | :heavy_check_mark:                                                                     | N/A                                                                                    |
+| `failedQueryIndex`                                                                     | *number*                                                                               | :heavy_check_mark:                                                                     | N/A                                                                                    |
+| `queries`                                                                              | [models.Queries](../models/queries.md)[]                                               | :heavy_check_mark:                                                                     | Each statement's command tag and row count. Query text and results are never recorded. |
+| `queryCount`                                                                           | *number*                                                                               | :heavy_check_mark:                                                                     | N/A                                                                                    |
+| `queryType`                                                                            | [models.QueryType](../models/querytype.md)                                             | :heavy_check_mark:                                                                     | N/A                                                                                    |
+| `readonly`                                                                             | *boolean*                                                                              | :heavy_check_mark:                                                                     | N/A                                                                                    |
+| `rolledBack`                                                                           | *boolean*                                                                              | :heavy_check_mark:                                                                     | N/A                                                                                    |

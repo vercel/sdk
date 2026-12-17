@@ -5,28 +5,19 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndThirteen } from "@vercel/sdk/models/threehundredandseventyone.js";
+import { FourHundredAndThirteen } from "@vercel/sdk/models/usereventpayload378configuration.js";
 
-let value: FourHundredAndThirteen = {};
+let value: FourHundredAndThirteen = {
+  team: {
+    id: "<id>",
+  },
+};
 ```
 
 ## Fields
 
-| Field                                                                   | Type                                                                    | Required                                                                | Description                                                             |
-| ----------------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| `env`                                                                   | *string*                                                                | :heavy_minus_sign:                                                      | N/A                                                                     |
-| `factors`                                                               | *models.Factors*                                                        | :heavy_minus_sign:                                                      | N/A                                                                     |
-| `geolocation`                                                           | [models.Geolocation](../models/geolocation.md)                          | :heavy_minus_sign:                                                      | N/A                                                                     |
-| `loginSessionId`                                                        | *string*                                                                | :heavy_minus_sign:                                                      | Browser login correlation ID. This is not an authentication credential. |
-| `os`                                                                    | *string*                                                                | :heavy_minus_sign:                                                      | N/A                                                                     |
-| `ssoType`                                                               | *string*                                                                | :heavy_minus_sign:                                                      | N/A                                                                     |
-| `userAgent`                                                             | *string*                                                                | :heavy_minus_sign:                                                      | N/A                                                                     |
-| `username`                                                              | *string*                                                                | :heavy_minus_sign:                                                      | N/A                                                                     |
-| `viaApple`                                                              | *boolean*                                                               | :heavy_minus_sign:                                                      | N/A                                                                     |
-| `viaBitbucket`                                                          | *boolean*                                                               | :heavy_minus_sign:                                                      | N/A                                                                     |
-| `viaGithub`                                                             | *boolean*                                                               | :heavy_minus_sign:                                                      | N/A                                                                     |
-| `viaGitlab`                                                             | *boolean*                                                               | :heavy_minus_sign:                                                      | N/A                                                                     |
-| `viaGoogle`                                                             | *boolean*                                                               | :heavy_minus_sign:                                                      | N/A                                                                     |
-| `viaOTP`                                                                | *boolean*                                                               | :heavy_minus_sign:                                                      | N/A                                                                     |
-| `viaPasskey`                                                            | *boolean*                                                               | :heavy_minus_sign:                                                      | N/A                                                                     |
-| `viaSamlSso`                                                            | *boolean*                                                               | :heavy_minus_sign:                                                      | N/A                                                                     |
+| Field                                                                  | Type                                                                   | Required                                                               | Description                                                            |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `nextRule`                                                             | [models.NextRule](../models/nextrule.md)                               | :heavy_minus_sign:                                                     | N/A                                                                    |
+| `previousRule`                                                         | [models.PayloadPreviousRule](../models/payloadpreviousrule.md)         | :heavy_minus_sign:                                                     | N/A                                                                    |
+| `team`                                                                 | [models.UserEventPayload413Team](../models/usereventpayload413team.md) | :heavy_check_mark:                                                     | N/A                                                                    |

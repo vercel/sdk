@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { UserEventPayloadPrevious } from "@vercel/sdk/models/onehundredandtwo.js";
+import { UserEventPayloadPrevious } from "@vercel/sdk/models/microfrontends1.js";
 
 let value: UserEventPayloadPrevious = {};
 ```
@@ -12,4 +12,4 @@ let value: UserEventPayloadPrevious = {};
 
 | Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
 | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| `passport`                                                                     | [models.UserEventPayload126Passport](../models/usereventpayload126passport.md) | :heavy_minus_sign:                                                             | N/A                                                                            |
+| `passport`                                                                     | [models.UserEventPayload128Passport](../models/usereventpayload128passport.md) | :heavy_minus_sign:                                                             | N/A                                                                            |

@@ -28,7 +28,7 @@ export type CreateKmsIssuerPolicyRequestBody = {
    */
   environments: Array<string>;
   /**
-   * The claims that KMS should include in signed JWTs for this policy.
+   * The claims that KMS should include in signed JWTs for this policy. At most 16 KiB as JSON.
    */
   tokenClaims?: { [k: string]: any } | undefined;
 };

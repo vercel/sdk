@@ -5,24 +5,19 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndOne } from "@vercel/sdk/models/threehundredandseventyone.js";
+import { FourHundredAndOne } from "@vercel/sdk/models/usereventpayload378configuration.js";
 
 let value: FourHundredAndOne = {
-  oldPasswordProtection: {
-    deploymentType: "preview",
-  },
-  passwordProtection: {
-    deploymentType: "prod_deployment_urls_and_all_previews",
-  },
-  scope: "team",
+  appName: "<value>",
 };
 ```
 
 ## Fields
 
-| Field                                                                            | Type                                                                             | Required                                                                         | Description                                                                      |
-| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `oldPasswordProtection`                                                          | [models.PayloadOldPasswordProtection](../models/payloadoldpasswordprotection.md) | :heavy_check_mark:                                                               | N/A                                                                              |
-| `passwordChanged`                                                                | *boolean*                                                                        | :heavy_minus_sign:                                                               | N/A                                                                              |
-| `passwordProtection`                                                             | [models.PayloadPasswordProtection](../models/payloadpasswordprotection.md)       | :heavy_check_mark:                                                               | N/A                                                                              |
-| `scope`                                                                          | [models.UserEventPayload401Scope](../models/usereventpayload401scope.md)         | :heavy_check_mark:                                                               | N/A                                                                              |
+| Field                                                          | Type                                                           | Required                                                       | Description                                                    |
+| -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- |
+| `appId`                                                        | *string*                                                       | :heavy_minus_sign:                                             | N/A                                                            |
+| `appName`                                                      | *string*                                                       | :heavy_check_mark:                                             | N/A                                                            |
+| `organizationId`                                               | *string*                                                       | :heavy_minus_sign:                                             | N/A                                                            |
+| `permissions`                                                  | [models.PayloadPermissions](../models/payloadpermissions.md)[] | :heavy_minus_sign:                                             | N/A                                                            |
+| `resources`                                                    | [models.Resources](../models/resources.md)                     | :heavy_minus_sign:                                             | N/A                                                            |

@@ -3,10 +3,12 @@
 
 ## Supported Types
 
-### `models.CreateProjectEnvTargetProjects1[]`
+### `models.CreateProjectEnvTargetProjectsResponse1[]`
 
 ```typescript
-const value: models.CreateProjectEnvTargetProjects1[] = [];
+const value: models.CreateProjectEnvTargetProjectsResponse1[] = [
+  "development",
+];
 ```
 
 ### `models.CreateProjectEnvTargetProjectsResponse2`

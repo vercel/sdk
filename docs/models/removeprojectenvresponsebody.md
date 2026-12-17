@@ -16,7 +16,8 @@ const value: models.RemoveProjectEnvResponseBody1[] = [];
 ```typescript
 const value: models.RemoveProjectEnvResponseBody2 = {
   key: "<key>",
-  type: "secret",
+  system: true,
+  type: "system",
   value: "<value>",
 };
 ```

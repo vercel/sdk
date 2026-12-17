@@ -5,7 +5,7 @@
 ## Example Usage
 
 ```typescript
-import { PreviousKind } from "@vercel/sdk/models/payloadparentaccesspolicy.js";
+import { PreviousKind } from "@vercel/sdk/models/threehundredandeleven.js";
 
 let value: PreviousKind = "custom";
 ```

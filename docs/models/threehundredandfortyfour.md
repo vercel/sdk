@@ -5,21 +5,16 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndFortyFour } from "@vercel/sdk/models/payloadparentaccesspolicy.js";
+import { ThreeHundredAndFortyFour } from "@vercel/sdk/models/threehundredandeleven.js";
 
 let value: ThreeHundredAndFortyFour = {
-  projectId: "<id>",
-  projectName: "<value>",
-  srcImages: [
-    "<value 1>",
-  ],
+  retention: "<value>",
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `projectId`        | *string*           | :heavy_check_mark: | N/A                |
-| `projectName`      | *string*           | :heavy_check_mark: | N/A                |
-| `srcImages`        | *string*[]         | :heavy_check_mark: | N/A                |
+| Field               | Type                | Required            | Description         |
+| ------------------- | ------------------- | ------------------- | ------------------- |
+| `previousRetention` | *string*            | :heavy_minus_sign:  | N/A                 |
+| `retention`         | *string*            | :heavy_check_mark:  | N/A                 |

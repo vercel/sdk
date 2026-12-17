@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { UserEventPayloadGitProvider } from "@vercel/sdk/models/onehundredandtwo.js";
+import { UserEventPayloadGitProvider } from "@vercel/sdk/models/microfrontends1.js";
 
 let value: UserEventPayloadGitProvider = "cursor-origin";
 ```

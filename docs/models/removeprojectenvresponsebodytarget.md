@@ -12,6 +12,6 @@ const value: models.RemoveProjectEnvTarget1[] = [];
 ### `models.RemoveProjectEnvTarget2`
 
 ```typescript
-const value: models.RemoveProjectEnvTarget2 = "development";
+const value: models.RemoveProjectEnvTarget2 = "production";
 ```
 

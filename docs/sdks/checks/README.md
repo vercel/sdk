@@ -7,11 +7,16 @@
 
 ### Available Operations
 
-* [~~createCheck~~](#createcheck) - Creates a new Check :warning: **Deprecated**
-* [~~getAllChecks~~](#getallchecks) - Retrieve a list of all checks :warning: **Deprecated**
-* [~~getCheck~~](#getcheck) - Get a single check :warning: **Deprecated**
-* [~~updateCheck~~](#updatecheck) - Update a check :warning: **Deprecated**
-* [~~rerequestCheck~~](#rerequestcheck) - Rerequest a check :warning: **Deprecated**
+* [~~createCheck~~](#createcheck) - Deprecated: 
+. Creates a new Check :warning: **Deprecated**
+* [~~getAllChecks~~](#getallchecks) - Deprecated: 
+. Retrieve a list of all checks :warning: **Deprecated**
+* [~~getCheck~~](#getcheck) - Deprecated: 
+. Get a single check :warning: **Deprecated**
+* [~~updateCheck~~](#updatecheck) - Deprecated: 
+. Update a check :warning: **Deprecated**
+* [~~rerequestCheck~~](#rerequestcheck) - Deprecated: 
+. Rerequest a check :warning: **Deprecated**
 
 ## ~~createCheck~~
 

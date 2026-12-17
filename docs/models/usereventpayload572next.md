@@ -1,20 +1,38 @@
 # UserEventPayload572Next
 
-## Example Usage
+
+## Supported Types
+
+### `models.UserEventNext1`
 
 ```typescript
-import { UserEventPayload572Next } from "@vercel/sdk/models/fivehundredandfiftytwo.js";
-
-let value: UserEventPayload572Next = {
-  enabled: false,
+const value: models.UserEventNext1 = {
+  access: "default",
 };
 ```
 
-## Fields
+### `models.UserEventNext1`
 
-| Field                                                                                        | Type                                                                                         | Required                                                                                     | Description                                                                                  |
-| -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `enabled`                                                                                    | *boolean*                                                                                    | :heavy_check_mark:                                                                           | N/A                                                                                          |
-| `repositoryScope`                                                                            | [models.UserEventPayload572RepositoryScope](../models/usereventpayload572repositoryscope.md) | :heavy_minus_sign:                                                                           | N/A                                                                                          |
-| `attachScreenshots`                                                                          | *boolean*                                                                                    | :heavy_minus_sign:                                                                           | N/A                                                                                          |
-| `autofix`                                                                                    | *boolean*                                                                                    | :heavy_minus_sign:                                                                           | N/A                                                                                          |
+```typescript
+const value: models.UserEventNext1 = {
+  access: "default",
+};
+```
+
+### `models.UserEventNext1`
+
+```typescript
+const value: models.UserEventNext1 = {
+  access: "default",
+};
+```
+
+### `models.UserEventNext2`
+
+```typescript
+const value: models.UserEventNext2 = {
+  access: "limited",
+  limit: "<value>",
+};
+```
+

@@ -5,17 +5,17 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndTwentyFive } from "@vercel/sdk/models/payloadparentaccesspolicy.js";
+import { ThreeHundredAndTwentyFive } from "@vercel/sdk/models/threehundredandeleven.js";
 
 let value: ThreeHundredAndTwentyFive = {
-  endpointOrigin: "<value>",
-  host: "parched-hydrant.biz",
+  enabled: false,
+  mode: "enforce",
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `endpointOrigin`   | *string*           | :heavy_check_mark: | N/A                |
-| `host`             | *string*           | :heavy_check_mark: | N/A                |
+| Field                                          | Type                                           | Required                                       | Description                                    |
+| ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- |
+| `enabled`                                      | *boolean*                                      | :heavy_check_mark:                             | N/A                                            |
+| `mode`                                         | [models.PayloadMode](../models/payloadmode.md) | :heavy_check_mark:                             | N/A                                            |

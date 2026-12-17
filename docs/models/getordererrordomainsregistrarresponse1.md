@@ -60,10 +60,10 @@ const value: models.GetOrder1DomainsRegistrarResponse6 = {
 };
 ```
 
-### `models.One7`
+### `models.GetOrder1DomainsRegistrarResponse7`
 
 ```typescript
-const value: models.One7 = {
+const value: models.GetOrder1DomainsRegistrarResponse7 = {
   code: "account-transfer-required",
 };
 ```

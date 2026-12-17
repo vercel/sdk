@@ -15,7 +15,7 @@ let value: ListEventTypesResponse = {
         "deployment",
       ],
       description: "hopelessly busy for",
-      name: "project-output-directory-updated",
+      name: "project-password-protection",
     },
   ],
 };

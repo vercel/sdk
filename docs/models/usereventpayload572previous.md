@@ -1,20 +1,38 @@
 # UserEventPayload572Previous
 
-## Example Usage
+
+## Supported Types
+
+### `models.UserEventPreviousPayload1`
 
 ```typescript
-import { UserEventPayload572Previous } from "@vercel/sdk/models/fivehundredandfiftytwo.js";
-
-let value: UserEventPayload572Previous = {
-  enabled: false,
+const value: models.UserEventPreviousPayload1 = {
+  access: "default",
 };
 ```
 
-## Fields
+### `models.UserEventPreviousPayload1`
 
-| Field                                                                                                        | Type                                                                                                         | Required                                                                                                     | Description                                                                                                  |
-| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| `enabled`                                                                                                    | *boolean*                                                                                                    | :heavy_check_mark:                                                                                           | N/A                                                                                                          |
-| `repositoryScope`                                                                                            | [models.UserEventPayload572PreviousRepositoryScope](../models/usereventpayload572previousrepositoryscope.md) | :heavy_minus_sign:                                                                                           | N/A                                                                                                          |
-| `attachScreenshots`                                                                                          | *boolean*                                                                                                    | :heavy_minus_sign:                                                                                           | N/A                                                                                                          |
-| `autofix`                                                                                                    | *boolean*                                                                                                    | :heavy_minus_sign:                                                                                           | N/A                                                                                                          |
+```typescript
+const value: models.UserEventPreviousPayload1 = {
+  access: "default",
+};
+```
+
+### `models.UserEventPreviousPayload1`
+
+```typescript
+const value: models.UserEventPreviousPayload1 = {
+  access: "default",
+};
+```
+
+### `models.UserEventPreviousPayload2`
+
+```typescript
+const value: models.UserEventPreviousPayload2 = {
+  access: "limited",
+  limit: "<value>",
+};
+```
+

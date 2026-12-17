@@ -295,11 +295,16 @@ run();
 
 ### [~~Checks~~](docs/sdks/checks/README.md)
 
-* [~~createCheck~~](docs/sdks/checks/README.md#createcheck) - Creates a new Check :warning: **Deprecated**
-* [~~getAllChecks~~](docs/sdks/checks/README.md#getallchecks) - Retrieve a list of all checks :warning: **Deprecated**
-* [~~getCheck~~](docs/sdks/checks/README.md#getcheck) - Get a single check :warning: **Deprecated**
-* [~~updateCheck~~](docs/sdks/checks/README.md#updatecheck) - Update a check :warning: **Deprecated**
-* [~~rerequestCheck~~](docs/sdks/checks/README.md#rerequestcheck) - Rerequest a check :warning: **Deprecated**
+* [~~createCheck~~](docs/sdks/checks/README.md#createcheck) - Deprecated: 
+. Creates a new Check :warning: **Deprecated**
+* [~~getAllChecks~~](docs/sdks/checks/README.md#getallchecks) - Deprecated: 
+. Retrieve a list of all checks :warning: **Deprecated**
+* [~~getCheck~~](docs/sdks/checks/README.md#getcheck) - Deprecated: 
+. Get a single check :warning: **Deprecated**
+* [~~updateCheck~~](docs/sdks/checks/README.md#updatecheck) - Deprecated: 
+. Update a check :warning: **Deprecated**
+* [~~rerequestCheck~~](docs/sdks/checks/README.md#rerequestcheck) - Deprecated: 
+. Rerequest a check :warning: **Deprecated**
 
 ### [ChecksV2](docs/sdks/checksv2/README.md)
 
@@ -1382,11 +1387,16 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`webhooksDeleteWebhook`](docs/sdks/webhooks/README.md#deletewebhook) - Deletes a webhook
 - [`webhooksGetWebhook`](docs/sdks/webhooks/README.md#getwebhook) - Get a webhook
 - [`webhooksGetWebhooks`](docs/sdks/webhooks/README.md#getwebhooks) - Get a list of webhooks
-- ~~[`checksCreateCheck`](docs/sdks/checks/README.md#createcheck)~~ - Creates a new Check :warning: **Deprecated**
-- ~~[`checksGetAllChecks`](docs/sdks/checks/README.md#getallchecks)~~ - Retrieve a list of all checks :warning: **Deprecated**
-- ~~[`checksGetCheck`](docs/sdks/checks/README.md#getcheck)~~ - Get a single check :warning: **Deprecated**
-- ~~[`checksRerequestCheck`](docs/sdks/checks/README.md#rerequestcheck)~~ - Rerequest a check :warning: **Deprecated**
-- ~~[`checksUpdateCheck`](docs/sdks/checks/README.md#updatecheck)~~ - Update a check :warning: **Deprecated**
+- ~~[`checksCreateCheck`](docs/sdks/checks/README.md#createcheck)~~ - Deprecated: 
+. Creates a new Check :warning: **Deprecated**
+- ~~[`checksGetAllChecks`](docs/sdks/checks/README.md#getallchecks)~~ - Deprecated: 
+. Retrieve a list of all checks :warning: **Deprecated**
+- ~~[`checksGetCheck`](docs/sdks/checks/README.md#getcheck)~~ - Deprecated: 
+. Get a single check :warning: **Deprecated**
+- ~~[`checksRerequestCheck`](docs/sdks/checks/README.md#rerequestcheck)~~ - Deprecated: 
+. Rerequest a check :warning: **Deprecated**
+- ~~[`checksUpdateCheck`](docs/sdks/checks/README.md#updatecheck)~~ - Deprecated: 
+. Update a check :warning: **Deprecated**
 - ~~[`globalConfigGetEdgeConfigToken`](docs/sdks/globalconfig/README.md#getedgeconfigtoken)~~ - Deprecated: Use `GET /v1/global-config/:edgeConfigId/token` with the `x-vercel-global-config-token` header instead. Get Global Config token metadata :warning: **Deprecated**
 - ~~[`logDrainsCreateConfigurableLogDrain`](docs/sdks/logdrains/README.md#createconfigurablelogdrain)~~ - Creates a Configurable Log Drain (deprecated) :warning: **Deprecated**
 - ~~[`marketplaceUpdateResourceSecrets`](docs/sdks/marketplace/README.md#updateresourcesecrets)~~ - Deprecated: true. Update Resource Secrets (Deprecated) :warning: **Deprecated**

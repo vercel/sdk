@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { UserEventPayloadCredential } from "@vercel/sdk/models/payloadparentaccesspolicy.js";
+import { UserEventPayloadCredential } from "@vercel/sdk/models/threehundredandeleven.js";
 
 let value: UserEventPayloadCredential = {
   id: "<id>",

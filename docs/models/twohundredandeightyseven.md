@@ -5,23 +5,21 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { TwoHundredAndEightySeven } from "@vercel/sdk/models/twohundredandthirty.js";
+import { TwoHundredAndEightySeven } from "@vercel/sdk/models/payloadenvironment.js";
 
 let value: TwoHundredAndEightySeven = {
-  attempt: 104.44,
-  invocationId: "<id>",
-  mode: "cancel",
-  organizationId: "<id>",
-  repository: "<value>",
+  claimed: true,
+  externalId: "<id>",
+  namespaceId: "<id>",
+  projectId: "<id>",
 };
 ```
 
 ## Fields
 
-| Field                                                                  | Type                                                                   | Required                                                               | Description                                                            |
-| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `attempt`                                                              | *number*                                                               | :heavy_check_mark:                                                     | N/A                                                                    |
-| `invocationId`                                                         | *string*                                                               | :heavy_check_mark:                                                     | N/A                                                                    |
-| `mode`                                                                 | [models.UserEventPayload287Mode](../models/usereventpayload287mode.md) | :heavy_check_mark:                                                     | N/A                                                                    |
-| `organizationId`                                                       | *string*                                                               | :heavy_check_mark:                                                     | N/A                                                                    |
-| `repository`                                                           | *string*                                                               | :heavy_check_mark:                                                     | N/A                                                                    |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `claimed`          | *boolean*          | :heavy_check_mark: | N/A                |
+| `externalId`       | *string*           | :heavy_check_mark: | N/A                |
+| `namespaceId`      | *string*           | :heavy_check_mark: | N/A                |
+| `projectId`        | *string*           | :heavy_check_mark: | N/A                |

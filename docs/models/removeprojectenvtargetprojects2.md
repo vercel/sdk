@@ -5,11 +5,11 @@
 ```typescript
 import { RemoveProjectEnvTargetProjects2 } from "@vercel/sdk/models/removeprojectenvop.js";
 
-let value: RemoveProjectEnvTargetProjects2 = "development";
+let value: RemoveProjectEnvTargetProjects2 = "production";
 ```
 
 ## Values
 
 ```typescript
-"production" | "preview" | "development"
+"development" | "preview" | "production"
 ```

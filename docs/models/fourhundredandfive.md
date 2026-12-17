@@ -5,21 +5,20 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndFive } from "@vercel/sdk/models/threehundredandseventyone.js";
+import { FourHundredAndFive } from "@vercel/sdk/models/usereventpayload378configuration.js";
 
 let value: FourHundredAndFive = {
-  previousRule: {
-    email: "Terrance79@hotmail.com",
-  },
-  team: {
-    id: "<id>",
-  },
+  expiresAt: 9730.9,
+  originSessionId: "<id>",
+  sessionId: "<id>",
 };
 ```
 
 ## Fields
 
-| Field                                                                  | Type                                                                   | Required                                                               | Description                                                            |
-| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `previousRule`                                                         | [models.PreviousRule](../models/previousrule.md)                       | :heavy_check_mark:                                                     | N/A                                                                    |
-| `team`                                                                 | [models.UserEventPayload405Team](../models/usereventpayload405team.md) | :heavy_check_mark:                                                     | N/A                                                                    |
+| Field                            | Type                             | Required                         | Description                      |
+| -------------------------------- | -------------------------------- | -------------------------------- | -------------------------------- |
+| `expiresAt`                      | *number*                         | :heavy_check_mark:               | UNIX timestamp in milliseconds.  |
+| `name`                           | *string*                         | :heavy_minus_sign:               | N/A                              |
+| `originSessionId`                | *string*                         | :heavy_check_mark:               | The session it was started from. |
+| `sessionId`                      | *string*                         | :heavy_check_mark:               | N/A                              |

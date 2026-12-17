@@ -12,6 +12,7 @@ import { ClosedEnum } from "../types/enums.js";
 export const DeleteKmsIssuerPolicyPathParamKind = {
   ProjectGrant: "project-grant",
   ConnexGrant: "connex-grant",
+  OidcGrant: "oidc-grant",
   IntegrationTokensGrant: "integration-tokens-grant",
 } as const;
 /**
@@ -31,7 +32,7 @@ export type DeleteKmsIssuerPolicyRequest = {
    */
   kind: DeleteKmsIssuerPolicyPathParamKind;
   /**
-   * The policy identifier.
+   * The kind's public ID: the project ID, Connect client ID, integration ID, or OIDC grant's grantId.
    */
   policyKey: string;
   /**

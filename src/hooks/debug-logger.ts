@@ -38,9 +38,9 @@ const SENSITIVE_QUERY_PARAMS = new Set([
 // Header and multipart field lines are logged as a single "name: value" string.
 const NAME_VALUE_LINE = /^([A-Za-z0-9_.-]+):\s/;
 
-// Apostrophes are valid in URL user info and query values, so only
-// whitespace, double quotes, and angle brackets end a URL.
-const URL_PATTERN = /\bhttps?:\/\/[^\s"<>]+/gi;
+// Passwords and query values can contain quotes and angle brackets, so only
+// whitespace ends a URL.
+const URL_PATTERN = /\bhttps?:\/\/\S+/gi;
 
 function isSensitiveKey(key: string): boolean {
   const normalized = key.toLowerCase().replace(/[-_]/g, "");

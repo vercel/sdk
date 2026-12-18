@@ -225,6 +225,35 @@ test("redacts endpoints the URL parser rejects", async () => {
   }
 });
 
+test("redacts credentials containing quotes or angle brackets", async () => {
+  const secret = "punctuated_secret_1234567890";
+  const endpoints = [
+    `https://drain_user:pa"${secret}@collector.example.com/ingest`,
+    `https://drain_user:pa<${secret}>@collector.example.com/ingest`,
+    `https://collector.example.com/ingest?api_key=ab"${secret}`,
+  ];
+
+  for (const endpoint of endpoints) {
+    const { lines, logger } = captureLogger();
+
+    await drainClient(logger)
+      .drains.createDrain({
+        teamId: "team_1234567890",
+        requestBody: {
+          name: "example_drain",
+          projects: "all",
+          schemas: { log: { version: "v1" } },
+          delivery: { ...drainDelivery(), endpoint },
+        },
+      })
+      .catch(() => {});
+
+    const output = lines.join("\n");
+    assert.doesNotMatch(output, new RegExp(secret), endpoint);
+    assert.doesNotMatch(output, /drain_user/, endpoint);
+  }
+});
+
 test("leaves URLs without credentials unchanged", async () => {
   const urls = [
     "https://registry.example.com/@scope/pkg",

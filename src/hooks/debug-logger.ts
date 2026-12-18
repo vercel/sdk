@@ -50,9 +50,6 @@ function isSensitiveQueryParam(name: string): boolean {
   return SENSITIVE_QUERY_PARAMS.has(name.toLowerCase()) || isSensitiveKey(name);
 }
 
-// Strips user info and credential-bearing query values from every URL in the
-// string, so endpoints such as `https://user:pass@host/?api_key=...` stay
-// readable without leaking the credentials.
 function parseUrl(text: string): URL | undefined {
   try {
     return new URL(text);
@@ -72,6 +69,9 @@ function stripUserInfoText(text: string): string {
     : text;
 }
 
+// Strips user info and credential-bearing query values from every URL in the
+// string, so endpoints such as `https://user:pass@host/?api_key=...` stay
+// readable without leaking the credentials.
 function redactUrls(text: string): string {
   return text.replace(URL_PATTERN, (match) => {
     let stripped = match;

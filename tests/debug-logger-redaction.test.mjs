@@ -106,6 +106,215 @@ test("redacts non-string values under secret-like keys", async () => {
   assert.doesNotMatch(output, /nested_secret_value_1/);
 });
 
+const COLLECTOR_TOKEN = "collector_bearer_token_1234567890";
+const VENDOR_KEY = "vendor_team_key_1234567890";
+const ENDPOINT_PASSWORD = "endpoint_pass'word_1234567890";
+const ENDPOINT_QUERY_KEY = "endpoint_query_key_1234567890";
+const ENDPOINT_LICENSE_KEY = "endpoint_license_key_1234567890";
+const DRAIN_ENDPOINT =
+  `https://drain_user:${ENDPOINT_PASSWORD}@collector.example.com/ingest?region=us&api_key=${ENDPOINT_QUERY_KEY}&License-Key=${ENDPOINT_LICENSE_KEY}`;
+
+function drainDelivery() {
+  return {
+    type: "http",
+    endpoint: DRAIN_ENDPOINT,
+    encoding: "json",
+    headers: {
+      Authorization: `Bearer ${COLLECTOR_TOKEN}`,
+      "X-Honeycomb-Team": VENDOR_KEY,
+    },
+  };
+}
+
+function drainClient(logger) {
+  return new Vercel({
+    bearerToken: API_TOKEN,
+    httpClient: new HTTPClient({
+      fetcher: async () =>
+        new Response(
+          JSON.stringify({
+            id: "drain_1234567890",
+            name: "example_drain",
+            delivery: drainDelivery(),
+          }),
+          { status: 200, headers: { "content-type": "application/json" } },
+        ),
+    }),
+    debugLogger: logger,
+  });
+}
+
+function assertDrainCredentialsRedacted(output) {
+  assert.match(output, /Authorization: '\[REDACTED\]'/);
+  assert.match(output, /'X-Honeycomb-Team': '\[REDACTED\]'/);
+  assert.match(output, /collector\.example\.com\/ingest\?region=us/);
+  assert.doesNotMatch(output, new RegExp(COLLECTOR_TOKEN));
+  assert.doesNotMatch(output, new RegExp(VENDOR_KEY));
+  assert.doesNotMatch(output, new RegExp(ENDPOINT_PASSWORD));
+  assert.doesNotMatch(output, new RegExp(ENDPOINT_QUERY_KEY));
+  assert.doesNotMatch(output, new RegExp(ENDPOINT_LICENSE_KEY));
+  assert.doesNotMatch(output, /drain_user/);
+}
+
+test("redacts drain headers and endpoint credentials from request bodies", async () => {
+  const { lines, logger } = captureLogger();
+
+  await drainClient(logger)
+    .drains.createDrain({
+      teamId: "team_1234567890",
+      requestBody: {
+        name: "example_drain",
+        projects: "all",
+        schemas: { log: { version: "v1" } },
+        delivery: drainDelivery(),
+      },
+    })
+    .catch(() => {});
+
+  const requestBody = lines.slice(
+    lines.findIndex((line) => line.includes("> Request")),
+    lines.findIndex((line) => line.includes("< Response")),
+  ).join("\n");
+  assertDrainCredentialsRedacted(requestBody);
+});
+
+test("redacts drain headers and endpoint credentials from response bodies", async () => {
+  const { lines, logger } = captureLogger();
+
+  await drainClient(logger)
+    .drains.getDrain({ id: "drain_1234567890", teamId: "team_1234567890" })
+    .catch(() => {});
+
+  const responseBody = lines.slice(
+    lines.findIndex((line) => line.includes("< Response")),
+  ).join("\n");
+  assertDrainCredentialsRedacted(responseBody);
+});
+
+test("redacts endpoints the URL parser rejects", async () => {
+  const secret = "malformed_secret_1234567890";
+  const endpoints = [
+    `https://drain_user:${secret}#x@collector.example.com/ingest`,
+    `https://drain_user:${secret}/x@collector.example.com/ingest`,
+    `https://drain_user:${secret}?x@collector.example.com/ingest`,
+    `https://drain_user:1234567890/${secret}@collector.example.com/ingest`,
+    `https://drain_user:${secret}@collector.example.com:99999/ingest`,
+    `https://collector.example.com:99999/ingest?api_key=${secret}`,
+    `https://drain_user:pw@collector.example.com:99999/ingest?api_key=x@${secret}`,
+  ];
+
+  for (const endpoint of endpoints) {
+    const { lines, logger } = captureLogger();
+
+    await drainClient(logger)
+      .drains.createDrain({
+        teamId: "team_1234567890",
+        requestBody: {
+          name: "example_drain",
+          projects: "all",
+          schemas: { log: { version: "v1" } },
+          delivery: { ...drainDelivery(), endpoint },
+        },
+      })
+      .catch(() => {});
+
+    const output = lines.join("\n");
+    assert.match(output, /endpoint: 'https:\/\/\[REDACTED\]'/, endpoint);
+    assert.doesNotMatch(output, new RegExp(secret), endpoint);
+    assert.doesNotMatch(output, /drain_user/, endpoint);
+  }
+});
+
+test("redacts credentials containing quotes or angle brackets", async () => {
+  const secret = "punctuated_secret_1234567890";
+  const endpoints = [
+    `https://drain_user:pa"${secret}@collector.example.com/ingest`,
+    `https://drain_user:pa<${secret}>@collector.example.com/ingest`,
+    `https://collector.example.com/ingest?api_key=ab"${secret}`,
+  ];
+
+  for (const endpoint of endpoints) {
+    const { lines, logger } = captureLogger();
+
+    await drainClient(logger)
+      .drains.createDrain({
+        teamId: "team_1234567890",
+        requestBody: {
+          name: "example_drain",
+          projects: "all",
+          schemas: { log: { version: "v1" } },
+          delivery: { ...drainDelivery(), endpoint },
+        },
+      })
+      .catch(() => {});
+
+    const output = lines.join("\n");
+    assert.doesNotMatch(output, new RegExp(secret), endpoint);
+    assert.doesNotMatch(output, /drain_user/, endpoint);
+  }
+});
+
+test("redacts each URL packed into one string", async () => {
+  const secret = "packed_secret_1234567890";
+  const packed = [
+    `{"docs":"https://example.com/docs","drain":"https://drain_user:${secret}@collector.example.com/ingest"}`,
+    `https://example.com/login?next=https://drain_user:${secret}@collector.example.com/ingest`,
+    `https://collector.example.com/ingest?password=https://example.com/${secret}`,
+    `https://collector.example.com/ingest?region=us&License-Key=https://example.com/${secret}`,
+    `https://collector.example.com/ingest?password=prefix-https://example.com/${secret}`,
+  ];
+  const { lines, logger } = captureLogger();
+  const vercel = new Vercel({
+    bearerToken: API_TOKEN,
+    httpClient: new HTTPClient({
+      fetcher: async () =>
+        new Response(JSON.stringify({ text: packed }), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        }),
+    }),
+    debugLogger: logger,
+  });
+
+  await vercel.drains
+    .getDrain({ id: "drain_1234567890", teamId: "team_1234567890" })
+    .catch(() => {});
+
+  const output = lines.join("\n");
+  assert.match(output, /https:\/\/example\.com\/docs/);
+  assert.doesNotMatch(output, new RegExp(secret));
+  assert.doesNotMatch(output, /drain_user/);
+});
+
+test("leaves URLs without credentials unchanged", async () => {
+  const urls = [
+    "https://registry.example.com/@scope/pkg",
+    "https://example.com/users/@me#@section",
+    "https://example.com/invite?email=someone@example.com",
+  ];
+  const { lines, logger } = captureLogger();
+  const vercel = new Vercel({
+    bearerToken: API_TOKEN,
+    httpClient: new HTTPClient({
+      fetcher: async () =>
+        new Response(JSON.stringify({ urls }), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        }),
+    }),
+    debugLogger: logger,
+  });
+
+  await vercel.drains
+    .getDrain({ id: "drain_1234567890", teamId: "team_1234567890" })
+    .catch(() => {});
+
+  const output = lines.join("\n");
+  for (const url of urls) {
+    assert.ok(output.includes(url), url);
+  }
+});
+
 test("preserves the debug logger redaction across generations", async () => {
   const patch = await readFile(
     ".speakeasy/patches/src/lib/sdks.ts.patch",

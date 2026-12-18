@@ -24,12 +24,13 @@ const SENSITIVE_KEY_SUFFIXES = [
   "token",
 ];
 
-// Query parameters that carry credentials without a secret-like suffix.
+// Query parameters that carry credentials without a secret-like suffix. Any
+// query parameter whose name ends in `key` (`license_key`, `access_key`) is
+// also treated as a credential.
 const SENSITIVE_QUERY_PARAMS = new Set([
   "auth",
   "authorization",
   "code",
-  "key",
   "sig",
   "signature",
 ]);
@@ -47,7 +48,10 @@ function isSensitiveKey(key: string): boolean {
 }
 
 function isSensitiveQueryParam(name: string): boolean {
-  return SENSITIVE_QUERY_PARAMS.has(name.toLowerCase()) || isSensitiveKey(name);
+  const normalized = name.toLowerCase().replace(/[-_]/g, "");
+  return SENSITIVE_QUERY_PARAMS.has(normalized)
+    || normalized.endsWith("key")
+    || isSensitiveKey(name);
 }
 
 // Strips user info and credential-bearing query values from every URL in the

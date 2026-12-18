@@ -110,8 +110,9 @@ const COLLECTOR_TOKEN = "collector_bearer_token_1234567890";
 const VENDOR_KEY = "vendor_team_key_1234567890";
 const ENDPOINT_PASSWORD = "endpoint_pass'word_1234567890";
 const ENDPOINT_QUERY_KEY = "endpoint_query_key_1234567890";
+const ENDPOINT_LICENSE_KEY = "endpoint_license_key_1234567890";
 const DRAIN_ENDPOINT =
-  `https://drain_user:${ENDPOINT_PASSWORD}@collector.example.com/ingest?region=us&api_key=${ENDPOINT_QUERY_KEY}`;
+  `https://drain_user:${ENDPOINT_PASSWORD}@collector.example.com/ingest?region=us&api_key=${ENDPOINT_QUERY_KEY}&License-Key=${ENDPOINT_LICENSE_KEY}`;
 
 function drainDelivery() {
   return {
@@ -151,6 +152,7 @@ function assertDrainCredentialsRedacted(output) {
   assert.doesNotMatch(output, new RegExp(VENDOR_KEY));
   assert.doesNotMatch(output, new RegExp(ENDPOINT_PASSWORD));
   assert.doesNotMatch(output, new RegExp(ENDPOINT_QUERY_KEY));
+  assert.doesNotMatch(output, new RegExp(ENDPOINT_LICENSE_KEY));
   assert.doesNotMatch(output, /drain_user/);
 }
 

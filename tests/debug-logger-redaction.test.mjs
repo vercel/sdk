@@ -106,6 +106,89 @@ test("redacts non-string values under secret-like keys", async () => {
   assert.doesNotMatch(output, /nested_secret_value_1/);
 });
 
+const COLLECTOR_TOKEN = "collector_bearer_token_1234567890";
+const VENDOR_KEY = "vendor_team_key_1234567890";
+const ENDPOINT_PASSWORD = "endpoint_pass'word_1234567890";
+const ENDPOINT_QUERY_KEY = "endpoint_query_key_1234567890";
+const DRAIN_ENDPOINT =
+  `https://drain_user:${ENDPOINT_PASSWORD}@collector.example.com/ingest?region=us&api_key=${ENDPOINT_QUERY_KEY}`;
+
+function drainDelivery() {
+  return {
+    type: "http",
+    endpoint: DRAIN_ENDPOINT,
+    encoding: "json",
+    headers: {
+      Authorization: `Bearer ${COLLECTOR_TOKEN}`,
+      "X-Honeycomb-Team": VENDOR_KEY,
+    },
+  };
+}
+
+function drainClient(logger) {
+  return new Vercel({
+    bearerToken: API_TOKEN,
+    httpClient: new HTTPClient({
+      fetcher: async () =>
+        new Response(
+          JSON.stringify({
+            id: "drain_1234567890",
+            name: "example_drain",
+            delivery: drainDelivery(),
+          }),
+          { status: 200, headers: { "content-type": "application/json" } },
+        ),
+    }),
+    debugLogger: logger,
+  });
+}
+
+function assertDrainCredentialsRedacted(output) {
+  assert.match(output, /Authorization: '\[REDACTED\]'/);
+  assert.match(output, /'X-Honeycomb-Team': '\[REDACTED\]'/);
+  assert.match(output, /collector\.example\.com\/ingest\?region=us/);
+  assert.doesNotMatch(output, new RegExp(COLLECTOR_TOKEN));
+  assert.doesNotMatch(output, new RegExp(VENDOR_KEY));
+  assert.doesNotMatch(output, new RegExp(ENDPOINT_PASSWORD));
+  assert.doesNotMatch(output, new RegExp(ENDPOINT_QUERY_KEY));
+  assert.doesNotMatch(output, /drain_user/);
+}
+
+test("redacts drain headers and endpoint credentials from request bodies", async () => {
+  const { lines, logger } = captureLogger();
+
+  await drainClient(logger)
+    .drains.createDrain({
+      teamId: "team_1234567890",
+      requestBody: {
+        name: "example_drain",
+        projects: "all",
+        schemas: { log: { version: "v1" } },
+        delivery: drainDelivery(),
+      },
+    })
+    .catch(() => {});
+
+  const requestBody = lines.slice(
+    lines.findIndex((line) => line.includes("> Request")),
+    lines.findIndex((line) => line.includes("< Response")),
+  ).join("\n");
+  assertDrainCredentialsRedacted(requestBody);
+});
+
+test("redacts drain headers and endpoint credentials from response bodies", async () => {
+  const { lines, logger } = captureLogger();
+
+  await drainClient(logger)
+    .drains.getDrain({ id: "drain_1234567890", teamId: "team_1234567890" })
+    .catch(() => {});
+
+  const responseBody = lines.slice(
+    lines.findIndex((line) => line.includes("< Response")),
+  ).join("\n");
+  assertDrainCredentialsRedacted(responseBody);
+});
+
 test("preserves the debug logger redaction across generations", async () => {
   const patch = await readFile(
     ".speakeasy/patches/src/lib/sdks.ts.patch",

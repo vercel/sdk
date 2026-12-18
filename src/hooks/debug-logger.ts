@@ -24,42 +24,108 @@ const SENSITIVE_KEY_SUFFIXES = [
   "token",
 ];
 
+// Query parameters that carry credentials without a secret-like suffix.
+const SENSITIVE_QUERY_PARAMS = new Set([
+  "auth",
+  "authorization",
+  "code",
+  "key",
+  "sig",
+  "signature",
+]);
+
 // Header and multipart field lines are logged as a single "name: value" string.
 const NAME_VALUE_LINE = /^([A-Za-z0-9_.-]+):\s/;
+
+// Apostrophes are valid in URL user info and query values, so only
+// whitespace, double quotes, and angle brackets end a URL.
+const URL_PATTERN = /\bhttps?:\/\/[^\s"<>]+/gi;
 
 function isSensitiveKey(key: string): boolean {
   const normalized = key.toLowerCase().replace(/[-_]/g, "");
   return SENSITIVE_KEY_SUFFIXES.some((suffix) => normalized.endsWith(suffix));
 }
 
+function isSensitiveQueryParam(name: string): boolean {
+  return SENSITIVE_QUERY_PARAMS.has(name.toLowerCase()) || isSensitiveKey(name);
+}
+
+// Strips user info and credential-bearing query values from every URL in the
+// string, so endpoints such as `https://user:pass@host/?api_key=...` stay
+// readable without leaking the credentials.
+function redactUrls(text: string): string {
+  return text.replace(URL_PATTERN, (match) => {
+    let url: URL;
+    try {
+      url = new URL(match);
+    } catch {
+      return match;
+    }
+    let changed = false;
+    if (url.username || url.password) {
+      url.username = "";
+      url.password = "";
+      changed = true;
+    }
+    for (const name of new Set(url.searchParams.keys())) {
+      if (isSensitiveQueryParam(name)) {
+        url.searchParams.set(name, REDACTED);
+        changed = true;
+      }
+    }
+    return changed ? url.toString() : match;
+  });
+}
+
 function redactLine(line: string): string {
   const match = NAME_VALUE_LINE.exec(line);
   const name = match?.[1];
-  if (!name) {
-    return line;
-  }
-  if (SENSITIVE_HEADERS.has(name.toLowerCase()) || isSensitiveKey(name)) {
+  if (
+    name && (SENSITIVE_HEADERS.has(name.toLowerCase()) || isSensitiveKey(name))
+  ) {
     return `${name}: ${REDACTED}`;
   }
-  return line;
+  return redactUrls(line);
+}
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  if (value === null || typeof value !== "object") {
+    return false;
+  }
+  const prototype = Object.getPrototypeOf(value);
+  return prototype === Object.prototype || prototype === null;
+}
+
+// Header maps in JSON bodies (for example a drain's `delivery.headers`) hold
+// arbitrary authentication headers whose names a deny list can never cover,
+// so every value is redacted and only the header names stay visible.
+function redactHeaderMap(headers: Record<string, unknown>): unknown {
+  const redacted: Record<string, unknown> = {};
+  for (const [name, entry] of Object.entries(headers)) {
+    redacted[name] = entry == null ? entry : REDACTED;
+  }
+  return redacted;
 }
 
 function redactValue(value: unknown): unknown {
+  if (typeof value === "string") {
+    return redactUrls(value);
+  }
   if (Array.isArray(value)) {
     return value.map(redactValue);
   }
-  if (value === null || typeof value !== "object") {
-    return value;
-  }
-  const prototype = Object.getPrototypeOf(value);
-  if (prototype !== Object.prototype && prototype !== null) {
+  if (!isPlainObject(value)) {
     return value;
   }
   const redacted: Record<string, unknown> = {};
   for (const [key, entry] of Object.entries(value)) {
-    redacted[key] = entry != null && isSensitiveKey(key)
-      ? REDACTED
-      : redactValue(entry);
+    if (entry != null && isSensitiveKey(key)) {
+      redacted[key] = REDACTED;
+    } else if (key.toLowerCase() === "headers" && isPlainObject(entry)) {
+      redacted[key] = redactHeaderMap(entry);
+    } else {
+      redacted[key] = redactValue(entry);
+    }
   }
   return redacted;
 }

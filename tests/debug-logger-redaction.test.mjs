@@ -189,14 +189,16 @@ test("redacts drain headers and endpoint credentials from response bodies", asyn
   assertDrainCredentialsRedacted(responseBody);
 });
 
-test("redacts credentials from endpoints the URL parser rejects or misreads", async () => {
-  const password = "malformed_password_1234567890";
+test("redacts endpoints the URL parser rejects", async () => {
+  const secret = "malformed_secret_1234567890";
   const endpoints = [
-    `https://drain_user:${password}#x@collector.example.com/ingest`,
-    `https://drain_user:${password}/x@collector.example.com/ingest`,
-    `https://drain_user:${password}?x@collector.example.com/ingest`,
-    `https://drain_user:1234567890/${password}@collector.example.com/ingest`,
-    `https://drain_user:${password}@collector.example.com:99999/ingest`,
+    `https://drain_user:${secret}#x@collector.example.com/ingest`,
+    `https://drain_user:${secret}/x@collector.example.com/ingest`,
+    `https://drain_user:${secret}?x@collector.example.com/ingest`,
+    `https://drain_user:1234567890/${secret}@collector.example.com/ingest`,
+    `https://drain_user:${secret}@collector.example.com:99999/ingest`,
+    `https://collector.example.com:99999/ingest?api_key=${secret}`,
+    `https://drain_user:pw@collector.example.com:99999/ingest?api_key=x@${secret}`,
   ];
 
   for (const endpoint of endpoints) {
@@ -215,8 +217,8 @@ test("redacts credentials from endpoints the URL parser rejects or misreads", as
       .catch(() => {});
 
     const output = lines.join("\n");
-    assert.match(output, /collector\.example\.com/, endpoint);
-    assert.doesNotMatch(output, new RegExp(password), endpoint);
+    assert.match(output, /endpoint: 'https:\/\/\[REDACTED\]'/, endpoint);
+    assert.doesNotMatch(output, new RegExp(secret), endpoint);
     assert.doesNotMatch(output, /drain_user/, endpoint);
   }
 });

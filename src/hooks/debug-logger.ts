@@ -50,40 +50,20 @@ function isSensitiveQueryParam(name: string): boolean {
   return SENSITIVE_QUERY_PARAMS.has(name.toLowerCase()) || isSensitiveKey(name);
 }
 
-function parseUrl(text: string): URL | undefined {
-  try {
-    return new URL(text);
-  } catch {
-    return undefined;
-  }
-}
-
-// Drops everything between `//` and the last `@`. Used only when the URL
-// parser rejects the text, for example a password with an unencoded `#`, `/`,
-// or `?`, so the credential is removed even though the URL is malformed.
-function stripUserInfoText(text: string): string {
-  const authorityStart = text.indexOf("//") + 2;
-  const at = text.lastIndexOf("@");
-  return at >= authorityStart
-    ? text.slice(0, authorityStart) + text.slice(at + 1)
-    : text;
-}
-
 // Strips user info and credential-bearing query values from every URL in the
 // string, so endpoints such as `https://user:pass@host/?api_key=...` stay
-// readable without leaking the credentials.
+// readable without leaking the credentials. A URL the parser rejects, for
+// example a password with an unencoded `#`, `/`, or `?`, has no reliable
+// credential boundaries, so everything after the scheme is redacted.
 function redactUrls(text: string): string {
   return text.replace(URL_PATTERN, (match) => {
-    let stripped = match;
-    let url = parseUrl(match);
-    if (!url) {
-      stripped = stripUserInfoText(match);
-      url = parseUrl(stripped);
-      if (!url) {
-        return stripped;
-      }
+    let url: URL;
+    try {
+      url = new URL(match);
+    } catch {
+      return `${match.slice(0, match.indexOf("//") + 2)}${REDACTED}`;
     }
-    let changed = stripped !== match;
+    let changed = false;
     if (url.username || url.password) {
       url.username = "";
       url.password = "";

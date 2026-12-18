@@ -5,7 +5,7 @@ The build ran on a fixed machine. Drives billing.
 ## Example Usage
 
 ```typescript
-import { CreateDeploymentBuildMachineDeploymentsMachineSelectionType } from "@vercel/sdk/models/createdeploymentservicesarchitecture.js";
+import { CreateDeploymentBuildMachineDeploymentsMachineSelectionType } from "@vercel/sdk/models/createdeploymentservicesaffinity.js";
 
 let value: CreateDeploymentBuildMachineDeploymentsMachineSelectionType =
   "fixed";

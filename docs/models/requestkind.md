@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { RequestKind } from "@vercel/sdk/models/fourhundredandninetyfour.js";
+import { RequestKind } from "@vercel/sdk/models/fourhundredandninetyseven.js";
 
 let value: RequestKind = "raw_commands";
 ```

@@ -161,7 +161,7 @@ run();
 
 ### Example Usage
 
-<!-- UsageSnippet language="typescript" operationID="createApiKeys" method="post" path="/api-keys" -->
+<!-- UsageSnippet language="typescript" operationID="createApiKeys" method="post" path="/v1/api-keys" -->
 ```typescript
 import { Vercel } from "@vercel/sdk";
 

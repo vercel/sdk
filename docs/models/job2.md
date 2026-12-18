@@ -5,7 +5,7 @@ Represents the payload for a Bitbucket comment job This interface defines the st
 ## Example Usage
 
 ```typescript
-import { Job2 } from "@vercel/sdk/models/actasreferences2.js";
+import { Job2 } from "@vercel/sdk/models/usereventactasreferenceskind.js";
 
 let value: Job2 = {
   headInfo: {

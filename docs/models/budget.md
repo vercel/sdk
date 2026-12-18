@@ -5,7 +5,7 @@ Spend budget on an AI Gateway API key, scope, or budget default, as surfaced in 
 ## Example Usage
 
 ```typescript
-import { Budget } from "@vercel/sdk/models/threehundredandeleven.js";
+import { Budget } from "@vercel/sdk/models/enabled.js";
 
 let value: Budget = {
   limitAmount: 268.4,

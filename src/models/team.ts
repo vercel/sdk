@@ -378,6 +378,14 @@ export type MeterReason = ClosedEnum<typeof MeterReason>;
 export type DeploymentStorageRollout = {
   cohort: Cohort;
   /**
+   * When a temporary 100% storage discount was applied ahead of metering.
+   */
+  discountAppliedAt?: number | undefined;
+  /**
+   * How many days that discount was granted for.
+   */
+  discountDays?: number | undefined;
+  /**
    * When team-wide metering was recorded for this rollout.
    */
   meteredAt?: number | undefined;
@@ -1793,6 +1801,8 @@ export const DeploymentStorageRollout$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     cohort: Cohort$inboundSchema,
+    discountAppliedAt: types.optional(types.number()),
+    discountDays: types.optional(types.number()),
     meteredAt: types.optional(types.number()),
     meterReason: types.optional(MeterReason$inboundSchema),
     retentionAppliedAt: types.optional(types.number()),

@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { PayloadItems } from "@vercel/sdk/models/usereventpayload378configuration.js";
+import { PayloadItems } from "@vercel/sdk/models/usereventpayload380configuration.js";
 
 let value: PayloadItems = {
   type: "string",
@@ -14,4 +14,4 @@ let value: PayloadItems = {
 
 | Field                                                                                                | Type                                                                                                 | Required                                                                                             | Description                                                                                          |
 | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `type`                                                                                               | [models.UserEventPayload400BeforeResourcesType](../models/usereventpayload400beforeresourcestype.md) | :heavy_check_mark:                                                                                   | N/A                                                                                                  |
+| `type`                                                                                               | [models.UserEventPayload401BeforeResourcesType](../models/usereventpayload401beforeresourcestype.md) | :heavy_check_mark:                                                                                   | N/A                                                                                                  |

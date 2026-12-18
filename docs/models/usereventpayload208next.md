@@ -3,15 +3,15 @@
 ## Example Usage
 
 ```typescript
-import { UserEventPayload208Next } from "@vercel/sdk/models/onehundredandseventynine.js";
+import { UserEventPayload208Next } from "@vercel/sdk/models/onehundredandeightyone.js";
 
 let value: UserEventPayload208Next = {
-  skewProtectionMaxAge: 1676.33,
+  skewProtectionBoundaryAt: 1676.33,
 };
 ```
 
 ## Fields
 
-| Field                  | Type                   | Required               | Description            |
-| ---------------------- | ---------------------- | ---------------------- | ---------------------- |
-| `skewProtectionMaxAge` | *number*               | :heavy_check_mark:     | N/A                    |
+| Field                      | Type                       | Required                   | Description                |
+| -------------------------- | -------------------------- | -------------------------- | -------------------------- |
+| `skewProtectionBoundaryAt` | *number*                   | :heavy_check_mark:         | N/A                        |

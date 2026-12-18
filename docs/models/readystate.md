@@ -5,7 +5,7 @@ The state of the deployment. `READY` shows that the build is ready. `READY` does
 ## Example Usage
 
 ```typescript
-import { ReadyState } from "@vercel/sdk/models/matcher.js";
+import { ReadyState } from "@vercel/sdk/models/servicesheaders.js";
 
 let value: ReadyState = "READY";
 ```

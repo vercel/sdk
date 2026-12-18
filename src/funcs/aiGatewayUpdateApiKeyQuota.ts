@@ -114,7 +114,7 @@ async function $do(
       charEncoding: "percent",
     }),
   };
-  const pathResult = encodePath("/api-keys/{apiKeyID}/quota", pathParams);
+  const pathResult = encodePath("/v1/api-keys/{apiKeyID}/quota", pathParams);
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }

@@ -317,7 +317,7 @@ run();
 
 ## updateDrain
 
-Update the configuration of an existing drain. A `delivery` with masked values is rejected, and only a drain connected to a Marketplace store can take its delivery from it. Endpoint and header values of a drain connected to a Marketplace store are masked for every caller.
+Update the configuration of an existing drain. Masked values in `delivery` that match what the API returned keep the stored values; other masked values are rejected, and only a drain connected to a Marketplace store can take its delivery from it. Endpoint and header values of a drain connected to a Marketplace store are masked for every caller.
 
 ### Example Usage
 

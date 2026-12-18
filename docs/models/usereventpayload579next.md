@@ -1,22 +1,17 @@
 # UserEventPayload579Next
 
-Mirrors the `security-review` setting value in `@api/api-settings`.
+Mirrors the `code-review` setting value in `@api/api-settings`.
 
 ## Example Usage
 
 ```typescript
-import { UserEventPayload579Next } from "@vercel/sdk/models/fivehundredandsixty.js";
+import { UserEventPayload579Next } from "@vercel/sdk/models/fivehundredandsixtyfour.js";
 
-let value: UserEventPayload579Next = {
-  enabled: true,
-};
+let value: UserEventPayload579Next = {};
 ```
 
 ## Fields
 
-| Field                                                                                  | Type                                                                                   | Required                                                                               | Description                                                                            |
-| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| `enabled`                                                                              | *boolean*                                                                              | :heavy_check_mark:                                                                     | N/A                                                                                    |
-| `projectIds`                                                                           | *string*[]                                                                             | :heavy_minus_sign:                                                                     | N/A                                                                                    |
-| `projectScope`                                                                         | [models.UserEventPayloadProjectScope](../models/usereventpayloadprojectscope.md)       | :heavy_minus_sign:                                                                     | N/A                                                                                    |
-| `repositoryScope`                                                                      | [models.UserEventPayloadRepositoryScope](../models/usereventpayloadrepositoryscope.md) | :heavy_minus_sign:                                                                     | N/A                                                                                    |
+| Field                                                  | Type                                                   | Required                                               | Description                                            |
+| ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------ |
+| `repositoryScope`                                      | [models.RepositoryScope](../models/repositoryscope.md) | :heavy_minus_sign:                                     | N/A                                                    |

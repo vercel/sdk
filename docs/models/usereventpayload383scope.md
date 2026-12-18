@@ -3,13 +3,13 @@
 ## Example Usage
 
 ```typescript
-import { UserEventPayload383Scope } from "@vercel/sdk/models/usereventpayload378configuration.js";
+import { UserEventPayload383Scope } from "@vercel/sdk/models/usereventpayload380configuration.js";
 
-let value: UserEventPayload383Scope = "project";
+let value: UserEventPayload383Scope = "network";
 ```
 
 ## Values
 
 ```typescript
-"project"
+"network"
 ```

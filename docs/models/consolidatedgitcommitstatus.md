@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ConsolidatedGitCommitStatus } from "@vercel/sdk/models/microfrontends1.js";
+import { ConsolidatedGitCommitStatus } from "@vercel/sdk/models/prev.js";
 
 let value: ConsolidatedGitCommitStatus = {
   enabled: true,

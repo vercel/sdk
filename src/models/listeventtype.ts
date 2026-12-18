@@ -300,6 +300,7 @@ export const Name = {
     "disabled-integration-installation-removed",
   DisconnectBitbucketApp: "disconnect-bitbucket-app",
   DisconnectEntire: "disconnect-entire",
+  DisconnectEntireInstallation: "disconnect-entire-installation",
   DisconnectGithub: "disconnect-github",
   DisconnectGithubCustomHost: "disconnect-github-custom-host",
   DisconnectGithubLimited: "disconnect-github-limited",
@@ -1000,6 +1001,8 @@ export const Name = {
   VercelAgentSecurityFindingCreated: "vercel-agent-security-finding-created",
   VercelAgentSecurityFindingDismissed:
     "vercel-agent-security-finding-dismissed",
+  VercelAgentSecurityFindingFixApplied:
+    "vercel-agent-security-finding-fix-applied",
   VercelAgentSecurityFindingReopened: "vercel-agent-security-finding-reopened",
   VercelAgentSecurityFindingResolved: "vercel-agent-security-finding-resolved",
   VercelAgentSecurityReviewPolicyDeleted:
@@ -1302,6 +1305,7 @@ export const ReplacedBy = {
     "disabled-integration-installation-removed",
   DisconnectBitbucketApp: "disconnect-bitbucket-app",
   DisconnectEntire: "disconnect-entire",
+  DisconnectEntireInstallation: "disconnect-entire-installation",
   DisconnectGithub: "disconnect-github",
   DisconnectGithubCustomHost: "disconnect-github-custom-host",
   DisconnectGithubLimited: "disconnect-github-limited",
@@ -2002,6 +2006,8 @@ export const ReplacedBy = {
   VercelAgentSecurityFindingCreated: "vercel-agent-security-finding-created",
   VercelAgentSecurityFindingDismissed:
     "vercel-agent-security-finding-dismissed",
+  VercelAgentSecurityFindingFixApplied:
+    "vercel-agent-security-finding-fix-applied",
   VercelAgentSecurityFindingReopened: "vercel-agent-security-finding-reopened",
   VercelAgentSecurityFindingResolved: "vercel-agent-security-finding-resolved",
   VercelAgentSecurityReviewPolicyDeleted:

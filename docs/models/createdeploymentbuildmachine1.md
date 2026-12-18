@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { CreateDeploymentBuildMachine1 } from "@vercel/sdk/models/createdeploymentservicesarchitecture.js";
+import { CreateDeploymentBuildMachine1 } from "@vercel/sdk/models/createdeploymentservicesaffinity.js";
 
 let value: CreateDeploymentBuildMachine1 = {
   machineSelectionType: "elastic",

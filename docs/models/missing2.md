@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { Missing2 } from "@vercel/sdk/models/matcher.js";
+import { Missing2 } from "@vercel/sdk/models/servicesheaders.js";
 
 let value: Missing2 = {
   key: "<key>",

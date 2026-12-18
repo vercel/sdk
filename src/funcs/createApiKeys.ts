@@ -102,7 +102,7 @@ async function $do(
     ? null
     : encodeJSON("body", payload, { explode: true });
 
-  const path = pathToFunc("/api-keys")();
+  const path = pathToFunc("/v1/api-keys")();
 
   const headers = new Headers(compactMap({
     "Content-Type": "application/json",

@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { Has1 } from "@vercel/sdk/models/matcher.js";
+import { Has1 } from "@vercel/sdk/models/servicesheaders.js";
 
 let value: Has1 = {
   type: "host",

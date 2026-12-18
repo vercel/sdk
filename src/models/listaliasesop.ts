@@ -168,6 +168,10 @@ export type ListAliasesMicrofrontends = {
     | Array<ListAliasesApplications2>
     | Array<ListAliasesApplications3>;
   defaultApp: ListAliasesDefaultApp;
+  /**
+   * Set on the aliases of a child project that protects its production domains. The default app's Standard Protection then protects every path of the alias, including the paths served by other projects in the group.
+   */
+  inheritStandardProtectionAsAll?: true | undefined;
 };
 
 /**
@@ -530,6 +534,7 @@ export const ListAliasesMicrofrontends$inboundSchema: z.ZodType<
       z.array(z.lazy(() => ListAliasesApplications3$inboundSchema)),
     ]),
     defaultApp: z.lazy(() => ListAliasesDefaultApp$inboundSchema),
+    inheritStandardProtectionAsAll: types.optional(types.literal(true)),
   })
 );
 

@@ -5,11 +5,11 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { EightyTwo } from "@vercel/sdk/models/jobproject.js";
+import { EightyTwo } from "@vercel/sdk/models/usereventjobpayload616headinfo.js";
 
 let value: EightyTwo = {
-  destinationId: "<id>",
-  destinationName: null,
+  fromId: "<id>",
+  fromName: null,
   name: "<value>",
 };
 ```
@@ -18,6 +18,6 @@ let value: EightyTwo = {
 
 | Field              | Type               | Required           | Description        |
 | ------------------ | ------------------ | ------------------ | ------------------ |
-| `destinationId`    | *string*           | :heavy_check_mark: | N/A                |
-| `destinationName`  | *string*           | :heavy_check_mark: | N/A                |
+| `fromId`           | *string*           | :heavy_check_mark: | N/A                |
+| `fromName`         | *string*           | :heavy_check_mark: | N/A                |
 | `name`             | *string*           | :heavy_check_mark: | N/A                |

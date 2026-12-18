@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { UserEventPayloadPassport } from "@vercel/sdk/models/microfrontends1.js";
+import { UserEventPayloadPassport } from "@vercel/sdk/models/prev.js";
 
 let value: UserEventPayloadPassport = {
   connectorId: "<id>",
@@ -16,4 +16,4 @@ let value: UserEventPayloadPassport = {
 | Field                                                                                              | Type                                                                                               | Required                                                                                           | Description                                                                                        |
 | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
 | `connectorId`                                                                                      | *string*                                                                                           | :heavy_check_mark:                                                                                 | N/A                                                                                                |
-| `deploymentType`                                                                                   | [models.UserEventPayload128NextDeploymentType](../models/usereventpayload128nextdeploymenttype.md) | :heavy_check_mark:                                                                                 | N/A                                                                                                |
+| `deploymentType`                                                                                   | [models.UserEventPayload129NextDeploymentType](../models/usereventpayload129nextdeploymenttype.md) | :heavy_check_mark:                                                                                 | N/A                                                                                                |

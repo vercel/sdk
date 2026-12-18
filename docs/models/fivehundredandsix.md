@@ -5,39 +5,28 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndSix } from "@vercel/sdk/models/fourhundredandninetyfour.js";
+import { FiveHundredAndSix } from "@vercel/sdk/models/fourhundredandninetyseven.js";
 
 let value: FiveHundredAndSix = {
   configurationId: "<id>",
-  databaseName: "<value>",
-  errorCode: "<value>",
-  failedQueryIndex: 126.34,
   integrationId: "<id>",
   integrationProductSlug: "<value>",
   integrationSlug: "<value>",
-  queries: [],
-  queryCount: 3142.53,
-  queryType: "user",
-  readonly: false,
   resourceId: "<id>",
-  rolledBack: false,
+  key: "<key>",
+  requestKind: "get_key_data",
 };
 ```
 
 ## Fields
 
-| Field                                                    | Type                                                     | Required                                                 | Description                                              |
-| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
-| `configurationId`                                        | *string*                                                 | :heavy_check_mark:                                       | N/A                                                      |
-| `databaseName`                                           | *string*                                                 | :heavy_check_mark:                                       | N/A                                                      |
-| `errorCode`                                              | *string*                                                 | :heavy_check_mark:                                       | N/A                                                      |
-| `failedQueryIndex`                                       | *number*                                                 | :heavy_check_mark:                                       | N/A                                                      |
-| `integrationId`                                          | *string*                                                 | :heavy_check_mark:                                       | N/A                                                      |
-| `integrationProductSlug`                                 | *string*                                                 | :heavy_check_mark:                                       | N/A                                                      |
-| `integrationSlug`                                        | *string*                                                 | :heavy_check_mark:                                       | N/A                                                      |
-| `queries`                                                | [models.PayloadQueries](../models/payloadqueries.md)[]   | :heavy_check_mark:                                       | N/A                                                      |
-| `queryCount`                                             | *number*                                                 | :heavy_check_mark:                                       | N/A                                                      |
-| `queryType`                                              | [models.PayloadQueryType](../models/payloadquerytype.md) | :heavy_check_mark:                                       | N/A                                                      |
-| `readonly`                                               | *boolean*                                                | :heavy_check_mark:                                       | N/A                                                      |
-| `resourceId`                                             | *string*                                                 | :heavy_check_mark:                                       | N/A                                                      |
-| `rolledBack`                                             | *boolean*                                                | :heavy_check_mark:                                       | N/A                                                      |
+| Field                                                                                | Type                                                                                 | Required                                                                             | Description                                                                          |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| `configurationId`                                                                    | *string*                                                                             | :heavy_check_mark:                                                                   | N/A                                                                                  |
+| `errorCode`                                                                          | *string*                                                                             | :heavy_minus_sign:                                                                   | N/A                                                                                  |
+| `integrationId`                                                                      | *string*                                                                             | :heavy_check_mark:                                                                   | N/A                                                                                  |
+| `integrationProductSlug`                                                             | *string*                                                                             | :heavy_check_mark:                                                                   | N/A                                                                                  |
+| `integrationSlug`                                                                    | *string*                                                                             | :heavy_check_mark:                                                                   | N/A                                                                                  |
+| `resourceId`                                                                         | *string*                                                                             | :heavy_check_mark:                                                                   | N/A                                                                                  |
+| `key`                                                                                | *string*                                                                             | :heavy_check_mark:                                                                   | N/A                                                                                  |
+| `requestKind`                                                                        | [models.UserEventPayload506RequestKind](../models/usereventpayload506requestkind.md) | :heavy_check_mark:                                                                   | N/A                                                                                  |

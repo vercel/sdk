@@ -5,7 +5,7 @@
 ```typescript
 import {
   GetDeploymentValueDeploymentsResponse200ApplicationJSONResponseBody2Services2Rewrites2,
-} from "@vercel/sdk/models/getdeploymentroutesdeploymentslocale.js";
+} from "@vercel/sdk/models/getdeploymentroutesdeploymentshas.js";
 
 let value:
   GetDeploymentValueDeploymentsResponse200ApplicationJSONResponseBody2Services2Rewrites2 =

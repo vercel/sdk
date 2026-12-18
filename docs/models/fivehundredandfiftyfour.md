@@ -5,13 +5,15 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndFiftyFour } from "@vercel/sdk/models/fourhundredandninetyfour.js";
+import { FiveHundredAndFiftyFour } from "@vercel/sdk/models/fourhundredandninetyseven.js";
 
 let value: FiveHundredAndFiftyFour = {
-  driveName: "<value>",
+  alertType: "<value>",
+  groupId: "<id>",
   projectId: "<id>",
-  projectName: "<value>",
-  region: "<value>",
+  alertId: "<id>",
+  startedAt: 906.97,
+  title: "<value>",
 };
 ```
 
@@ -19,7 +21,11 @@ let value: FiveHundredAndFiftyFour = {
 
 | Field              | Type               | Required           | Description        |
 | ------------------ | ------------------ | ------------------ | ------------------ |
-| `driveName`        | *string*           | :heavy_check_mark: | N/A                |
+| `alertType`        | *string*           | :heavy_check_mark: | N/A                |
+| `groupId`          | *string*           | :heavy_check_mark: | N/A                |
 | `projectId`        | *string*           | :heavy_check_mark: | N/A                |
-| `projectName`      | *string*           | :heavy_check_mark: | N/A                |
-| `region`           | *string*           | :heavy_check_mark: | N/A                |
+| `severity`         | *string*           | :heavy_minus_sign: | N/A                |
+| `alertId`          | *string*           | :heavy_check_mark: | N/A                |
+| `resolvedAt`       | *number*           | :heavy_minus_sign: | N/A                |
+| `startedAt`        | *number*           | :heavy_check_mark: | N/A                |
+| `title`            | *string*           | :heavy_check_mark: | N/A                |

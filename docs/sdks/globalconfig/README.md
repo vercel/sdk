@@ -496,7 +496,7 @@ run();
 
 ## patchEdgeConfigItems
 
-Update multiple Global Config Items in batch.
+Update multiple Global Config items in a single request. Use `If-Match` to avoid overwriting changes made since your read. The response includes the digest for the resulting items, even if the update changed nothing. The digest covers item keys and values. Description changes leave it unchanged. Empty batches require permission to read the Global Config.
 
 ### Example Usage
 

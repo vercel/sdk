@@ -66,6 +66,7 @@ import {
   OomReport,
   OomReport$inboundSchema,
 } from "./canceldeploymentplan.js";
+import { SDKValidationError } from "./sdkvalidationerror.js";
 import {
   Bindings,
   Bindings$inboundSchema,
@@ -77,8 +78,6 @@ import {
   CancelDeploymentResourceConfig$inboundSchema,
   CancelDeploymentRoutes,
   CancelDeploymentRoutes$inboundSchema,
-  Matcher,
-  Matcher$inboundSchema,
   Platform,
   Platform$inboundSchema,
   ReadyState,
@@ -93,8 +92,9 @@ import {
   ServicesFunctions$inboundSchema,
   ServicesHeaders,
   ServicesHeaders$inboundSchema,
-} from "./matcher.js";
-import { SDKValidationError } from "./sdkvalidationerror.js";
+} from "./servicesheaders.js";
+
+export type Matcher = string | Array<string>;
 
 /**
  * Routing Middleware for this service.
@@ -104,7 +104,7 @@ export type ServicesProxy = {
    * A `.js` or `.ts` file path, or a Python `module:attr` entrypoint. Relative to the project root for the top-level `proxy`, and to the service's `root` for a service's `proxy`.
    */
   entrypoint: string;
-  matcher?: Matcher | undefined;
+  matcher?: string | Array<string> | undefined;
 };
 
 export const CancelDeploymentHasDeploymentsResponse200ApplicationJSONType = {
@@ -1367,6 +1367,13 @@ export type ServicesProjectSettings = {
 };
 
 /**
+ * Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule.
+ */
+export type SchedulesEntrypoint = {
+  files: Array<string>;
+};
+
+/**
  * Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers.
  */
 export type SchedulesModule = {
@@ -1411,9 +1418,9 @@ export type ServicesConfig = {
   publishContainerImages?: boolean | undefined;
   rust?: string | undefined;
   /**
-   * Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule.
+   * Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule.
    */
-  schedulesEntrypoint?: boolean | undefined;
+  schedulesEntrypoint?: SchedulesEntrypoint | undefined;
   /**
    * Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers.
    */
@@ -1768,6 +1775,22 @@ export type CancelDeploymentResponseBody = {
 };
 
 /** @internal */
+export const Matcher$inboundSchema: z.ZodType<Matcher, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    smartUnion([types.string(), z.array(types.string())])
+  );
+
+export function matcherFromJSON(
+  jsonString: string,
+): SafeParseResult<Matcher, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => Matcher$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'Matcher' from JSON`,
+  );
+}
+
+/** @internal */
 export const ServicesProxy$inboundSchema: z.ZodType<
   ServicesProxy,
   z.ZodTypeDef,
@@ -1775,7 +1798,9 @@ export const ServicesProxy$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     entrypoint: types.string(),
-    matcher: types.optional(Matcher$inboundSchema),
+    matcher: types.optional(
+      smartUnion([types.string(), z.array(types.string())]),
+    ),
   })
 );
 
@@ -4981,6 +5006,27 @@ export function servicesProjectSettingsFromJSON(
 }
 
 /** @internal */
+export const SchedulesEntrypoint$inboundSchema: z.ZodType<
+  SchedulesEntrypoint,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    files: z.array(types.string()),
+  })
+);
+
+export function schedulesEntrypointFromJSON(
+  jsonString: string,
+): SafeParseResult<SchedulesEntrypoint, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => SchedulesEntrypoint$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'SchedulesEntrypoint' from JSON`,
+  );
+}
+
+/** @internal */
 export const SchedulesModule$inboundSchema: z.ZodType<
   SchedulesModule,
   z.ZodTypeDef,
@@ -5042,7 +5088,9 @@ export const ServicesConfig$inboundSchema: z.ZodType<
     ),
     publishContainerImages: types.optional(types.boolean()),
     rust: types.optional(types.string()),
-    schedulesEntrypoint: types.optional(types.boolean()),
+    schedulesEntrypoint: types.optional(
+      z.lazy(() => SchedulesEntrypoint$inboundSchema),
+    ),
     schedulesModule: types.optional(
       z.lazy(() => SchedulesModule$inboundSchema),
     ),

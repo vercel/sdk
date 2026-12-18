@@ -83,7 +83,7 @@ import {
   ResponseBodyResourceConfig$inboundSchema,
   ResponseBodySeatBlock,
   ResponseBodySeatBlock$inboundSchema,
-} from "./createdeploymentservicesarchitecture.js";
+} from "./createdeploymentservicesaffinity.js";
 import {
   CreateDeploymentServices2,
   CreateDeploymentServices2$inboundSchema,
@@ -99,10 +99,15 @@ import {
   CreateDeploymentServicesDeploymentsResponseMaxDuration$inboundSchema,
   CreateDeploymentServicesExcludeFiles,
   CreateDeploymentServicesExcludeFiles$inboundSchema,
-  CreateDeploymentTriggersDeploymentsResponse2004,
-  CreateDeploymentTriggersDeploymentsResponse2004$inboundSchema,
-} from "./createdeploymenttriggersdeploymentsresponse2004.js";
+} from "./createdeploymentservicesdeploymentsresponsemaxduration.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
+
+export type CreateDeploymentTriggersDeploymentsResponse2004 = {
+  /**
+   * Event type - must be "queue/v1" (REQUIRED)
+   */
+  type: "queue/v1";
+};
 
 export type CreateDeploymentTriggersDeploymentsResponse2003 = {
   /**
@@ -258,6 +263,13 @@ export type CreateDeploymentServicesProjectSettings = {
 };
 
 /**
+ * Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule.
+ */
+export type CreateDeploymentServicesSchedulesEntrypoint = {
+  files: Array<string>;
+};
+
+/**
  * Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers.
  */
 export type CreateDeploymentServicesSchedulesModule = {
@@ -304,9 +316,9 @@ export type CreateDeploymentServicesConfig = {
   publishContainerImages?: boolean | undefined;
   rust?: string | undefined;
   /**
-   * Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule.
+   * Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule.
    */
-  schedulesEntrypoint?: boolean | undefined;
+  schedulesEntrypoint?: CreateDeploymentServicesSchedulesEntrypoint | undefined;
   /**
    * Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers.
    */
@@ -804,6 +816,34 @@ export type CreateDeploymentResponseBody =
   | CreateDeploymentResponseBody1;
 
 /** @internal */
+export const CreateDeploymentTriggersDeploymentsResponse2004$inboundSchema:
+  z.ZodType<
+    CreateDeploymentTriggersDeploymentsResponse2004,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      type: types.literal("queue/v1"),
+    })
+  );
+
+export function createDeploymentTriggersDeploymentsResponse2004FromJSON(
+  jsonString: string,
+): SafeParseResult<
+  CreateDeploymentTriggersDeploymentsResponse2004,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      CreateDeploymentTriggersDeploymentsResponse2004$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'CreateDeploymentTriggersDeploymentsResponse2004' from JSON`,
+  );
+}
+
+/** @internal */
 export const CreateDeploymentTriggersDeploymentsResponse2003$inboundSchema:
   z.ZodType<
     CreateDeploymentTriggersDeploymentsResponse2003,
@@ -915,7 +955,9 @@ export const CreateDeploymentServicesDeploymentsResponseTriggers$inboundSchema:
       z.lazy(() =>
         CreateDeploymentTriggersDeploymentsResponse2003$inboundSchema
       ),
-      CreateDeploymentTriggersDeploymentsResponse2004$inboundSchema,
+      z.lazy(() =>
+        CreateDeploymentTriggersDeploymentsResponse2004$inboundSchema
+      ),
     ])
   );
 
@@ -977,7 +1019,9 @@ export const CreateDeploymentServicesDeploymentsResponseFunctions$inboundSchema:
         z.lazy(() =>
           CreateDeploymentTriggersDeploymentsResponse2003$inboundSchema
         ),
-        CreateDeploymentTriggersDeploymentsResponse2004$inboundSchema,
+        z.lazy(() =>
+          CreateDeploymentTriggersDeploymentsResponse2004$inboundSchema
+        ),
       ]))),
     })
   );
@@ -1116,6 +1160,34 @@ export function createDeploymentServicesProjectSettingsFromJSON(
 }
 
 /** @internal */
+export const CreateDeploymentServicesSchedulesEntrypoint$inboundSchema:
+  z.ZodType<
+    CreateDeploymentServicesSchedulesEntrypoint,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      files: z.array(types.string()),
+    })
+  );
+
+export function createDeploymentServicesSchedulesEntrypointFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  CreateDeploymentServicesSchedulesEntrypoint,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      CreateDeploymentServicesSchedulesEntrypoint$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'CreateDeploymentServicesSchedulesEntrypoint' from JSON`,
+  );
+}
+
+/** @internal */
 export const CreateDeploymentServicesSchedulesModule$inboundSchema: z.ZodType<
   CreateDeploymentServicesSchedulesModule,
   z.ZodTypeDef,
@@ -1185,7 +1257,9 @@ export const CreateDeploymentServicesConfig$inboundSchema: z.ZodType<
     )),
     publishContainerImages: types.optional(types.boolean()),
     rust: types.optional(types.string()),
-    schedulesEntrypoint: types.optional(types.boolean()),
+    schedulesEntrypoint: types.optional(z.lazy(() =>
+      CreateDeploymentServicesSchedulesEntrypoint$inboundSchema
+    )),
     schedulesModule: types.optional(z.lazy(() =>
       CreateDeploymentServicesSchedulesModule$inboundSchema
     )),

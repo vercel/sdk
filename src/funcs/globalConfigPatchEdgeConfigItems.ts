@@ -33,7 +33,7 @@ import { Result } from "../types/fp.js";
  * Update Global Config items in batch
  *
  * @remarks
- * Update multiple Global Config Items in batch.
+ * Update multiple Global Config items in a single request. Use `If-Match` to avoid overwriting changes made since your read. The response includes the digest for the resulting items, even if the update changed nothing. The digest covers item keys and values. Description changes leave it unchanged. Empty batches require permission to read the Global Config.
  *
  * If set, this operation will use {@link Security.bearerToken} from the global security.
  */
@@ -115,6 +115,10 @@ async function $do(
   const headers = new Headers(compactMap({
     "Content-Type": "application/json",
     Accept: "application/json",
+    "If-Match": encodeSimple("If-Match", payload["If-Match"], {
+      explode: false,
+      charEncoding: "none",
+    }),
   }));
 
   const secConfig = await extractSecurity(client._options.bearerToken);

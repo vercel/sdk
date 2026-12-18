@@ -19,6 +19,8 @@ let value: UserEvent = {
       id: "<id>",
       type: "blob",
     },
+    destinationTeamId: "<id>",
+    destinationTeamName: "<value>",
   },
   principalId: "<id>",
   text: "You logged in via GitHub",

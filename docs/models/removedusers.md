@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { RemovedUsers } from "@vercel/sdk/models/onehundredandseventynine.js";
+import { RemovedUsers } from "@vercel/sdk/models/onehundredandeightyone.js";
 
 let value: RemovedUsers = {
   confirmed: true,
@@ -17,4 +17,4 @@ let value: RemovedUsers = {
 | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
 | `confirmed`                                                            | *boolean*                                                              | :heavy_check_mark:                                                     | N/A                                                                    |
 | `confirmedAt`                                                          | *number*                                                               | :heavy_minus_sign:                                                     | N/A                                                                    |
-| `role`                                                                 | [models.UserEventPayload233Role](../models/usereventpayload233role.md) | :heavy_check_mark:                                                     | N/A                                                                    |
+| `role`                                                                 | [models.UserEventPayload234Role](../models/usereventpayload234role.md) | :heavy_check_mark:                                                     | N/A                                                                    |

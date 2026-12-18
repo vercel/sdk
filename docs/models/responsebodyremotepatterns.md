@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ResponseBodyRemotePatterns } from "@vercel/sdk/models/createdeploymentservicesarchitecture.js";
+import { ResponseBodyRemotePatterns } from "@vercel/sdk/models/createdeploymentservicesaffinity.js";
 
 let value: ResponseBodyRemotePatterns = {
   hostname: "puny-hyphenation.name",

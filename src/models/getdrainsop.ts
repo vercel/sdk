@@ -19,6 +19,10 @@ export type GetDrainsRequest = {
    */
   includeDeliveryStats?: boolean | undefined;
   /**
+   * Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store.
+   */
+  includeSecrets?: boolean | undefined;
+  /**
    * The Team identifier to perform the request on behalf of.
    */
   teamId?: string | undefined;
@@ -1062,6 +1066,7 @@ export type GetDrainsRequest$Outbound = {
   projectId?: string | undefined;
   includeMetadata: boolean;
   includeDeliveryStats: boolean;
+  includeSecrets: boolean;
   teamId?: string | undefined;
   slug?: string | undefined;
 };
@@ -1076,6 +1081,7 @@ export const GetDrainsRequest$outboundSchema: z.ZodType<
     projectId: z.string().optional(),
     includeMetadata: z.boolean().default(false),
     includeDeliveryStats: z.boolean().default(false),
+    includeSecrets: z.boolean().default(false),
     teamId: z.string().optional(),
     slug: z.string().optional(),
   })

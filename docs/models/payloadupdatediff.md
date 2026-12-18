@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { PayloadUpdateDiff } from "@vercel/sdk/models/jobproject.js";
+import { PayloadUpdateDiff } from "@vercel/sdk/models/usereventjobpayload616headinfo.js";
 
 let value: PayloadUpdateDiff = {
   changedValue: true,

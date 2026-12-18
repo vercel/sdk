@@ -38,9 +38,11 @@ const SENSITIVE_QUERY_PARAMS = new Set([
 // Header and multipart field lines are logged as a single "name: value" string.
 const NAME_VALUE_LINE = /^([A-Za-z0-9_.-]+):\s/;
 
-// Passwords and query values can contain quotes and angle brackets, so only
-// whitespace ends a URL.
-const URL_PATTERN = /\bhttps?:\/\/\S+/gi;
+// Passwords and query values can contain quotes and angle brackets, so a URL
+// runs until whitespace or the start of the next URL. Splitting at every
+// scheme keeps URLs packed into one string (minified JSON, `?next=` values)
+// from hiding behind an earlier URL.
+const URL_PATTERN = /https?:\/\/(?:(?!https?:\/\/)\S)+/gi;
 
 function isSensitiveKey(key: string): boolean {
   const normalized = key.toLowerCase().replace(/[-_]/g, "");

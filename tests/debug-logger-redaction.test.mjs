@@ -254,6 +254,35 @@ test("redacts credentials containing quotes or angle brackets", async () => {
   }
 });
 
+test("redacts each URL packed into one string", async () => {
+  const secret = "packed_secret_1234567890";
+  const packed = [
+    `{"docs":"https://example.com/docs","drain":"https://drain_user:${secret}@collector.example.com/ingest"}`,
+    `https://example.com/login?next=https://drain_user:${secret}@collector.example.com/ingest`,
+  ];
+  const { lines, logger } = captureLogger();
+  const vercel = new Vercel({
+    bearerToken: API_TOKEN,
+    httpClient: new HTTPClient({
+      fetcher: async () =>
+        new Response(JSON.stringify({ text: packed }), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        }),
+    }),
+    debugLogger: logger,
+  });
+
+  await vercel.drains
+    .getDrain({ id: "drain_1234567890", teamId: "team_1234567890" })
+    .catch(() => {});
+
+  const output = lines.join("\n");
+  assert.match(output, /https:\/\/example\.com\/docs/);
+  assert.doesNotMatch(output, new RegExp(secret));
+  assert.doesNotMatch(output, /drain_user/);
+});
+
 test("leaves URLs without credentials unchanged", async () => {
   const urls = [
     "https://registry.example.com/@scope/pkg",

@@ -194,6 +194,7 @@ test("redacts credentials from endpoints the URL parser rejects or misreads", as
   const endpoints = [
     `https://drain_user:${password}#x@collector.example.com/ingest`,
     `https://drain_user:${password}/x@collector.example.com/ingest`,
+    `https://drain_user:${password}?x@collector.example.com/ingest`,
     `https://drain_user:1234567890/${password}@collector.example.com/ingest`,
     `https://drain_user:${password}@collector.example.com:99999/ingest`,
   ];
@@ -217,6 +218,35 @@ test("redacts credentials from endpoints the URL parser rejects or misreads", as
     assert.match(output, /collector\.example\.com/, endpoint);
     assert.doesNotMatch(output, new RegExp(password), endpoint);
     assert.doesNotMatch(output, /drain_user/, endpoint);
+  }
+});
+
+test("leaves URLs without credentials unchanged", async () => {
+  const urls = [
+    "https://registry.example.com/@scope/pkg",
+    "https://example.com/users/@me#@section",
+    "https://example.com/invite?email=someone@example.com",
+  ];
+  const { lines, logger } = captureLogger();
+  const vercel = new Vercel({
+    bearerToken: API_TOKEN,
+    httpClient: new HTTPClient({
+      fetcher: async () =>
+        new Response(JSON.stringify({ urls }), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        }),
+    }),
+    debugLogger: logger,
+  });
+
+  await vercel.drains
+    .getDrain({ id: "drain_1234567890", teamId: "team_1234567890" })
+    .catch(() => {});
+
+  const output = lines.join("\n");
+  for (const url of urls) {
+    assert.ok(output.includes(url), url);
   }
 });
 

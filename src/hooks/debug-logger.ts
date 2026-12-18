@@ -43,7 +43,8 @@ const NAME_VALUE_LINE = /^([A-Za-z0-9_.-]+):\s/;
 // scheme keeps URLs packed into one string (minified JSON, `?next=` values)
 // from hiding behind an earlier URL.
 const URL_PATTERN = /https?:\/\/(?:(?!https?:\/\/)\S)+/gi;
-const QUERY_PARAM_BEFORE = /[?&]([^?&=\s]+)=$/;
+// The query parameter whose value a URL match starts inside, if any.
+const QUERY_PARAM_BEFORE = /[?&]([^?&=\s]+)=[^&\s]*$/;
 
 function isSensitiveKey(key: string): boolean {
   const normalized = key.toLowerCase().replace(/[-_]/g, "");
@@ -64,8 +65,8 @@ function isSensitiveQueryParam(name: string): boolean {
 // credential boundaries, so everything after the scheme is redacted.
 function redactUrls(text: string): string {
   return text.replace(URL_PATTERN, (match, offset: number) => {
-    // A URL that is itself the value of a sensitive query parameter
-    // (`?token=https://...`) is a credential, not a link.
+    // A URL inside the value of a sensitive query parameter
+    // (`?token=https://...`) is part of a credential, not a link.
     const before = text.slice(Math.max(0, offset - 256), offset);
     const param = QUERY_PARAM_BEFORE.exec(before)?.[1];
     if (param && isSensitiveQueryParam(param)) {

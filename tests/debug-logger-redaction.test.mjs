@@ -259,6 +259,8 @@ test("redacts each URL packed into one string", async () => {
   const packed = [
     `{"docs":"https://example.com/docs","drain":"https://drain_user:${secret}@collector.example.com/ingest"}`,
     `https://example.com/login?next=https://drain_user:${secret}@collector.example.com/ingest`,
+    `https://collector.example.com/ingest?password=https://example.com/${secret}`,
+    `https://collector.example.com/ingest?region=us&License-Key=https://example.com/${secret}`,
   ];
   const { lines, logger } = captureLogger();
   const vercel = new Vercel({

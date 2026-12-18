@@ -55,8 +55,6 @@ import {
   GetDeploymentRoutesDeploymentsDestination$inboundSchema,
   GetDeploymentRoutesDeploymentsHas,
   GetDeploymentRoutesDeploymentsHas$inboundSchema,
-  GetDeploymentRoutesDeploymentsLocale,
-  GetDeploymentRoutesDeploymentsLocale$inboundSchema,
   GetDeploymentServicesBindings,
   GetDeploymentServicesBindings$inboundSchema,
   GetDeploymentServicesDeploymentsBuilder,
@@ -73,7 +71,7 @@ import {
   GetDeploymentServicesRewrites$inboundSchema,
   ResponseBodyRoutes,
   ResponseBodyRoutes$inboundSchema,
-} from "./getdeploymentroutesdeploymentslocale.js";
+} from "./getdeploymentroutesdeploymentshas.js";
 import {
   GetDeploymentResponseBodyGitRepo,
   GetDeploymentResponseBodyGitRepo$inboundSchema,
@@ -111,6 +109,11 @@ import {
   ResponseBodyReadyState$inboundSchema,
 } from "./getdeploymenttransforms1.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
+
+export type GetDeploymentRoutesDeploymentsLocale = {
+  cookie?: string | undefined;
+  redirect?: { [k: string]: string } | undefined;
+};
 
 export const GetDeploymentMissingDeploymentsResponse200ApplicationJSONResponseBody2Services2Type =
   {
@@ -831,6 +834,13 @@ export type GetDeploymentServicesDeploymentsProjectSettings = {
 };
 
 /**
+ * Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule.
+ */
+export type GetDeploymentServicesSchedulesEntrypoint = {
+  files: Array<string>;
+};
+
+/**
  * Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers.
  */
 export type GetDeploymentServicesSchedulesModule = {
@@ -877,9 +887,9 @@ export type GetDeploymentServicesDeploymentsConfig = {
   publishContainerImages?: boolean | undefined;
   rust?: string | undefined;
   /**
-   * Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule.
+   * Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule.
    */
-  schedulesEntrypoint?: boolean | undefined;
+  schedulesEntrypoint?: GetDeploymentServicesSchedulesEntrypoint | undefined;
   /**
    * Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers.
    */
@@ -1372,6 +1382,29 @@ export type GetDeploymentResponseBody =
   | GetDeploymentResponseBody2
   | GetDeploymentResponseBody3
   | GetDeploymentResponseBody1;
+
+/** @internal */
+export const GetDeploymentRoutesDeploymentsLocale$inboundSchema: z.ZodType<
+  GetDeploymentRoutesDeploymentsLocale,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    cookie: types.optional(types.string()),
+    redirect: types.optional(z.record(types.string())),
+  })
+);
+
+export function getDeploymentRoutesDeploymentsLocaleFromJSON(
+  jsonString: string,
+): SafeParseResult<GetDeploymentRoutesDeploymentsLocale, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetDeploymentRoutesDeploymentsLocale$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDeploymentRoutesDeploymentsLocale' from JSON`,
+  );
+}
 
 /** @internal */
 export const GetDeploymentMissingDeploymentsResponse200ApplicationJSONResponseBody2Services2Type$inboundSchema:
@@ -1950,7 +1983,9 @@ export const GetDeploymentRoutesDeployments1$inboundSchema: z.ZodType<
     ),
     headers: types.optional(z.record(types.string())),
     important: types.optional(types.boolean()),
-    locale: types.optional(GetDeploymentRoutesDeploymentsLocale$inboundSchema),
+    locale: types.optional(
+      z.lazy(() => GetDeploymentRoutesDeploymentsLocale$inboundSchema),
+    ),
     methods: types.optional(z.array(types.string())),
     middleware: types.optional(types.number()),
     middlewarePath: types.optional(types.string()),
@@ -2940,6 +2975,33 @@ export function getDeploymentServicesDeploymentsProjectSettingsFromJSON(
 }
 
 /** @internal */
+export const GetDeploymentServicesSchedulesEntrypoint$inboundSchema: z.ZodType<
+  GetDeploymentServicesSchedulesEntrypoint,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    files: z.array(types.string()),
+  })
+);
+
+export function getDeploymentServicesSchedulesEntrypointFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  GetDeploymentServicesSchedulesEntrypoint,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetDeploymentServicesSchedulesEntrypoint$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'GetDeploymentServicesSchedulesEntrypoint' from JSON`,
+  );
+}
+
+/** @internal */
 export const GetDeploymentServicesSchedulesModule$inboundSchema: z.ZodType<
   GetDeploymentServicesSchedulesModule,
   z.ZodTypeDef,
@@ -3006,7 +3068,9 @@ export const GetDeploymentServicesDeploymentsConfig$inboundSchema: z.ZodType<
     )),
     publishContainerImages: types.optional(types.boolean()),
     rust: types.optional(types.string()),
-    schedulesEntrypoint: types.optional(types.boolean()),
+    schedulesEntrypoint: types.optional(z.lazy(() =>
+      GetDeploymentServicesSchedulesEntrypoint$inboundSchema
+    )),
     schedulesModule: types.optional(z.lazy(() =>
       GetDeploymentServicesSchedulesModule$inboundSchema
     )),

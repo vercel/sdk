@@ -5,24 +5,13 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndEight } from "@vercel/sdk/models/usereventpayload378configuration.js";
+import { FourHundredAndEight } from "@vercel/sdk/models/usereventpayload380configuration.js";
 
-let value: FourHundredAndEight = {
-  oldPasswordProtection: {
-    deploymentType: "all_except_custom_domains",
-  },
-  passwordProtection: {
-    deploymentType: "preview",
-  },
-  scope: "team",
-};
+let value: FourHundredAndEight = {};
 ```
 
 ## Fields
 
-| Field                                                                            | Type                                                                             | Required                                                                         | Description                                                                      |
-| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `oldPasswordProtection`                                                          | [models.PayloadOldPasswordProtection](../models/payloadoldpasswordprotection.md) | :heavy_check_mark:                                                               | N/A                                                                              |
-| `passwordChanged`                                                                | *boolean*                                                                        | :heavy_minus_sign:                                                               | N/A                                                                              |
-| `passwordProtection`                                                             | [models.PayloadPasswordProtection](../models/payloadpasswordprotection.md)       | :heavy_check_mark:                                                               | N/A                                                                              |
-| `scope`                                                                          | [models.UserEventPayload408Scope](../models/usereventpayload408scope.md)         | :heavy_check_mark:                                                               | N/A                                                                              |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `avatar`           | *string*           | :heavy_minus_sign: | N/A                |

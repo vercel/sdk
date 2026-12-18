@@ -5,13 +5,13 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndFortyThree } from "@vercel/sdk/models/usereventpayload423prev.js";
+import { FourHundredAndFortyThree } from "@vercel/sdk/models/fourhundredandtwentyseven.js";
 
 let value: FourHundredAndFortyThree = {
-  enabled: true,
+  enforced: true,
   organizationId: "<id>",
   organizationSlug: "<value>",
-  previousEnabled: true,
+  previousEnforced: true,
 };
 ```
 
@@ -19,7 +19,7 @@ let value: FourHundredAndFortyThree = {
 
 | Field              | Type               | Required           | Description        |
 | ------------------ | ------------------ | ------------------ | ------------------ |
-| `enabled`          | *boolean*          | :heavy_check_mark: | N/A                |
+| `enforced`         | *boolean*          | :heavy_check_mark: | N/A                |
 | `organizationId`   | *string*           | :heavy_check_mark: | N/A                |
 | `organizationSlug` | *string*           | :heavy_check_mark: | N/A                |
-| `previousEnabled`  | *boolean*          | :heavy_check_mark: | N/A                |
+| `previousEnforced` | *boolean*          | :heavy_check_mark: | N/A                |

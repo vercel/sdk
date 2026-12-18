@@ -5,20 +5,14 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { TwoHundredAndFiftySeven } from "@vercel/sdk/models/payloadenvironment.js";
+import { TwoHundredAndFiftySeven } from "@vercel/sdk/models/enabled.js";
 
-let value: TwoHundredAndFiftySeven = {
-  domain: "creative-cd.com",
-  ips: [
-    "<value 1>",
-    "<value 2>",
-  ],
-};
+let value: TwoHundredAndFiftySeven = {};
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `domain`           | *string*           | :heavy_check_mark: | N/A                |
-| `ips`              | *string*[]         | :heavy_check_mark: | N/A                |
+| Field                                                | Type                                                 | Required                                             | Description                                          |
+| ---------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------- |
+| `next`                                               | Record<string, *models.UserEventPayload257Next*>     | :heavy_minus_sign:                                   | N/A                                                  |
+| `previous`                                           | Record<string, *models.UserEventPayload257Previous*> | :heavy_minus_sign:                                   | N/A                                                  |

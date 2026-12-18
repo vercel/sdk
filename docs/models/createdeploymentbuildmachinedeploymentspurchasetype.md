@@ -5,7 +5,7 @@ Machine type purchased for this build.
 ## Example Usage
 
 ```typescript
-import { CreateDeploymentBuildMachineDeploymentsPurchaseType } from "@vercel/sdk/models/createdeploymentservicesarchitecture.js";
+import { CreateDeploymentBuildMachineDeploymentsPurchaseType } from "@vercel/sdk/models/createdeploymentservicesaffinity.js";
 
 let value: CreateDeploymentBuildMachineDeploymentsPurchaseType = "standard";
 ```

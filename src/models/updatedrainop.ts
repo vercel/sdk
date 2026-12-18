@@ -320,6 +320,10 @@ export type UpdateDrainRequestBody = {
 export type UpdateDrainRequest = {
   id: string;
   /**
+   * Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store.
+   */
+  includeSecrets?: boolean | undefined;
+  /**
    * The Team identifier to perform the request on behalf of.
    */
   teamId?: string | undefined;
@@ -2399,6 +2403,7 @@ export function updateDrainRequestBodyToJSON(
 /** @internal */
 export type UpdateDrainRequest$Outbound = {
   id: string;
+  includeSecrets: boolean;
   teamId?: string | undefined;
   slug?: string | undefined;
   RequestBody?: UpdateDrainRequestBody$Outbound | undefined;
@@ -2412,6 +2417,7 @@ export const UpdateDrainRequest$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     id: z.string(),
+    includeSecrets: z.boolean().default(false),
     teamId: z.string().optional(),
     slug: z.string().optional(),
     requestBody: z.lazy(() => UpdateDrainRequestBody$outboundSchema).optional(),

@@ -28994,12 +28994,19 @@
                                             "type": "string"
                                           },
                                           "schedulesEntrypoint": {
-                                            "type": "boolean",
-                                            "enum": [
-                                              false,
-                                              true
+                                            "properties": {
+                                              "files": {
+                                                "items": {
+                                                  "type": "string"
+                                                },
+                                                "type": "array"
+                                              }
+                                            },
+                                            "required": [
+                                              "files"
                                             ],
-                                            "description": "Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule."
+                                            "type": "object",
+                                            "description": "Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule."
                                           },
                                           "schedulesModule": {
                                             "properties": {
@@ -29926,12 +29933,19 @@
                                             "type": "string"
                                           },
                                           "schedulesEntrypoint": {
-                                            "type": "boolean",
-                                            "enum": [
-                                              false,
-                                              true
+                                            "properties": {
+                                              "files": {
+                                                "items": {
+                                                  "type": "string"
+                                                },
+                                                "type": "array"
+                                              }
+                                            },
+                                            "required": [
+                                              "files"
                                             ],
-                                            "description": "Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule."
+                                            "type": "object",
+                                            "description": "Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule."
                                           },
                                           "schedulesModule": {
                                             "properties": {
@@ -38898,12 +38912,19 @@
                                             "type": "string"
                                           },
                                           "schedulesEntrypoint": {
-                                            "type": "boolean",
-                                            "enum": [
-                                              false,
-                                              true
+                                            "properties": {
+                                              "files": {
+                                                "items": {
+                                                  "type": "string"
+                                                },
+                                                "type": "array"
+                                              }
+                                            },
+                                            "required": [
+                                              "files"
                                             ],
-                                            "description": "Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule."
+                                            "type": "object",
+                                            "description": "Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule."
                                           },
                                           "schedulesModule": {
                                             "properties": {
@@ -39830,12 +39851,19 @@
                                             "type": "string"
                                           },
                                           "schedulesEntrypoint": {
-                                            "type": "boolean",
-                                            "enum": [
-                                              false,
-                                              true
+                                            "properties": {
+                                              "files": {
+                                                "items": {
+                                                  "type": "string"
+                                                },
+                                                "type": "array"
+                                              }
+                                            },
+                                            "required": [
+                                              "files"
                                             ],
-                                            "description": "Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule."
+                                            "type": "object",
+                                            "description": "Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule."
                                           },
                                           "schedulesModule": {
                                             "properties": {
@@ -47725,12 +47753,19 @@
                                         "type": "string"
                                       },
                                       "schedulesEntrypoint": {
-                                        "type": "boolean",
-                                        "enum": [
-                                          false,
-                                          true
+                                        "properties": {
+                                          "files": {
+                                            "items": {
+                                              "type": "string"
+                                            },
+                                            "type": "array"
+                                          }
+                                        },
+                                        "required": [
+                                          "files"
                                         ],
-                                        "description": "Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule."
+                                        "type": "object",
+                                        "description": "Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule."
                                       },
                                       "schedulesModule": {
                                         "properties": {
@@ -48657,12 +48692,19 @@
                                         "type": "string"
                                       },
                                       "schedulesEntrypoint": {
-                                        "type": "boolean",
-                                        "enum": [
-                                          false,
-                                          true
+                                        "properties": {
+                                          "files": {
+                                            "items": {
+                                              "type": "string"
+                                            },
+                                            "type": "array"
+                                          }
+                                        },
+                                        "required": [
+                                          "files"
                                         ],
-                                        "description": "Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule."
+                                        "type": "object",
+                                        "description": "Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule."
                                       },
                                       "schedulesModule": {
                                         "properties": {
@@ -58812,6 +58854,17 @@
             }
           },
           {
+            "name": "includeSecrets",
+            "description": "Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store.",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "description": "Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store."
+            }
+          },
+          {
             "description": "The Team identifier to perform the request on behalf of.",
             "in": "query",
             "name": "teamId",
@@ -58915,1744 +58968,144 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "oneOf": [
-                    {
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "clientId": {
-                            "type": "string"
-                          },
-                          "configurationId": {
-                            "type": "string"
-                          },
-                          "createdFrom": {
-                            "type": "string"
-                          },
-                          "integrationConfigurationUri": {
-                            "type": "string"
-                          },
-                          "integrationIcon": {
-                            "type": "string"
-                          },
-                          "integrationWebsite": {
-                            "type": "string"
-                          },
-                          "projectsMetadata": {
-                            "nullable": true,
-                            "items": {
-                              "properties": {
-                                "framework": {
-                                  "nullable": true,
-                                  "type": "string",
-                                  "enum": [
-                                    "actix-web",
-                                    "angular",
-                                    "ash",
-                                    "astro",
-                                    "axum",
-                                    "blitzjs",
-                                    "brunch",
-                                    "bun",
-                                    "container",
-                                    "create-react-app",
-                                    "django",
-                                    "docusaurus",
-                                    "docusaurus-2",
-                                    "dojo",
-                                    "eleventy",
-                                    "elysia",
-                                    "ember",
-                                    "eve",
-                                    "express",
-                                    "factory-eve",
-                                    "fastapi",
-                                    "fasthtml",
-                                    "fastify",
-                                    "flask",
-                                    "gatsby",
-                                    "go",
-                                    "gridsome",
-                                    "h3",
-                                    "hexo",
-                                    "hono",
-                                    "hugo",
-                                    "hydrogen",
-                                    "ionic-angular",
-                                    "ionic-react",
-                                    "jekyll",
-                                    "koa",
-                                    "mastra",
-                                    "middleman",
-                                    "nestjs",
-                                    "nextjs",
-                                    "nitro",
-                                    "node",
-                                    "nuxtjs",
-                                    "parcel",
-                                    "polymer",
-                                    "preact",
-                                    "python",
-                                    "react-router",
-                                    "redwoodjs",
-                                    "remix",
-                                    "ruby",
-                                    "rust",
-                                    "saber",
-                                    "sanity",
-                                    "sanity-v2",
-                                    "sapper",
-                                    "scully",
-                                    "services",
-                                    "solidstart",
-                                    "solidstart-1",
-                                    "stencil",
-                                    "storybook",
-                                    "svelte",
-                                    "sveltekit",
-                                    "sveltekit-1",
-                                    "tanstack-start",
-                                    "tanstack-start-lovable",
-                                    "umijs",
-                                    "vite",
-                                    "vitepress",
-                                    "vue",
-                                    "vuepress",
-                                    "xmcp",
-                                    "zola",
-                                    null
-                                  ]
-                                },
-                                "id": {
-                                  "type": "string"
-                                },
-                                "latestDeployment": {
-                                  "type": "string"
-                                },
-                                "name": {
-                                  "type": "string"
-                                }
-                              },
-                              "required": [
-                                "id",
-                                "name"
-                              ],
-                              "type": "object"
-                            },
-                            "type": "array"
-                          }
-                        },
-                        "required": [
-                          "createdFrom"
-                        ]
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "clientId": {
+                        "type": "string"
                       },
-                      "type": "array"
-                    },
-                    {
-                      "properties": {
-                        "drains": {
-                          "oneOf": [
-                            {
-                              "items": {
-                                "properties": {
-                                  "createdAt": {
-                                    "type": "number"
-                                  },
-                                  "delivery": {
-                                    "oneOf": [
-                                      {
-                                        "properties": {
-                                          "auth": {
-                                            "oneOf": [
-                                              {
-                                                "properties": {
-                                                  "audience": {
-                                                    "type": "string",
-                                                    "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
-                                                  },
-                                                  "mode": {
-                                                    "type": "string",
-                                                    "enum": [
-                                                      "jwt_bearer"
-                                                    ]
-                                                  },
-                                                  "type": {
-                                                    "type": "string",
-                                                    "enum": [
-                                                      "oidc"
-                                                    ]
-                                                  }
-                                                },
-                                                "required": [
-                                                  "mode",
-                                                  "type"
-                                                ],
-                                                "type": "object"
-                                              },
-                                              {
-                                                "properties": {
-                                                  "audience": {
-                                                    "type": "string",
-                                                    "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
-                                                  },
-                                                  "authorizationDetails": {
-                                                    "type": "string",
-                                                    "description": "RFC 9396 authorization details, as a JSON object or array string."
-                                                  },
-                                                  "clientId": {
-                                                    "type": "string"
-                                                  },
-                                                  "mode": {
-                                                    "type": "string",
-                                                    "enum": [
-                                                      "token_exchange"
-                                                    ]
-                                                  },
-                                                  "resource": {
-                                                    "type": "string"
-                                                  },
-                                                  "scope": {
-                                                    "type": "string"
-                                                  },
-                                                  "tokenUrl": {
-                                                    "type": "string"
-                                                  },
-                                                  "type": {
-                                                    "type": "string",
-                                                    "enum": [
-                                                      "oidc"
-                                                    ]
-                                                  }
-                                                },
-                                                "required": [
-                                                  "mode",
-                                                  "tokenUrl",
-                                                  "type"
-                                                ],
-                                                "type": "object"
-                                              }
-                                            ]
-                                          },
-                                          "compression": {
-                                            "type": "string",
-                                            "enum": [
-                                              "gzip",
-                                              "none"
-                                            ]
-                                          },
-                                          "encoding": {
-                                            "type": "string",
-                                            "enum": [
-                                              "json",
-                                              "ndjson"
-                                            ]
-                                          },
-                                          "endpoint": {
-                                            "type": "string"
-                                          },
-                                          "headers": {
-                                            "additionalProperties": {
-                                              "type": "string"
-                                            },
-                                            "type": "object"
-                                          },
-                                          "secret": {
-                                            "oneOf": [
-                                              {
-                                                "type": "string"
-                                              },
-                                              {
-                                                "properties": {
-                                                  "kind": {
-                                                    "type": "string",
-                                                    "enum": [
-                                                      "INTEGRATION_SECRET"
-                                                    ]
-                                                  }
-                                                },
-                                                "required": [
-                                                  "kind"
-                                                ],
-                                                "type": "object"
-                                              }
-                                            ]
-                                          },
-                                          "staticIp": {
-                                            "type": "boolean",
-                                            "enum": [
-                                              false,
-                                              true
-                                            ],
-                                            "description": "Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`."
-                                          },
-                                          "type": {
-                                            "type": "string",
-                                            "enum": [
-                                              "http"
-                                            ]
-                                          }
-                                        },
-                                        "required": [
-                                          "encoding",
-                                          "endpoint",
-                                          "headers",
-                                          "type"
-                                        ],
-                                        "type": "object"
-                                      },
-                                      {
-                                        "properties": {
-                                          "auth": {
-                                            "oneOf": [
-                                              {
-                                                "properties": {
-                                                  "audience": {
-                                                    "type": "string",
-                                                    "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
-                                                  },
-                                                  "mode": {
-                                                    "type": "string",
-                                                    "enum": [
-                                                      "jwt_bearer"
-                                                    ]
-                                                  },
-                                                  "type": {
-                                                    "type": "string",
-                                                    "enum": [
-                                                      "oidc"
-                                                    ]
-                                                  }
-                                                },
-                                                "required": [
-                                                  "mode",
-                                                  "type"
-                                                ],
-                                                "type": "object"
-                                              },
-                                              {
-                                                "properties": {
-                                                  "audience": {
-                                                    "type": "string",
-                                                    "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
-                                                  },
-                                                  "authorizationDetails": {
-                                                    "type": "string",
-                                                    "description": "RFC 9396 authorization details, as a JSON object or array string."
-                                                  },
-                                                  "clientId": {
-                                                    "type": "string"
-                                                  },
-                                                  "mode": {
-                                                    "type": "string",
-                                                    "enum": [
-                                                      "token_exchange"
-                                                    ]
-                                                  },
-                                                  "resource": {
-                                                    "type": "string"
-                                                  },
-                                                  "scope": {
-                                                    "type": "string"
-                                                  },
-                                                  "tokenUrl": {
-                                                    "type": "string"
-                                                  },
-                                                  "type": {
-                                                    "type": "string",
-                                                    "enum": [
-                                                      "oidc"
-                                                    ]
-                                                  }
-                                                },
-                                                "required": [
-                                                  "mode",
-                                                  "tokenUrl",
-                                                  "type"
-                                                ],
-                                                "type": "object"
-                                              }
-                                            ]
-                                          },
-                                          "encoding": {
-                                            "type": "string",
-                                            "enum": [
-                                              "json",
-                                              "proto"
-                                            ]
-                                          },
-                                          "endpoint": {
-                                            "properties": {
-                                              "traces": {
-                                                "type": "string"
-                                              }
-                                            },
-                                            "required": [
-                                              "traces"
-                                            ],
-                                            "type": "object"
-                                          },
-                                          "headers": {
-                                            "additionalProperties": {
-                                              "type": "string"
-                                            },
-                                            "type": "object"
-                                          },
-                                          "secret": {
-                                            "oneOf": [
-                                              {
-                                                "type": "string"
-                                              },
-                                              {
-                                                "properties": {
-                                                  "kind": {
-                                                    "type": "string",
-                                                    "enum": [
-                                                      "INTEGRATION_SECRET"
-                                                    ]
-                                                  }
-                                                },
-                                                "required": [
-                                                  "kind"
-                                                ],
-                                                "type": "object"
-                                              }
-                                            ]
-                                          },
-                                          "staticIp": {
-                                            "type": "boolean",
-                                            "enum": [
-                                              false,
-                                              true
-                                            ],
-                                            "description": "See {@link DrainDeliveryHttp.staticIp}."
-                                          },
-                                          "type": {
-                                            "type": "string",
-                                            "enum": [
-                                              "otlphttp"
-                                            ]
-                                          }
-                                        },
-                                        "required": [
-                                          "encoding",
-                                          "endpoint",
-                                          "headers",
-                                          "type"
-                                        ],
-                                        "type": "object"
-                                      },
-                                      {
-                                        "properties": {
-                                          "endpoint": {
-                                            "type": "string"
-                                          },
-                                          "table": {
-                                            "type": "string"
-                                          },
-                                          "type": {
-                                            "type": "string",
-                                            "enum": [
-                                              "clickhouse"
-                                            ]
-                                          }
-                                        },
-                                        "required": [
-                                          "endpoint",
-                                          "table",
-                                          "type"
-                                        ],
-                                        "type": "object"
-                                      },
-                                      {
-                                        "properties": {
-                                          "compression": {
-                                            "type": "string",
-                                            "enum": [
-                                              "gzip",
-                                              "none"
-                                            ]
-                                          },
-                                          "encoding": {
-                                            "type": "string",
-                                            "enum": [
-                                              "json",
-                                              "ndjson"
-                                            ]
-                                          },
-                                          "endpoint": {
-                                            "type": "string"
-                                          },
-                                          "fileStructure": {
-                                            "type": "string",
-                                            "enum": [
-                                              "hive"
-                                            ]
-                                          },
-                                          "kmsKeyId": {
-                                            "type": "string"
-                                          },
-                                          "objectAcl": {
-                                            "type": "string",
-                                            "enum": [
-                                              "authenticated-read",
-                                              "aws-exec-read",
-                                              "bucket-owner-full-control",
-                                              "bucket-owner-read",
-                                              "private",
-                                              "public-read",
-                                              "public-read-write"
-                                            ]
-                                          },
-                                          "region": {
-                                            "type": "string"
-                                          },
-                                          "roleArn": {
-                                            "type": "string"
-                                          },
-                                          "serverSideEncryption": {
-                                            "type": "string",
-                                            "enum": [
-                                              "AES256",
-                                              "aws:kms",
-                                              "aws:kms:dsse"
-                                            ]
-                                          },
-                                          "type": {
-                                            "type": "string",
-                                            "enum": [
-                                              "s3"
-                                            ]
-                                          }
-                                        },
-                                        "required": [
-                                          "compression",
-                                          "encoding",
-                                          "endpoint",
-                                          "fileStructure",
-                                          "region",
-                                          "roleArn",
-                                          "type"
-                                        ],
-                                        "type": "object"
-                                      },
-                                      {
-                                        "properties": {
-                                          "target": {
-                                            "type": "string",
-                                            "enum": [
-                                              "vercel-otel-traces-db"
-                                            ]
-                                          },
-                                          "type": {
-                                            "type": "string",
-                                            "enum": [
-                                              "internal"
-                                            ]
-                                          }
-                                        },
-                                        "required": [
-                                          "target",
-                                          "type"
-                                        ],
-                                        "type": "object"
-                                      }
-                                    ]
-                                  },
-                                  "disabledAt": {
-                                    "type": "number"
-                                  },
-                                  "disabledBy": {
-                                    "type": "string"
-                                  },
-                                  "disabledReason": {
-                                    "type": "string",
-                                    "enum": [
-                                      "account-plan-downgrade",
-                                      "auto-paused-delivery-errors",
-                                      "disabled-by-admin",
-                                      "disabled-by-owner",
-                                      "feature-not-available",
-                                      "limits-exceeded"
-                                    ]
-                                  },
-                                  "firstErrorTimestamp": {
-                                    "type": "number"
-                                  },
-                                  "id": {
-                                    "type": "string"
-                                  },
-                                  "name": {
-                                    "type": "string"
-                                  },
-                                  "ownerId": {
-                                    "type": "string"
-                                  },
-                                  "projectIds": {
-                                    "items": {
-                                      "type": "string"
-                                    },
-                                    "type": "array"
-                                  },
-                                  "sampling": {
-                                    "items": {
-                                      "properties": {
-                                        "env": {
-                                          "type": "string",
-                                          "enum": [
-                                            "preview",
-                                            "production"
-                                          ]
-                                        },
-                                        "rate": {
-                                          "type": "number"
-                                        },
-                                        "requestPath": {
-                                          "type": "string"
-                                        },
-                                        "type": {
-                                          "type": "string",
-                                          "enum": [
-                                            "head_sampling"
-                                          ]
-                                        }
-                                      },
-                                      "required": [
-                                        "rate",
-                                        "type"
-                                      ],
-                                      "type": "object"
-                                    },
-                                    "type": "array"
-                                  },
-                                  "schemas": {
-                                    "properties": {
-                                      "ai_gateway": {
-                                        "type": "object"
-                                      },
-                                      "analytics": {
-                                        "type": "object"
-                                      },
-                                      "audit_log": {
-                                        "type": "object"
-                                      },
-                                      "cdn_request": {
-                                        "type": "object"
-                                      },
-                                      "connect": {
-                                        "type": "object"
-                                      },
-                                      "log": {
-                                        "type": "object"
-                                      },
-                                      "speed_insights": {
-                                        "type": "object"
-                                      },
-                                      "trace": {
-                                        "type": "object"
-                                      }
-                                    },
-                                    "type": "object"
-                                  },
-                                  "source": {
-                                    "oneOf": [
-                                      {
-                                        "properties": {
-                                          "defaultFor": {
-                                            "type": "string",
-                                            "enum": [
-                                              "eve-tracing",
-                                              "nextjs-tracing"
-                                            ],
-                                            "description": "Informational marker for a system-owned default drain."
-                                          },
-                                          "kind": {
-                                            "type": "string",
-                                            "enum": [
-                                              "self-served"
-                                            ]
-                                          }
-                                        },
-                                        "required": [
-                                          "kind"
-                                        ],
-                                        "type": "object"
-                                      },
-                                      {
-                                        "properties": {
-                                          "externalResourceId": {
-                                            "type": "string"
-                                          },
-                                          "integrationConfigurationId": {
-                                            "type": "string"
-                                          },
-                                          "integrationId": {
-                                            "type": "string"
-                                          },
-                                          "kind": {
-                                            "type": "string",
-                                            "enum": [
-                                              "integration"
-                                            ]
-                                          },
-                                          "resourceId": {
-                                            "type": "string"
-                                          }
-                                        },
-                                        "required": [
-                                          "integrationConfigurationId",
-                                          "integrationId",
-                                          "kind"
-                                        ],
-                                        "type": "object"
-                                      }
-                                    ]
-                                  },
-                                  "status": {
-                                    "type": "string",
-                                    "enum": [
-                                      "disabled",
-                                      "enabled",
-                                      "errored"
-                                    ]
-                                  },
-                                  "teamId": {
-                                    "nullable": true,
-                                    "type": "string"
-                                  },
-                                  "updatedAt": {
-                                    "type": "number"
-                                  },
-                                  "deliveryStats": {
-                                    "properties": {
-                                      "attempts": {
-                                        "type": "number",
-                                        "description": "Finished deliveries in the window: delivered plus finally failed."
-                                      },
-                                      "failures": {
-                                        "type": "number",
-                                        "description": "Deliveries that finally failed in the window."
-                                      },
-                                      "state": {
-                                        "type": "string",
-                                        "enum": [
-                                          "failing",
-                                          "healthy",
-                                          "unknown"
-                                        ]
-                                      },
-                                      "totalFailedDeliveries": {
-                                        "type": "number",
-                                        "description": "Deliveries that finally failed in the window, after any automatic retries."
-                                      },
-                                      "totalRetriedDeliveries": {
-                                        "type": "number",
-                                        "description": "Deliveries whose first try failed and were scheduled for an automatic retry in the window, whatever their final outcome."
-                                      },
-                                      "totalSuccessfulDeliveries": {
-                                        "type": "number",
-                                        "description": "Deliveries delivered in the window, on the first try or after automatic retries."
-                                      },
-                                      "window": {
-                                        "type": "string",
-                                        "enum": [
-                                          "24h"
-                                        ]
-                                      }
-                                    },
-                                    "required": [
-                                      "attempts",
-                                      "failures",
-                                      "state",
-                                      "totalFailedDeliveries",
-                                      "totalRetriedDeliveries",
-                                      "totalSuccessfulDeliveries",
-                                      "window"
-                                    ],
-                                    "type": "object",
-                                    "description": "Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window."
-                                  },
-                                  "enableAutoPause": {
-                                    "type": "boolean",
-                                    "enum": [
-                                      false,
-                                      true
-                                    ],
-                                    "description": "Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way."
-                                  },
-                                  "filterV2": {
-                                    "properties": {
-                                      "filter": {
-                                        "oneOf": [
-                                          {
-                                            "properties": {
-                                              "deployment": {
-                                                "properties": {
-                                                  "environments": {
-                                                    "items": {
-                                                      "type": "string",
-                                                      "enum": [
-                                                        "preview",
-                                                        "production"
-                                                      ]
-                                                    },
-                                                    "type": "array"
-                                                  }
-                                                },
-                                                "type": "object"
-                                              },
-                                              "log": {
-                                                "properties": {
-                                                  "legacy_excludeCachedStaticAssetLogs": {
-                                                    "type": "boolean",
-                                                    "enum": [
-                                                      false,
-                                                      true
-                                                    ]
-                                                  },
-                                                  "sources": {
-                                                    "items": {
-                                                      "type": "string",
-                                                      "enum": [
-                                                        "build",
-                                                        "edge",
-                                                        "external",
-                                                        "firewall",
-                                                        "lambda",
-                                                        "redirect",
-                                                        "static"
-                                                      ]
-                                                    },
-                                                    "type": "array"
-                                                  }
-                                                },
-                                                "type": "object"
-                                              },
-                                              "project": {
-                                                "properties": {
-                                                  "ids": {
-                                                    "items": {
-                                                      "type": "string"
-                                                    },
-                                                    "type": "array"
-                                                  }
-                                                },
-                                                "type": "object"
-                                              },
-                                              "type": {
-                                                "type": "string",
-                                                "enum": [
-                                                  "basic"
-                                                ]
-                                              }
-                                            },
-                                            "required": [
-                                              "type"
-                                            ],
-                                            "type": "object"
-                                          },
-                                          {
-                                            "properties": {
-                                              "text": {
-                                                "type": "string"
-                                              },
-                                              "type": {
-                                                "type": "string",
-                                                "enum": [
-                                                  "odata"
-                                                ]
-                                              }
-                                            },
-                                            "required": [
-                                              "text",
-                                              "type"
-                                            ],
-                                            "type": "object"
-                                          },
-                                          {
-                                            "properties": {
-                                              "text": {
-                                                "type": "string"
-                                              },
-                                              "type": {
-                                                "type": "string",
-                                                "enum": [
-                                                  "kql"
-                                                ]
-                                              }
-                                            },
-                                            "required": [
-                                              "text",
-                                              "type"
-                                            ],
-                                            "type": "object"
-                                          }
-                                        ]
-                                      },
-                                      "version": {
-                                        "type": "string",
-                                        "enum": [
-                                          "v2"
-                                        ]
-                                      }
-                                    },
-                                    "required": [
-                                      "filter",
-                                      "version"
-                                    ],
-                                    "type": "object"
-                                  }
-                                },
-                                "required": [
-                                  "createdAt",
-                                  "delivery",
-                                  "id",
-                                  "name",
-                                  "ownerId",
-                                  "schemas",
-                                  "source",
-                                  "updatedAt"
-                                ],
-                                "type": "object"
-                              },
-                              "type": "array"
+                      "configurationId": {
+                        "type": "string"
+                      },
+                      "createdFrom": {
+                        "type": "string"
+                      },
+                      "integrationConfigurationUri": {
+                        "type": "string"
+                      },
+                      "integrationIcon": {
+                        "type": "string"
+                      },
+                      "integrationWebsite": {
+                        "type": "string"
+                      },
+                      "projectsMetadata": {
+                        "nullable": true,
+                        "items": {
+                          "properties": {
+                            "framework": {
+                              "nullable": true,
+                              "type": "string",
+                              "enum": [
+                                "actix-web",
+                                "angular",
+                                "ash",
+                                "astro",
+                                "axum",
+                                "blitzjs",
+                                "brunch",
+                                "bun",
+                                "container",
+                                "create-react-app",
+                                "django",
+                                "docusaurus",
+                                "docusaurus-2",
+                                "dojo",
+                                "eleventy",
+                                "elysia",
+                                "ember",
+                                "eve",
+                                "express",
+                                "factory-eve",
+                                "fastapi",
+                                "fasthtml",
+                                "fastify",
+                                "flask",
+                                "gatsby",
+                                "go",
+                                "gridsome",
+                                "h3",
+                                "hexo",
+                                "hono",
+                                "hugo",
+                                "hydrogen",
+                                "ionic-angular",
+                                "ionic-react",
+                                "jekyll",
+                                "koa",
+                                "mastra",
+                                "middleman",
+                                "nestjs",
+                                "nextjs",
+                                "nitro",
+                                "node",
+                                "nuxtjs",
+                                "parcel",
+                                "polymer",
+                                "preact",
+                                "python",
+                                "react-router",
+                                "redwoodjs",
+                                "remix",
+                                "ruby",
+                                "rust",
+                                "saber",
+                                "sanity",
+                                "sanity-v2",
+                                "sapper",
+                                "scully",
+                                "services",
+                                "solidstart",
+                                "solidstart-1",
+                                "stencil",
+                                "storybook",
+                                "svelte",
+                                "sveltekit",
+                                "sveltekit-1",
+                                "tanstack-start",
+                                "tanstack-start-lovable",
+                                "umijs",
+                                "vite",
+                                "vitepress",
+                                "vue",
+                                "vuepress",
+                                "xmcp",
+                                "zola",
+                                null
+                              ]
                             },
-                            {
-                              "items": {
-                                "properties": {
-                                  "createdAt": {
-                                    "type": "number"
-                                  },
-                                  "delivery": {
-                                    "oneOf": [
-                                      {
-                                        "properties": {
-                                          "auth": {
-                                            "oneOf": [
-                                              {
-                                                "properties": {
-                                                  "audience": {
-                                                    "type": "string",
-                                                    "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
-                                                  },
-                                                  "mode": {
-                                                    "type": "string",
-                                                    "enum": [
-                                                      "jwt_bearer"
-                                                    ]
-                                                  },
-                                                  "type": {
-                                                    "type": "string",
-                                                    "enum": [
-                                                      "oidc"
-                                                    ]
-                                                  }
-                                                },
-                                                "required": [
-                                                  "mode",
-                                                  "type"
-                                                ],
-                                                "type": "object"
-                                              },
-                                              {
-                                                "properties": {
-                                                  "audience": {
-                                                    "type": "string",
-                                                    "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
-                                                  },
-                                                  "authorizationDetails": {
-                                                    "type": "string",
-                                                    "description": "RFC 9396 authorization details, as a JSON object or array string."
-                                                  },
-                                                  "clientId": {
-                                                    "type": "string"
-                                                  },
-                                                  "mode": {
-                                                    "type": "string",
-                                                    "enum": [
-                                                      "token_exchange"
-                                                    ]
-                                                  },
-                                                  "resource": {
-                                                    "type": "string"
-                                                  },
-                                                  "scope": {
-                                                    "type": "string"
-                                                  },
-                                                  "tokenUrl": {
-                                                    "type": "string"
-                                                  },
-                                                  "type": {
-                                                    "type": "string",
-                                                    "enum": [
-                                                      "oidc"
-                                                    ]
-                                                  }
-                                                },
-                                                "required": [
-                                                  "mode",
-                                                  "tokenUrl",
-                                                  "type"
-                                                ],
-                                                "type": "object"
-                                              }
-                                            ]
-                                          },
-                                          "compression": {
-                                            "type": "string",
-                                            "enum": [
-                                              "gzip",
-                                              "none"
-                                            ]
-                                          },
-                                          "encoding": {
-                                            "type": "string",
-                                            "enum": [
-                                              "json",
-                                              "ndjson"
-                                            ]
-                                          },
-                                          "endpoint": {
-                                            "type": "string"
-                                          },
-                                          "headers": {
-                                            "additionalProperties": {
-                                              "type": "string"
-                                            },
-                                            "type": "object"
-                                          },
-                                          "secret": {
-                                            "oneOf": [
-                                              {
-                                                "type": "string"
-                                              },
-                                              {
-                                                "properties": {
-                                                  "kind": {
-                                                    "type": "string",
-                                                    "enum": [
-                                                      "INTEGRATION_SECRET"
-                                                    ]
-                                                  }
-                                                },
-                                                "required": [
-                                                  "kind"
-                                                ],
-                                                "type": "object"
-                                              }
-                                            ]
-                                          },
-                                          "staticIp": {
-                                            "type": "boolean",
-                                            "enum": [
-                                              false,
-                                              true
-                                            ],
-                                            "description": "Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`."
-                                          },
-                                          "type": {
-                                            "type": "string",
-                                            "enum": [
-                                              "http"
-                                            ]
-                                          }
-                                        },
-                                        "required": [
-                                          "encoding",
-                                          "endpoint",
-                                          "headers",
-                                          "type"
-                                        ],
-                                        "type": "object"
-                                      },
-                                      {
-                                        "properties": {
-                                          "auth": {
-                                            "oneOf": [
-                                              {
-                                                "properties": {
-                                                  "audience": {
-                                                    "type": "string",
-                                                    "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
-                                                  },
-                                                  "mode": {
-                                                    "type": "string",
-                                                    "enum": [
-                                                      "jwt_bearer"
-                                                    ]
-                                                  },
-                                                  "type": {
-                                                    "type": "string",
-                                                    "enum": [
-                                                      "oidc"
-                                                    ]
-                                                  }
-                                                },
-                                                "required": [
-                                                  "mode",
-                                                  "type"
-                                                ],
-                                                "type": "object"
-                                              },
-                                              {
-                                                "properties": {
-                                                  "audience": {
-                                                    "type": "string",
-                                                    "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
-                                                  },
-                                                  "authorizationDetails": {
-                                                    "type": "string",
-                                                    "description": "RFC 9396 authorization details, as a JSON object or array string."
-                                                  },
-                                                  "clientId": {
-                                                    "type": "string"
-                                                  },
-                                                  "mode": {
-                                                    "type": "string",
-                                                    "enum": [
-                                                      "token_exchange"
-                                                    ]
-                                                  },
-                                                  "resource": {
-                                                    "type": "string"
-                                                  },
-                                                  "scope": {
-                                                    "type": "string"
-                                                  },
-                                                  "tokenUrl": {
-                                                    "type": "string"
-                                                  },
-                                                  "type": {
-                                                    "type": "string",
-                                                    "enum": [
-                                                      "oidc"
-                                                    ]
-                                                  }
-                                                },
-                                                "required": [
-                                                  "mode",
-                                                  "tokenUrl",
-                                                  "type"
-                                                ],
-                                                "type": "object"
-                                              }
-                                            ]
-                                          },
-                                          "encoding": {
-                                            "type": "string",
-                                            "enum": [
-                                              "json",
-                                              "proto"
-                                            ]
-                                          },
-                                          "endpoint": {
-                                            "properties": {
-                                              "traces": {
-                                                "type": "string"
-                                              }
-                                            },
-                                            "required": [
-                                              "traces"
-                                            ],
-                                            "type": "object"
-                                          },
-                                          "headers": {
-                                            "additionalProperties": {
-                                              "type": "string"
-                                            },
-                                            "type": "object"
-                                          },
-                                          "secret": {
-                                            "oneOf": [
-                                              {
-                                                "type": "string"
-                                              },
-                                              {
-                                                "properties": {
-                                                  "kind": {
-                                                    "type": "string",
-                                                    "enum": [
-                                                      "INTEGRATION_SECRET"
-                                                    ]
-                                                  }
-                                                },
-                                                "required": [
-                                                  "kind"
-                                                ],
-                                                "type": "object"
-                                              }
-                                            ]
-                                          },
-                                          "staticIp": {
-                                            "type": "boolean",
-                                            "enum": [
-                                              false,
-                                              true
-                                            ],
-                                            "description": "See {@link DrainDeliveryHttp.staticIp}."
-                                          },
-                                          "type": {
-                                            "type": "string",
-                                            "enum": [
-                                              "otlphttp"
-                                            ]
-                                          }
-                                        },
-                                        "required": [
-                                          "encoding",
-                                          "endpoint",
-                                          "headers",
-                                          "type"
-                                        ],
-                                        "type": "object"
-                                      },
-                                      {
-                                        "properties": {
-                                          "endpoint": {
-                                            "type": "string"
-                                          },
-                                          "table": {
-                                            "type": "string"
-                                          },
-                                          "type": {
-                                            "type": "string",
-                                            "enum": [
-                                              "clickhouse"
-                                            ]
-                                          }
-                                        },
-                                        "required": [
-                                          "endpoint",
-                                          "table",
-                                          "type"
-                                        ],
-                                        "type": "object"
-                                      },
-                                      {
-                                        "properties": {
-                                          "compression": {
-                                            "type": "string",
-                                            "enum": [
-                                              "gzip",
-                                              "none"
-                                            ]
-                                          },
-                                          "encoding": {
-                                            "type": "string",
-                                            "enum": [
-                                              "json",
-                                              "ndjson"
-                                            ]
-                                          },
-                                          "endpoint": {
-                                            "type": "string"
-                                          },
-                                          "fileStructure": {
-                                            "type": "string",
-                                            "enum": [
-                                              "hive"
-                                            ]
-                                          },
-                                          "kmsKeyId": {
-                                            "type": "string"
-                                          },
-                                          "objectAcl": {
-                                            "type": "string",
-                                            "enum": [
-                                              "authenticated-read",
-                                              "aws-exec-read",
-                                              "bucket-owner-full-control",
-                                              "bucket-owner-read",
-                                              "private",
-                                              "public-read",
-                                              "public-read-write"
-                                            ]
-                                          },
-                                          "region": {
-                                            "type": "string"
-                                          },
-                                          "roleArn": {
-                                            "type": "string"
-                                          },
-                                          "serverSideEncryption": {
-                                            "type": "string",
-                                            "enum": [
-                                              "AES256",
-                                              "aws:kms",
-                                              "aws:kms:dsse"
-                                            ]
-                                          },
-                                          "type": {
-                                            "type": "string",
-                                            "enum": [
-                                              "s3"
-                                            ]
-                                          }
-                                        },
-                                        "required": [
-                                          "compression",
-                                          "encoding",
-                                          "endpoint",
-                                          "fileStructure",
-                                          "region",
-                                          "roleArn",
-                                          "type"
-                                        ],
-                                        "type": "object"
-                                      },
-                                      {
-                                        "properties": {
-                                          "target": {
-                                            "type": "string",
-                                            "enum": [
-                                              "vercel-otel-traces-db"
-                                            ]
-                                          },
-                                          "type": {
-                                            "type": "string",
-                                            "enum": [
-                                              "internal"
-                                            ]
-                                          }
-                                        },
-                                        "required": [
-                                          "target",
-                                          "type"
-                                        ],
-                                        "type": "object"
-                                      }
-                                    ]
-                                  },
-                                  "disabledAt": {
-                                    "type": "number"
-                                  },
-                                  "disabledBy": {
-                                    "type": "string"
-                                  },
-                                  "disabledReason": {
-                                    "type": "string",
-                                    "enum": [
-                                      "account-plan-downgrade",
-                                      "auto-paused-delivery-errors",
-                                      "disabled-by-admin",
-                                      "disabled-by-owner",
-                                      "feature-not-available",
-                                      "limits-exceeded"
-                                    ]
-                                  },
-                                  "firstErrorTimestamp": {
-                                    "type": "number"
-                                  },
-                                  "id": {
-                                    "type": "string"
-                                  },
-                                  "name": {
-                                    "type": "string"
-                                  },
-                                  "ownerId": {
-                                    "type": "string"
-                                  },
-                                  "projectIds": {
-                                    "items": {
-                                      "type": "string"
-                                    },
-                                    "type": "array"
-                                  },
-                                  "sampling": {
-                                    "items": {
-                                      "properties": {
-                                        "env": {
-                                          "type": "string",
-                                          "enum": [
-                                            "preview",
-                                            "production"
-                                          ]
-                                        },
-                                        "rate": {
-                                          "type": "number"
-                                        },
-                                        "requestPath": {
-                                          "type": "string"
-                                        },
-                                        "type": {
-                                          "type": "string",
-                                          "enum": [
-                                            "head_sampling"
-                                          ]
-                                        }
-                                      },
-                                      "required": [
-                                        "rate",
-                                        "type"
-                                      ],
-                                      "type": "object"
-                                    },
-                                    "type": "array"
-                                  },
-                                  "schemas": {
-                                    "properties": {
-                                      "ai_gateway": {
-                                        "type": "object"
-                                      },
-                                      "analytics": {
-                                        "type": "object"
-                                      },
-                                      "audit_log": {
-                                        "type": "object"
-                                      },
-                                      "cdn_request": {
-                                        "type": "object"
-                                      },
-                                      "connect": {
-                                        "type": "object"
-                                      },
-                                      "log": {
-                                        "type": "object"
-                                      },
-                                      "speed_insights": {
-                                        "type": "object"
-                                      },
-                                      "trace": {
-                                        "type": "object"
-                                      }
-                                    },
-                                    "type": "object"
-                                  },
-                                  "source": {
-                                    "oneOf": [
-                                      {
-                                        "properties": {
-                                          "defaultFor": {
-                                            "type": "string",
-                                            "enum": [
-                                              "eve-tracing",
-                                              "nextjs-tracing"
-                                            ],
-                                            "description": "Informational marker for a system-owned default drain."
-                                          },
-                                          "kind": {
-                                            "type": "string",
-                                            "enum": [
-                                              "self-served"
-                                            ]
-                                          }
-                                        },
-                                        "required": [
-                                          "kind"
-                                        ],
-                                        "type": "object"
-                                      },
-                                      {
-                                        "properties": {
-                                          "externalResourceId": {
-                                            "type": "string"
-                                          },
-                                          "integrationConfigurationId": {
-                                            "type": "string"
-                                          },
-                                          "integrationId": {
-                                            "type": "string"
-                                          },
-                                          "kind": {
-                                            "type": "string",
-                                            "enum": [
-                                              "integration"
-                                            ]
-                                          },
-                                          "resourceId": {
-                                            "type": "string"
-                                          }
-                                        },
-                                        "required": [
-                                          "integrationConfigurationId",
-                                          "integrationId",
-                                          "kind"
-                                        ],
-                                        "type": "object"
-                                      }
-                                    ]
-                                  },
-                                  "status": {
-                                    "type": "string",
-                                    "enum": [
-                                      "disabled",
-                                      "enabled",
-                                      "errored"
-                                    ]
-                                  },
-                                  "teamId": {
-                                    "nullable": true,
-                                    "type": "string"
-                                  },
-                                  "updatedAt": {
-                                    "type": "number"
-                                  },
-                                  "deliveryStats": {
-                                    "properties": {
-                                      "attempts": {
-                                        "type": "number",
-                                        "description": "Finished deliveries in the window: delivered plus finally failed."
-                                      },
-                                      "failures": {
-                                        "type": "number",
-                                        "description": "Deliveries that finally failed in the window."
-                                      },
-                                      "state": {
-                                        "type": "string",
-                                        "enum": [
-                                          "failing",
-                                          "healthy",
-                                          "unknown"
-                                        ]
-                                      },
-                                      "totalFailedDeliveries": {
-                                        "type": "number",
-                                        "description": "Deliveries that finally failed in the window, after any automatic retries."
-                                      },
-                                      "totalRetriedDeliveries": {
-                                        "type": "number",
-                                        "description": "Deliveries whose first try failed and were scheduled for an automatic retry in the window, whatever their final outcome."
-                                      },
-                                      "totalSuccessfulDeliveries": {
-                                        "type": "number",
-                                        "description": "Deliveries delivered in the window, on the first try or after automatic retries."
-                                      },
-                                      "window": {
-                                        "type": "string",
-                                        "enum": [
-                                          "24h"
-                                        ]
-                                      }
-                                    },
-                                    "required": [
-                                      "attempts",
-                                      "failures",
-                                      "state",
-                                      "totalFailedDeliveries",
-                                      "totalRetriedDeliveries",
-                                      "totalSuccessfulDeliveries",
-                                      "window"
-                                    ],
-                                    "type": "object",
-                                    "description": "Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window."
-                                  },
-                                  "enableAutoPause": {
-                                    "type": "boolean",
-                                    "enum": [
-                                      false,
-                                      true
-                                    ],
-                                    "description": "Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way."
-                                  },
-                                  "filterV2": {
-                                    "properties": {
-                                      "filter": {
-                                        "oneOf": [
-                                          {
-                                            "properties": {
-                                              "deployment": {
-                                                "properties": {
-                                                  "environments": {
-                                                    "items": {
-                                                      "type": "string",
-                                                      "enum": [
-                                                        "preview",
-                                                        "production"
-                                                      ]
-                                                    },
-                                                    "type": "array"
-                                                  }
-                                                },
-                                                "type": "object"
-                                              },
-                                              "log": {
-                                                "properties": {
-                                                  "legacy_excludeCachedStaticAssetLogs": {
-                                                    "type": "boolean",
-                                                    "enum": [
-                                                      false,
-                                                      true
-                                                    ]
-                                                  },
-                                                  "sources": {
-                                                    "items": {
-                                                      "type": "string",
-                                                      "enum": [
-                                                        "build",
-                                                        "edge",
-                                                        "external",
-                                                        "firewall",
-                                                        "lambda",
-                                                        "redirect",
-                                                        "static"
-                                                      ]
-                                                    },
-                                                    "type": "array"
-                                                  }
-                                                },
-                                                "type": "object"
-                                              },
-                                              "project": {
-                                                "properties": {
-                                                  "ids": {
-                                                    "items": {
-                                                      "type": "string"
-                                                    },
-                                                    "type": "array"
-                                                  }
-                                                },
-                                                "type": "object"
-                                              },
-                                              "type": {
-                                                "type": "string",
-                                                "enum": [
-                                                  "basic"
-                                                ]
-                                              }
-                                            },
-                                            "required": [
-                                              "type"
-                                            ],
-                                            "type": "object"
-                                          },
-                                          {
-                                            "properties": {
-                                              "text": {
-                                                "type": "string"
-                                              },
-                                              "type": {
-                                                "type": "string",
-                                                "enum": [
-                                                  "odata"
-                                                ]
-                                              }
-                                            },
-                                            "required": [
-                                              "text",
-                                              "type"
-                                            ],
-                                            "type": "object"
-                                          },
-                                          {
-                                            "properties": {
-                                              "text": {
-                                                "type": "string"
-                                              },
-                                              "type": {
-                                                "type": "string",
-                                                "enum": [
-                                                  "kql"
-                                                ]
-                                              }
-                                            },
-                                            "required": [
-                                              "text",
-                                              "type"
-                                            ],
-                                            "type": "object"
-                                          }
-                                        ]
-                                      },
-                                      "version": {
-                                        "type": "string",
-                                        "enum": [
-                                          "v2"
-                                        ]
-                                      }
-                                    },
-                                    "required": [
-                                      "filter",
-                                      "version"
-                                    ],
-                                    "type": "object"
-                                  },
-                                  "integrationConfigurationUri": {
-                                    "type": "string"
-                                  },
-                                  "integrationIcon": {
-                                    "type": "string"
-                                  },
-                                  "integrationWebsite": {
-                                    "type": "string"
-                                  },
-                                  "projectAccess": {
-                                    "oneOf": [
-                                      {
-                                        "properties": {
-                                          "access": {
-                                            "type": "string",
-                                            "enum": [
-                                              "all"
-                                            ]
-                                          },
-                                          "managedBy": {
-                                            "type": "string",
-                                            "enum": [
-                                              "drain",
-                                              "integration"
-                                            ]
-                                          }
-                                        },
-                                        "required": [
-                                          "access",
-                                          "managedBy"
-                                        ],
-                                        "type": "object"
-                                      },
-                                      {
-                                        "properties": {
-                                          "access": {
-                                            "type": "string",
-                                            "enum": [
-                                              "some"
-                                            ]
-                                          },
-                                          "projectIds": {
-                                            "items": {
-                                              "type": "string"
-                                            },
-                                            "type": "array"
-                                          },
-                                          "managedBy": {
-                                            "type": "string",
-                                            "enum": [
-                                              "drain",
-                                              "integration"
-                                            ]
-                                          }
-                                        },
-                                        "required": [
-                                          "access",
-                                          "managedBy",
-                                          "projectIds"
-                                        ],
-                                        "type": "object"
-                                      }
-                                    ]
-                                  }
-                                },
-                                "required": [
-                                  "createdAt",
-                                  "delivery",
-                                  "id",
-                                  "name",
-                                  "ownerId",
-                                  "schemas",
-                                  "source",
-                                  "updatedAt"
-                                ],
-                                "type": "object"
-                              },
-                              "type": "array"
+                            "id": {
+                              "type": "string"
+                            },
+                            "latestDeployment": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
                             }
-                          ]
-                        }
-                      },
-                      "required": [
-                        "drains"
-                      ],
-                      "type": "object"
-                    }
-                  ]
+                          },
+                          "required": [
+                            "id",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "deliveryFormat",
+                      "url",
+                      "name",
+                      "ownerId",
+                      "createdAt",
+                      "deletedAt",
+                      "updatedAt",
+                      "environments"
+                    ]
+                  },
+                  "type": "array"
                 }
               }
             }
@@ -60690,21 +59143,13 @@
             }
           },
           {
-            "name": "includeMetadata",
-            "in": "query",
-            "schema": {
-              "type": "boolean",
-              "default": false
-            }
-          },
-          {
-            "name": "includeDeliveryStats",
-            "description": "Include `deliveryStats` with the delivery health of each drain over the last 24 hours. Ignored for teams without drain delivery metrics.",
+            "name": "includeSecrets",
+            "description": "Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store.",
             "in": "query",
             "schema": {
               "type": "boolean",
               "default": false,
-              "description": "Include `deliveryStats` with the delivery health of each drain over the last 24 hours. Ignored for teams without drain delivery metrics."
+              "description": "Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store."
             }
           },
           {
@@ -60752,7 +59197,7 @@
             }
           },
           "400": {
-            "description": "One of the provided values in the request body is invalid."
+            "description": "One of the provided values in the request body is invalid.\nOne of the provided values in the request query is invalid."
           },
           "401": {
             "description": "The request is not authorized."
@@ -60768,6 +59213,16 @@
           }
         },
         "parameters": [
+          {
+            "name": "includeSecrets",
+            "description": "Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store.",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "description": "Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store."
+            }
+          },
           {
             "description": "The Team identifier to perform the request on behalf of.",
             "in": "query",
@@ -62492,7 +60947,7 @@
             }
           },
           "400": {
-            "description": "One of the provided values in the request body is invalid."
+            "description": "One of the provided values in the request body is invalid.\nOne of the provided values in the request query is invalid."
           },
           "401": {
             "description": "The request is not authorized."
@@ -62511,6 +60966,16 @@
           }
         },
         "parameters": [
+          {
+            "name": "includeSecrets",
+            "description": "Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store.",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "description": "Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store."
+            }
+          },
           {
             "description": "The Team identifier to perform the request on behalf of.",
             "in": "query",
@@ -64752,6 +63217,16 @@
             }
           },
           {
+            "name": "includeSecrets",
+            "description": "Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store.",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "description": "Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store."
+            }
+          },
+          {
             "description": "The Team identifier to perform the request on behalf of.",
             "in": "query",
             "name": "teamId",
@@ -65664,6 +64139,17 @@
             }
           },
           {
+            "name": "includeSecrets",
+            "description": "Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store.",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "description": "Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store."
+            }
+          },
+          {
             "description": "The Team identifier to perform the request on behalf of.",
             "in": "query",
             "name": "teamId",
@@ -65684,7 +64170,7 @@
         ]
       },
       "patch": {
-        "description": "Update the configuration of an existing drain. A `delivery` with masked values is rejected, and only a drain connected to a Marketplace store can take its delivery from it. Endpoint and header values of a drain connected to a Marketplace store are masked for every caller.",
+        "description": "Update the configuration of an existing drain. Masked values in `delivery` that match what the API returned keep the stored values; other masked values are rejected, and only a drain connected to a Marketplace store can take its delivery from it. Endpoint and header values of a drain connected to a Marketplace store are masked for every caller.",
         "operationId": "updateDrain",
         "security": [
           {
@@ -67319,6 +65805,17 @@
             "required": true,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "includeSecrets",
+            "description": "Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store.",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "description": "Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store."
             }
           },
           {
@@ -70634,7 +69131,7 @@
         ]
       },
       "patch": {
-        "description": "Update multiple Global Config Items in batch.",
+        "description": "Update multiple Global Config items in a single request. Use `If-Match` to avoid overwriting changes made since your read. The response includes the digest for the resulting items, even if the update changed nothing. The digest covers item keys and values. Description changes leave it unchanged. Empty batches require permission to read the Global Config.",
         "operationId": "patchEdgeConfigItems",
         "security": [
           {
@@ -70652,11 +69149,15 @@
               "application/json": {
                 "schema": {
                   "properties": {
+                    "digest": {
+                      "type": "string"
+                    },
                     "status": {
                       "type": "string"
                     }
                   },
                   "required": [
+                    "digest",
                     "status"
                   ],
                   "type": "object"
@@ -70665,7 +69166,7 @@
             }
           },
           "400": {
-            "description": "One of the provided values in the request body is invalid.\nOne of the provided values in the request query is invalid."
+            "description": "One of the provided values in the request body is invalid.\nOne of the provided values in the request query is invalid.\nOne of the provided values in the headers is invalid"
           },
           "401": {
             "description": "The request is not authorized."
@@ -70680,16 +69181,26 @@
             "description": ""
           },
           "409": {
-            "description": ""
+            "description": "A key in a `create` operation already exists, or another write is still in progress (`edge_config_update_in_progress`)."
           },
           "410": {
             "description": ""
           },
           "412": {
-            "description": ""
+            "description": "The `If-Match` digest does not match the current store (`precondition_failed`). Fetch a new digest, reread the items, and reapply your changes before retrying."
           }
         },
         "parameters": [
+          {
+            "in": "header",
+            "description": "A single store digest in double quotes. Get the `digest` from `GET /v1/global-config/{edgeConfigId}` before reading the items you plan to change. If your changes build on a previous PATCH, use the `digest` from that response. The item list's `ETag` is a cache validator. Omit `If-Match` for an unconditional update.",
+            "schema": {
+              "type": "string",
+              "pattern": "^\"[0-9a-f]{64}\"$",
+              "description": "A single store digest in double quotes. Get the `digest` from `GET /v1/global-config/{edgeConfigId}` before reading the items you plan to change. If your changes build on a previous PATCH, use the `digest` from that response. The item list's `ETag` is a cache validator. Omit `If-Match` for an unconditional update."
+            },
+            "name": "If-Match"
+          },
           {
             "name": "edgeConfigId",
             "in": "path",
@@ -93235,7 +91746,7 @@
             }
           },
           "400": {
-            "description": ""
+            "description": "One of the provided values in the request query is invalid."
           },
           "401": {
             "description": "The request is not authorized."
@@ -93251,6 +91762,16 @@
           }
         },
         "parameters": [
+          {
+            "name": "includeSecrets",
+            "description": "Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store.",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "description": "Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store."
+            }
+          },
           {
             "description": "The Team identifier to perform the request on behalf of.",
             "in": "query",
@@ -93678,7 +92199,7 @@
         ]
       }
     },
-    "/api-keys": {
+    "/v1/api-keys": {
       "post": {
         "description": "",
         "operationId": "createApiKeys",
@@ -93932,7 +92453,7 @@
         }
       }
     },
-    "/api-keys/{apiKeyID}/quota": {
+    "/v1/api-keys/{apiKeyID}/quota": {
       "patch": {
         "description": "Set, change, or remove the AI Gateway budget on an API key. Creates the budget if the key does not have one.",
         "operationId": "updateApiKeyQuota",
@@ -96107,7 +94628,7 @@
     },
     "/v1/kms/issuers/{issuerId}": {
       "get": {
-        "description": "Retrieve a single KMS issuer by its ID. Accepts a team or organization bearer token, or an OIDC token authorized by one of the issuer's policies (e.g. a connex-grant token). The OIDC path returns the issuer without policies, since a policy token only proves signing access, not management access.",
+        "description": "Retrieve a single KMS issuer by its ID. Accepts a team or organization bearer token, or an OIDC token authorized by one of the issuer's policies. The OIDC path returns the issuer without policies, since a policy token only proves signing access, not management access.",
         "operationId": "getKmsIssuer",
         "security": [
           {
@@ -97499,7 +96020,7 @@
     },
     "/v1/projects/{projectId}/deployments/{deploymentId}/runtime-logs": {
       "get": {
-        "description": "Returns a stream of logs for a given deployment.",
+        "description": "Streams live runtime logs for a deployment as newline-delimited JSON. The first poll looks back 10 seconds from when polling starts. The response headers arrive after the first successful poll, even if it returns no logs. Parse each line as a separate JSON object and close the connection when you stop watching. The server ends the stream after about five minutes or when it reaches your plan's line limit. A final line can indicate a limit with `source: \"delimiter\"` and `level: \"error\"`. For a bounded JSON response, call `POST /v1/observability/events` with `event: \"vercel.log\"` and a time range. This event reads historical runtime logs and requires permission to list logs for the requested projects.",
         "operationId": "getRuntimeLogs",
         "security": [
           {
@@ -99350,6 +97871,14 @@
                                           },
                                           "minItems": 1,
                                           "description": "The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together."
+                                        },
+                                        "inheritStandardProtectionAsAll": {
+                                          "type": "boolean",
+                                          "enum": [
+                                            false,
+                                            true
+                                          ],
+                                          "description": "Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments."
                                         },
                                         "isDefaultApp": {
                                           "type": "boolean",
@@ -102894,6 +101423,14 @@
                                     },
                                     "minItems": 1,
                                     "description": "The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together."
+                                  },
+                                  "inheritStandardProtectionAsAll": {
+                                    "type": "boolean",
+                                    "enum": [
+                                      false,
+                                      true
+                                    ],
+                                    "description": "Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments."
                                   },
                                   "isDefaultApp": {
                                     "type": "boolean",
@@ -129079,6 +127616,14 @@
                                         "minItems": 1,
                                         "description": "The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together."
                                       },
+                                      "inheritStandardProtectionAsAll": {
+                                        "type": "boolean",
+                                        "enum": [
+                                          false,
+                                          true
+                                        ],
+                                        "description": "Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments."
+                                      },
                                       "isDefaultApp": {
                                         "type": "boolean",
                                         "enum": [
@@ -137975,6 +136520,14 @@
                               },
                               "minItems": 1,
                               "description": "The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together."
+                            },
+                            "inheritStandardProtectionAsAll": {
+                              "type": "boolean",
+                              "enum": [
+                                false,
+                                true
+                              ],
+                              "description": "Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments."
                             },
                             "isDefaultApp": {
                               "type": "boolean",
@@ -147177,6 +145730,14 @@
                               "minItems": 1,
                               "description": "The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together."
                             },
+                            "inheritStandardProtectionAsAll": {
+                              "type": "boolean",
+                              "enum": [
+                                false,
+                                true
+                              ],
+                              "description": "Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments."
+                            },
                             "isDefaultApp": {
                               "type": "boolean",
                               "enum": [
@@ -155636,6 +154197,14 @@
                               },
                               "minItems": 1,
                               "description": "The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together."
+                            },
+                            "inheritStandardProtectionAsAll": {
+                              "type": "boolean",
+                              "enum": [
+                                false,
+                                true
+                              ],
+                              "description": "Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments."
                             },
                             "isDefaultApp": {
                               "type": "boolean",
@@ -165454,6 +164023,14 @@
                               "minItems": 1,
                               "description": "The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together."
                             },
+                            "inheritStandardProtectionAsAll": {
+                              "type": "boolean",
+                              "enum": [
+                                false,
+                                true
+                              ],
+                              "description": "Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments."
+                            },
                             "isDefaultApp": {
                               "type": "boolean",
                               "enum": [
@@ -173908,6 +172485,14 @@
                               "minItems": 1,
                               "description": "The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together."
                             },
+                            "inheritStandardProtectionAsAll": {
+                              "type": "boolean",
+                              "enum": [
+                                false,
+                                true
+                              ],
+                              "description": "Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments."
+                            },
                             "isDefaultApp": {
                               "type": "boolean",
                               "enum": [
@@ -181337,7 +179922,7 @@
     },
     "/v9/projects/{idOrName}/domains/{domain}/verify": {
       "post": {
-        "description": "Attempts to verify a project domain with `verified = false` by checking the correctness of the project domain's `verification` challenge.",
+        "description": "Attempts to verify a project domain with `verified = false` by checking the correctness of the project domain's `verification` challenge. When HTTP verification is enabled and both probes fail, a verification error can include `error.httpVerification.attempts`. The array has one entry for `http://` and one for `https://`. Each entry contains the challenge `url`, a failure `reason`, and the HTTP `status` when available. Possible reasons are `redirect`, `unexpected_status`, `timeout`, `body_mismatch`, `response_too_large`, and `request_failed`.",
         "operationId": "verifyProjectDomain",
         "security": [
           {
@@ -196634,6 +195219,14 @@
                               "minItems": 1,
                               "description": "The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together."
                             },
+                            "inheritStandardProtectionAsAll": {
+                              "type": "boolean",
+                              "enum": [
+                                false,
+                                true
+                              ],
+                              "description": "Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments."
+                            },
                             "isDefaultApp": {
                               "type": "boolean",
                               "enum": [
@@ -201233,6 +199826,10 @@
                   "doNotInheritDefaultAppManagedRules": {
                     "type": "boolean",
                     "description": "Whether requests routed to this project skip the default application's managed rulesets, so only this project's own managed rulesets apply. Can only be set for child applications."
+                  },
+                  "inheritStandardProtectionAsAll": {
+                    "type": "boolean",
+                    "description": "Whether the default application's Standard Protection also protects this project's production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. Can only be set for child applications."
                   }
                 }
               }
@@ -256873,6 +255470,9 @@
           "404": {
             "description": ""
           },
+          "409": {
+            "description": ""
+          },
           "410": {
             "description": ""
           },
@@ -257144,6 +255744,9 @@
           },
           "404": {
             "description": "The team was not found."
+          },
+          "409": {
+            "description": ""
           },
           "410": {
             "description": ""
@@ -258879,6 +257482,9 @@
             "description": "You do not have permission to access this resource."
           },
           "404": {
+            "description": ""
+          },
+          "409": {
             "description": ""
           },
           "410": {
@@ -275428,6 +274034,13 @@
                                   "projectId"
                                 ],
                                 "type": "object"
+                              },
+                              "inheritStandardProtectionAsAll": {
+                                "type": "boolean",
+                                "enum": [
+                                  true
+                                ],
+                                "description": "Set on the aliases of a child project that protects its production domains. The default app's Standard Protection then protects every path of the alias, including the paths served by other projects in the group."
                               }
                             },
                             "required": [
@@ -275938,6 +274551,13 @@
                             "projectId"
                           ],
                           "type": "object"
+                        },
+                        "inheritStandardProtectionAsAll": {
+                          "type": "boolean",
+                          "enum": [
+                            true
+                          ],
+                          "description": "Set on the aliases of a child project that protects its production domains. The default app's Standard Protection then protects every path of the alias, including the paths served by other projects in the group."
                         }
                       },
                       "required": [
@@ -288335,6 +286955,18 @@
               },
               {
                 "properties": {
+                  "installationId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "installationId"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
                   "gitlabEmail": {
                     "type": "string"
                   },
@@ -293788,6 +292420,14 @@
                                     "minItems": 1,
                                     "description": "The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together."
                                   },
+                                  "inheritStandardProtectionAsAll": {
+                                    "type": "boolean",
+                                    "enum": [
+                                      false,
+                                      true
+                                    ],
+                                    "description": "Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments."
+                                  },
                                   "isDefaultApp": {
                                     "type": "boolean",
                                     "enum": [
@@ -293956,6 +292596,14 @@
                                 },
                                 "minItems": 1,
                                 "description": "The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together."
+                              },
+                              "inheritStandardProtectionAsAll": {
+                                "type": "boolean",
+                                "enum": [
+                                  false,
+                                  true
+                                ],
+                                "description": "Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments."
                               },
                               "isDefaultApp": {
                                 "type": "boolean",
@@ -313416,6 +312064,120 @@
                   "occurredAt": {
                     "type": "number"
                   },
+                  "sessionId": {
+                    "type": "string"
+                  },
+                  "sessionKind": {
+                    "type": "string",
+                    "description": "Currently emitted session kinds: chat, investigation."
+                  },
+                  "surface": {
+                    "type": "string",
+                    "description": "Currently emitted surfaces: dashboard, internal, slack, automation, github."
+                  },
+                  "branchRef": {
+                    "nullable": true,
+                    "type": "string"
+                  },
+                  "commitSha": {
+                    "nullable": true,
+                    "type": "string"
+                  },
+                  "deploymentId": {
+                    "nullable": true,
+                    "type": "string",
+                    "description": "Null for a repository's findings and those of an undeployed commit."
+                  },
+                  "environment": {
+                    "nullable": true,
+                    "type": "string",
+                    "description": "Null for a repository's findings."
+                  },
+                  "findingId": {
+                    "type": "string"
+                  },
+                  "findingNumber": {
+                    "type": "number"
+                  },
+                  "pullRequestNumber": {
+                    "nullable": true,
+                    "type": "number"
+                  },
+                  "repository": {
+                    "nullable": true,
+                    "type": "string",
+                    "description": "The GitHub repository, such as `acme/app`, commit, and pull request the event's review read: the one that found the finding, or for a resolution, the one that fixed it. Null for uploaded files; absent from events recorded before they were sent."
+                  },
+                  "severity": {
+                    "type": "string"
+                  },
+                  "targetId": {
+                    "type": "string"
+                  },
+                  "targetKind": {
+                    "type": "string",
+                    "enum": [
+                      "project",
+                      "repository"
+                    ],
+                    "description": "A repository's findings are in code no project runs."
+                  },
+                  "targetName": {
+                    "type": "string"
+                  },
+                  "vulnerabilityClass": {
+                    "type": "string"
+                  },
+                  "fixCommitSha": {
+                    "nullable": true,
+                    "type": "string"
+                  },
+                  "fixPullRequestNumber": {
+                    "type": "number"
+                  },
+                  "fixRepository": {
+                    "type": "string"
+                  },
+                  "outcome": {
+                    "type": "string",
+                    "enum": [
+                      "committed",
+                      "pull_request_opened"
+                    ]
+                  }
+                },
+                "required": [
+                  "branchRef",
+                  "deploymentId",
+                  "environment",
+                  "eventId",
+                  "findingId",
+                  "findingNumber",
+                  "fixCommitSha",
+                  "fixPullRequestNumber",
+                  "fixRepository",
+                  "occurredAt",
+                  "outcome",
+                  "sessionId",
+                  "sessionKind",
+                  "severity",
+                  "surface",
+                  "targetId",
+                  "targetKind",
+                  "targetName",
+                  "vulnerabilityClass"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "eventId": {
+                    "type": "string"
+                  },
+                  "occurredAt": {
+                    "type": "number"
+                  },
                   "projectId": {
                     "nullable": true,
                     "type": "string"
@@ -314933,6 +313695,7 @@
               "disabled-integration-installation-removed",
               "disconnect-bitbucket-app",
               "disconnect-entire",
+              "disconnect-entire-installation",
               "disconnect-github",
               "disconnect-github-custom-host",
               "disconnect-github-limited",
@@ -315570,6 +314333,7 @@
               "vercel-agent-security-finding-closed",
               "vercel-agent-security-finding-created",
               "vercel-agent-security-finding-dismissed",
+              "vercel-agent-security-finding-fix-applied",
               "vercel-agent-security-finding-reopened",
               "vercel-agent-security-finding-resolved",
               "vercel-agent-security-review-policy-deleted",
@@ -316083,6 +314847,7 @@
               "disabled-integration-installation-removed",
               "disconnect-bitbucket-app",
               "disconnect-entire",
+              "disconnect-entire-installation",
               "disconnect-github",
               "disconnect-github-custom-host",
               "disconnect-github-limited",
@@ -316720,6 +315485,7 @@
               "vercel-agent-security-finding-closed",
               "vercel-agent-security-finding-created",
               "vercel-agent-security-finding-dismissed",
+              "vercel-agent-security-finding-fix-applied",
               "vercel-agent-security-finding-reopened",
               "vercel-agent-security-finding-resolved",
               "vercel-agent-security-review-policy-deleted",
@@ -316991,6 +315757,7 @@
                 "disabled-integration-installation-removed",
                 "disconnect-bitbucket-app",
                 "disconnect-entire",
+                "disconnect-entire-installation",
                 "disconnect-github",
                 "disconnect-github-custom-host",
                 "disconnect-github-limited",
@@ -317628,6 +316395,7 @@
                 "vercel-agent-security-finding-closed",
                 "vercel-agent-security-finding-created",
                 "vercel-agent-security-finding-dismissed",
+                "vercel-agent-security-finding-fix-applied",
                 "vercel-agent-security-finding-reopened",
                 "vercel-agent-security-finding-resolved",
                 "vercel-agent-security-review-policy-deleted",
@@ -321033,6 +319801,14 @@
                   "medium_under_5_percent",
                   "metered_opt_in"
                 ]
+              },
+              "discountAppliedAt": {
+                "type": "number",
+                "description": "When a temporary 100% storage discount was applied ahead of metering."
+              },
+              "discountDays": {
+                "type": "number",
+                "description": "How many days that discount was granted for."
               },
               "meteredAt": {
                 "type": "number",

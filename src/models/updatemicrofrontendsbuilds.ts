@@ -40,6 +40,10 @@ export type UpdateMicrofrontendsRequestBody = {
    * Whether requests routed to this project skip the default application's managed rulesets, so only this project's own managed rulesets apply. Can only be set for child applications.
    */
   doNotInheritDefaultAppManagedRules?: boolean | undefined;
+  /**
+   * Whether the default application's Standard Protection also protects this project's production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. Can only be set for child applications.
+   */
+  inheritStandardProtectionAsAll?: boolean | undefined;
 };
 
 export type UpdateMicrofrontendsRequest = {
@@ -1524,6 +1528,7 @@ export type UpdateMicrofrontendsRequestBody$Outbound = {
   routeObservabilityToThisProject?: boolean | undefined;
   doNotRouteWithMicrofrontendsRouting?: boolean | undefined;
   doNotInheritDefaultAppManagedRules?: boolean | undefined;
+  inheritStandardProtectionAsAll?: boolean | undefined;
 };
 
 /** @internal */
@@ -1540,6 +1545,7 @@ export const UpdateMicrofrontendsRequestBody$outboundSchema: z.ZodType<
     routeObservabilityToThisProject: z.boolean().optional(),
     doNotRouteWithMicrofrontendsRouting: z.boolean().optional(),
     doNotInheritDefaultAppManagedRules: z.boolean().optional(),
+    inheritStandardProtectionAsAll: z.boolean().optional(),
   })
 );
 

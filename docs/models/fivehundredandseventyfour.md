@@ -5,17 +5,23 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndSeventyFour } from "@vercel/sdk/models/fivehundredandsixty.js";
+import { FiveHundredAndSeventyFour } from "@vercel/sdk/models/fivehundredandsixtyfour.js";
 
 let value: FiveHundredAndSeventyFour = {
-  decision: "turn_off",
-  version: "<value>",
+  next: {
+    access: "limited",
+    limit: "<value>",
+  },
+  previous: {
+    access: "limited",
+    limit: "<value>",
+  },
 };
 ```
 
 ## Fields
 
-| Field                                                  | Type                                                   | Required                                               | Description                                            |
-| ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------ |
-| `decision`                                             | [models.PayloadDecision](../models/payloaddecision.md) | :heavy_check_mark:                                     | N/A                                                    |
-| `version`                                              | *string*                                               | :heavy_check_mark:                                     | N/A                                                    |
+| Field                                | Type                                 | Required                             | Description                          |
+| ------------------------------------ | ------------------------------------ | ------------------------------------ | ------------------------------------ |
+| `next`                               | *models.UserEventPayload574Next*     | :heavy_check_mark:                   | N/A                                  |
+| `previous`                           | *models.UserEventPayload574Previous* | :heavy_check_mark:                   | N/A                                  |

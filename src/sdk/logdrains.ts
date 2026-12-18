@@ -78,7 +78,7 @@ export class LogDrains extends ClientSDK {
   async getAllLogDrains(
     request: GetAllLogDrainsRequest,
     options?: RequestOptions,
-  ): Promise<GetAllLogDrainsResponseBody> {
+  ): Promise<Array<GetAllLogDrainsResponseBody>> {
     return unwrapAsync(logDrainsGetAllLogDrains(
       this,
       request,

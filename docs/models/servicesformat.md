@@ -5,7 +5,7 @@ Generated value shape, must be `"url"`.
 ## Example Usage
 
 ```typescript
-import { ServicesFormat } from "@vercel/sdk/models/createdeploymentservicesarchitecture.js";
+import { ServicesFormat } from "@vercel/sdk/models/createdeploymentservicesaffinity.js";
 
 let value: ServicesFormat = "url";
 ```

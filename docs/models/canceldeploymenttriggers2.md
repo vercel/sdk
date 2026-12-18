@@ -5,7 +5,7 @@ Queue trigger input event for v2beta (from vercel.json config). Consumer name is
 ## Example Usage
 
 ```typescript
-import { CancelDeploymentTriggers2 } from "@vercel/sdk/models/matcher.js";
+import { CancelDeploymentTriggers2 } from "@vercel/sdk/models/servicesheaders.js";
 
 let value: CancelDeploymentTriggers2 = {
   topic: "<value>",

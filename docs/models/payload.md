@@ -462,8 +462,7 @@ const value: models.FortyEight = {
 
 ```typescript
 const value: models.FortyNine = {
-  gitlabEmail: "<value>",
-  gitlabLogin: "<value>",
+  installationId: "<id>",
 };
 ```
 
@@ -471,8 +470,8 @@ const value: models.FortyNine = {
 
 ```typescript
 const value: models.Fifty = {
+  gitlabEmail: "<value>",
   gitlabLogin: "<value>",
-  gitlabUserId: 3882.69,
 };
 ```
 
@@ -480,8 +479,8 @@ const value: models.Fifty = {
 
 ```typescript
 const value: models.FiftyOne = {
-  bitbucketEmail: "<value>",
-  bitbucketLogin: "<value>",
+  gitlabLogin: "<value>",
+  gitlabUserId: 8561.8,
 };
 ```
 
@@ -489,7 +488,7 @@ const value: models.FiftyOne = {
 
 ```typescript
 const value: models.FiftyTwo = {
-  bitbucketAccountId: "<id>",
+  bitbucketEmail: "<value>",
   bitbucketLogin: "<value>",
 };
 ```
@@ -498,12 +497,8 @@ const value: models.FiftyTwo = {
 
 ```typescript
 const value: models.FiftyThree = {
-  prevPurchasedAmount: 7874.62,
-  project: {
-    id: "<id>",
-    name: "<value>",
-  },
-  purchasedAmount: 4039.85,
+  bitbucketAccountId: "<id>",
+  bitbucketLogin: "<value>",
 };
 ```
 
@@ -511,7 +506,12 @@ const value: models.FiftyThree = {
 
 ```typescript
 const value: models.FiftyFour = {
-  suffix: "<value>",
+  prevPurchasedAmount: 2112.52,
+  project: {
+    id: "<id>",
+    name: "<value>",
+  },
+  purchasedAmount: 8861.37,
 };
 ```
 
@@ -519,7 +519,6 @@ const value: models.FiftyFour = {
 
 ```typescript
 const value: models.FiftyFive = {
-  status: "<value>",
   suffix: "<value>",
 };
 ```
@@ -528,6 +527,7 @@ const value: models.FiftyFive = {
 
 ```typescript
 const value: models.FiftySix = {
+  status: "<value>",
   suffix: "<value>",
 };
 ```
@@ -536,10 +536,7 @@ const value: models.FiftySix = {
 
 ```typescript
 const value: models.FiftySeven = {
-  hookName: "<value>",
-  projectId: "<id>",
-  projectName: "<value>",
-  ref: "<value>",
+  suffix: "<value>",
 };
 ```
 
@@ -547,18 +544,10 @@ const value: models.FiftySeven = {
 
 ```typescript
 const value: models.FiftyEight = {
-  job: {
-    deployHook: {
-      createdAt: 3393.49,
-      id: "<id>",
-      name: "<value>",
-      ref: "<value>",
-    },
-    state: "Massachusetts",
-  },
-  project: {
-    name: "<value>",
-  },
+  hookName: "<value>",
+  projectId: "<id>",
+  projectName: "<value>",
+  ref: "<value>",
 };
 ```
 
@@ -566,7 +555,18 @@ const value: models.FiftyEight = {
 
 ```typescript
 const value: models.FiftyNine = {
-  url: "https://pessimistic-assist.info",
+  job: {
+    deployHook: {
+      createdAt: 3393.49,
+      id: "<id>",
+      name: "<value>",
+      ref: "<value>",
+    },
+    state: "North Carolina",
+  },
+  project: {
+    name: "<value>",
+  },
 };
 ```
 
@@ -574,24 +574,7 @@ const value: models.FiftyNine = {
 
 ```typescript
 const value: models.Sixty = {
-  job: {
-    headInfo: {
-      org: "<value>",
-      ref: "<value>",
-      repo: "<value>",
-      repoId: 4252.15,
-      sha: "<value>",
-    },
-    installationId: 5742.5,
-    isPrivate: false,
-    org: "<value>",
-    prId: 9902.23,
-    provider: "github-limited",
-    repo: "<value>",
-    repoId: 120.97,
-    repoPushedAt: 2965.56,
-    type: "push",
-  },
+  url: "https://optimal-litter.name/",
 };
 ```
 
@@ -599,7 +582,24 @@ const value: models.Sixty = {
 
 ```typescript
 const value: models.SixtyOne = {
-  url: "https://dependable-council.com/",
+  job: {
+    headInfo: {
+      org: "<value>",
+      ref: "<value>",
+      repo: "<value>",
+      repoId: 1102.65,
+      sha: "<value>",
+    },
+    installationId: 1846.17,
+    isPrivate: true,
+    org: "<value>",
+    prId: 1590.55,
+    projectId: "<id>",
+    provider: "github-limited",
+    repo: "<value>",
+    repoId: 7735.01,
+    type: "now-comment",
+  },
 };
 ```
 
@@ -607,6 +607,14 @@ const value: models.SixtyOne = {
 
 ```typescript
 const value: models.SixtyTwo = {
+  url: "https://severe-cash.info",
+};
+```
+
+### `models.SixtyThree`
+
+```typescript
+const value: models.SixtyThree = {
   gitCommitterName: "<value>",
   gitUserPlatform: "<value>",
   projectName: "<value>",
@@ -615,10 +623,10 @@ const value: models.SixtyTwo = {
 };
 ```
 
-### `models.SixtyThree`
+### `models.SixtyFour`
 
 ```typescript
-const value: models.SixtyThree = {
+const value: models.SixtyFour = {
   projectName: "<value>",
   ruleName: "gitSources",
   ruleProvenance: "default",
@@ -626,22 +634,22 @@ const value: models.SixtyThree = {
 };
 ```
 
-### `models.SixtyFour`
+### `models.SixtyFive`
 
 ```typescript
-const value: models.SixtyFour = {
+const value: models.SixtyFive = {
   deploymentId: "<id>",
   deploymentName: "<value>",
-  deploymentUrl: "https://harmful-fowl.net/",
+  deploymentUrl: "https://graceful-reasoning.name/",
   projectId: "<id>",
   projectName: "<value>",
 };
 ```
 
-### `models.SixtyFive`
+### `models.SixtySix`
 
 ```typescript
-const value: models.SixtyFive = {
+const value: models.SixtySix = {
   configurationId: "<id>",
   integrationId: "<id>",
   integrationName: "<value>",
@@ -650,26 +658,12 @@ const value: models.SixtyFive = {
 };
 ```
 
-### `models.SixtySix`
-
-```typescript
-const value: models.SixtySix = {
-  domain: "frank-colon.biz",
-  id: "<id>",
-  name: "<value>",
-  type: "<value>",
-  value: "<value>",
-};
-```
-
 ### `models.SixtySeven`
 
 ```typescript
 const value: models.SixtySeven = {
-  action: "delete",
-  domain: "parched-peony.org",
+  domain: "negligible-napkin.name",
   id: "<id>",
-  initiator: "user",
   name: "<value>",
   type: "<value>",
   value: "<value>",
@@ -680,8 +674,10 @@ const value: models.SixtySeven = {
 
 ```typescript
 const value: models.SixtyEight = {
-  domain: "colorless-negotiation.biz",
+  action: "add",
+  domain: "pastel-convection.info",
   id: "<id>",
+  initiator: "user",
   name: "<value>",
   type: "<value>",
   value: "<value>",
@@ -692,7 +688,11 @@ const value: models.SixtyEight = {
 
 ```typescript
 const value: models.SixtyNine = {
+  domain: "glossy-aircraft.name",
+  id: "<id>",
   name: "<value>",
+  type: "<value>",
+  value: "<value>",
 };
 ```
 
@@ -701,7 +701,6 @@ const value: models.SixtyNine = {
 ```typescript
 const value: models.Seventy = {
   name: "<value>",
-  price: 6263.19,
 };
 ```
 
@@ -709,8 +708,8 @@ const value: models.Seventy = {
 
 ```typescript
 const value: models.SeventyOne = {
-  cdnEnabled: false,
   name: "<value>",
+  price: 5823,
 };
 ```
 
@@ -718,6 +717,7 @@ const value: models.SeventyOne = {
 
 ```typescript
 const value: models.SeventyTwo = {
+  cdnEnabled: true,
   name: "<value>",
 };
 ```
@@ -727,9 +727,6 @@ const value: models.SeventyTwo = {
 ```typescript
 const value: models.SeventyThree = {
   name: "<value>",
-  ownerName: "<value>",
-  teamId: "<id>",
-  userId: "<id>",
 };
 ```
 
@@ -737,8 +734,10 @@ const value: models.SeventyThree = {
 
 ```typescript
 const value: models.SeventyFour = {
-  domainId: "<id>",
   name: "<value>",
+  ownerName: "<value>",
+  teamId: "<id>",
+  userId: "<id>",
 };
 ```
 
@@ -746,11 +745,8 @@ const value: models.SeventyFour = {
 
 ```typescript
 const value: models.SeventyFive = {
-  id: "<id>",
+  domainId: "<id>",
   name: "<value>",
-  nameservers: [],
-  previousServiceType: "<value>",
-  serviceType: "<value>",
 };
 ```
 
@@ -758,9 +754,15 @@ const value: models.SeventyFive = {
 
 ```typescript
 const value: models.SeventySix = {
-  customNameservers: [],
-  domain: "subdued-curl.biz",
-  prevCustomNameservers: [],
+  id: "<id>",
+  name: "<value>",
+  nameservers: [
+    "<value 1>",
+    "<value 2>",
+    "<value 3>",
+  ],
+  previousServiceType: "<value>",
+  serviceType: "<value>",
 };
 ```
 
@@ -768,7 +770,9 @@ const value: models.SeventySix = {
 
 ```typescript
 const value: models.SeventySeven = {
-  domain: "bitter-corporation.org",
+  customNameservers: null,
+  domain: "diligent-stay.net",
+  prevCustomNameservers: null,
 };
 ```
 
@@ -777,8 +781,6 @@ const value: models.SeventySeven = {
 ```typescript
 const value: models.SeventyEight = {
   domain: "yummy-vibraphone.com",
-  echMode: "disabled",
-  previousEchMode: "auto",
 };
 ```
 
@@ -787,7 +789,8 @@ const value: models.SeventyEight = {
 ```typescript
 const value: models.SeventyNine = {
   domain: "gleaming-farmer.com",
-  zone: true,
+  echMode: "disabled",
+  previousEchMode: "auto",
 };
 ```
 
@@ -796,8 +799,7 @@ const value: models.SeventyNine = {
 ```typescript
 const value: models.Eighty = {
   domain: "thrifty-reboot.biz",
-  initiator: "system",
-  zone: false,
+  zone: true,
 };
 ```
 
@@ -805,9 +807,9 @@ const value: models.Eighty = {
 
 ```typescript
 const value: models.EightyOne = {
-  fromId: "<id>",
-  fromName: "<value>",
-  name: "<value>",
+  domain: "separate-pinstripe.info",
+  initiator: "user",
+  zone: true,
 };
 ```
 
@@ -815,8 +817,8 @@ const value: models.EightyOne = {
 
 ```typescript
 const value: models.EightyTwo = {
-  destinationId: "<id>",
-  destinationName: null,
+  fromId: "<id>",
+  fromName: null,
   name: "<value>",
 };
 ```
@@ -835,7 +837,9 @@ const value: models.EightyThree = {
 
 ```typescript
 const value: models.EightyFour = {
-  domain: "glittering-carnival.name",
+  destinationId: "<id>",
+  destinationName: "<value>",
+  name: "<value>",
 };
 ```
 
@@ -843,7 +847,7 @@ const value: models.EightyFour = {
 
 ```typescript
 const value: models.EightyFive = {
-  name: "<value>",
+  domain: "motionless-designation.name",
 };
 ```
 
@@ -859,8 +863,7 @@ const value: models.EightySix = {
 
 ```typescript
 const value: models.EightySeven = {
-  drainName: null,
-  drainUrl: "https://hefty-habit.name",
+  name: "<value>",
 };
 ```
 
@@ -868,7 +871,8 @@ const value: models.EightySeven = {
 
 ```typescript
 const value: models.EightyEight = {
-  drainUrl: "https://sleepy-invite.com",
+  drainName: "<value>",
+  drainUrl: "https://lone-accountability.com",
 };
 ```
 
@@ -876,15 +880,17 @@ const value: models.EightyEight = {
 
 ```typescript
 const value: models.EightyNine = {
-  email: "Birdie52@gmail.com",
-  name: "<value>",
+  drainUrl: "https://yellowish-account.net/",
 };
 ```
 
 ### `models.Ninety`
 
 ```typescript
-const value: models.Ninety = {};
+const value: models.Ninety = {
+  email: "Vergie_Roberts@gmail.com",
+  name: "<value>",
+};
 ```
 
 ### `models.NinetyOne`
@@ -896,21 +902,15 @@ const value: models.NinetyOne = {};
 ### `models.NinetyTwo`
 
 ```typescript
-const value: models.NinetyTwo = {
-  deploymentId: "<id>",
-  deploymentUrl: "https://sandy-procurement.org",
-};
+const value: models.NinetyTwo = {};
 ```
 
 ### `models.NinetyThree`
 
 ```typescript
 const value: models.NinetyThree = {
-  key: "<key>",
-  organizationId: "<id>",
-  provider: "<value>",
-  repository: "<value>",
-  visibility: "config",
+  deploymentId: "<id>",
+  deploymentUrl: "https://vengeful-lift.org/",
 };
 ```
 
@@ -918,6 +918,18 @@ const value: models.NinetyThree = {
 
 ```typescript
 const value: models.NinetyFour = {
+  key: "<key>",
+  organizationId: "<id>",
+  provider: "<value>",
+  repository: "<value>",
+  visibility: "secret",
+};
+```
+
+### `models.NinetyFive`
+
+```typescript
+const value: models.NinetyFive = {
   created: new Date("2021-02-10T13:11:49.180Z"),
   createdAt: 1609492210000,
   createdBy: "2qDDuGFTWXBLDNnqZfWPDp1A",
@@ -939,25 +951,23 @@ const value: models.NinetyFour = {
 };
 ```
 
-### `models.NinetyFive`
+### `models.NinetySix`
 
 ```typescript
-const value: models.NinetyFive = {
+const value: models.NinetySix = {
   envId: "<id>",
   envKey: "<value>",
   organizationId: "<id>",
   provider: "<value>",
   repository: "<value>",
-  target: [
-    "preview",
-  ],
+  target: [],
 };
 ```
 
-### `models.NinetySix`
+### `models.NinetySeven`
 
 ```typescript
-const value: models.NinetySix = {
+const value: models.NinetySeven = {
   newEnvVar: {
     created: new Date("2021-02-10T13:11:49.180Z"),
     createdAt: 1609492210000,
@@ -1001,10 +1011,10 @@ const value: models.NinetySix = {
 };
 ```
 
-### `models.NinetySeven`
+### `models.NinetyEight`
 
 ```typescript
-const value: models.NinetySeven = {
+const value: models.NinetyEight = {
   fromDeploymentId: "<id>",
   projectId: "<id>",
   projectName: "<value>",
@@ -1012,25 +1022,19 @@ const value: models.NinetySeven = {
 };
 ```
 
-### `models.NinetyEight`
-
-```typescript
-const value: models.NinetyEight = {
-  configurations: [
-    {
-      configurationId: "<id>",
-      integrationId: "<id>",
-      integrationSlug: "<value>",
-    },
-  ],
-  ownerId: "<id>",
-};
-```
-
 ### `models.NinetyNine`
 
 ```typescript
 const value: models.NinetyNine = {
+  configurations: [],
+  ownerId: "<id>",
+};
+```
+
+### `models.OneHundred`
+
+```typescript
+const value: models.OneHundred = {
   configurationId: "<id>",
   integrationId: "<id>",
   integrationName: "<value>",
@@ -1041,19 +1045,11 @@ const value: models.NinetyNine = {
 };
 ```
 
-### `models.OneHundred`
-
-```typescript
-const value: models.OneHundred = {
-  logDrainUrl: "https://spirited-birdbath.name",
-};
-```
-
 ### `models.OneHundredAndOne`
 
 ```typescript
 const value: models.OneHundredAndOne = {
-  logDrainUrl: "https://our-hexagon.biz/",
+  logDrainUrl: "https://insidious-deer.info",
 };
 ```
 
@@ -1061,7 +1057,7 @@ const value: models.OneHundredAndOne = {
 
 ```typescript
 const value: models.OneHundredAndTwo = {
-  provider: "claude",
+  logDrainUrl: "https://gruesome-address.org/",
 };
 ```
 
@@ -1069,10 +1065,7 @@ const value: models.OneHundredAndTwo = {
 
 ```typescript
 const value: models.OneHundredAndThree = {
-  configRevision: 7025.9,
-  managedProductId: "<id>",
-  projectId: "<id>",
-  projectName: "<value>",
+  provider: "gitlab",
 };
 ```
 
@@ -1080,9 +1073,8 @@ const value: models.OneHundredAndThree = {
 
 ```typescript
 const value: models.OneHundredAndFour = {
+  configRevision: 9509.85,
   managedProductId: "<id>",
-  method: "<value>",
-  path: "/var/spool",
   projectId: "<id>",
   projectName: "<value>",
 };
@@ -1092,9 +1084,11 @@ const value: models.OneHundredAndFour = {
 
 ```typescript
 const value: models.OneHundredAndFive = {
+  managedProductId: "<id>",
+  method: "<value>",
+  path: "/etc/mail",
   projectId: "<id>",
   projectName: "<value>",
-  toDeploymentId: "<id>",
 };
 ```
 
@@ -1102,9 +1096,9 @@ const value: models.OneHundredAndFive = {
 
 ```typescript
 const value: models.OneHundredAndSix = {
-  id: "<id>",
-  name: "<value>",
-  slug: "<value>",
+  projectId: "<id>",
+  projectName: "<value>",
+  toDeploymentId: "<id>",
 };
 ```
 
@@ -1112,6 +1106,16 @@ const value: models.OneHundredAndSix = {
 
 ```typescript
 const value: models.OneHundredAndSeven = {
+  id: "<id>",
+  name: "<value>",
+  slug: "<value>",
+};
+```
+
+### `models.OneHundredAndEight`
+
+```typescript
+const value: models.OneHundredAndEight = {
   group: {
     id: "<id>",
     name: "<value>",
@@ -1124,10 +1128,10 @@ const value: models.OneHundredAndSeven = {
 };
 ```
 
-### `models.OneHundredAndEight`
+### `models.OneHundredAndNine`
 
 ```typescript
-const value: models.OneHundredAndEight = {
+const value: models.OneHundredAndNine = {
   group: {
     id: "<id>",
     name: "<value>",
@@ -1143,22 +1147,12 @@ const value: models.OneHundredAndEight = {
 };
 ```
 
-### `models.OneHundredAndNine`
-
-```typescript
-const value: models.OneHundredAndNine = {
-  alertId: "<id>",
-  alertName: "<value>",
-};
-```
-
 ### `models.OneHundredAndTen`
 
 ```typescript
 const value: models.OneHundredAndTen = {
-  reason: "<value>",
-  actorId: "<id>",
-  actorType: "admin",
+  alertId: "<id>",
+  alertName: "<value>",
 };
 ```
 
@@ -1166,9 +1160,9 @@ const value: models.OneHundredAndTen = {
 
 ```typescript
 const value: models.OneHundredAndEleven = {
-  cause: "<value>",
-  ownerId: "<id>",
-  source: "<value>",
+  reason: "<value>",
+  actorId: "<id>",
+  actorType: "admin",
 };
 ```
 
@@ -1206,21 +1200,9 @@ const value: models.OneHundredAndFourteen = {
 
 ```typescript
 const value: models.OneHundredAndFifteen = {
-  next: {
-    allowUnsafeScriptSrcKeywords: false,
-    enabled: true,
-    enforcePercentage: 9731.65,
-    mode: "<value>",
-    newResourceBlockingPolicy: "allow",
-  },
-  previous: {
-    allowUnsafeScriptSrcKeywords: true,
-    enabled: false,
-    enforcePercentage: 3464.63,
-    mode: "<value>",
-    newResourceBlockingPolicy: "block",
-  },
-  projectId: "<id>",
+  cause: "<value>",
+  ownerId: "<id>",
+  source: "<value>",
 };
 ```
 
@@ -1228,9 +1210,14 @@ const value: models.OneHundredAndFifteen = {
 
 ```typescript
 const value: models.OneHundredAndSixteen = {
-  headerName: "<value>",
-  justification: "<value>",
-  previousStatus: "<value>",
+  next: {
+    allowUnsafeScriptSrcKeywords: true,
+    enabled: false,
+    enforcePercentage: 5223.53,
+    mode: "<value>",
+    newResourceBlockingPolicy: "block",
+  },
+  previous: null,
   projectId: "<id>",
 };
 ```
@@ -1250,13 +1237,10 @@ const value: models.OneHundredAndSeventeen = {
 
 ```typescript
 const value: models.OneHundredAndEighteen = {
-  connectSrcCount: 9840.55,
-  connectSrcOriginCount: 6523.16,
-  deletedCount: 2952.01,
-  headerCount: 8141.01,
+  headerName: "<value>",
+  justification: "<value>",
+  previousStatus: "<value>",
   projectId: "<id>",
-  projectName: "<value>",
-  scriptCount: 5149.73,
 };
 ```
 
@@ -1264,10 +1248,13 @@ const value: models.OneHundredAndEighteen = {
 
 ```typescript
 const value: models.OneHundredAndNineteen = {
-  justification: "<value>",
-  previousStatus: "<value>",
+  connectSrcCount: 2979.53,
+  connectSrcOriginCount: 5121.56,
+  deletedCount: 7145.23,
+  headerCount: 3994.05,
   projectId: "<id>",
-  url: "https://messy-providence.info/",
+  projectName: "<value>",
+  scriptCount: 1820.18,
 };
 ```
 
@@ -1275,9 +1262,10 @@ const value: models.OneHundredAndNineteen = {
 
 ```typescript
 const value: models.OneHundredAndTwenty = {
+  justification: "<value>",
+  previousStatus: "<value>",
   projectId: "<id>",
-  resourceUrl: "https://basic-alligator.net/",
-  type: "script",
+  url: "https://basic-alligator.net/",
 };
 ```
 
@@ -1285,9 +1273,9 @@ const value: models.OneHundredAndTwenty = {
 
 ```typescript
 const value: models.OneHundredAndTwentyOne = {
-  headerName: "<value>",
   projectId: "<id>",
-  type: "header",
+  resourceUrl: "https://warped-turret.info/",
+  type: "script",
 };
 ```
 
@@ -1295,9 +1283,9 @@ const value: models.OneHundredAndTwentyOne = {
 
 ```typescript
 const value: models.OneHundredAndTwentyTwo = {
+  headerName: "<value>",
   projectId: "<id>",
-  resourceUrl: "https://arid-pigsty.org",
-  type: "connectSrc",
+  type: "header",
 };
 ```
 
@@ -1305,9 +1293,9 @@ const value: models.OneHundredAndTwentyTwo = {
 
 ```typescript
 const value: models.OneHundredAndTwentyThree = {
-  justification: "<value>",
-  previousStatus: "<value>",
   projectId: "<id>",
+  resourceUrl: "https://squiggly-coil.info",
+  type: "connectSrc",
 };
 ```
 
@@ -1316,9 +1304,8 @@ const value: models.OneHundredAndTwentyThree = {
 ```typescript
 const value: models.OneHundredAndTwentyFour = {
   justification: "<value>",
-  pattern: "<value>",
+  previousStatus: "<value>",
   projectId: "<id>",
-  projectName: "<value>",
 };
 ```
 
@@ -1326,8 +1313,10 @@ const value: models.OneHundredAndTwentyFour = {
 
 ```typescript
 const value: models.OneHundredAndTwentyFive = {
-  newName: "<value>",
-  oldName: "<value>",
+  justification: "<value>",
+  pattern: "<value>",
+  projectId: "<id>",
+  projectName: "<value>",
 };
 ```
 
@@ -1335,15 +1324,8 @@ const value: models.OneHundredAndTwentyFive = {
 
 ```typescript
 const value: models.OneHundredAndTwentySix = {
-  connectorId: "<id>",
-  connectorService: "<value>",
-  connectorType: "<value>",
-  environment: "<value>",
-  externalIssuer: "<value>",
-  externalSubject: "<value>",
-  host: "compassionate-drug.name",
-  projectId: "<id>",
-  sessionId: "<id>",
+  newName: "<value>",
+  oldName: "<value>",
 };
 ```
 
@@ -1351,10 +1333,15 @@ const value: models.OneHundredAndTwentySix = {
 
 ```typescript
 const value: models.OneHundredAndTwentySeven = {
-  next: {},
-  previous: {},
+  connectorId: "<id>",
+  connectorService: "<value>",
+  connectorType: "<value>",
+  environment: "<value>",
+  externalIssuer: "<value>",
+  externalSubject: "<value>",
+  host: "bustling-skyscraper.info",
   projectId: "<id>",
-  projectName: "<value>",
+  sessionId: "<id>",
 };
 ```
 
@@ -1364,33 +1351,35 @@ const value: models.OneHundredAndTwentySeven = {
 const value: models.OneHundredAndTwentyEight = {
   next: {},
   previous: {},
+  projectId: "<id>",
+  projectName: "<value>",
 };
 ```
 
 ### `models.OneHundredAndTwentyNine`
 
 ```typescript
-const value: models.OneHundredAndTwentyNine = {};
+const value: models.OneHundredAndTwentyNine = {
+  next: {},
+  previous: {},
+};
 ```
 
 ### `models.OneHundredAndThirty`
 
 ```typescript
-const value: models.OneHundredAndThirty = {
-  previousTeamSuffix: "<value>",
-  projectCount: 7480.05,
-  reason: "<value>",
-  actorId: "<id>",
-  actorType: "admin",
-};
+const value: models.OneHundredAndThirty = {};
 ```
 
 ### `models.OneHundredAndThirtyOne`
 
 ```typescript
 const value: models.OneHundredAndThirtyOne = {
-  branch: "<value>",
-  projectName: "<value>",
+  previousTeamSuffix: "<value>",
+  projectCount: 9852.65,
+  reason: "<value>",
+  actorId: "<id>",
+  actorType: "admin",
 };
 ```
 
@@ -1398,8 +1387,7 @@ const value: models.OneHundredAndThirtyOne = {
 
 ```typescript
 const value: models.OneHundredAndThirtyTwo = {
-  directoryListing: true,
-  projectId: "<id>",
+  branch: "<value>",
   projectName: "<value>",
 };
 ```
@@ -1408,17 +1396,9 @@ const value: models.OneHundredAndThirtyTwo = {
 
 ```typescript
 const value: models.OneHundredAndThirtyThree = {
-  prevProjectAnalytics: {
-    disabledAt: 3063.9,
-    enabledAt: 8222.4,
-    id: "<id>",
-  },
-  projectAnalytics: {
-    disabledAt: 2856.11,
-    enabledAt: 8276.3,
-    id: "<id>",
-  },
+  directoryListing: false,
   projectId: "<id>",
+  projectName: "<value>",
 };
 ```
 
@@ -1426,6 +1406,12 @@ const value: models.OneHundredAndThirtyThree = {
 
 ```typescript
 const value: models.OneHundredAndThirtyFour = {
+  prevProjectAnalytics: null,
+  projectAnalytics: {
+    disabledAt: 7574.33,
+    enabledAt: 7729.3,
+    id: "<id>",
+  },
   projectId: "<id>",
 };
 ```
@@ -1434,9 +1420,7 @@ const value: models.OneHundredAndThirtyFour = {
 
 ```typescript
 const value: models.OneHundredAndThirtyFive = {
-  action: "regenerated",
   projectId: "<id>",
-  projectName: "<value>",
 };
 ```
 
@@ -1444,6 +1428,7 @@ const value: models.OneHundredAndThirtyFive = {
 
 ```typescript
 const value: models.OneHundredAndThirtySix = {
+  action: "disabled",
   projectId: "<id>",
   projectName: "<value>",
 };
@@ -1462,7 +1447,6 @@ const value: models.OneHundredAndThirtySeven = {
 
 ```typescript
 const value: models.OneHundredAndThirtyEight = {
-  enableAffectedProjectsDeployments: true,
   projectId: "<id>",
   projectName: "<value>",
 };
@@ -1472,7 +1456,7 @@ const value: models.OneHundredAndThirtyEight = {
 
 ```typescript
 const value: models.OneHundredAndThirtyNine = {
-  enableExternalRewriteCaching: false,
+  enableAffectedProjectsDeployments: false,
   projectId: "<id>",
   projectName: "<value>",
 };
@@ -1482,8 +1466,7 @@ const value: models.OneHundredAndThirtyNine = {
 
 ```typescript
 const value: models.OneHundredAndForty = {
-  next: {},
-  previous: {},
+  enableExternalRewriteCaching: false,
   projectId: "<id>",
   projectName: "<value>",
 };
@@ -1493,7 +1476,8 @@ const value: models.OneHundredAndForty = {
 
 ```typescript
 const value: models.OneHundredAndFortyOne = {
-  productionDeploymentsFastLane: true,
+  next: {},
+  previous: {},
   projectId: "<id>",
   projectName: "<value>",
 };
@@ -1503,9 +1487,9 @@ const value: models.OneHundredAndFortyOne = {
 
 ```typescript
 const value: models.OneHundredAndFortyTwo = {
+  productionDeploymentsFastLane: true,
   projectId: "<id>",
   projectName: "<value>",
-  sourceFilesOutsideRootDirectory: true,
 };
 ```
 
@@ -1513,10 +1497,9 @@ const value: models.OneHundredAndFortyTwo = {
 
 ```typescript
 const value: models.OneHundredAndFortyThree = {
-  nextBuildMachineSelection: "<value>",
-  nextBuildMachineType: "<value>",
-  previousBuildMachineSelection: "<value>",
+  projectId: "<id>",
   projectName: "<value>",
+  sourceFilesOutsideRootDirectory: true,
 };
 ```
 
@@ -1524,16 +1507,21 @@ const value: models.OneHundredAndFortyThree = {
 
 ```typescript
 const value: models.OneHundredAndFortyFour = {
-  projectId: "<id>",
+  nextBuildMachineSelection: "<value>",
+  nextBuildMachineType: "<value>",
+  previousBuildMachineSelection: "<value>",
   projectName: "<value>",
-  widget: "alert",
 };
 ```
 
 ### `models.OneHundredAndFortyFive`
 
 ```typescript
-const value: models.OneHundredAndFortyFive = {};
+const value: models.OneHundredAndFortyFive = {
+  projectId: "<id>",
+  projectName: "<value>",
+  widget: "observability-error-rate",
+};
 ```
 
 ### `models.OneHundredAndFortySix`
@@ -1545,19 +1533,16 @@ const value: models.OneHundredAndFortySix = {};
 ### `models.OneHundredAndFortySeven`
 
 ```typescript
-const value: models.OneHundredAndFortySeven = {
+const value: models.OneHundredAndFortySeven = {};
+```
+
+### `models.OneHundredAndFortyEight`
+
+```typescript
+const value: models.OneHundredAndFortyEight = {
   project: {
     id: "<id>",
-    newConnectConfigurations: [
-      {
-        buildsEnabled: true,
-        connectConfigurationId: "<id>",
-        createdAt: 4721.36,
-        envId: "production",
-        passive: true,
-        updatedAt: 452.34,
-      },
-    ],
+    newConnectConfigurations: [],
     oldConnectConfigurations: [],
   },
   team: {
@@ -1567,21 +1552,11 @@ const value: models.OneHundredAndFortySeven = {
 };
 ```
 
-### `models.OneHundredAndFortyEight`
-
-```typescript
-const value: models.OneHundredAndFortyEight = {
-  projectId: "<id>",
-};
-```
-
 ### `models.OneHundredAndFortyNine`
 
 ```typescript
 const value: models.OneHundredAndFortyNine = {
-  action: "disabled",
   projectId: "<id>",
-  projectName: "<value>",
 };
 ```
 
@@ -1589,8 +1564,7 @@ const value: models.OneHundredAndFortyNine = {
 
 ```typescript
 const value: models.OneHundredAndFifty = {
-  next: {},
-  previous: {},
+  action: "disabled",
   projectId: "<id>",
   projectName: "<value>",
 };
@@ -1600,8 +1574,8 @@ const value: models.OneHundredAndFifty = {
 
 ```typescript
 const value: models.OneHundredAndFiftyOne = {
-  elasticConcurrencyEnabled: false,
-  oldElasticConcurrencyEnabled: false,
+  next: {},
+  previous: {},
   projectId: "<id>",
   projectName: "<value>",
 };
@@ -1611,7 +1585,8 @@ const value: models.OneHundredAndFiftyOne = {
 
 ```typescript
 const value: models.OneHundredAndFiftyTwo = {
-  autoAssignCustomDomains: false,
+  elasticConcurrencyEnabled: false,
+  oldElasticConcurrencyEnabled: false,
   projectId: "<id>",
   projectName: "<value>",
 };
@@ -1621,7 +1596,7 @@ const value: models.OneHundredAndFiftyTwo = {
 
 ```typescript
 const value: models.OneHundredAndFiftyThree = {
-  previewDeploymentsEnabled: true,
+  autoAssignCustomDomains: true,
   projectId: "<id>",
   projectName: "<value>",
 };
@@ -1631,10 +1606,7 @@ const value: models.OneHundredAndFiftyThree = {
 
 ```typescript
 const value: models.OneHundredAndFiftyFour = {
-  customEnvironmentId: "<id>",
-  customEnvironmentSlug: "<value>",
-  next: {},
-  previous: {},
+  previewDeploymentsEnabled: false,
   projectId: "<id>",
   projectName: "<value>",
 };
@@ -1646,7 +1618,8 @@ const value: models.OneHundredAndFiftyFour = {
 const value: models.OneHundredAndFiftyFive = {
   customEnvironmentId: "<id>",
   customEnvironmentSlug: "<value>",
-  enableSchedulesByDefault: true,
+  next: {},
+  previous: {},
   projectId: "<id>",
   projectName: "<value>",
 };
@@ -1658,6 +1631,7 @@ const value: models.OneHundredAndFiftyFive = {
 const value: models.OneHundredAndFiftySix = {
   customEnvironmentId: "<id>",
   customEnvironmentSlug: "<value>",
+  enableSchedulesByDefault: false,
   projectId: "<id>",
   projectName: "<value>",
 };
@@ -1678,7 +1652,10 @@ const value: models.OneHundredAndFiftySeven = {
 
 ```typescript
 const value: models.OneHundredAndFiftyEight = {
+  customEnvironmentId: "<id>",
+  customEnvironmentSlug: "<value>",
   projectId: "<id>",
+  projectName: "<value>",
 };
 ```
 
@@ -1686,7 +1663,6 @@ const value: models.OneHundredAndFiftyEight = {
 
 ```typescript
 const value: models.OneHundredAndFiftyNine = {
-  expiresAt: 3013.56,
   projectId: "<id>",
 };
 ```
@@ -1695,7 +1671,7 @@ const value: models.OneHundredAndFiftyNine = {
 
 ```typescript
 const value: models.OneHundredAndSixty = {
-  enableFunctionsBeta: false,
+  expiresAt: 8008.02,
   projectId: "<id>",
 };
 ```
@@ -1704,14 +1680,8 @@ const value: models.OneHundredAndSixty = {
 
 ```typescript
 const value: models.OneHundredAndSixtyOne = {
-  next: {
-    functionDefaultTimeout: 9391.84,
-  },
-  previous: {
-    functionDefaultTimeout: 6329.41,
-  },
+  enableFunctionsBeta: false,
   projectId: "<id>",
-  projectName: "<value>",
 };
 ```
 
@@ -1720,10 +1690,10 @@ const value: models.OneHundredAndSixtyOne = {
 ```typescript
 const value: models.OneHundredAndSixtyTwo = {
   next: {
-    functionDefaultMemoryType: "<value>",
+    functionDefaultTimeout: 5674.46,
   },
   previous: {
-    functionDefaultMemoryType: "<value>",
+    functionDefaultTimeout: 7857.27,
   },
   projectId: "<id>",
   projectName: "<value>",
@@ -1735,12 +1705,10 @@ const value: models.OneHundredAndSixtyTwo = {
 ```typescript
 const value: models.OneHundredAndSixtyThree = {
   next: {
-    functionDefaultRegions: [],
+    functionDefaultMemoryType: "<value>",
   },
   previous: {
-    functionDefaultRegions: [
-      "<value 1>",
-    ],
+    functionDefaultMemoryType: "<value>",
   },
   projectId: "<id>",
   projectName: "<value>",
@@ -1752,10 +1720,12 @@ const value: models.OneHundredAndSixtyThree = {
 ```typescript
 const value: models.OneHundredAndSixtyFour = {
   next: {
-    functionZeroConfigFailover: true,
+    functionDefaultRegions: [
+      "<value 1>",
+    ],
   },
   previous: {
-    functionZeroConfigFailover: true,
+    functionDefaultRegions: [],
   },
   projectId: "<id>",
   projectName: "<value>",
@@ -1766,7 +1736,12 @@ const value: models.OneHundredAndSixtyFour = {
 
 ```typescript
 const value: models.OneHundredAndSixtyFive = {
-  previewDeploymentSuffix: null,
+  next: {
+    functionZeroConfigFailover: true,
+  },
+  previous: {
+    functionZeroConfigFailover: true,
+  },
   projectId: "<id>",
   projectName: "<value>",
 };
@@ -1776,7 +1751,7 @@ const value: models.OneHundredAndSixtyFive = {
 
 ```typescript
 const value: models.OneHundredAndSixtySix = {
-  newProjectName: "<value>",
+  previewDeploymentSuffix: "<value>",
   projectId: "<id>",
   projectName: "<value>",
 };
@@ -1786,11 +1761,7 @@ const value: models.OneHundredAndSixtySix = {
 
 ```typescript
 const value: models.OneHundredAndSixtySeven = {
-  next: {
-    gitProvider: "v0",
-    gitRepoId: "<id>",
-    gitRepositoryName: "<value>",
-  },
+  newProjectName: "<value>",
   projectId: "<id>",
   projectName: "<value>",
 };
@@ -1800,9 +1771,11 @@ const value: models.OneHundredAndSixtySeven = {
 
 ```typescript
 const value: models.OneHundredAndSixtyEight = {
-  gitProvider: "github",
-  gitRepoId: "<id>",
-  gitRepositoryName: "<value>",
+  next: {
+    gitProvider: "github",
+    gitRepoId: "<id>",
+    gitRepositoryName: "<value>",
+  },
   projectId: "<id>",
   projectName: "<value>",
 };
@@ -1812,7 +1785,9 @@ const value: models.OneHundredAndSixtyEight = {
 
 ```typescript
 const value: models.OneHundredAndSixtyNine = {
-  onPullRequest: false,
+  gitProvider: "github-limited",
+  gitRepoId: "<id>",
+  gitRepositoryName: "<value>",
   projectId: "<id>",
   projectName: "<value>",
 };
@@ -1822,7 +1797,7 @@ const value: models.OneHundredAndSixtyNine = {
 
 ```typescript
 const value: models.OneHundredAndSeventy = {
-  onCommit: true,
+  onPullRequest: true,
   projectId: "<id>",
   projectName: "<value>",
 };
@@ -1832,7 +1807,7 @@ const value: models.OneHundredAndSeventy = {
 
 ```typescript
 const value: models.OneHundredAndSeventyOne = {
-  disableRepositoryDispatchEvents: true,
+  onCommit: true,
   projectId: "<id>",
   projectName: "<value>",
 };
@@ -1842,7 +1817,7 @@ const value: models.OneHundredAndSeventyOne = {
 
 ```typescript
 const value: models.OneHundredAndSeventyTwo = {
-  createDeployments: "disabled",
+  disableRepositoryDispatchEvents: true,
   projectId: "<id>",
   projectName: "<value>",
 };
@@ -1852,9 +1827,9 @@ const value: models.OneHundredAndSeventyTwo = {
 
 ```typescript
 const value: models.OneHundredAndSeventyThree = {
+  createDeployments: "enabled",
   projectId: "<id>",
   projectName: "<value>",
-  requireVerifiedCommits: true,
 };
 ```
 
@@ -1862,7 +1837,9 @@ const value: models.OneHundredAndSeventyThree = {
 
 ```typescript
 const value: models.OneHundredAndSeventyFour = {
-  requireVerifiedCommits: true,
+  projectId: "<id>",
+  projectName: "<value>",
+  requireVerifiedCommits: null,
 };
 ```
 
@@ -1870,7 +1847,7 @@ const value: models.OneHundredAndSeventyFour = {
 
 ```typescript
 const value: models.OneHundredAndSeventyFive = {
-  disableRepositoryDispatchEvents: false,
+  requireVerifiedCommits: false,
 };
 ```
 
@@ -1878,9 +1855,7 @@ const value: models.OneHundredAndSeventyFive = {
 
 ```typescript
 const value: models.OneHundredAndSeventySix = {
-  gitCommitStatus: true,
-  projectId: "<id>",
-  projectName: "<value>",
+  disableRepositoryDispatchEvents: true,
 };
 ```
 
@@ -1888,7 +1863,7 @@ const value: models.OneHundredAndSeventySix = {
 
 ```typescript
 const value: models.OneHundredAndSeventySeven = {
-  gitLFS: false,
+  gitCommitStatus: false,
   projectId: "<id>",
   projectName: "<value>",
 };
@@ -1898,10 +1873,7 @@ const value: models.OneHundredAndSeventySeven = {
 
 ```typescript
 const value: models.OneHundredAndSeventyEight = {
-  consolidatedGitCommitStatus: {
-    enabled: true,
-    propagateFailures: true,
-  },
+  gitLFS: false,
   projectId: "<id>",
   projectName: "<value>",
 };
@@ -1911,8 +1883,10 @@ const value: models.OneHundredAndSeventyEight = {
 
 ```typescript
 const value: models.OneHundredAndSeventyNine = {
-  next: {},
-  previous: {},
+  consolidatedGitCommitStatus: {
+    enabled: false,
+    propagateFailures: false,
+  },
   projectId: "<id>",
   projectName: "<value>",
 };
@@ -1922,13 +1896,10 @@ const value: models.OneHundredAndSeventyNine = {
 
 ```typescript
 const value: models.OneHundredAndEighty = {
-  domain: "taut-makeover.biz",
-  gitBranch: "<value>",
+  next: {},
+  previous: {},
   projectId: "<id>",
   projectName: "<value>",
-  redirect: "<value>",
-  redirectStatusCode: 3231.16,
-  target: "<value>",
 };
 ```
 
@@ -1937,8 +1908,11 @@ const value: models.OneHundredAndEighty = {
 ```typescript
 const value: models.OneHundredAndEightyOne = {
   domain: "oblong-cemetery.com",
+  gitBranch: "<value>",
   projectId: "<id>",
   projectName: "<value>",
+  redirect: "<value>",
+  redirectStatusCode: 6040.66,
   target: "<value>",
 };
 ```
@@ -1948,10 +1922,9 @@ const value: models.OneHundredAndEightyOne = {
 ```typescript
 const value: models.OneHundredAndEightyTwo = {
   domain: "honorable-lid.name",
-  newProjectId: "<id>",
-  newProjectName: "<value>",
-  oldProjectId: "<id>",
-  oldProjectName: "<value>",
+  projectId: "<id>",
+  projectName: "<value>",
+  target: "<value>",
 };
 ```
 
@@ -1960,8 +1933,10 @@ const value: models.OneHundredAndEightyTwo = {
 ```typescript
 const value: models.OneHundredAndEightyThree = {
   domain: "lonely-sediment.name",
-  projectId: "<id>",
-  projectName: "<value>",
+  newProjectId: "<id>",
+  newProjectName: "<value>",
+  oldProjectId: "<id>",
+  oldProjectName: "<value>",
 };
 ```
 
@@ -1969,7 +1944,9 @@ const value: models.OneHundredAndEightyThree = {
 
 ```typescript
 const value: models.OneHundredAndEightyFour = {
-  projects: [],
+  domain: "awesome-follower.org",
+  projectId: "<id>",
+  projectName: "<value>",
 };
 ```
 
@@ -1977,10 +1954,13 @@ const value: models.OneHundredAndEightyFour = {
 
 ```typescript
 const value: models.OneHundredAndEightyFive = {
-  domain: "strong-bonfire.net",
-  projectId: "<id>",
-  projectName: "<value>",
-  target: "<value>",
+  projects: [
+    {
+      membershipCreatedAt: 880.46,
+      projectId: "<id>",
+      role: "PROJECT_VIEWER",
+    },
+  ],
 };
 ```
 
@@ -1988,9 +1968,10 @@ const value: models.OneHundredAndEightyFive = {
 
 ```typescript
 const value: models.OneHundredAndEightySix = {
-  newProjectName: "<value>",
-  originAccountName: "<value>",
-  previousProjectName: "<value>",
+  domain: "unwilling-swath.com",
+  projectId: "<id>",
+  projectName: "<value>",
+  target: "<value>",
 };
 ```
 
@@ -1998,8 +1979,9 @@ const value: models.OneHundredAndEightySix = {
 
 ```typescript
 const value: models.OneHundredAndEightySeven = {
-  destinationAccountName: null,
-  projectName: "<value>",
+  newProjectName: "<value>",
+  originAccountName: "<value>",
+  previousProjectName: "<value>",
 };
 ```
 
@@ -2007,10 +1989,7 @@ const value: models.OneHundredAndEightySeven = {
 
 ```typescript
 const value: models.OneHundredAndEightyEight = {
-  destinationAccountId: "<id>",
   destinationAccountName: "<value>",
-  originAccountName: "<value>",
-  projectId: "<id>",
   projectName: "<value>",
 };
 ```
@@ -2019,9 +1998,11 @@ const value: models.OneHundredAndEightyEight = {
 
 ```typescript
 const value: models.OneHundredAndEightyNine = {
+  destinationAccountId: "<id>",
   destinationAccountName: "<value>",
-  newProjectName: "<value>",
-  previousProjectName: "<value>",
+  originAccountName: "<value>",
+  projectId: "<id>",
+  projectName: "<value>",
 };
 ```
 
@@ -2029,9 +2010,9 @@ const value: models.OneHundredAndEightyNine = {
 
 ```typescript
 const value: models.OneHundredAndNinety = {
-  projectId: "<id>",
-  projectName: "<value>",
-  source: "<value>",
+  destinationAccountName: "<value>",
+  newProjectName: "<value>",
+  previousProjectName: "<value>",
 };
 ```
 
@@ -2041,6 +2022,7 @@ const value: models.OneHundredAndNinety = {
 const value: models.OneHundredAndNinetyOne = {
   projectId: "<id>",
   projectName: "<value>",
+  source: "<value>",
 };
 ```
 
@@ -2048,8 +2030,8 @@ const value: models.OneHundredAndNinetyOne = {
 
 ```typescript
 const value: models.OneHundredAndNinetyTwo = {
-  oldPasswordProtection: "all_except_custom_domains",
-  passwordProtection: "preview",
+  projectId: "<id>",
+  projectName: "<value>",
 };
 ```
 
@@ -2057,10 +2039,12 @@ const value: models.OneHundredAndNinetyTwo = {
 
 ```typescript
 const value: models.OneHundredAndNinetyThree = {
-  next: [],
-  previous: [],
-  projectId: "<id>",
-  projectName: "<value>",
+  oldPasswordProtection: {
+    deploymentType: "prod_deployment_urls_and_all_previews",
+  },
+  passwordProtection: {
+    deploymentType: "preview",
+  },
 };
 ```
 
@@ -2068,7 +2052,14 @@ const value: models.OneHundredAndNinetyThree = {
 
 ```typescript
 const value: models.OneHundredAndNinetyFour = {
-  consent: "granted",
+  next: [],
+  previous: [
+    {
+      envId: "production",
+      perimeterId: "<id>",
+    },
+  ],
+  projectId: "<id>",
   projectName: "<value>",
 };
 ```
@@ -2077,9 +2068,8 @@ const value: models.OneHundredAndNinetyFour = {
 
 ```typescript
 const value: models.OneHundredAndNinetyFive = {
-  projectId: "<id>",
+  consent: "refused",
   projectName: "<value>",
-  removeVercelRequestHeaders: false,
 };
 ```
 
@@ -2087,10 +2077,9 @@ const value: models.OneHundredAndNinetyFive = {
 
 ```typescript
 const value: models.OneHundredAndNinetySix = {
-  deploymentId: "<id>",
-  projectAccountId: "<id>",
   projectId: "<id>",
   projectName: "<value>",
+  removeVercelRequestHeaders: false,
 };
 ```
 
@@ -2098,6 +2087,8 @@ const value: models.OneHundredAndNinetySix = {
 
 ```typescript
 const value: models.OneHundredAndNinetySeven = {
+  deploymentId: "<id>",
+  projectAccountId: "<id>",
   projectId: "<id>",
   projectName: "<value>",
 };
@@ -2125,10 +2116,6 @@ const value: models.OneHundredAndNinetyNine = {
 
 ```typescript
 const value: models.TwoHundred = {
-  next: {
-    issuerMode: "global",
-  },
-  previous: {},
   projectId: "<id>",
   projectName: "<value>",
 };
@@ -2138,7 +2125,10 @@ const value: models.TwoHundred = {
 
 ```typescript
 const value: models.TwoHundredAndOne = {
-  customerSupportCodeVisibility: true,
+  next: {
+    issuerMode: "global",
+  },
+  previous: {},
   projectId: "<id>",
   projectName: "<value>",
 };
@@ -2148,7 +2138,7 @@ const value: models.TwoHundredAndOne = {
 
 ```typescript
 const value: models.TwoHundredAndTwo = {
-  gitForkProtection: true,
+  customerSupportCodeVisibility: true,
   projectId: "<id>",
   projectName: "<value>",
 };
@@ -2158,9 +2148,9 @@ const value: models.TwoHundredAndTwo = {
 
 ```typescript
 const value: models.TwoHundredAndThree = {
+  gitForkProtection: false,
   projectId: "<id>",
   projectName: "<value>",
-  protectedSourcemaps: false,
 };
 ```
 
@@ -2168,9 +2158,9 @@ const value: models.TwoHundredAndThree = {
 
 ```typescript
 const value: models.TwoHundredAndFour = {
-  inheritDeploymentProtection: false,
   projectId: "<id>",
   projectName: "<value>",
+  protectedSourcemaps: false,
 };
 ```
 
@@ -2178,9 +2168,9 @@ const value: models.TwoHundredAndFour = {
 
 ```typescript
 const value: models.TwoHundredAndFive = {
+  inheritDeploymentProtection: true,
   projectId: "<id>",
   projectName: "<value>",
-  publicSource: true,
 };
 ```
 
@@ -2188,8 +2178,9 @@ const value: models.TwoHundredAndFive = {
 
 ```typescript
 const value: models.TwoHundredAndSix = {
-  next: {},
-  previous: {},
+  projectId: "<id>",
+  projectName: "<value>",
+  publicSource: true,
 };
 ```
 
@@ -2197,12 +2188,8 @@ const value: models.TwoHundredAndSix = {
 
 ```typescript
 const value: models.TwoHundredAndSeven = {
-  next: {
-    skewProtectionBoundaryAt: 3959.58,
-  },
+  next: {},
   previous: {},
-  projectId: "<id>",
-  projectName: "<value>",
 };
 ```
 
@@ -2211,7 +2198,7 @@ const value: models.TwoHundredAndSeven = {
 ```typescript
 const value: models.TwoHundredAndEight = {
   next: {
-    skewProtectionMaxAge: 4377.89,
+    skewProtectionBoundaryAt: 4377.89,
   },
   previous: {},
   projectId: "<id>",
@@ -2224,10 +2211,7 @@ const value: models.TwoHundredAndEight = {
 ```typescript
 const value: models.TwoHundredAndNine = {
   next: {
-    skewProtectionAllowedDomains: [
-      "<value 1>",
-      "<value 2>",
-    ],
+    skewProtectionMaxAge: 5035.76,
   },
   previous: {},
   projectId: "<id>",
@@ -2239,8 +2223,16 @@ const value: models.TwoHundredAndNine = {
 
 ```typescript
 const value: models.TwoHundredAndTen = {
-  oldSsoProtection: "preview",
-  ssoProtection: "prod_deployment_urls_and_all_previews",
+  next: {
+    skewProtectionAllowedDomains: [
+      "<value 1>",
+      "<value 2>",
+      "<value 3>",
+    ],
+  },
+  previous: {},
+  projectId: "<id>",
+  projectName: "<value>",
 };
 ```
 
@@ -2248,22 +2240,10 @@ const value: models.TwoHundredAndTen = {
 
 ```typescript
 const value: models.TwoHundredAndEleven = {
-  next: {
-    project: {
-      staticIps: {
-        enabled: false,
-      },
-    },
+  oldSsoProtection: {
+    deploymentType: "all_except_custom_domains",
   },
-  previous: {
-    project: {
-      staticIps: {
-        enabled: false,
-      },
-    },
-  },
-  projectId: "<id>",
-  projectName: "<value>",
+  ssoProtection: "all_except_custom_domains",
 };
 ```
 
@@ -2271,6 +2251,20 @@ const value: models.TwoHundredAndEleven = {
 
 ```typescript
 const value: models.TwoHundredAndTwelve = {
+  next: {
+    project: {
+      staticIps: {
+        enabled: true,
+      },
+    },
+  },
+  previous: {
+    project: {
+      staticIps: {
+        enabled: true,
+      },
+    },
+  },
   projectId: "<id>",
   projectName: "<value>",
 };
@@ -2280,19 +2274,8 @@ const value: models.TwoHundredAndTwelve = {
 
 ```typescript
 const value: models.TwoHundredAndThirteen = {
-  addedProjects: [],
-  addedProviders: [],
   projectId: "<id>",
   projectName: "<value>",
-  removedProjects: [
-    {
-      id: "<id>",
-      name: "<value>",
-    },
-  ],
-  removedProviders: [
-    "<value 1>",
-  ],
 };
 ```
 
@@ -2300,8 +2283,15 @@ const value: models.TwoHundredAndThirteen = {
 
 ```typescript
 const value: models.TwoHundredAndFourteen = {
-  alias: "<value>",
-  sandboxName: "<value>",
+  addedProjects: [],
+  addedProviders: [
+    "<value 1>",
+    "<value 2>",
+  ],
+  projectId: "<id>",
+  projectName: "<value>",
+  removedProjects: [],
+  removedProviders: [],
 };
 ```
 
@@ -2309,8 +2299,8 @@ const value: models.TwoHundredAndFourteen = {
 
 ```typescript
 const value: models.TwoHundredAndFifteen = {
-  instances: 8561.63,
-  url: "https://smart-perp.com",
+  alias: "<value>",
+  sandboxName: "<value>",
 };
 ```
 
@@ -2318,8 +2308,8 @@ const value: models.TwoHundredAndFifteen = {
 
 ```typescript
 const value: models.TwoHundredAndSixteen = {
-  email: "Keyon.Ernser14@hotmail.com",
-  verified: true,
+  instances: 7716.35,
+  url: "https://respectful-dead.info",
 };
 ```
 
@@ -2329,8 +2319,6 @@ const value: models.TwoHundredAndSixteen = {
 const value: models.TwoHundredAndSeventeen = {
   email: "Jerrod.Wolff53@gmail.com",
   verified: false,
-  actorId: "<id>",
-  actorType: "admin",
 };
 ```
 
@@ -2339,6 +2327,9 @@ const value: models.TwoHundredAndSeventeen = {
 ```typescript
 const value: models.TwoHundredAndEighteen = {
   email: "Marie_Collier83@gmail.com",
+  verified: false,
+  actorId: "<id>",
+  actorType: "admin",
 };
 ```
 
@@ -2346,10 +2337,7 @@ const value: models.TwoHundredAndEighteen = {
 
 ```typescript
 const value: models.TwoHundredAndNineteen = {
-  name: {
-    name: "<value>",
-  },
-  uid: "<id>",
+  email: "Fredrick_Krajcik-Upton@yahoo.com",
 };
 ```
 
@@ -2357,8 +2345,10 @@ const value: models.TwoHundredAndNineteen = {
 
 ```typescript
 const value: models.TwoHundredAndTwenty = {
-  newName: "<value>",
-  oldName: "<value>",
+  name: {
+    name: "<value>",
+  },
+  uid: "<id>",
 };
 ```
 
@@ -2366,8 +2356,8 @@ const value: models.TwoHundredAndTwenty = {
 
 ```typescript
 const value: models.TwoHundredAndTwentyOne = {
-  enabled: false,
-  updatedAt: 2599.99,
+  newName: "<value>",
+  oldName: "<value>",
 };
 ```
 
@@ -2375,7 +2365,8 @@ const value: models.TwoHundredAndTwentyOne = {
 
 ```typescript
 const value: models.TwoHundredAndTwentyTwo = {
-  bio: "<value>",
+  enabled: true,
+  updatedAt: 5457.12,
 };
 ```
 
@@ -2383,15 +2374,7 @@ const value: models.TwoHundredAndTwentyTwo = {
 
 ```typescript
 const value: models.TwoHundredAndTwentyThree = {
-  max: 2825.51,
-  min: 3186.97,
-  scalingRules: {
-    "key": {
-      max: 7732.79,
-      min: 2712.29,
-    },
-  },
-  url: "https://miserly-dredger.biz/",
+  bio: "<value>",
 };
 ```
 
@@ -2399,12 +2382,10 @@ const value: models.TwoHundredAndTwentyThree = {
 
 ```typescript
 const value: models.TwoHundredAndTwentyFour = {
-  previous: {
-    sampleRatePercent: 3088.44,
-    spendLimitInDollars: null,
-  },
-  sampleRatePercent: 6191.06,
-  spendLimitInDollars: 9396.17,
+  max: 9234.69,
+  min: 3088.44,
+  scalingRules: {},
+  url: "https://polite-wombat.org",
 };
 ```
 
@@ -2412,7 +2393,12 @@ const value: models.TwoHundredAndTwentyFour = {
 
 ```typescript
 const value: models.TwoHundredAndTwentyFive = {
-  storeType: "redis",
+  previous: {
+    sampleRatePercent: 589.32,
+    spendLimitInDollars: 7449.82,
+  },
+  sampleRatePercent: 1493.61,
+  spendLimitInDollars: 9307.05,
 };
 ```
 
@@ -2420,8 +2406,7 @@ const value: models.TwoHundredAndTwentyFive = {
 
 ```typescript
 const value: models.TwoHundredAndTwentySix = {
-  id: "<id>",
-  type: "postgres",
+  storeType: "redis",
 };
 ```
 
@@ -2429,10 +2414,8 @@ const value: models.TwoHundredAndTwentySix = {
 
 ```typescript
 const value: models.TwoHundredAndTwentySeven = {
-  store: {
-    id: "<id>",
-    name: "<value>",
-  },
+  id: "<id>",
+  type: "edge-config",
 };
 ```
 
@@ -2440,30 +2423,35 @@ const value: models.TwoHundredAndTwentySeven = {
 
 ```typescript
 const value: models.TwoHundredAndTwentyEight = {
-  id: "<id>",
-  type: "postgres",
-  locked: false,
+  store: {
+    id: "<id>",
+    name: "<value>",
+  },
 };
 ```
 
 ### `models.TwoHundredAndTwentyNine`
 
 ```typescript
-const value: models.TwoHundredAndTwentyNine = {};
+const value: models.TwoHundredAndTwentyNine = {
+  id: "<id>",
+  type: "postgres",
+  locked: false,
+};
 ```
 
 ### `models.TwoHundredAndThirty`
 
 ```typescript
-const value: models.TwoHundredAndThirty = {
-  slug: "<value>",
-};
+const value: models.TwoHundredAndThirty = {};
 ```
 
 ### `models.TwoHundredAndThirtyOne`
 
 ```typescript
-const value: models.TwoHundredAndThirtyOne = {};
+const value: models.TwoHundredAndThirtyOne = {
+  slug: "<value>",
+};
 ```
 
 ### `models.TwoHundredAndThirtyTwo`
@@ -2475,18 +2463,16 @@ const value: models.TwoHundredAndThirtyTwo = {};
 ### `models.TwoHundredAndThirtyThree`
 
 ```typescript
-const value: models.TwoHundredAndThirtyThree = {
-  by: "<value>",
-  slug: "<value>",
-  teamId: "<id>",
-};
+const value: models.TwoHundredAndThirtyThree = {};
 ```
 
 ### `models.TwoHundredAndThirtyFour`
 
 ```typescript
 const value: models.TwoHundredAndThirtyFour = {
-  enabled: true,
+  by: "<value>",
+  slug: "<value>",
+  teamId: "<id>",
 };
 ```
 
@@ -2495,9 +2481,6 @@ const value: models.TwoHundredAndThirtyFour = {
 ```typescript
 const value: models.TwoHundredAndThirtyFive = {
   enabled: false,
-  environment: "production",
-  projectId: "<id>",
-  projectName: "<value>",
 };
 ```
 
@@ -2505,41 +2488,40 @@ const value: models.TwoHundredAndThirtyFive = {
 
 ```typescript
 const value: models.TwoHundredAndThirtySix = {
-  enabled: "on-force",
-  environment: "preview",
+  enabled: true,
+  environment: "production",
+  projectId: "<id>",
+  projectName: "<value>",
 };
 ```
 
 ### `models.TwoHundredAndThirtySeven`
 
 ```typescript
-const value: models.TwoHundredAndThirtySeven = {};
+const value: models.TwoHundredAndThirtySeven = {
+  enabled: "on-force",
+  environment: "production",
+};
 ```
 
 ### `models.TwoHundredAndThirtyEight`
 
 ```typescript
-const value: models.TwoHundredAndThirtyEight = {
-  teamName: "<value>",
-};
+const value: models.TwoHundredAndThirtyEight = {};
 ```
 
 ### `models.TwoHundredAndThirtyNine`
 
 ```typescript
-const value: models.TwoHundredAndThirtyNine = {};
+const value: models.TwoHundredAndThirtyNine = {
+  teamName: "<value>",
+};
 ```
 
 ### `models.TwoHundredAndForty`
 
 ```typescript
-const value: models.TwoHundredAndForty = {
-  entitlement: "<value>",
-  user: {
-    id: "<id>",
-    username: "Freeman.Lindgren76",
-  },
-};
+const value: models.TwoHundredAndForty = {};
 ```
 
 ### `models.TwoHundredAndFortyOne`
@@ -2557,23 +2539,26 @@ const value: models.TwoHundredAndFortyOne = {
 ### `models.TwoHundredAndFortyTwo`
 
 ```typescript
-const value: models.TwoHundredAndFortyTwo = {};
+const value: models.TwoHundredAndFortyTwo = {
+  entitlement: "<value>",
+  user: {
+    id: "<id>",
+    username: "Braxton36",
+  },
+};
 ```
 
 ### `models.TwoHundredAndFortyThree`
 
 ```typescript
-const value: models.TwoHundredAndFortyThree = {
-  requestedTeamName: "<value>",
-};
+const value: models.TwoHundredAndFortyThree = {};
 ```
 
 ### `models.TwoHundredAndFortyFour`
 
 ```typescript
 const value: models.TwoHundredAndFortyFour = {
-  nextConcurrentBuilds: 4331.4,
-  previousConcurrentBuilds: 4908.39,
+  requestedTeamName: "<value>",
 };
 ```
 
@@ -2581,7 +2566,8 @@ const value: models.TwoHundredAndFortyFour = {
 
 ```typescript
 const value: models.TwoHundredAndFortyFive = {
-  plan: "pro",
+  nextConcurrentBuilds: 7779.39,
+  previousConcurrentBuilds: 1761.55,
 };
 ```
 
@@ -2589,8 +2575,6 @@ const value: models.TwoHundredAndFortyFive = {
 
 ```typescript
 const value: models.TwoHundredAndFortySix = {
-  convertedFromTrial: true,
-  invoiceId: "<id>",
   plan: "enterprise",
 };
 ```
@@ -2598,7 +2582,11 @@ const value: models.TwoHundredAndFortySix = {
 ### `models.TwoHundredAndFortySeven`
 
 ```typescript
-const value: models.TwoHundredAndFortySeven = {};
+const value: models.TwoHundredAndFortySeven = {
+  convertedFromTrial: true,
+  invoiceId: "<id>",
+  plan: "hobby",
+};
 ```
 
 ### `models.TwoHundredAndFortyEight`
@@ -2610,46 +2598,43 @@ const value: models.TwoHundredAndFortyEight = {};
 ### `models.TwoHundredAndFortyNine`
 
 ```typescript
-const value: models.TwoHundredAndFortyNine = {
-  actorId: "<id>",
-  actorType: "admin",
-};
+const value: models.TwoHundredAndFortyNine = {};
 ```
 
 ### `models.TwoHundredAndFifty`
 
 ```typescript
-const value: models.TwoHundredAndFifty = {};
+const value: models.TwoHundredAndFifty = {
+  actorId: "<id>",
+  actorType: "admin",
+};
 ```
 
 ### `models.TwoHundredAndFiftyOne`
 
 ```typescript
-const value: models.TwoHundredAndFiftyOne = {
-  deletedCount: 8504.33,
-};
+const value: models.TwoHundredAndFiftyOne = {};
 ```
 
 ### `models.TwoHundredAndFiftyTwo`
 
 ```typescript
-const value: models.TwoHundredAndFiftyTwo = {};
+const value: models.TwoHundredAndFiftyTwo = {
+  deletedCount: 5257.76,
+};
 ```
 
 ### `models.TwoHundredAndFiftyThree`
 
 ```typescript
-const value: models.TwoHundredAndFiftyThree = {
-  enabled: "on",
-};
+const value: models.TwoHundredAndFiftyThree = {};
 ```
 
 ### `models.TwoHundredAndFiftyFour`
 
 ```typescript
 const value: models.TwoHundredAndFiftyFour = {
-  enabled: false,
-  scope: "dashboard",
+  enabled: "on",
 };
 ```
 
@@ -2657,34 +2642,34 @@ const value: models.TwoHundredAndFiftyFour = {
 
 ```typescript
 const value: models.TwoHundredAndFiftyFive = {
-  enforced: false,
+  enabled: false,
+  scope: "dashboard",
 };
 ```
 
 ### `models.TwoHundredAndFiftySix`
 
 ```typescript
-const value: models.TwoHundredAndFiftySix = {};
+const value: models.TwoHundredAndFiftySix = {
+  enforced: false,
+};
 ```
 
 ### `models.TwoHundredAndFiftySeven`
 
 ```typescript
-const value: models.TwoHundredAndFiftySeven = {
-  domain: "creative-cd.com",
-  ips: [
-    "<value 1>",
-    "<value 2>",
-  ],
-};
+const value: models.TwoHundredAndFiftySeven = {};
 ```
 
 ### `models.TwoHundredAndFiftyEight`
 
 ```typescript
 const value: models.TwoHundredAndFiftyEight = {
-  tokenTypes: [
+  domain: "known-fun.com",
+  ips: [
     "<value 1>",
+    "<value 2>",
+    "<value 3>",
   ],
 };
 ```
@@ -2693,10 +2678,10 @@ const value: models.TwoHundredAndFiftyEight = {
 
 ```typescript
 const value: models.TwoHundredAndFiftyNine = {
-  exportId: "<id>",
-  format: "<value>",
-  from: 5966.87,
-  to: 6138.18,
+  tokenTypes: [
+    "<value 1>",
+    "<value 2>",
+  ],
 };
 ```
 
@@ -2704,31 +2689,33 @@ const value: models.TwoHundredAndFiftyNine = {
 
 ```typescript
 const value: models.TwoHundredAndSixty = {
-  fileId: "<id>",
+  exportId: "<id>",
+  format: "<value>",
+  from: 7252.98,
+  to: 3821.15,
 };
 ```
 
 ### `models.TwoHundredAndSixtyOne`
 
 ```typescript
-const value: models.TwoHundredAndSixtyOne = {};
+const value: models.TwoHundredAndSixtyOne = {
+  fileId: "<id>",
+};
 ```
 
 ### `models.TwoHundredAndSixtyTwo`
 
 ```typescript
-const value: models.TwoHundredAndSixtyTwo = {
-  actorId: "<id>",
-  actorType: "admin",
-};
+const value: models.TwoHundredAndSixtyTwo = {};
 ```
 
 ### `models.TwoHundredAndSixtyThree`
 
 ```typescript
 const value: models.TwoHundredAndSixtyThree = {
-  projectId: "<id>",
-  projectName: "<value>",
+  actorId: "<id>",
+  actorType: "admin",
 };
 ```
 
@@ -2736,7 +2723,8 @@ const value: models.TwoHundredAndSixtyThree = {
 
 ```typescript
 const value: models.TwoHundredAndSixtyFour = {
-  reason: "limits-exceeded",
+  projectId: "<id>",
+  projectName: "<value>",
 };
 ```
 
@@ -2744,8 +2732,7 @@ const value: models.TwoHundredAndSixtyFour = {
 
 ```typescript
 const value: models.TwoHundredAndSixtyFive = {
-  recoveryCodes: 4585.65,
-  totp: false,
+  reason: "limits-exceeded",
 };
 ```
 
@@ -2753,7 +2740,8 @@ const value: models.TwoHundredAndSixtyFive = {
 
 ```typescript
 const value: models.TwoHundredAndSixtySix = {
-  username: "Napoleon19",
+  recoveryCodes: 7420.73,
+  totp: false,
 };
 ```
 
@@ -2762,8 +2750,6 @@ const value: models.TwoHundredAndSixtySix = {
 ```typescript
 const value: models.TwoHundredAndSixtySeven = {
   username: "Samson.Huels40",
-  actorId: "<id>",
-  actorType: "admin",
 };
 ```
 
@@ -2772,6 +2758,8 @@ const value: models.TwoHundredAndSixtySeven = {
 ```typescript
 const value: models.TwoHundredAndSixtyEight = {
   username: "Rosella62",
+  actorId: "<id>",
+  actorType: "admin",
 };
 ```
 
@@ -2779,7 +2767,7 @@ const value: models.TwoHundredAndSixtyEight = {
 
 ```typescript
 const value: models.TwoHundredAndSixtyNine = {
-  teamName: "<value>",
+  username: "Lucinda.Jacobs-Kemmer",
 };
 ```
 
@@ -2787,7 +2775,6 @@ const value: models.TwoHundredAndSixtyNine = {
 
 ```typescript
 const value: models.TwoHundredAndSeventy = {
-  teamId: "<id>",
   teamName: "<value>",
 };
 ```
@@ -2796,8 +2783,8 @@ const value: models.TwoHundredAndSeventy = {
 
 ```typescript
 const value: models.TwoHundredAndSeventyOne = {
-  actorId: "<id>",
-  actorType: "admin",
+  teamId: "<id>",
+  teamName: "<value>",
 };
 ```
 
@@ -2816,7 +2803,6 @@ const value: models.TwoHundredAndSeventyTwo = {
 const value: models.TwoHundredAndSeventyThree = {
   actorId: "<id>",
   actorType: "admin",
-  enabled: true,
 };
 ```
 
@@ -2826,7 +2812,7 @@ const value: models.TwoHundredAndSeventyThree = {
 const value: models.TwoHundredAndSeventyFour = {
   actorId: "<id>",
   actorType: "admin",
-  autoBlockPrevented: true,
+  enabled: true,
 };
 ```
 
@@ -2834,8 +2820,9 @@ const value: models.TwoHundredAndSeventyFour = {
 
 ```typescript
 const value: models.TwoHundredAndSeventyFive = {
-  email: "Gracie.McGlynn@yahoo.com",
-  prevEmail: "<value>",
+  actorId: "<id>",
+  actorType: "admin",
+  autoBlockPrevented: true,
 };
 ```
 
@@ -2845,8 +2832,6 @@ const value: models.TwoHundredAndSeventyFive = {
 const value: models.TwoHundredAndSeventySix = {
   email: "Margret_Willms7@gmail.com",
   prevEmail: "<value>",
-  actorId: "<id>",
-  actorType: "admin",
 };
 ```
 
@@ -2854,17 +2839,10 @@ const value: models.TwoHundredAndSeventySix = {
 
 ```typescript
 const value: models.TwoHundredAndSeventySeven = {
-  decision: {
-    authoritative: true,
-    basis: "workspace-mx",
-    emailDomain: "<value>",
-    emailVerified: false,
-    hostedDomainMatch: false,
-    mxOutcome: "not-checked",
-  },
-  outcome: "linking-required",
-  provider: "google",
-  providerSubjectId: "<id>",
+  email: "Tess68@gmail.com",
+  prevEmail: "<value>",
+  actorId: "<id>",
+  actorType: "admin",
 };
 ```
 
@@ -2872,9 +2850,17 @@ const value: models.TwoHundredAndSeventySeven = {
 
 ```typescript
 const value: models.TwoHundredAndSeventyEight = {
-  username: "Marcella_Wiza",
-  actorId: "<id>",
-  actorType: "admin",
+  decision: {
+    authoritative: false,
+    basis: "none",
+    emailDomain: "<value>",
+    emailVerified: false,
+    hostedDomainMatch: false,
+    mxOutcome: "not-checked",
+  },
+  outcome: "account-matched",
+  provider: "google",
+  providerSubjectId: "<id>",
 };
 ```
 
@@ -2882,9 +2868,9 @@ const value: models.TwoHundredAndSeventyEight = {
 
 ```typescript
 const value: models.TwoHundredAndSeventyNine = {
-  ciEnabled: false,
-  organizationId: "<id>",
-  repository: "<value>",
+  username: "Tianna.Hamill",
+  actorId: "<id>",
+  actorType: "admin",
 };
 ```
 
@@ -2892,7 +2878,9 @@ const value: models.TwoHundredAndSeventyNine = {
 
 ```typescript
 const value: models.TwoHundredAndEighty = {
-  blockedUntil: 9659.32,
+  ciEnabled: false,
+  organizationId: "<id>",
+  repository: "<value>",
 };
 ```
 
@@ -2900,14 +2888,7 @@ const value: models.TwoHundredAndEighty = {
 
 ```typescript
 const value: models.TwoHundredAndEightyOne = {
-  cadence: "monthly",
-  projectIds: [
-    "<value 1>",
-    "<value 2>",
-  ],
-  team: {
-    id: "<id>",
-  },
+  blockedUntil: 4667.2,
 };
 ```
 
@@ -2915,15 +2896,11 @@ const value: models.TwoHundredAndEightyOne = {
 
 ```typescript
 const value: models.TwoHundredAndEightyTwo = {
-  next: {
-    enabled: false,
-    issuerUrls: [],
+  cadence: "weekly",
+  projectIds: [],
+  team: {
+    id: "<id>",
   },
-  previous: {
-    enabled: true,
-    issuerUrls: [],
-  },
-  scope: "team",
 };
 ```
 
@@ -2931,6 +2908,30 @@ const value: models.TwoHundredAndEightyTwo = {
 
 ```typescript
 const value: models.TwoHundredAndEightyThree = {
+  next: {
+    enabled: true,
+    issuerUrls: [
+      "<value 1>",
+      "<value 2>",
+      "<value 3>",
+    ],
+  },
+  previous: {
+    enabled: true,
+    issuerUrls: [
+      "<value 1>",
+      "<value 2>",
+      "<value 3>",
+    ],
+  },
+  scope: "organization",
+};
+```
+
+### `models.TwoHundredAndEightyFour`
+
+```typescript
+const value: models.TwoHundredAndEightyFour = {
   checkId: "<id>",
   checkName: "<value>",
   projectId: "<id>",
@@ -2949,10 +2950,10 @@ const value: models.DeploymentCheckUpdatedPayload = {
 };
 ```
 
-### `models.TwoHundredAndEightyFive`
+### `models.TwoHundredAndEightySix`
 
 ```typescript
-const value: models.TwoHundredAndEightyFive = {
+const value: models.TwoHundredAndEightySix = {
   deployment: {
     id: "<id>",
     meta: {
@@ -2960,28 +2961,10 @@ const value: models.TwoHundredAndEightyFive = {
       "key1": "<value>",
     },
     name: "<value>",
-    url: "https://defensive-godfather.com/",
+    url: "https://vague-nun.name",
   },
   deploymentId: "<id>",
-  url: "https://unused-harp.name/",
-};
-```
-
-### `models.TwoHundredAndEightySix`
-
-```typescript
-const value: models.TwoHundredAndEightySix = {
-  actorAccountId: "<id>",
-  actorLogin: "<value>",
-  destinationBranch: "<value>",
-  destinationRepo: "<value>",
-  installationId: "<id>",
-  outcome: "success",
-  provider: "cursor-origin",
-  resultCommitSha: "<value>",
-  sourceCommitSha: "<value>",
-  sourceRepo: "<value>",
-  usedAppToken: true,
+  url: "https://polished-fowl.net/",
 };
 ```
 
@@ -2989,10 +2972,17 @@ const value: models.TwoHundredAndEightySix = {
 
 ```typescript
 const value: models.TwoHundredAndEightySeven = {
-  claimed: true,
-  externalId: "<id>",
-  namespaceId: "<id>",
-  projectId: "<id>",
+  actorAccountId: null,
+  actorLogin: "<value>",
+  destinationBranch: "<value>",
+  destinationRepo: "<value>",
+  installationId: "<id>",
+  outcome: "success",
+  provider: "bitbucket",
+  resultCommitSha: "<value>",
+  sourceCommitSha: "<value>",
+  sourceRepo: null,
+  usedAppToken: false,
 };
 ```
 
@@ -3000,8 +2990,10 @@ const value: models.TwoHundredAndEightySeven = {
 
 ```typescript
 const value: models.TwoHundredAndEightyEight = {
-  enabled: true,
-  repositoryId: "<id>",
+  claimed: true,
+  externalId: "<id>",
+  namespaceId: "<id>",
+  projectId: "<id>",
 };
 ```
 
@@ -3009,11 +3001,8 @@ const value: models.TwoHundredAndEightyEight = {
 
 ```typescript
 const value: models.TwoHundredAndEightyNine = {
-  commitSha: "<value>",
-  invocationId: "<id>",
-  organizationId: "<id>",
-  pullRequestNumber: 3866.64,
-  repository: "<value>",
+  enabled: true,
+  repositoryId: "<id>",
 };
 ```
 
@@ -3021,10 +3010,10 @@ const value: models.TwoHundredAndEightyNine = {
 
 ```typescript
 const value: models.TwoHundredAndNinety = {
-  attempt: 2000.02,
+  commitSha: "<value>",
   invocationId: "<id>",
-  mode: "cancel",
   organizationId: "<id>",
+  pullRequestNumber: 2000.02,
   repository: "<value>",
 };
 ```
@@ -3033,8 +3022,9 @@ const value: models.TwoHundredAndNinety = {
 
 ```typescript
 const value: models.TwoHundredAndNinetyOne = {
-  analysisId: "<id>",
-  commitSha: "<value>",
+  attempt: 8974.99,
+  invocationId: "<id>",
+  mode: "cancel",
   organizationId: "<id>",
   repository: "<value>",
 };
@@ -3044,14 +3034,10 @@ const value: models.TwoHundredAndNinetyOne = {
 
 ```typescript
 const value: models.TwoHundredAndNinetyTwo = {
-  actorAccountId: 8966.71,
-  actorLogin: "<value>",
-  gitOwnerName: "<value>",
-  gitRepositoryName: "<value>",
-  headSha: "<value>",
-  prNumber: 6042.4,
-  reviewUrl: "https://well-documented-optimal.com/",
-  team: "<value>",
+  analysisId: "<id>",
+  commitSha: "<value>",
+  organizationId: "<id>",
+  repository: "<value>",
 };
 ```
 
@@ -3059,16 +3045,14 @@ const value: models.TwoHundredAndNinetyTwo = {
 
 ```typescript
 const value: models.TwoHundredAndNinetyThree = {
+  actorAccountId: 9432.62,
+  actorLogin: "<value>",
   gitOwnerName: "<value>",
   gitRepositoryName: "<value>",
-  next: {
-    autoAddReviewers: false,
-    enabled: false,
-  },
-  previous: {
-    autoAddReviewers: false,
-    enabled: false,
-  },
+  headSha: "<value>",
+  prNumber: 8103.19,
+  reviewUrl: "https://triangular-fundraising.net",
+  team: "<value>",
 };
 ```
 
@@ -3076,9 +3060,16 @@ const value: models.TwoHundredAndNinetyThree = {
 
 ```typescript
 const value: models.TwoHundredAndNinetyFour = {
-  boardId: "<id>",
-  grantId: "<id>",
-  operationId: "<id>",
+  gitOwnerName: "<value>",
+  gitRepositoryName: "<value>",
+  next: {
+    autoAddReviewers: true,
+    enabled: false,
+  },
+  previous: {
+    autoAddReviewers: false,
+    enabled: true,
+  },
 };
 ```
 
@@ -3087,6 +3078,7 @@ const value: models.TwoHundredAndNinetyFour = {
 ```typescript
 const value: models.TwoHundredAndNinetyFive = {
   boardId: "<id>",
+  grantId: "<id>",
   operationId: "<id>",
 };
 ```
@@ -3094,21 +3086,16 @@ const value: models.TwoHundredAndNinetyFive = {
 ### `models.TwoHundredAndNinetySix`
 
 ```typescript
-const value: models.TwoHundredAndNinetySix = {};
+const value: models.TwoHundredAndNinetySix = {
+  boardId: "<id>",
+  operationId: "<id>",
+};
 ```
 
 ### `models.TwoHundredAndNinetySeven`
 
 ```typescript
-const value: models.TwoHundredAndNinetySeven = {
-  boardId: "<id>",
-  fields: [
-    "<value 1>",
-  ],
-  name: "<value>",
-  operationId: "<id>",
-  previousName: "<value>",
-};
+const value: models.TwoHundredAndNinetySeven = {};
 ```
 
 ### `models.TwoHundredAndNinetyEight`
@@ -3116,10 +3103,10 @@ const value: models.TwoHundredAndNinetySeven = {
 ```typescript
 const value: models.TwoHundredAndNinetyEight = {
   boardId: "<id>",
-  environment: "<value>",
+  fields: [],
   name: "<value>",
   operationId: "<id>",
-  projectId: "<id>",
+  previousName: "<value>",
 };
 ```
 
@@ -3128,8 +3115,10 @@ const value: models.TwoHundredAndNinetyEight = {
 ```typescript
 const value: models.TwoHundredAndNinetyNine = {
   boardId: "<id>",
-  channelId: "<id>",
+  environment: "<value>",
+  name: "<value>",
   operationId: "<id>",
+  projectId: "<id>",
 };
 ```
 
@@ -3139,9 +3128,7 @@ const value: models.TwoHundredAndNinetyNine = {
 const value: models.ThreeHundred = {
   boardId: "<id>",
   channelId: "<id>",
-  environment: "<value>",
   operationId: "<id>",
-  projectId: "<id>",
 };
 ```
 
@@ -3151,11 +3138,9 @@ const value: models.ThreeHundred = {
 const value: models.ThreeHundredAndOne = {
   boardId: "<id>",
   channelId: "<id>",
-  fields: [
-    "<value 1>",
-    "<value 2>",
-  ],
+  environment: "<value>",
   operationId: "<id>",
+  projectId: "<id>",
 };
 ```
 
@@ -3165,9 +3150,12 @@ const value: models.ThreeHundredAndOne = {
 const value: models.ThreeHundredAndTwo = {
   boardId: "<id>",
   channelId: "<id>",
+  fields: [
+    "<value 1>",
+    "<value 2>",
+    "<value 3>",
+  ],
   operationId: "<id>",
-  source: "<value>",
-  syncId: "<id>",
 };
 ```
 
@@ -3176,8 +3164,10 @@ const value: models.ThreeHundredAndTwo = {
 ```typescript
 const value: models.ThreeHundredAndThree = {
   boardId: "<id>",
+  channelId: "<id>",
   operationId: "<id>",
-  visibility: "team",
+  source: "<value>",
+  syncId: "<id>",
 };
 ```
 
@@ -3186,12 +3176,8 @@ const value: models.ThreeHundredAndThree = {
 ```typescript
 const value: models.ThreeHundredAndFour = {
   boardId: "<id>",
-  environments: [
-    "<value 1>",
-    "<value 2>",
-  ],
   operationId: "<id>",
-  projectId: "<id>",
+  visibility: "team",
 };
 ```
 
@@ -3200,6 +3186,9 @@ const value: models.ThreeHundredAndFour = {
 ```typescript
 const value: models.ThreeHundredAndFive = {
   boardId: "<id>",
+  environments: [
+    "<value 1>",
+  ],
   operationId: "<id>",
   projectId: "<id>",
 };
@@ -3209,8 +3198,9 @@ const value: models.ThreeHundredAndFive = {
 
 ```typescript
 const value: models.ThreeHundredAndSix = {
+  boardId: "<id>",
   operationId: "<id>",
-  schemaId: "<id>",
+  projectId: "<id>",
 };
 ```
 
@@ -3218,10 +3208,8 @@ const value: models.ThreeHundredAndSix = {
 
 ```typescript
 const value: models.ThreeHundredAndSeven = {
-  accessPolicy: {
-    id: "<id>",
-    name: "<value>",
-  },
+  operationId: "<id>",
+  schemaId: "<id>",
 };
 ```
 
@@ -3253,10 +3241,7 @@ const value: models.ThreeHundredAndNine = {
 const value: models.ThreeHundredAndTen = {
   accessPolicy: {
     id: "<id>",
-  },
-  member: {
-    id: "<id>",
-    kind: "iam-access-group",
+    name: "<value>",
   },
 };
 ```
@@ -3265,9 +3250,12 @@ const value: models.ThreeHundredAndTen = {
 
 ```typescript
 const value: models.ThreeHundredAndEleven = {
-  apiKey: {
+  accessPolicy: {
     id: "<id>",
-    name: "<value>",
+  },
+  member: {
+    id: "<id>",
+    kind: "user",
   },
 };
 ```
@@ -3291,7 +3279,6 @@ const value: models.ThreeHundredAndThirteen = {
     id: "<id>",
     name: "<value>",
   },
-  change: "enable",
 };
 ```
 
@@ -3299,7 +3286,11 @@ const value: models.ThreeHundredAndThirteen = {
 
 ```typescript
 const value: models.ThreeHundredAndFourteen = {
-  change: "update",
+  apiKey: {
+    id: "<id>",
+    name: "<value>",
+  },
+  change: "remove",
 };
 ```
 
@@ -3307,9 +3298,7 @@ const value: models.ThreeHundredAndFourteen = {
 
 ```typescript
 const value: models.ThreeHundredAndFifteen = {
-  autoRouter: {
-    id: "<id>",
-  },
+  change: "disable-commitment",
 };
 ```
 
@@ -3327,8 +3316,9 @@ const value: models.ThreeHundredAndSixteen = {
 
 ```typescript
 const value: models.ThreeHundredAndSeventeen = {
-  change: "disable",
-  scopeType: "api-key",
+  autoRouter: {
+    id: "<id>",
+  },
 };
 ```
 
@@ -3336,11 +3326,8 @@ const value: models.ThreeHundredAndSeventeen = {
 
 ```typescript
 const value: models.ThreeHundredAndEighteen = {
-  credential: {
-    id: "<id>",
-    name: "<value>",
-    providerSlug: "<value>",
-  },
+  change: "disable",
+  scopeType: "team",
 };
 ```
 
@@ -3360,8 +3347,27 @@ const value: models.ThreeHundredAndNineteen = {
 
 ```typescript
 const value: models.ThreeHundredAndTwenty = {
-  added: [],
-  changed: [],
+  credential: {
+    id: "<id>",
+    name: "<value>",
+    providerSlug: "<value>",
+  },
+};
+```
+
+### `models.ThreeHundredAndTwentyOne`
+
+```typescript
+const value: models.ThreeHundredAndTwentyOne = {
+  added: [
+    "<value 1>",
+    "<value 2>",
+    "<value 3>",
+  ],
+  changed: [
+    "<value 1>",
+    "<value 2>",
+  ],
   credential: {
     id: "<id>",
     name: "<value>",
@@ -3373,20 +3379,11 @@ const value: models.ThreeHundredAndTwenty = {
 };
 ```
 
-### `models.ThreeHundredAndTwentyOne`
-
-```typescript
-const value: models.ThreeHundredAndTwentyOne = {
-  enabled: false,
-};
-```
-
 ### `models.ThreeHundredAndTwentyTwo`
 
 ```typescript
 const value: models.ThreeHundredAndTwentyTwo = {
-  amount: "648.99",
-  purchaseIntentId: "<id>",
+  enabled: false,
 };
 ```
 
@@ -3394,20 +3391,8 @@ const value: models.ThreeHundredAndTwentyTwo = {
 
 ```typescript
 const value: models.ThreeHundredAndTwentyThree = {
-  moderationPolicyCount: 3905.94,
-  piiRedaction: {
-    from: true,
-    to: false,
-  },
-  policiesAdded: [
-    "<value 1>",
-  ],
-  policiesModified: [
-    "<value 1>",
-  ],
-  policiesRemoved: [
-    "<value 1>",
-  ],
+  amount: "390.59",
+  purchaseIntentId: "<id>",
 };
 ```
 
@@ -3415,7 +3400,24 @@ const value: models.ThreeHundredAndTwentyThree = {
 
 ```typescript
 const value: models.ThreeHundredAndTwentyFour = {
-  countries: [],
+  moderationPolicyCount: 1859.92,
+  piiRedaction: {
+    from: true,
+    to: true,
+  },
+  policiesAdded: [
+    "<value 1>",
+    "<value 2>",
+    "<value 3>",
+  ],
+  policiesModified: [
+    "<value 1>",
+    "<value 2>",
+  ],
+  policiesRemoved: [
+    "<value 1>",
+    "<value 2>",
+  ],
 };
 ```
 
@@ -3423,8 +3425,10 @@ const value: models.ThreeHundredAndTwentyFour = {
 
 ```typescript
 const value: models.ThreeHundredAndTwentyFive = {
-  enabled: false,
-  mode: "enforce",
+  countries: [
+    "<value 1>",
+    "<value 2>",
+  ],
 };
 ```
 
@@ -3432,8 +3436,8 @@ const value: models.ThreeHundredAndTwentyFive = {
 
 ```typescript
 const value: models.ThreeHundredAndTwentySix = {
-  kind: "custom",
-  previousKind: "vercel",
+  enabled: true,
+  mode: "enforce",
 };
 ```
 
@@ -3441,7 +3445,8 @@ const value: models.ThreeHundredAndTwentySix = {
 
 ```typescript
 const value: models.ThreeHundredAndTwentySeven = {
-  endpointOrigin: "<value>",
+  kind: "custom",
+  previousKind: null,
 };
 ```
 
@@ -3450,14 +3455,16 @@ const value: models.ThreeHundredAndTwentySeven = {
 ```typescript
 const value: models.ThreeHundredAndTwentyEight = {
   endpointOrigin: "<value>",
-  host: "knotty-gallery.info",
 };
 ```
 
 ### `models.ThreeHundredAndTwentyNine`
 
 ```typescript
-const value: models.ThreeHundredAndTwentyNine = {};
+const value: models.ThreeHundredAndTwentyNine = {
+  endpointOrigin: "<value>",
+  host: "caring-edge.name",
+};
 ```
 
 ### `models.ThreeHundredAndThirty`
@@ -3469,16 +3476,14 @@ const value: models.ThreeHundredAndThirty = {};
 ### `models.ThreeHundredAndThirtyOne`
 
 ```typescript
-const value: models.ThreeHundredAndThirtyOne = {
-  headerNames: [],
-};
+const value: models.ThreeHundredAndThirtyOne = {};
 ```
 
 ### `models.ThreeHundredAndThirtyTwo`
 
 ```typescript
 const value: models.ThreeHundredAndThirtyTwo = {
-  regions: [],
+  headerNames: [],
 };
 ```
 
@@ -3486,8 +3491,7 @@ const value: models.ThreeHundredAndThirtyTwo = {
 
 ```typescript
 const value: models.ThreeHundredAndThirtyThree = {
-  added: [],
-  removed: [],
+  regions: [],
 };
 ```
 
@@ -3495,8 +3499,8 @@ const value: models.ThreeHundredAndThirtyThree = {
 
 ```typescript
 const value: models.ThreeHundredAndThirtyFour = {
-  locked: [],
-  unlocked: [
+  added: [],
+  removed: [
     "<value 1>",
   ],
 };
@@ -3506,10 +3510,12 @@ const value: models.ThreeHundredAndThirtyFour = {
 
 ```typescript
 const value: models.ThreeHundredAndThirtyFive = {
-  privateModel: {
-    providerSlug: "<value>",
-    slug: "<value>",
-  },
+  locked: [],
+  unlocked: [
+    "<value 1>",
+    "<value 2>",
+    "<value 3>",
+  ],
 };
 ```
 
@@ -3518,6 +3524,7 @@ const value: models.ThreeHundredAndThirtyFive = {
 ```typescript
 const value: models.ThreeHundredAndThirtySix = {
   privateModel: {
+    providerSlug: "<value>",
     slug: "<value>",
   },
 };
@@ -3527,7 +3534,7 @@ const value: models.ThreeHundredAndThirtySix = {
 
 ```typescript
 const value: models.ThreeHundredAndThirtySeven = {
-  privateProvider: {
+  privateModel: {
     slug: "<value>",
   },
 };
@@ -3537,8 +3544,8 @@ const value: models.ThreeHundredAndThirtySeven = {
 
 ```typescript
 const value: models.ThreeHundredAndThirtyEight = {
-  router: {
-    id: "<id>",
+  privateProvider: {
+    slug: "<value>",
   },
 };
 ```
@@ -3557,9 +3564,8 @@ const value: models.ThreeHundredAndThirtyNine = {
 
 ```typescript
 const value: models.ThreeHundredAndForty = {
-  rule: {
+  router: {
     id: "<id>",
-    type: "<value>",
   },
 };
 ```
@@ -3579,8 +3585,10 @@ const value: models.ThreeHundredAndFortyOne = {
 
 ```typescript
 const value: models.ThreeHundredAndFortyTwo = {
-  change: "set",
-  scopeType: "user",
+  rule: {
+    id: "<id>",
+    type: "<value>",
+  },
 };
 ```
 
@@ -3588,10 +3596,8 @@ const value: models.ThreeHundredAndFortyTwo = {
 
 ```typescript
 const value: models.ThreeHundredAndFortyThree = {
-  retention: {
-    ceilingMode: "until-requested",
-    defaultMode: "days",
-  },
+  change: "set",
+  scopeType: "app",
 };
 ```
 
@@ -3599,7 +3605,10 @@ const value: models.ThreeHundredAndFortyThree = {
 
 ```typescript
 const value: models.ThreeHundredAndFortyFour = {
-  retention: "<value>",
+  retention: {
+    ceilingMode: "days",
+    defaultMode: "days",
+  },
 };
 ```
 
@@ -3607,9 +3616,7 @@ const value: models.ThreeHundredAndFortyFour = {
 
 ```typescript
 const value: models.ThreeHundredAndFortyFive = {
-  virtualModelConfig: {
-    id: "<id>",
-  },
+  retention: "<value>",
 };
 ```
 
@@ -3627,8 +3634,9 @@ const value: models.ThreeHundredAndFortySix = {
 
 ```typescript
 const value: models.ThreeHundredAndFortySeven = {
-  name: "<value>",
-  ownerId: "<id>",
+  virtualModelConfig: {
+    id: "<id>",
+  },
 };
 ```
 
@@ -3636,11 +3644,8 @@ const value: models.ThreeHundredAndFortySeven = {
 
 ```typescript
 const value: models.ThreeHundredAndFortyEight = {
-  databaseId: "<id>",
-  environment: "<value>",
-  projectId: "<id>",
-  projectName: "<value>",
-  region: "<value>",
+  name: "<value>",
+  ownerId: "<id>",
 };
 ```
 
@@ -3652,17 +3657,7 @@ const value: models.ThreeHundredAndFortyNine = {
   environment: "<value>",
   projectId: "<id>",
   projectName: "<value>",
-  errorCode: "<value>",
-  failedQueryIndex: null,
-  queries: [
-    {
-      command: "<value>",
-    },
-  ],
-  queryCount: 5564.01,
-  queryType: "schema",
-  readonly: false,
-  rolledBack: true,
+  region: "<value>",
 };
 ```
 
@@ -3670,6 +3665,24 @@ const value: models.ThreeHundredAndFortyNine = {
 
 ```typescript
 const value: models.ThreeHundredAndFifty = {
+  databaseId: "<id>",
+  environment: "<value>",
+  projectId: "<id>",
+  projectName: "<value>",
+  errorCode: "<value>",
+  failedQueryIndex: 6828.48,
+  queries: [],
+  queryCount: 2960.96,
+  queryType: "data-edit",
+  readonly: true,
+  rolledBack: true,
+};
+```
+
+### `models.ThreeHundredAndFiftyOne`
+
+```typescript
+const value: models.ThreeHundredAndFiftyOne = {
   next: {
     poolTier: "<value>",
   },
@@ -3679,25 +3692,13 @@ const value: models.ThreeHundredAndFifty = {
 };
 ```
 
-### `models.ThreeHundredAndFiftyOne`
-
-```typescript
-const value: models.ThreeHundredAndFiftyOne = {
-  projectId: "<id>",
-  projectName: "<value>",
-  srcImages: [
-    "<value 1>",
-  ],
-};
-```
-
 ### `models.ThreeHundredAndFiftyTwo`
 
 ```typescript
 const value: models.ThreeHundredAndFiftyTwo = {
   projectId: "<id>",
   projectName: "<value>",
-  tags: [
+  srcImages: [
     "<value 1>",
   ],
 };
@@ -3707,9 +3708,13 @@ const value: models.ThreeHundredAndFiftyTwo = {
 
 ```typescript
 const value: models.ThreeHundredAndFiftyThree = {
-  path: "/usr/obj",
   projectId: "<id>",
   projectName: "<value>",
+  tags: [
+    "<value 1>",
+    "<value 2>",
+    "<value 3>",
+  ],
 };
 ```
 
@@ -3717,6 +3722,7 @@ const value: models.ThreeHundredAndFiftyThree = {
 
 ```typescript
 const value: models.ThreeHundredAndFiftyFour = {
+  path: "/opt/include",
   projectId: "<id>",
   projectName: "<value>",
 };
@@ -3727,8 +3733,7 @@ const value: models.ThreeHundredAndFiftyFour = {
 ```typescript
 const value: models.ThreeHundredAndFiftyFive = {
   projectId: "<id>",
-  scope: "<value>",
-  source: "<value>",
+  projectName: "<value>",
 };
 ```
 
@@ -3746,9 +3751,9 @@ const value: models.ThreeHundredAndFiftySix = {
 
 ```typescript
 const value: models.ThreeHundredAndFiftySeven = {
-  configVersion: 8963.65,
   projectId: "<id>",
-  projectName: "<value>",
+  scope: "<value>",
+  source: "<value>",
 };
 ```
 
@@ -3757,6 +3762,8 @@ const value: models.ThreeHundredAndFiftySeven = {
 ```typescript
 const value: models.ThreeHundredAndFiftyEight = {
   configVersion: "<value>",
+  projectId: "<id>",
+  projectName: "<value>",
 };
 ```
 
@@ -3772,13 +3779,7 @@ const value: models.ThreeHundredAndFiftyNine = {
 
 ```typescript
 const value: models.ThreeHundredAndSixty = {
-  configChangeCount: 7472.76,
-  configChanges: [
-    {},
-  ],
-  configVersion: 1731.47,
-  projectId: "<id>",
-  restore: true,
+  configVersion: 9195.85,
 };
 ```
 
@@ -3786,9 +3787,11 @@ const value: models.ThreeHundredAndSixty = {
 
 ```typescript
 const value: models.ThreeHundredAndSixtyOne = {
+  configChangeCount: 4465.45,
+  configChanges: [],
+  configVersion: 5373.49,
   projectId: "<id>",
-  ruleGroups: {},
-  rulesetName: "<value>",
+  restore: false,
 };
 ```
 
@@ -3796,8 +3799,12 @@ const value: models.ThreeHundredAndSixtyOne = {
 
 ```typescript
 const value: models.ThreeHundredAndSixtyTwo = {
-  active: false,
   projectId: "<id>",
+  ruleGroups: {
+    "key": {
+      active: false,
+    },
+  },
   rulesetName: "<value>",
 };
 ```
@@ -3806,8 +3813,9 @@ const value: models.ThreeHundredAndSixtyTwo = {
 
 ```typescript
 const value: models.ThreeHundredAndSixtyThree = {
-  consumerProjectId: "<id>",
+  active: true,
   projectId: "<id>",
+  rulesetName: "<value>",
 };
 ```
 
@@ -3815,7 +3823,8 @@ const value: models.ThreeHundredAndSixtyThree = {
 
 ```typescript
 const value: models.ThreeHundredAndSixtyFour = {
-  action: "enable",
+  consumerProjectId: "<id>",
+  projectId: "<id>",
 };
 ```
 
@@ -3823,18 +3832,7 @@ const value: models.ThreeHundredAndSixtyFour = {
 
 ```typescript
 const value: models.ThreeHundredAndSixtyFive = {
-  environment: "<value>",
-  expiresIn: 2111.32,
-  flags: [
-    "<value 1>",
-    "<value 2>",
-    "<value 3>",
-  ],
-  projectId: "<id>",
-  projectIds: [
-    "<value 1>",
-    "<value 2>",
-  ],
+  action: "disable",
 };
 ```
 
@@ -3842,9 +3840,15 @@ const value: models.ThreeHundredAndSixtyFive = {
 
 ```typescript
 const value: models.ThreeHundredAndSixtySix = {
-  newOwnerId: "<id>",
-  previousOwnerId: "<id>",
+  environment: "<value>",
+  expiresIn: 2185.81,
+  flags: [
+    "<value 1>",
+    "<value 2>",
+    "<value 3>",
+  ],
   projectId: "<id>",
+  projectIds: [],
 };
 ```
 
@@ -3852,9 +3856,9 @@ const value: models.ThreeHundredAndSixtySix = {
 
 ```typescript
 const value: models.ThreeHundredAndSixtySeven = {
-  edgeConfigDigest: "<value>",
-  edgeConfigId: "<id>",
-  edgeConfigSlug: "<value>",
+  newOwnerId: "<id>",
+  previousOwnerId: "<id>",
+  projectId: "<id>",
 };
 ```
 
@@ -3865,7 +3869,6 @@ const value: models.ThreeHundredAndSixtyEight = {
   edgeConfigDigest: "<value>",
   edgeConfigId: "<id>",
   edgeConfigSlug: "<value>",
-  edgeConfigBackupVersionId: "<id>",
 };
 ```
 
@@ -3873,8 +3876,10 @@ const value: models.ThreeHundredAndSixtyEight = {
 
 ```typescript
 const value: models.ThreeHundredAndSixtyNine = {
+  edgeConfigDigest: "<value>",
   edgeConfigId: "<id>",
   edgeConfigSlug: "<value>",
+  edgeConfigBackupVersionId: "<id>",
 };
 ```
 
@@ -3891,18 +3896,8 @@ const value: models.ThreeHundredAndSeventy = {
 
 ```typescript
 const value: models.ThreeHundredAndSeventyOne = {
-  edgeConfig: {
-    id: "<id>",
-    slug: "<value>",
-  },
-  fromAccount: {
-    id: "<id>",
-    type: "team",
-  },
-  toAccount: {
-    id: "<id>",
-    type: "user",
-  },
+  edgeConfigId: "<id>",
+  edgeConfigSlug: "<value>",
 };
 ```
 
@@ -3910,10 +3905,18 @@ const value: models.ThreeHundredAndSeventyOne = {
 
 ```typescript
 const value: models.ThreeHundredAndSeventyTwo = {
-  edgeConfigId: "<id>",
-  edgeConfigSlug: "<value>",
-  edgeConfigTokenId: "<id>",
-  label: "<value>",
+  edgeConfig: {
+    id: "<id>",
+    slug: "<value>",
+  },
+  fromAccount: {
+    id: "<id>",
+    type: "user",
+  },
+  toAccount: {
+    id: "<id>",
+    type: "team",
+  },
 };
 ```
 
@@ -3923,9 +3926,8 @@ const value: models.ThreeHundredAndSeventyTwo = {
 const value: models.ThreeHundredAndSeventyThree = {
   edgeConfigId: "<id>",
   edgeConfigSlug: "<value>",
-  edgeConfigTokenIds: [
-    "<value 1>",
-  ],
+  edgeConfigTokenId: "<id>",
+  label: "<value>",
 };
 ```
 
@@ -3933,8 +3935,13 @@ const value: models.ThreeHundredAndSeventyThree = {
 
 ```typescript
 const value: models.ThreeHundredAndSeventyFour = {
-  projectId: "<id>",
-  projectName: "<value>",
+  edgeConfigId: "<id>",
+  edgeConfigSlug: "<value>",
+  edgeConfigTokenIds: [
+    "<value 1>",
+    "<value 2>",
+    "<value 3>",
+  ],
 };
 ```
 
@@ -3942,10 +3949,8 @@ const value: models.ThreeHundredAndSeventyFour = {
 
 ```typescript
 const value: models.ThreeHundredAndSeventyFive = {
-  documentId: "<id>",
-  fingerprint: "<value>",
-  slug: "<value>",
-  title: "<value>",
+  projectId: "<id>",
+  projectName: "<value>",
 };
 ```
 
@@ -3953,15 +3958,10 @@ const value: models.ThreeHundredAndSeventyFive = {
 
 ```typescript
 const value: models.ThreeHundredAndSeventySix = {
-  count: 1251.84,
-  documents: [
-    {
-      documentId: "<id>",
-      fingerprint: "<value>",
-      slug: "<value>",
-      title: "<value>",
-    },
-  ],
+  documentId: "<id>",
+  fingerprint: "<value>",
+  slug: "<value>",
+  title: "<value>",
 };
 ```
 
@@ -3969,9 +3969,8 @@ const value: models.ThreeHundredAndSeventySix = {
 
 ```typescript
 const value: models.ThreeHundredAndSeventySeven = {
-  protectedProjectCount: 1139.89,
-  protectionEnabled: true,
-  vulnerabilities: [],
+  count: 1139.89,
+  documents: [],
 };
 ```
 
@@ -3979,10 +3978,11 @@ const value: models.ThreeHundredAndSeventySeven = {
 
 ```typescript
 const value: models.ThreeHundredAndSeventyEight = {
-  configuration: {
-    id: "<id>",
-    name: "<value>",
-  },
+  protectedProjectCount: 6545.82,
+  protectionEnabled: true,
+  vulnerabilities: [
+    "<value 1>",
+  ],
 };
 ```
 
@@ -3991,10 +3991,6 @@ const value: models.ThreeHundredAndSeventyEight = {
 ```typescript
 const value: models.ThreeHundredAndSeventyNine = {
   configuration: {
-    id: "<id>",
-  },
-  newName: "<value>",
-  team: {
     id: "<id>",
     name: "<value>",
   },
@@ -4005,10 +4001,13 @@ const value: models.ThreeHundredAndSeventyNine = {
 
 ```typescript
 const value: models.ThreeHundredAndEighty = {
-  perimeter: {
+  configuration: {
+    id: "<id>",
+  },
+  newName: "<value>",
+  team: {
     id: "<id>",
     name: "<value>",
-    version: 3729.95,
   },
 };
 ```
@@ -4022,7 +4021,6 @@ const value: models.ThreeHundredAndEightyOne = {
     name: "<value>",
     version: 8905.55,
   },
-  sourceVersion: 5937.48,
 };
 ```
 
@@ -4030,14 +4028,12 @@ const value: models.ThreeHundredAndEightyOne = {
 
 ```typescript
 const value: models.ThreeHundredAndEightyTwo = {
-  endpoint: {
-    awsServiceName: "<value>",
-    configurationId: "<id>",
+  perimeter: {
     id: "<id>",
     name: "<value>",
-    vercelRegion: "<value>",
+    version: 1264.98,
   },
-  scope: "network",
+  sourceVersion: 2438.9,
 };
 ```
 
@@ -4047,6 +4043,21 @@ const value: models.ThreeHundredAndEightyTwo = {
 const value: models.ThreeHundredAndEightyThree = {
   endpoint: {
     awsServiceName: "<value>",
+    configurationId: "<id>",
+    id: "<id>",
+    name: "<value>",
+    vercelRegion: "<value>",
+  },
+  scope: "network",
+};
+```
+
+### `models.ThreeHundredAndEightyFour`
+
+```typescript
+const value: models.ThreeHundredAndEightyFour = {
+  endpoint: {
+    awsServiceName: "<value>",
     id: "<id>",
     name: "<value>",
     projectId: "<id>",
@@ -4055,10 +4066,10 @@ const value: models.ThreeHundredAndEightyThree = {
 };
 ```
 
-### `models.ThreeHundredAndEightyFour`
+### `models.ThreeHundredAndEightyFive`
 
 ```typescript
-const value: models.ThreeHundredAndEightyFour = {
+const value: models.ThreeHundredAndEightyFive = {
   privateLinkEndpoint: {
     id: "<id>",
     name: "<value>",
@@ -4067,10 +4078,10 @@ const value: models.ThreeHundredAndEightyFour = {
 };
 ```
 
-### `models.ThreeHundredAndEightyFive`
+### `models.ThreeHundredAndEightySix`
 
 ```typescript
-const value: models.ThreeHundredAndEightyFive = {
+const value: models.ThreeHundredAndEightySix = {
   current: {
     awsServiceName: "<value>",
     configurationId: "<id>",
@@ -4089,10 +4100,10 @@ const value: models.ThreeHundredAndEightyFive = {
 };
 ```
 
-### `models.ThreeHundredAndEightySix`
+### `models.ThreeHundredAndEightySeven`
 
 ```typescript
-const value: models.ThreeHundredAndEightySix = {
+const value: models.ThreeHundredAndEightySeven = {
   current: {
     awsServiceName: "<value>",
     id: "<id>",
@@ -4110,10 +4121,10 @@ const value: models.ThreeHundredAndEightySix = {
 };
 ```
 
-### `models.ThreeHundredAndEightySeven`
+### `models.ThreeHundredAndEightyEight`
 
 ```typescript
-const value: models.ThreeHundredAndEightySeven = {
+const value: models.ThreeHundredAndEightyEight = {
   previousEndpoint: {
     name: "<value>",
   },
@@ -4125,26 +4136,6 @@ const value: models.ThreeHundredAndEightySeven = {
 };
 ```
 
-### `models.ThreeHundredAndEightyEight`
-
-```typescript
-const value: models.ThreeHundredAndEightyEight = {
-  configuration: {
-    id: "<id>",
-  },
-  peering: {
-    accountId: "<id>",
-    id: "<id>",
-    region: "<value>",
-    vpcId: "<id>",
-  },
-  team: {
-    id: "<id>",
-    name: "<value>",
-  },
-};
-```
-
 ### `models.ThreeHundredAndEightyNine`
 
 ```typescript
@@ -4153,7 +4144,10 @@ const value: models.ThreeHundredAndEightyNine = {
     id: "<id>",
   },
   peering: {
+    accountId: "<id>",
     id: "<id>",
+    region: "<value>",
+    vpcId: "<id>",
   },
   team: {
     id: "<id>",
@@ -4183,7 +4177,13 @@ const value: models.ThreeHundredAndNinety = {
 
 ```typescript
 const value: models.ThreeHundredAndNinetyOne = {
-  accessGroup: {
+  configuration: {
+    id: "<id>",
+  },
+  peering: {
+    id: "<id>",
+  },
+  team: {
     id: "<id>",
     name: "<value>",
   },
@@ -4209,9 +4209,6 @@ const value: models.ThreeHundredAndNinetyThree = {
     id: "<id>",
     name: "<value>",
   },
-  project: {
-    id: "<id>",
-  },
 };
 ```
 
@@ -4223,6 +4220,9 @@ const value: models.ThreeHundredAndNinetyFour = {
     id: "<id>",
     name: "<value>",
   },
+  project: {
+    id: "<id>",
+  },
 };
 ```
 
@@ -4232,9 +4232,7 @@ const value: models.ThreeHundredAndNinetyFour = {
 const value: models.ThreeHundredAndNinetyFive = {
   accessGroup: {
     id: "<id>",
-  },
-  user: {
-    id: "<id>",
+    name: "<value>",
   },
 };
 ```
@@ -4243,6 +4241,19 @@ const value: models.ThreeHundredAndNinetyFive = {
 
 ```typescript
 const value: models.ThreeHundredAndNinetySix = {
+  accessGroup: {
+    id: "<id>",
+  },
+  user: {
+    id: "<id>",
+  },
+};
+```
+
+### `models.ThreeHundredAndNinetySeven`
+
+```typescript
+const value: models.ThreeHundredAndNinetySeven = {
   apiKey: {
     id: "<id>",
     name: "<value>",
@@ -4252,20 +4263,12 @@ const value: models.ThreeHundredAndNinetySix = {
 };
 ```
 
-### `models.ThreeHundredAndNinetySeven`
-
-```typescript
-const value: models.ThreeHundredAndNinetySeven = {
-  appName: "<value>",
-  scopes: [],
-};
-```
-
 ### `models.ThreeHundredAndNinetyEight`
 
 ```typescript
 const value: models.ThreeHundredAndNinetyEight = {
   appName: "<value>",
+  scopes: [],
 };
 ```
 
@@ -4274,7 +4277,6 @@ const value: models.ThreeHundredAndNinetyEight = {
 ```typescript
 const value: models.ThreeHundredAndNinetyNine = {
   appName: "<value>",
-  nextScopes: [],
 };
 ```
 
@@ -4283,6 +4285,9 @@ const value: models.ThreeHundredAndNinetyNine = {
 ```typescript
 const value: models.FourHundred = {
   appName: "<value>",
+  nextScopes: [
+    "openid",
+  ],
 };
 ```
 
@@ -4322,9 +4327,7 @@ const value: models.FourHundredAndFour = {
 
 ```typescript
 const value: models.FourHundredAndFive = {
-  expiresAt: 9730.9,
-  originSessionId: "<id>",
-  sessionId: "<id>",
+  appName: "<value>",
 };
 ```
 
@@ -4332,6 +4335,8 @@ const value: models.FourHundredAndFive = {
 
 ```typescript
 const value: models.FourHundredAndSix = {
+  expiresAt: 3986.93,
+  originSessionId: "<id>",
   sessionId: "<id>",
 };
 ```
@@ -4339,34 +4344,26 @@ const value: models.FourHundredAndSix = {
 ### `models.FourHundredAndSeven`
 
 ```typescript
-const value: models.FourHundredAndSeven = {};
+const value: models.FourHundredAndSeven = {
+  sessionId: "<id>",
+};
 ```
 
 ### `models.FourHundredAndEight`
 
 ```typescript
-const value: models.FourHundredAndEight = {
-  oldPasswordProtection: {
-    deploymentType: "all_except_custom_domains",
-  },
-  passwordProtection: {
-    deploymentType: "preview",
-  },
-  scope: "team",
-};
+const value: models.FourHundredAndEight = {};
 ```
 
 ### `models.FourHundredAndNine`
 
 ```typescript
 const value: models.FourHundredAndNine = {
-  oldSsoProtection: {
+  oldPasswordProtection: {
     deploymentType: "preview",
   },
-  scope: "organization",
-  ssoProtection: {
-    deploymentType: "prod_deployment_urls_and_all_previews",
-  },
+  passwordProtection: null,
+  scope: "team",
 };
 ```
 
@@ -4374,9 +4371,13 @@ const value: models.FourHundredAndNine = {
 
 ```typescript
 const value: models.FourHundredAndTen = {
-  mode: "none",
-  previousMode: "none",
+  oldSsoProtection: {
+    deploymentType: "all_except_custom_domains",
+  },
   scope: "organization",
+  ssoProtection: {
+    deploymentType: "all",
+  },
 };
 ```
 
@@ -4385,7 +4386,8 @@ const value: models.FourHundredAndTen = {
 ```typescript
 const value: models.FourHundredAndEleven = {
   mode: "none",
-  previousMode: "email-domain",
+  previousMode: "none",
+  scope: "organization",
 };
 ```
 
@@ -4393,12 +4395,8 @@ const value: models.FourHundredAndEleven = {
 
 ```typescript
 const value: models.FourHundredAndTwelve = {
-  previousRule: {
-    email: "Devan_Ankunding70@yahoo.com",
-  },
-  team: {
-    id: "<id>",
-  },
+  mode: "email-domain",
+  previousMode: "all",
 };
 ```
 
@@ -4406,6 +4404,9 @@ const value: models.FourHundredAndTwelve = {
 
 ```typescript
 const value: models.FourHundredAndThirteen = {
+  previousRule: {
+    email: "Garrison.Klein@hotmail.com",
+  },
   team: {
     id: "<id>",
   },
@@ -4415,26 +4416,27 @@ const value: models.FourHundredAndThirteen = {
 ### `models.FourHundredAndFourteen`
 
 ```typescript
-const value: models.FourHundredAndFourteen = {};
+const value: models.FourHundredAndFourteen = {
+  team: {
+    id: "<id>",
+  },
+};
 ```
 
 ### `models.FourHundredAndFifteen`
 
 ```typescript
-const value: models.FourHundredAndFifteen = {
-  algorithm: "<value>",
-  issuerId: "<id>",
-  issuerName: "<value>",
-  origin: "<value>",
-};
+const value: models.FourHundredAndFifteen = {};
 ```
 
 ### `models.FourHundredAndSixteen`
 
 ```typescript
 const value: models.FourHundredAndSixteen = {
+  algorithm: "<value>",
   issuerId: "<id>",
   issuerName: "<value>",
+  origin: "<value>",
 };
 ```
 
@@ -4453,7 +4455,6 @@ const value: models.FourHundredAndSeventeen = {
 const value: models.FourHundredAndEighteen = {
   issuerId: "<id>",
   issuerName: "<value>",
-  kind: "<value>",
 };
 ```
 
@@ -4464,7 +4465,6 @@ const value: models.FourHundredAndNineteen = {
   issuerId: "<id>",
   issuerName: "<value>",
   kind: "<value>",
-  policyKey: "<value>",
 };
 ```
 
@@ -4482,22 +4482,33 @@ const value: models.FourHundredAndTwenty = {
 ### `models.FourHundredAndTwentyOne`
 
 ```typescript
-const value: models.FourHundredAndTwentyOne = {};
+const value: models.FourHundredAndTwentyOne = {
+  issuerId: "<id>",
+  issuerName: "<value>",
+  kind: "<value>",
+  policyKey: "<value>",
+};
 ```
 
 ### `models.FourHundredAndTwentyTwo`
 
 ```typescript
-const value: models.FourHundredAndTwentyTwo = {
-  login: "Ila.Schowalter",
-  provider: "apple",
-};
+const value: models.FourHundredAndTwentyTwo = {};
 ```
 
 ### `models.FourHundredAndTwentyThree`
 
 ```typescript
 const value: models.FourHundredAndTwentyThree = {
+  login: "Duane.Zulauf81",
+  provider: "chatgpt",
+};
+```
+
+### `models.FourHundredAndTwentyFour`
+
+```typescript
+const value: models.FourHundredAndTwentyFour = {
   id: "<id>",
   prev: {
     fallbackEnvironment: "<value>",
@@ -4507,22 +4518,12 @@ const value: models.FourHundredAndTwentyThree = {
 };
 ```
 
-### `models.FourHundredAndTwentyFour`
-
-```typescript
-const value: models.FourHundredAndTwentyFour = {
-  organizationId: "<id>",
-  userId: "<id>",
-};
-```
-
 ### `models.FourHundredAndTwentyFive`
 
 ```typescript
 const value: models.FourHundredAndTwentyFive = {
   organizationId: "<id>",
-  organizationSlug: "<value>",
-  targetUser: "<value>",
+  userId: "<id>",
 };
 ```
 
@@ -4532,6 +4533,7 @@ const value: models.FourHundredAndTwentyFive = {
 const value: models.FourHundredAndTwentySix = {
   organizationId: "<id>",
   organizationSlug: "<value>",
+  targetUser: "<value>",
 };
 ```
 
@@ -4539,8 +4541,8 @@ const value: models.FourHundredAndTwentySix = {
 
 ```typescript
 const value: models.FourHundredAndTwentySeven = {
-  avatar: "https://picsum.photos/seed/sfKHP0kpc/46/3872",
   organizationId: "<id>",
+  organizationSlug: "<value>",
 };
 ```
 
@@ -4548,10 +4550,8 @@ const value: models.FourHundredAndTwentySeven = {
 
 ```typescript
 const value: models.FourHundredAndTwentyEight = {
-  name: "<value>",
+  avatar: "https://loremflickr.com/726/152?lock=6332956123040672",
   organizationId: "<id>",
-  rootTeamId: "<id>",
-  slug: "<value>",
 };
 ```
 
@@ -4559,8 +4559,10 @@ const value: models.FourHundredAndTwentyEight = {
 
 ```typescript
 const value: models.FourHundredAndTwentyNine = {
-  domain: "deadly-patroller.name",
+  name: "<value>",
   organizationId: "<id>",
+  rootTeamId: "<id>",
+  slug: "<value>",
 };
 ```
 
@@ -4568,7 +4570,7 @@ const value: models.FourHundredAndTwentyNine = {
 
 ```typescript
 const value: models.FourHundredAndThirty = {
-  directoryId: "<id>",
+  domain: "uniform-summary.com",
   organizationId: "<id>",
 };
 ```
@@ -4577,20 +4579,7 @@ const value: models.FourHundredAndThirty = {
 
 ```typescript
 const value: models.FourHundredAndThirtyOne = {
-  directoryGroupId: "<id>",
   directoryId: "<id>",
-  groupName: "<value>",
-  next: {
-    organizationPermissions: [],
-    teamRoles: [
-      "SECURITY",
-    ],
-    teams: {
-      "key": {
-        teamRoles: [],
-      },
-    },
-  },
   organizationId: "<id>",
 };
 ```
@@ -4601,6 +4590,16 @@ const value: models.FourHundredAndThirtyOne = {
 const value: models.FourHundredAndThirtyTwo = {
   directoryGroupId: "<id>",
   directoryId: "<id>",
+  groupName: "<value>",
+  next: {
+    organizationPermissions: [
+      "OrgAdmin",
+    ],
+    teamRoles: [
+      "MEMBER",
+    ],
+    teams: {},
+  },
   organizationId: "<id>",
 };
 ```
@@ -4609,8 +4608,20 @@ const value: models.FourHundredAndThirtyTwo = {
 
 ```typescript
 const value: models.FourHundredAndThirtyThree = {
+  directoryGroupId: "<id>",
+  directoryId: "<id>",
+  organizationId: "<id>",
+};
+```
+
+### `models.FourHundredAndThirtyFour`
+
+```typescript
+const value: models.FourHundredAndThirtyFour = {
   copiedDomains: [
     "<value 1>",
+    "<value 2>",
+    "<value 3>",
   ],
   enabledOrganizationEmu: true,
   enabledTeamIds: [],
@@ -4620,31 +4631,20 @@ const value: models.FourHundredAndThirtyThree = {
 };
 ```
 
-### `models.FourHundredAndThirtyFour`
-
-```typescript
-const value: models.FourHundredAndThirtyFour = {
-  enabled: false,
-  enforcedTeamIds: [],
-  organizationId: "<id>",
-  previousEnabled: true,
-  trigger: "organization_deleted",
-  unenforcedTeamIds: [
-    "<value 1>",
-    "<value 2>",
-    "<value 3>",
-  ],
-};
-```
-
 ### `models.FourHundredAndThirtyFive`
 
 ```typescript
 const value: models.FourHundredAndThirtyFive = {
   enabled: true,
+  enforcedTeamIds: [
+    "<value 1>",
+    "<value 2>",
+    "<value 3>",
+  ],
   organizationId: "<id>",
-  teamId: "<id>",
-  teamSlug: "<value>",
+  previousEnabled: true,
+  trigger: "directory_sync_updated",
+  unenforcedTeamIds: [],
 };
 ```
 
@@ -4652,8 +4652,10 @@ const value: models.FourHundredAndThirtyFive = {
 
 ```typescript
 const value: models.FourHundredAndThirtySix = {
-  name: "<value>",
+  enabled: true,
   organizationId: "<id>",
+  teamId: "<id>",
+  teamSlug: "<value>",
 };
 ```
 
@@ -4661,8 +4663,8 @@ const value: models.FourHundredAndThirtySix = {
 
 ```typescript
 const value: models.FourHundredAndThirtySeven = {
+  name: "<value>",
   organizationId: "<id>",
-  slug: "<value>",
 };
 ```
 
@@ -4670,9 +4672,8 @@ const value: models.FourHundredAndThirtySeven = {
 
 ```typescript
 const value: models.FourHundredAndThirtyEight = {
-  billingPlan: "enterprise",
   organizationId: "<id>",
-  teamId: "<id>",
+  slug: "<value>",
 };
 ```
 
@@ -4680,6 +4681,16 @@ const value: models.FourHundredAndThirtyEight = {
 
 ```typescript
 const value: models.FourHundredAndThirtyNine = {
+  billingPlan: "platform",
+  organizationId: "<id>",
+  teamId: "<id>",
+};
+```
+
+### `models.FourHundredAndForty`
+
+```typescript
+const value: models.FourHundredAndForty = {
   next: {
     dsyncMode: "team",
   },
@@ -4692,10 +4703,10 @@ const value: models.FourHundredAndThirtyNine = {
 };
 ```
 
-### `models.FourHundredAndForty`
+### `models.FourHundredAndFortyOne`
 
 ```typescript
-const value: models.FourHundredAndForty = {
+const value: models.FourHundredAndFortyOne = {
   connectionType: "<value>",
   enforced: false,
   organizationId: "<id>",
@@ -4705,24 +4716,13 @@ const value: models.FourHundredAndForty = {
 };
 ```
 
-### `models.FourHundredAndFortyOne`
-
-```typescript
-const value: models.FourHundredAndFortyOne = {
-  connectionType: "<value>",
-  organizationId: "<id>",
-  organizationSlug: "<value>",
-};
-```
-
 ### `models.FourHundredAndFortyTwo`
 
 ```typescript
 const value: models.FourHundredAndFortyTwo = {
-  enforced: false,
+  connectionType: "<value>",
   organizationId: "<id>",
   organizationSlug: "<value>",
-  previousEnforced: true,
 };
 ```
 
@@ -4730,10 +4730,10 @@ const value: models.FourHundredAndFortyTwo = {
 
 ```typescript
 const value: models.FourHundredAndFortyThree = {
-  enabled: true,
+  enforced: true,
   organizationId: "<id>",
   organizationSlug: "<value>",
-  previousEnabled: true,
+  previousEnforced: true,
 };
 ```
 
@@ -4741,6 +4741,17 @@ const value: models.FourHundredAndFortyThree = {
 
 ```typescript
 const value: models.FourHundredAndFortyFour = {
+  enabled: true,
+  organizationId: "<id>",
+  organizationSlug: "<value>",
+  previousEnabled: true,
+};
+```
+
+### `models.FourHundredAndFortyFive`
+
+```typescript
+const value: models.FourHundredAndFortyFive = {
   mode: "organization",
   organizationId: "<id>",
   previousMode: "organization",
@@ -4749,29 +4760,17 @@ const value: models.FourHundredAndFortyFour = {
 };
 ```
 
-### `models.FourHundredAndFortyFive`
-
-```typescript
-const value: models.FourHundredAndFortyFive = {
-  project: {
-    name: "<value>",
-  },
-  projectMembership: {
-    createdAt: 3393.21,
-    role: "ADMIN",
-    uid: "<id>",
-  },
-};
-```
-
 ### `models.FourHundredAndFortySix`
 
 ```typescript
 const value: models.FourHundredAndFortySix = {
   project: {
-    invitedUserName: "<value>",
     name: "<value>",
-    role: "PROJECT_VIEWER",
+  },
+  projectMembership: {
+    createdAt: 7026,
+    role: "PROJECT_DEVELOPER",
+    uid: "<id>",
   },
 };
 ```
@@ -4781,12 +4780,9 @@ const value: models.FourHundredAndFortySix = {
 ```typescript
 const value: models.FourHundredAndFortySeven = {
   project: {
+    invitedUserName: "<value>",
     name: "<value>",
-  },
-  removedMembership: {
-    createdAt: 2156.32,
-    role: "PROJECT_DEVELOPER",
-    uid: "<id>",
+    role: "ADMIN",
   },
 };
 ```
@@ -4796,10 +4792,13 @@ const value: models.FourHundredAndFortySeven = {
 ```typescript
 const value: models.FourHundredAndFortyEight = {
   project: {
-    id: "<id>",
     name: "<value>",
   },
-  projectMembership: {},
+  removedMembership: {
+    createdAt: 8577.16,
+    role: "ADMIN",
+    uid: "<id>",
+  },
 };
 ```
 
@@ -4807,11 +4806,11 @@ const value: models.FourHundredAndFortyEight = {
 
 ```typescript
 const value: models.FourHundredAndFortyNine = {
-  deliveryMode: "link",
-  originAccountId: "<id>",
-  originAccountName: "<value>",
-  projectId: "<id>",
-  projectName: "<value>",
+  project: {
+    id: "<id>",
+    name: "<value>",
+  },
+  projectMembership: {},
 };
 ```
 
@@ -4824,7 +4823,6 @@ const value: models.FourHundredAndFifty = {
   originAccountName: "<value>",
   projectId: "<id>",
   projectName: "<value>",
-  expiresAt: "1764756815635",
 };
 ```
 
@@ -4837,7 +4835,7 @@ const value: models.FourHundredAndFiftyOne = {
   originAccountName: "<value>",
   projectId: "<id>",
   projectName: "<value>",
-  actorType: "admin",
+  expiresAt: "1746976212018",
 };
 ```
 
@@ -4845,9 +4843,12 @@ const value: models.FourHundredAndFiftyOne = {
 
 ```typescript
 const value: models.FourHundredAndFiftyTwo = {
-  gitProvider: "<value>",
-  gitProviderGroupDescriptor: "<value>",
-  gitScope: "<value>",
+  deliveryMode: "link",
+  originAccountId: "<id>",
+  originAccountName: "<value>",
+  projectId: "<id>",
+  projectName: "<value>",
+  actorType: "admin",
 };
 ```
 
@@ -4855,8 +4856,9 @@ const value: models.FourHundredAndFiftyTwo = {
 
 ```typescript
 const value: models.FourHundredAndFiftyThree = {
-  connectionId: "<id>",
-  connectionType: "<value>",
+  gitProvider: "<value>",
+  gitProviderGroupDescriptor: "<value>",
+  gitScope: "<value>",
 };
 ```
 
@@ -4864,8 +4866,8 @@ const value: models.FourHundredAndFiftyThree = {
 
 ```typescript
 const value: models.FourHundredAndFiftyFour = {
-  certificateFingerprints: [],
-  created: true,
+  connectionId: "<id>",
+  connectionType: "<value>",
 };
 ```
 
@@ -4877,7 +4879,6 @@ const value: models.FourHundredAndFiftyFive = {
     "<value 1>",
     "<value 2>",
   ],
-  connectionId: "<id>",
   created: false,
 };
 ```
@@ -4886,51 +4887,55 @@ const value: models.FourHundredAndFiftyFive = {
 
 ```typescript
 const value: models.FourHundredAndFiftySix = {
-  connectionId: "<id>",
   certificateFingerprints: [
     "<value 1>",
   ],
-  liveCertificateFingerprints: [
-    "<value 1>",
-    "<value 2>",
-  ],
+  connectionId: "<id>",
+  created: false,
 };
 ```
 
 ### `models.FourHundredAndFiftySeven`
 
 ```typescript
-const value: models.FourHundredAndFiftySeven = {};
+const value: models.FourHundredAndFiftySeven = {
+  connectionId: "<id>",
+  certificateFingerprints: [],
+  liveCertificateFingerprints: [
+    "<value 1>",
+  ],
+};
 ```
 
 ### `models.FourHundredAndFiftyEight`
 
 ```typescript
-const value: models.FourHundredAndFiftyEight = {
-  certificateFingerprints: [],
-  connectionId: "<id>",
-};
+const value: models.FourHundredAndFiftyEight = {};
 ```
 
 ### `models.FourHundredAndFiftyNine`
 
 ```typescript
-const value: models.FourHundredAndFiftyNine = {};
+const value: models.FourHundredAndFiftyNine = {
+  certificateFingerprints: [
+    "<value 1>",
+    "<value 2>",
+  ],
+  connectionId: "<id>",
+};
 ```
 
 ### `models.FourHundredAndSixty`
 
 ```typescript
-const value: models.FourHundredAndSixty = {
-  actorType: "admin",
-};
+const value: models.FourHundredAndSixty = {};
 ```
 
 ### `models.FourHundredAndSixtyOne`
 
 ```typescript
 const value: models.FourHundredAndSixtyOne = {
-  keyId: "<id>",
+  actorType: "admin",
 };
 ```
 
@@ -4939,36 +4944,33 @@ const value: models.FourHundredAndSixtyOne = {
 ```typescript
 const value: models.FourHundredAndSixtyTwo = {
   keyId: "<id>",
-  signingEnabled: true,
-  signingKeyId: null,
 };
 ```
 
 ### `models.FourHundredAndSixtyThree`
 
 ```typescript
-const value: models.FourHundredAndSixtyThree = {};
+const value: models.FourHundredAndSixtyThree = {
+  keyId: "<id>",
+  signingEnabled: true,
+  signingKeyId: "<id>",
+};
 ```
 
 ### `models.FourHundredAndSixtyFour`
 
 ```typescript
-const value: models.FourHundredAndSixtyFour = {
-  bitbucketEmail: "<value>",
-  bitbucketLogin: "<value>",
-  bitbucketName: "<value>",
-  email: "Jamaal_Medhurst5@hotmail.com",
-  zeitAccount: "<value>",
-  zeitAccountType: "<value>",
-};
+const value: models.FourHundredAndSixtyFour = {};
 ```
 
 ### `models.FourHundredAndSixtyFive`
 
 ```typescript
 const value: models.FourHundredAndSixtyFive = {
+  bitbucketEmail: "<value>",
+  bitbucketLogin: "<value>",
+  bitbucketName: "<value>",
   email: "Dennis_Bins94@gmail.com",
-  githubLogin: "<value>",
   zeitAccount: "<value>",
   zeitAccountType: "<value>",
 };
@@ -4979,9 +4981,7 @@ const value: models.FourHundredAndSixtyFive = {
 ```typescript
 const value: models.FourHundredAndSixtySix = {
   email: "Zachary_Jakubowski95@yahoo.com",
-  gitlabEmail: "<value>",
-  gitlabLogin: "<value>",
-  gitlabName: "<value>",
+  githubLogin: "<value>",
   zeitAccount: "<value>",
   zeitAccountType: "<value>",
 };
@@ -4991,8 +4991,12 @@ const value: models.FourHundredAndSixtySix = {
 
 ```typescript
 const value: models.FourHundredAndSixtySeven = {
-  acceptanceId: "<id>",
-  termsVersion: "<value>",
+  email: "Lauretta44@gmail.com",
+  gitlabEmail: "<value>",
+  gitlabLogin: "<value>",
+  gitlabName: "<value>",
+  zeitAccount: "<value>",
+  zeitAccountType: "<value>",
 };
 ```
 
@@ -5000,8 +5004,8 @@ const value: models.FourHundredAndSixtySeven = {
 
 ```typescript
 const value: models.FourHundredAndSixtyEight = {
-  next: "block",
-  previous: "auto-approval",
+  acceptanceId: "<id>",
+  termsVersion: "<value>",
 };
 ```
 
@@ -5009,8 +5013,8 @@ const value: models.FourHundredAndSixtyEight = {
 
 ```typescript
 const value: models.FourHundredAndSixtyNine = {
-  action: "updated",
-  targetId: "<id>",
+  next: "block",
+  previous: null,
 };
 ```
 
@@ -5018,8 +5022,8 @@ const value: models.FourHundredAndSixtyNine = {
 
 ```typescript
 const value: models.FourHundredAndSeventy = {
-  next: {},
-  previous: {},
+  action: "updated",
+  targetId: "<id>",
 };
 ```
 
@@ -5027,7 +5031,8 @@ const value: models.FourHundredAndSeventy = {
 
 ```typescript
 const value: models.FourHundredAndSeventyOne = {
-  enabled: false,
+  next: {},
+  previous: {},
 };
 ```
 
@@ -5035,8 +5040,7 @@ const value: models.FourHundredAndSeventyOne = {
 
 ```typescript
 const value: models.FourHundredAndSeventyTwo = {
-  deletedCount: 6847.3,
-  inviteIds: [],
+  enabled: false,
 };
 ```
 
@@ -5044,10 +5048,10 @@ const value: models.FourHundredAndSeventyTwo = {
 
 ```typescript
 const value: models.FourHundredAndSeventyThree = {
-  expiresAt: "1754450764196",
-  maxUses: 4435.15,
-  publicId: "<id>",
-  role: "<value>",
+  deletedCount: 5949.13,
+  inviteIds: [
+    "<value 1>",
+  ],
 };
 ```
 
@@ -5055,29 +5059,32 @@ const value: models.FourHundredAndSeventyThree = {
 
 ```typescript
 const value: models.FourHundredAndSeventyFour = {
+  expiresAt: "1737494824771",
+  maxUses: 8081.84,
   publicId: "<id>",
+  role: "<value>",
 };
 ```
 
 ### `models.FourHundredAndSeventyFive`
 
 ```typescript
-const value: models.FourHundredAndSeventyFive = {};
+const value: models.FourHundredAndSeventyFive = {
+  publicId: "<id>",
+};
 ```
 
 ### `models.FourHundredAndSeventySix`
 
 ```typescript
-const value: models.FourHundredAndSeventySix = {
-  teamName: "<value>",
-};
+const value: models.FourHundredAndSeventySix = {};
 ```
 
 ### `models.FourHundredAndSeventySeven`
 
 ```typescript
 const value: models.FourHundredAndSeventySeven = {
-  previousRole: "<value>",
+  teamName: "<value>",
 };
 ```
 
@@ -5085,7 +5092,7 @@ const value: models.FourHundredAndSeventySeven = {
 
 ```typescript
 const value: models.FourHundredAndSeventyEight = {
-  authorized: false,
+  previousRole: "<value>",
 };
 ```
 
@@ -5093,7 +5100,7 @@ const value: models.FourHundredAndSeventyEight = {
 
 ```typescript
 const value: models.FourHundredAndSeventyNine = {
-  consent: "granted",
+  authorized: true,
 };
 ```
 
@@ -5101,7 +5108,7 @@ const value: models.FourHundredAndSeventyNine = {
 
 ```typescript
 const value: models.FourHundredAndEighty = {
-  organizationId: "<id>",
+  consent: "granted",
 };
 ```
 
@@ -5110,32 +5117,33 @@ const value: models.FourHundredAndEighty = {
 ```typescript
 const value: models.FourHundredAndEightyOne = {
   organizationId: "<id>",
-  teamIds: [
-    "<value 1>",
-  ],
 };
 ```
 
 ### `models.FourHundredAndEightyTwo`
 
 ```typescript
-const value: models.FourHundredAndEightyTwo = {};
+const value: models.FourHundredAndEightyTwo = {
+  organizationId: "<id>",
+  teamIds: [
+    "<value 1>",
+    "<value 2>",
+    "<value 3>",
+  ],
+};
 ```
 
 ### `models.FourHundredAndEightyThree`
 
 ```typescript
-const value: models.FourHundredAndEightyThree = {
-  scope: "organization",
-};
+const value: models.FourHundredAndEightyThree = {};
 ```
 
 ### `models.FourHundredAndEightyFour`
 
 ```typescript
 const value: models.FourHundredAndEightyFour = {
-  method: "webauthn",
-  reason: "<value>",
+  scope: "team",
 };
 ```
 
@@ -5143,9 +5151,8 @@ const value: models.FourHundredAndEightyFour = {
 
 ```typescript
 const value: models.FourHundredAndEightyFive = {
-  allowedMethods: [],
-  firstFactor: "<value>",
-  flowId: "<id>",
+  method: "apple",
+  reason: "<value>",
 };
 ```
 
@@ -5153,8 +5160,11 @@ const value: models.FourHundredAndEightyFive = {
 
 ```typescript
 const value: models.FourHundredAndEightySix = {
-  action: "remove-passkey",
-  reason: "<value>",
+  allowedMethods: [
+    "recovery-code",
+  ],
+  firstFactor: "<value>",
+  flowId: "<id>",
 };
 ```
 
@@ -5162,14 +5172,8 @@ const value: models.FourHundredAndEightySix = {
 
 ```typescript
 const value: models.FourHundredAndEightySeven = {
-  next: {
-    enabled: false,
-    totpVerified: true,
-  },
-  previous: {
-    enabled: false,
-    totpVerified: true,
-  },
+  action: "regenerate-recovery-codes",
+  reason: "<value>",
 };
 ```
 
@@ -5177,45 +5181,9 @@ const value: models.FourHundredAndEightySeven = {
 
 ```typescript
 const value: models.FourHundredAndEightyEight = {
-  remaining: 7109.4,
-};
-```
-
-### `models.FourHundredAndEightyNine`
-
-```typescript
-const value: models.FourHundredAndEightyNine = {
-  mfaEnabled: false,
-};
-```
-
-### `models.FourHundredAndNinety`
-
-```typescript
-const value: models.FourHundredAndNinety = {
-  mfa: {
+  next: {
     enabled: false,
     totpVerified: true,
-  },
-};
-```
-
-### `models.FourHundredAndNinetyOne`
-
-```typescript
-const value: models.FourHundredAndNinetyOne = {
-  enabled: false,
-  totpVerified: true,
-};
-```
-
-### `models.FourHundredAndNinetyTwo`
-
-```typescript
-const value: models.FourHundredAndNinetyTwo = {
-  next: {
-    enabled: true,
-    totpVerified: false,
   },
   previous: {
     enabled: true,
@@ -5224,14 +5192,54 @@ const value: models.FourHundredAndNinetyTwo = {
 };
 ```
 
+### `models.FourHundredAndEightyNine`
+
+```typescript
+const value: models.FourHundredAndEightyNine = {
+  remaining: 9982.08,
+};
+```
+
+### `models.FourHundredAndNinety`
+
+```typescript
+const value: models.FourHundredAndNinety = {
+  mfaEnabled: false,
+};
+```
+
+### `models.FourHundredAndNinetyOne`
+
+```typescript
+const value: models.FourHundredAndNinetyOne = {
+  mfa: {
+    enabled: false,
+    totpVerified: true,
+  },
+};
+```
+
+### `models.FourHundredAndNinetyTwo`
+
+```typescript
+const value: models.FourHundredAndNinetyTwo = {
+  enabled: true,
+  totpVerified: false,
+};
+```
+
 ### `models.FourHundredAndNinetyThree`
 
 ```typescript
 const value: models.FourHundredAndNinetyThree = {
-  accessTokenRotation: false,
-  integrationId: "<id>",
-  integrationName: "<value>",
-  integrationSlug: "<value>",
+  next: {
+    enabled: false,
+    totpVerified: false,
+  },
+  previous: {
+    enabled: false,
+    totpVerified: false,
+  },
 };
 ```
 
@@ -5239,7 +5247,7 @@ const value: models.FourHundredAndNinetyThree = {
 
 ```typescript
 const value: models.FourHundredAndNinetyFour = {
-  configurationId: "<id>",
+  accessTokenRotation: false,
   integrationId: "<id>",
   integrationName: "<value>",
   integrationSlug: "<value>",
@@ -5252,12 +5260,8 @@ const value: models.FourHundredAndNinetyFour = {
 const value: models.FourHundredAndNinetyFive = {
   configurationId: "<id>",
   integrationId: "<id>",
+  integrationName: "<value>",
   integrationSlug: "<value>",
-  newOwner: {
-    id: "<id>",
-    username: "Adonis_Reichert-Howell",
-  },
-  userId: "<id>",
 };
 ```
 
@@ -5266,13 +5270,13 @@ const value: models.FourHundredAndNinetyFive = {
 ```typescript
 const value: models.FourHundredAndNinetySix = {
   configurationId: "<id>",
-  confirmedScopes: [
-    "<value 1>",
-  ],
   integrationId: "<id>",
-  integrationName: "<value>",
   integrationSlug: "<value>",
-  ownerId: "<id>",
+  newOwner: {
+    id: "<id>",
+    username: "Geovanni.Mann",
+  },
+  userId: "<id>",
 };
 ```
 
@@ -5280,14 +5284,16 @@ const value: models.FourHundredAndNinetySix = {
 
 ```typescript
 const value: models.FourHundredAndNinetySeven = {
-  integration: {
-    configurationId: "<id>",
-    id: "<id>",
-    name: "<value>",
-    slug: "<value>",
-  },
-  destinationTeamId: "<id>",
-  destinationTeamName: "<value>",
+  configurationId: "<id>",
+  confirmedScopes: [
+    "<value 1>",
+    "<value 2>",
+    "<value 3>",
+  ],
+  integrationId: "<id>",
+  integrationName: "<value>",
+  integrationSlug: "<value>",
+  ownerId: "<id>",
 };
 ```
 
@@ -5301,8 +5307,8 @@ const value: models.FourHundredAndNinetyEight = {
     name: "<value>",
     slug: "<value>",
   },
-  originTeamId: "<id>",
-  originTeamName: "<value>",
+  destinationTeamId: "<id>",
+  destinationTeamName: "<value>",
 };
 ```
 
@@ -5310,12 +5316,14 @@ const value: models.FourHundredAndNinetyEight = {
 
 ```typescript
 const value: models.FourHundredAndNinetyNine = {
-  billingPlanId: "<id>",
-  configurationId: "<id>",
-  integrationId: "<id>",
-  integrationName: "<value>",
-  integrationSlug: "<value>",
-  ownerId: "<id>",
+  integration: {
+    configurationId: "<id>",
+    id: "<id>",
+    name: "<value>",
+    slug: "<value>",
+  },
+  originTeamId: "<id>",
+  originTeamName: "<value>",
 };
 ```
 
@@ -5323,6 +5331,7 @@ const value: models.FourHundredAndNinetyNine = {
 
 ```typescript
 const value: models.FiveHundred = {
+  billingPlanId: "<id>",
   configurationId: "<id>",
   integrationId: "<id>",
   integrationName: "<value>",
@@ -5335,9 +5344,11 @@ const value: models.FiveHundred = {
 
 ```typescript
 const value: models.FiveHundredAndOne = {
+  configurationId: "<id>",
   integrationId: "<id>",
   integrationName: "<value>",
   integrationSlug: "<value>",
+  ownerId: "<id>",
 };
 ```
 
@@ -5345,14 +5356,9 @@ const value: models.FiveHundredAndOne = {
 
 ```typescript
 const value: models.FiveHundredAndTwo = {
-  configurationId: "<id>",
   integrationId: "<id>",
-  integrationProductSlug: "<value>",
+  integrationName: "<value>",
   integrationSlug: "<value>",
-  resourceId: "<id>",
-  commands: [],
-  readonly: true,
-  requestKind: "raw_commands",
 };
 ```
 
@@ -5365,7 +5371,9 @@ const value: models.FiveHundredAndThree = {
   integrationProductSlug: "<value>",
   integrationSlug: "<value>",
   resourceId: "<id>",
-  requestKind: "list_keys",
+  commands: [],
+  readonly: false,
+  requestKind: "raw_commands",
 };
 ```
 
@@ -5378,10 +5386,7 @@ const value: models.FiveHundredAndFour = {
   integrationProductSlug: "<value>",
   integrationSlug: "<value>",
   resourceId: "<id>",
-  keys: [
-    "<value 1>",
-  ],
-  requestKind: "get_keys_metadata",
+  requestKind: "list_keys",
 };
 ```
 
@@ -5394,8 +5399,12 @@ const value: models.FiveHundredAndFive = {
   integrationProductSlug: "<value>",
   integrationSlug: "<value>",
   resourceId: "<id>",
-  key: "<key>",
-  requestKind: "get_key_data",
+  keys: [
+    "<value 1>",
+    "<value 2>",
+    "<value 3>",
+  ],
+  requestKind: "get_keys_metadata",
 };
 ```
 
@@ -5404,18 +5413,12 @@ const value: models.FiveHundredAndFive = {
 ```typescript
 const value: models.FiveHundredAndSix = {
   configurationId: "<id>",
-  databaseName: "<value>",
-  errorCode: "<value>",
-  failedQueryIndex: 126.34,
   integrationId: "<id>",
   integrationProductSlug: "<value>",
   integrationSlug: "<value>",
-  queries: [],
-  queryCount: 3142.53,
-  queryType: "user",
-  readonly: false,
   resourceId: "<id>",
-  rolledBack: false,
+  key: "<key>",
+  requestKind: "get_key_data",
 };
 ```
 
@@ -5423,10 +5426,19 @@ const value: models.FiveHundredAndSix = {
 
 ```typescript
 const value: models.FiveHundredAndSeven = {
-  activation: "automatic",
+  configurationId: "<id>",
+  databaseName: "<value>",
+  errorCode: null,
+  failedQueryIndex: 9925.85,
   integrationId: "<id>",
-  integrationName: "<value>",
+  integrationProductSlug: "<value>",
   integrationSlug: "<value>",
+  queries: [],
+  queryCount: 9138.56,
+  queryType: "schema",
+  readonly: true,
+  resourceId: "<id>",
+  rolledBack: false,
 };
 ```
 
@@ -5434,11 +5446,10 @@ const value: models.FiveHundredAndSeven = {
 
 ```typescript
 const value: models.FiveHundredAndEight = {
+  activation: "automatic",
   integrationId: "<id>",
   integrationName: "<value>",
   integrationSlug: "<value>",
-  keyId: "<id>",
-  revokePreviousAfterHours: 4465.28,
 };
 ```
 
@@ -5449,11 +5460,8 @@ const value: models.FiveHundredAndNine = {
   integrationId: "<id>",
   integrationName: "<value>",
   integrationSlug: "<value>",
-  rotationPolicy: {
-    activationDelayHours: 2453.5,
-    intervalHours: 5247.86,
-    revokePreviousAfterHours: 346.61,
-  },
+  keyId: "<id>",
+  revokePreviousAfterHours: 7043.95,
 };
 ```
 
@@ -5464,7 +5472,11 @@ const value: models.FiveHundredAndTen = {
   integrationId: "<id>",
   integrationName: "<value>",
   integrationSlug: "<value>",
-  previousSecretExpiresAt: 5468.49,
+  rotationPolicy: {
+    activationDelayHours: 5468.49,
+    intervalHours: 2664.74,
+    revokePreviousAfterHours: 3408.98,
+  },
 };
 ```
 
@@ -5472,7 +5484,10 @@ const value: models.FiveHundredAndTen = {
 
 ```typescript
 const value: models.FiveHundredAndEleven = {
-  invoiceCollection: true,
+  integrationId: "<id>",
+  integrationName: "<value>",
+  integrationSlug: "<value>",
+  previousSecretExpiresAt: 5764.03,
 };
 ```
 
@@ -5480,7 +5495,7 @@ const value: models.FiveHundredAndEleven = {
 
 ```typescript
 const value: models.FiveHundredAndTwelve = {
-  periods: [],
+  invoiceCollection: true,
 };
 ```
 
@@ -5488,7 +5503,14 @@ const value: models.FiveHundredAndTwelve = {
 
 ```typescript
 const value: models.FiveHundredAndThirteen = {
-  enabled: false,
+  periods: [
+    {
+      endDate: "<value>",
+      percent: "<value>",
+      periodNumber: 4098.45,
+      startDate: "<value>",
+    },
+  ],
 };
 ```
 
@@ -5496,10 +5518,7 @@ const value: models.FiveHundredAndThirteen = {
 
 ```typescript
 const value: models.FiveHundredAndFourteen = {
-  store: {
-    id: "<id>",
-    type: "blob",
-  },
+  enabled: true,
 };
 ```
 
@@ -5511,8 +5530,6 @@ const value: models.FiveHundredAndFifteen = {
     id: "<id>",
     type: "postgres",
   },
-  destinationTeamId: "<id>",
-  destinationTeamName: "<value>",
 };
 ```
 
@@ -5524,8 +5541,8 @@ const value: models.FiveHundredAndSixteen = {
     id: "<id>",
     type: "blob",
   },
-  originTeamId: "<id>",
-  originTeamName: "<value>",
+  destinationTeamId: "<id>",
+  destinationTeamName: "<value>",
 };
 ```
 
@@ -5533,26 +5550,28 @@ const value: models.FiveHundredAndSixteen = {
 
 ```typescript
 const value: models.FiveHundredAndSeventeen = {
-  id: "<id>",
-  url: "https://pink-operating.org/",
+  store: {
+    id: "<id>",
+    type: "blob",
+  },
+  originTeamId: "<id>",
+  originTeamName: "<value>",
 };
 ```
 
 ### `models.FiveHundredAndEighteen`
 
 ```typescript
-const value: models.FiveHundredAndEighteen = {};
+const value: models.FiveHundredAndEighteen = {
+  id: "<id>",
+  url: "https://salty-taro.org",
+};
 ```
 
 ### `models.FiveHundredAndNineteen`
 
 ```typescript
-const value: models.FiveHundredAndNineteen = {
-  amount: 5843.42,
-  invoiceId: "<id>",
-  lineItemCount: 813.36,
-  refundReason: "<value>",
-};
+const value: models.FiveHundredAndNineteen = {};
 ```
 
 ### `models.FiveHundredAndTwenty`
@@ -5561,8 +5580,8 @@ const value: models.FiveHundredAndNineteen = {
 const value: models.FiveHundredAndTwenty = {
   amount: 6597.62,
   invoiceId: "<id>",
-  newInvoiceId: "<id>",
-  settlementMethod: "credited-paid",
+  lineItemCount: 52.41,
+  refundReason: "<value>",
 };
 ```
 
@@ -5570,7 +5589,10 @@ const value: models.FiveHundredAndTwenty = {
 
 ```typescript
 const value: models.FiveHundredAndTwentyOne = {
-  subscriptionId: "<id>",
+  amount: 3367.52,
+  invoiceId: "<id>",
+  newInvoiceId: "<id>",
+  settlementMethod: "credited-paid",
 };
 ```
 
@@ -5578,7 +5600,6 @@ const value: models.FiveHundredAndTwentyOne = {
 
 ```typescript
 const value: models.FiveHundredAndTwentyTwo = {
-  paymentMethodId: "<id>",
   subscriptionId: "<id>",
 };
 ```
@@ -5588,6 +5609,7 @@ const value: models.FiveHundredAndTwentyTwo = {
 ```typescript
 const value: models.FiveHundredAndTwentyThree = {
   paymentMethodId: "<id>",
+  subscriptionId: "<id>",
 };
 ```
 
@@ -5595,7 +5617,7 @@ const value: models.FiveHundredAndTwentyThree = {
 
 ```typescript
 const value: models.FiveHundredAndTwentyFour = {
-  changedFields: [],
+  paymentMethodId: "<id>",
 };
 ```
 
@@ -5603,7 +5625,7 @@ const value: models.FiveHundredAndTwentyFour = {
 
 ```typescript
 const value: models.FiveHundredAndTwentyFive = {
-  planSlug: "<value>",
+  changedFields: [],
 };
 ```
 
@@ -5611,10 +5633,7 @@ const value: models.FiveHundredAndTwentyFive = {
 
 ```typescript
 const value: models.FiveHundredAndTwentySix = {
-  action: "cancel_plan",
-  data: {
-    planSlug: "v0_teams",
-  },
+  planSlug: "<value>",
 };
 ```
 
@@ -5622,9 +5641,9 @@ const value: models.FiveHundredAndTwentySix = {
 
 ```typescript
 const value: models.FiveHundredAndTwentySeven = {
-  action: "resume_plan",
+  action: "cancel_plan",
   data: {
-    planSlug: "v0_business",
+    planSlug: "hobby",
   },
 };
 ```
@@ -5633,10 +5652,9 @@ const value: models.FiveHundredAndTwentySeven = {
 
 ```typescript
 const value: models.FiveHundredAndTwentyEight = {
-  action: "mutate",
+  action: "resume_plan",
   data: {
-    "key": "<value>",
-    "key1": "<value>",
+    planSlug: "v0_teams",
   },
 };
 ```
@@ -5645,9 +5663,10 @@ const value: models.FiveHundredAndTwentyEight = {
 
 ```typescript
 const value: models.FiveHundredAndTwentyNine = {
-  productAliases: [
-    "<value 1>",
-  ],
+  action: "mutate",
+  data: {
+    "key": "<value>",
+  },
 };
 ```
 
@@ -5655,7 +5674,10 @@ const value: models.FiveHundredAndTwentyNine = {
 
 ```typescript
 const value: models.FiveHundredAndThirty = {
-  source: "upgrade",
+  productAliases: [
+    "<value 1>",
+    "<value 2>",
+  ],
 };
 ```
 
@@ -5663,7 +5685,7 @@ const value: models.FiveHundredAndThirty = {
 
 ```typescript
 const value: models.FiveHundredAndThirtyOne = {
-  effectiveAt: 2918.23,
+  source: "create",
 };
 ```
 
@@ -5671,7 +5693,7 @@ const value: models.FiveHundredAndThirtyOne = {
 
 ```typescript
 const value: models.FiveHundredAndThirtyTwo = {
-  plan: "<value>",
+  effectiveAt: 9596.59,
 };
 ```
 
@@ -5680,23 +5702,23 @@ const value: models.FiveHundredAndThirtyTwo = {
 ```typescript
 const value: models.FiveHundredAndThirtyThree = {
   plan: "<value>",
-  actorId: "<id>",
-  actorType: "admin",
 };
 ```
 
 ### `models.FiveHundredAndThirtyFour`
 
 ```typescript
-const value: models.FiveHundredAndThirtyFour = {};
+const value: models.FiveHundredAndThirtyFour = {
+  plan: "<value>",
+  actorId: "<id>",
+  actorType: "admin",
+};
 ```
 
 ### `models.FiveHundredAndThirtyFive`
 
 ```typescript
-const value: models.FiveHundredAndThirtyFive = {
-  projectId: "<id>",
-};
+const value: models.FiveHundredAndThirtyFive = {};
 ```
 
 ### `models.FiveHundredAndThirtySix`
@@ -5711,23 +5733,7 @@ const value: models.FiveHundredAndThirtySix = {
 
 ```typescript
 const value: models.FiveHundredAndThirtySeven = {
-  budget: {
-    budgetItem: {
-      createdAt: 33.22,
-      fixedBudget: 3612.57,
-      id: "<id>",
-      isActive: true,
-      notifiedAt: [
-        5346.29,
-        6898,
-      ],
-      previousSpend: [
-        6474.33,
-      ],
-      teamId: "<id>",
-      type: "fixed",
-    },
-  },
+  projectId: "<id>",
 };
 ```
 
@@ -5736,17 +5742,22 @@ const value: models.FiveHundredAndThirtySeven = {
 ```typescript
 const value: models.FiveHundredAndThirtyEight = {
   budget: {
-    createdAt: 0.42,
-    fixedBudget: 4145.57,
-    id: "<id>",
-    isActive: false,
-    notifiedAt: [
-      2451.65,
-      671.41,
-    ],
-    previousSpend: [],
-    teamId: "<id>",
-    type: "fixed",
+    budgetItem: {
+      createdAt: 2097.36,
+      fixedBudget: 4048.76,
+      id: "<id>",
+      isActive: true,
+      notifiedAt: [
+        4367.29,
+      ],
+      previousSpend: [
+        4792.03,
+        8575.38,
+        3847.63,
+      ],
+      teamId: "<id>",
+      type: "fixed",
+    },
   },
 };
 ```
@@ -5800,22 +5811,35 @@ const value: models.FiveHundredAndForty = {
 ### `models.FiveHundredAndFortyOne`
 
 ```typescript
-const value: models.FiveHundredAndFortyOne = {};
+const value: models.FiveHundredAndFortyOne = {
+  budget: {
+    createdAt: 8485.54,
+    fixedBudget: 1369.2,
+    id: "<id>",
+    isActive: true,
+    notifiedAt: [],
+    previousSpend: [
+      9173.66,
+      3991.85,
+      7185.72,
+    ],
+    teamId: "<id>",
+    type: "fixed",
+  },
+};
 ```
 
 ### `models.FiveHundredAndFortyTwo`
 
 ```typescript
-const value: models.FiveHundredAndFortyTwo = {
-  tier: "pro",
-};
+const value: models.FiveHundredAndFortyTwo = {};
 ```
 
 ### `models.FiveHundredAndFortyThree`
 
 ```typescript
 const value: models.FiveHundredAndFortyThree = {
-  metricName: "<value>",
+  tier: "pro",
 };
 ```
 
@@ -5823,7 +5847,7 @@ const value: models.FiveHundredAndFortyThree = {
 
 ```typescript
 const value: models.FiveHundredAndFortyFour = {
-  projectName: "<value>",
+  metricName: "<value>",
 };
 ```
 
@@ -5831,10 +5855,7 @@ const value: models.FiveHundredAndFortyFour = {
 
 ```typescript
 const value: models.FiveHundredAndFortyFive = {
-  actionId: "<id>",
-  groupId: "<id>",
-  occurredAt: 3973.9,
-  projectId: "<id>",
+  projectName: "<value>",
 };
 ```
 
@@ -5842,7 +5863,10 @@ const value: models.FiveHundredAndFortyFive = {
 
 ```typescript
 const value: models.FiveHundredAndFortySix = {
-  ruleName: "<value>",
+  actionId: "<id>",
+  groupId: "<id>",
+  occurredAt: 5696.87,
+  projectId: "<id>",
 };
 ```
 
@@ -5850,8 +5874,7 @@ const value: models.FiveHundredAndFortySix = {
 
 ```typescript
 const value: models.FiveHundredAndFortySeven = {
-  isDefault: false,
-  minimumSeverity: "<value>",
+  ruleName: "<value>",
 };
 ```
 
@@ -5859,8 +5882,8 @@ const value: models.FiveHundredAndFortySeven = {
 
 ```typescript
 const value: models.FiveHundredAndFortyEight = {
-  nextProjectCount: 6376.18,
-  previousProjectCount: 1090.53,
+  isDefault: false,
+  minimumSeverity: "<value>",
 };
 ```
 
@@ -5868,7 +5891,8 @@ const value: models.FiveHundredAndFortyEight = {
 
 ```typescript
 const value: models.FiveHundredAndFortyNine = {
-  customAlertTitle: "<value>",
+  nextProjectCount: 5946.46,
+  previousProjectCount: 7550.9,
 };
 ```
 
@@ -5876,11 +5900,7 @@ const value: models.FiveHundredAndFortyNine = {
 
 ```typescript
 const value: models.FiveHundredAndFifty = {
-  alertType: "<value>",
-  groupId: "<id>",
-  projectId: "<id>",
-  detectionCount: 5162.7,
-  detections: [],
+  customAlertTitle: "<value>",
 };
 ```
 
@@ -5891,7 +5911,8 @@ const value: models.FiveHundredAndFiftyOne = {
   alertType: "<value>",
   groupId: "<id>",
   projectId: "<id>",
-  destinations: {},
+  detectionCount: 6667.3,
+  detections: [],
 };
 ```
 
@@ -5913,9 +5934,7 @@ const value: models.FiveHundredAndFiftyThree = {
   alertType: "<value>",
   groupId: "<id>",
   projectId: "<id>",
-  alertId: "<id>",
-  startedAt: 3569.73,
-  title: "<value>",
+  destinations: {},
 };
 ```
 
@@ -5923,10 +5942,12 @@ const value: models.FiveHundredAndFiftyThree = {
 
 ```typescript
 const value: models.FiveHundredAndFiftyFour = {
-  driveName: "<value>",
+  alertType: "<value>",
+  groupId: "<id>",
   projectId: "<id>",
-  projectName: "<value>",
-  region: "<value>",
+  alertId: "<id>",
+  startedAt: 906.97,
+  title: "<value>",
 };
 ```
 
@@ -5938,8 +5959,6 @@ const value: models.FiveHundredAndFiftyFive = {
   projectId: "<id>",
   projectName: "<value>",
   region: "<value>",
-  snapshotId: "<id>",
-  snapshotName: "<value>",
 };
 ```
 
@@ -5947,8 +5966,12 @@ const value: models.FiveHundredAndFiftyFive = {
 
 ```typescript
 const value: models.FiveHundredAndFiftySix = {
+  driveName: "<value>",
   projectId: "<id>",
-  sandboxId: "<id>",
+  projectName: "<value>",
+  region: "<value>",
+  snapshotId: "<id>",
+  snapshotName: "<value>",
 };
 ```
 
@@ -5956,10 +5979,8 @@ const value: models.FiveHundredAndFiftySix = {
 
 ```typescript
 const value: models.FiveHundredAndFiftySeven = {
-  expiryNotificationLeadTime: 3597.84,
   projectId: "<id>",
-  projectName: "<value>",
-  sandboxName: "<value>",
+  sandboxId: "<id>",
 };
 ```
 
@@ -5967,8 +5988,9 @@ const value: models.FiveHundredAndFiftySeven = {
 
 ```typescript
 const value: models.FiveHundredAndFiftyEight = {
-  processes: "stop",
+  expiryNotificationLeadTime: 6368.56,
   projectId: "<id>",
+  projectName: "<value>",
   sandboxName: "<value>",
 };
 ```
@@ -5977,10 +5999,9 @@ const value: models.FiveHundredAndFiftyEight = {
 
 ```typescript
 const value: models.FiveHundredAndFiftyNine = {
-  email: "Haven.Shanahan94@yahoo.com",
-  name: "<value>",
+  processes: "preserve",
   projectId: "<id>",
-  sandboxId: "<id>",
+  sandboxName: "<value>",
 };
 ```
 
@@ -5988,6 +6009,17 @@ const value: models.FiveHundredAndFiftyNine = {
 
 ```typescript
 const value: models.FiveHundredAndSixty = {
+  email: "Leola_Kemmer27@yahoo.com",
+  name: "<value>",
+  projectId: "<id>",
+  sandboxId: "<id>",
+};
+```
+
+### `models.FiveHundredAndSixtyOne`
+
+```typescript
+const value: models.FiveHundredAndSixtyOne = {
   projectId: "<id>",
   projectName: "<value>",
   snapshotId: "<id>",
@@ -5998,24 +6030,12 @@ const value: models.FiveHundredAndSixty = {
 };
 ```
 
-### `models.FiveHundredAndSixtyOne`
-
-```typescript
-const value: models.FiveHundredAndSixtyOne = {
-  projectId: "<id>",
-  projectName: "<value>",
-  repositoryName: "<value>",
-};
-```
-
 ### `models.FiveHundredAndSixtyTwo`
 
 ```typescript
 const value: models.FiveHundredAndSixtyTwo = {
-  digest: "<value>",
   projectId: "<id>",
   projectName: "<value>",
-  reference: "<value>",
   repositoryName: "<value>",
 };
 ```
@@ -6025,11 +6045,10 @@ const value: models.FiveHundredAndSixtyTwo = {
 ```typescript
 const value: models.FiveHundredAndSixtyThree = {
   digest: "<value>",
+  projectId: "<id>",
   projectName: "<value>",
-  pullingTeamId: "<id>",
   reference: "<value>",
   repositoryName: "<value>",
-  repositoryOwnerTeamId: "<id>",
 };
 ```
 
@@ -6037,10 +6056,12 @@ const value: models.FiveHundredAndSixtyThree = {
 
 ```typescript
 const value: models.FiveHundredAndSixtyFour = {
-  projectId: "<id>",
+  digest: "<value>",
   projectName: "<value>",
+  pullingTeamId: "<id>",
   reference: "<value>",
   repositoryName: "<value>",
+  repositoryOwnerTeamId: "<id>",
 };
 ```
 
@@ -6050,9 +6071,8 @@ const value: models.FiveHundredAndSixtyFour = {
 const value: models.FiveHundredAndSixtyFive = {
   projectId: "<id>",
   projectName: "<value>",
+  reference: "<value>",
   repositoryName: "<value>",
-  sharedWithTeamId: "<id>",
-  sharedWithTeamSlug: "<value>",
 };
 ```
 
@@ -6064,6 +6084,7 @@ const value: models.FiveHundredAndSixtySix = {
   projectName: "<value>",
   repositoryName: "<value>",
   sharedWithTeamId: "<id>",
+  sharedWithTeamSlug: "<value>",
 };
 ```
 
@@ -6073,8 +6094,8 @@ const value: models.FiveHundredAndSixtySix = {
 const value: models.FiveHundredAndSixtySeven = {
   projectId: "<id>",
   projectName: "<value>",
-  public: false,
   repositoryName: "<value>",
+  sharedWithTeamId: "<id>",
 };
 ```
 
@@ -6084,9 +6105,7 @@ const value: models.FiveHundredAndSixtySeven = {
 const value: models.FiveHundredAndSixtyEight = {
   projectId: "<id>",
   projectName: "<value>",
-  removedTeamIds: [
-    "<value 1>",
-  ],
+  public: true,
   repositoryName: "<value>",
 };
 ```
@@ -6095,6 +6114,20 @@ const value: models.FiveHundredAndSixtyEight = {
 
 ```typescript
 const value: models.FiveHundredAndSixtyNine = {
+  projectId: "<id>",
+  projectName: "<value>",
+  removedTeamIds: [
+    "<value 1>",
+    "<value 2>",
+  ],
+  repositoryName: "<value>",
+};
+```
+
+### `models.FiveHundredAndSeventy`
+
+```typescript
+const value: models.FiveHundredAndSeventy = {
   chatId: "<id>",
   events: [
     {
@@ -6108,20 +6141,12 @@ const value: models.FiveHundredAndSixtyNine = {
       totalTokens: 9845.35,
     },
   ],
-  inputTokens: 1174.33,
+  inputTokens: 7530.3,
   messageId: "<id>",
-  model: "Ranchero",
-  outputTokens: 6059.74,
-  timestamp: 6118.6,
+  model: "Beetle",
+  outputTokens: 4997.07,
+  timestamp: 3111.37,
   useCase: "<value>",
-};
-```
-
-### `models.FiveHundredAndSeventy`
-
-```typescript
-const value: models.FiveHundredAndSeventy = {
-  chatId: "<id>",
 };
 ```
 
@@ -6130,7 +6155,6 @@ const value: models.FiveHundredAndSeventy = {
 ```typescript
 const value: models.FiveHundredAndSeventyOne = {
   chatId: "<id>",
-  messageId: "<id>",
 };
 ```
 
@@ -6138,15 +6162,8 @@ const value: models.FiveHundredAndSeventyOne = {
 
 ```typescript
 const value: models.FiveHundredAndSeventyTwo = {
-  next: {
-    access: "limited",
-    limit: "<value>",
-  },
-  previous: {
-    access: "limited",
-    limit: "<value>",
-  },
-  userId: "<id>",
+  chatId: "<id>",
+  messageId: "<id>",
 };
 ```
 
@@ -6161,6 +6178,7 @@ const value: models.FiveHundredAndSeventyThree = {
     access: "limited",
     limit: "<value>",
   },
+  userId: "<id>",
 };
 ```
 
@@ -6168,8 +6186,14 @@ const value: models.FiveHundredAndSeventyThree = {
 
 ```typescript
 const value: models.FiveHundredAndSeventyFour = {
-  decision: "turn_off",
-  version: "<value>",
+  next: {
+    access: "limited",
+    limit: "<value>",
+  },
+  previous: {
+    access: "limited",
+    limit: "<value>",
+  },
 };
 ```
 
@@ -6177,8 +6201,8 @@ const value: models.FiveHundredAndSeventyFour = {
 
 ```typescript
 const value: models.FiveHundredAndSeventyFive = {
-  billingConsent: "security-review-usage-billing-v1",
-  source: "<value>",
+  decision: "keep_on",
+  version: "<value>",
 };
 ```
 
@@ -6186,26 +6210,8 @@ const value: models.FiveHundredAndSeventyFive = {
 
 ```typescript
 const value: models.FiveHundredAndSeventySix = {
-  action: "enable",
-  codeReviewEnabled: true,
-  cumulativeBalance: "<value>",
-  endpoint: "/v1/vade/usage-billing",
-  ledgerId: "<id>",
-  next: {
-    enabled: true,
-    maximumOverdraft: "<value>",
-  },
-  previous: {
-    enabled: true,
-    maximumOverdraft: "<value>",
-  },
-  removedTopupIds: [
-    "<value 1>",
-    "<value 2>",
-    "<value 3>",
-  ],
+  billingConsent: "security-review-usage-billing-v1",
   source: "<value>",
-  topupCleanupCompleted: true,
 };
 ```
 
@@ -6213,11 +6219,24 @@ const value: models.FiveHundredAndSeventySix = {
 
 ```typescript
 const value: models.FiveHundredAndSeventySeven = {
+  action: "enable",
+  codeReviewEnabled: true,
+  cumulativeBalance: "<value>",
+  endpoint: "/v1/vade/usage-billing",
+  ledgerId: "<id>",
   next: {
-    enabled: true,
-    includeDrafts: true,
-    scope: "public",
+    enabled: false,
+    maximumOverdraft: "<value>",
   },
+  previous: {
+    enabled: false,
+    maximumOverdraft: "<value>",
+  },
+  removedTopupIds: [
+    "<value 1>",
+  ],
+  source: "<value>",
+  topupCleanupCompleted: true,
 };
 ```
 
@@ -6225,8 +6244,11 @@ const value: models.FiveHundredAndSeventySeven = {
 
 ```typescript
 const value: models.FiveHundredAndSeventyEight = {
-  next: {},
-  previous: {},
+  next: {
+    enabled: false,
+    includeDrafts: true,
+    scope: "public",
+  },
 };
 ```
 
@@ -6234,12 +6256,8 @@ const value: models.FiveHundredAndSeventyEight = {
 
 ```typescript
 const value: models.FiveHundredAndSeventyNine = {
-  next: {
-    enabled: true,
-  },
-  previous: {
-    enabled: false,
-  },
+  next: {},
+  previous: {},
 };
 ```
 
@@ -6260,10 +6278,12 @@ const value: models.FiveHundredAndEighty = {
 
 ```typescript
 const value: models.FiveHundredAndEightyOne = {
-  amount: "721.34",
-  currency: "Nepalese Rupee",
-  expiresAt: "1760676494892",
-  trialCreditsIssuedAt: 9323.69,
+  next: {
+    enabled: false,
+  },
+  previous: {
+    enabled: false,
+  },
 };
 ```
 
@@ -6271,11 +6291,10 @@ const value: models.FiveHundredAndEightyOne = {
 
 ```typescript
 const value: models.FiveHundredAndEightyTwo = {
-  eventId: "<id>",
-  occurredAt: 8319.26,
-  sessionId: "<id>",
-  sessionKind: "<value>",
-  surface: "<value>",
+  amount: "831.93",
+  currency: "Peso Uruguayo",
+  expiresAt: "1753408031778",
+  trialCreditsIssuedAt: 9962.42,
 };
 ```
 
@@ -6288,27 +6307,6 @@ const value: models.FiveHundredAndEightyThree = {
   sessionId: "<id>",
   sessionKind: "<value>",
   surface: "<value>",
-  elevatedScopeCount: 9662.42,
-  elevatedScopes: [
-    "<value 1>",
-    "<value 2>",
-  ],
-  githubScopeCount: 6046.35,
-  githubScopes: [
-    "<value 1>",
-  ],
-  mergedScopeCount: 5879.73,
-  mergedScopes: [
-    "<value 1>",
-    "<value 2>",
-    "<value 3>",
-  ],
-  planId: "<id>",
-  requestedScopeCount: 1333.79,
-  requestedScopes: [
-    "<value 1>",
-    "<value 2>",
-  ],
 };
 ```
 
@@ -6337,8 +6335,6 @@ const value: models.FiveHundredAndEightyFour = {
   requestedScopes: [
     "<value 1>",
   ],
-  outcome: "failed",
-  reason: "<value>",
 };
 ```
 
@@ -6351,16 +6347,26 @@ const value: models.FiveHundredAndEightyFive = {
   sessionId: "<id>",
   sessionKind: "<value>",
   surface: "<value>",
-  branchRef: "<value>",
-  deploymentId: "<id>",
-  environment: "<value>",
-  findingId: "<id>",
-  findingNumber: 4645.35,
-  severity: "<value>",
-  targetId: "<id>",
-  targetKind: "project",
-  targetName: "<value>",
-  vulnerabilityClass: "<value>",
+  elevatedScopeCount: 3382.91,
+  elevatedScopes: [
+    "<value 1>",
+    "<value 2>",
+    "<value 3>",
+  ],
+  githubScopeCount: 7946.45,
+  githubScopes: [
+    "<value 1>",
+  ],
+  mergedScopeCount: 667.53,
+  mergedScopes: [],
+  planId: "<id>",
+  requestedScopeCount: 849.1,
+  requestedScopes: [
+    "<value 1>",
+    "<value 2>",
+  ],
+  outcome: "cancelled",
+  reason: "<value>",
 };
 ```
 
@@ -6383,7 +6389,6 @@ const value: models.FiveHundredAndEightySix = {
   targetKind: "project",
   targetName: "<value>",
   vulnerabilityClass: "<value>",
-  closeReason: "false-positive",
 };
 ```
 
@@ -6406,7 +6411,7 @@ const value: models.FiveHundredAndEightySeven = {
   targetKind: "repository",
   targetName: "<value>",
   vulnerabilityClass: "<value>",
-  dismissalReason: "false-positive",
+  closeReason: "resolved",
 };
 ```
 
@@ -6416,7 +6421,20 @@ const value: models.FiveHundredAndEightySeven = {
 const value: models.FiveHundredAndEightyEight = {
   eventId: "<id>",
   occurredAt: 9293.67,
-  projectId: "<id>",
+  sessionId: "<id>",
+  sessionKind: "<value>",
+  surface: "<value>",
+  branchRef: "<value>",
+  deploymentId: "<id>",
+  environment: "<value>",
+  findingId: "<id>",
+  findingNumber: 5472.9,
+  severity: "<value>",
+  targetId: "<id>",
+  targetKind: "repository",
+  targetName: "<value>",
+  vulnerabilityClass: "<value>",
+  dismissalReason: "false-positive",
 };
 ```
 
@@ -6424,9 +6442,25 @@ const value: models.FiveHundredAndEightyEight = {
 
 ```typescript
 const value: models.FiveHundredAndEightyNine = {
+  eventId: "<id>",
+  occurredAt: 3480.24,
+  sessionId: "<id>",
+  sessionKind: "<value>",
+  surface: "<value>",
+  branchRef: "<value>",
   deploymentId: "<id>",
-  projectId: "<id>",
-  runId: "<id>",
+  environment: "<value>",
+  findingId: "<id>",
+  findingNumber: 7048.15,
+  severity: "<value>",
+  targetId: "<id>",
+  targetKind: "project",
+  targetName: "<value>",
+  vulnerabilityClass: "<value>",
+  fixCommitSha: "<value>",
+  fixPullRequestNumber: 2609.49,
+  fixRepository: "<value>",
+  outcome: "committed",
 };
 ```
 
@@ -6434,7 +6468,8 @@ const value: models.FiveHundredAndEightyNine = {
 
 ```typescript
 const value: models.FiveHundredAndNinety = {
-  domain: "regal-rim.net",
+  eventId: "<id>",
+  occurredAt: 6750.43,
   projectId: "<id>",
 };
 ```
@@ -6443,11 +6478,9 @@ const value: models.FiveHundredAndNinety = {
 
 ```typescript
 const value: models.FiveHundredAndNinetyOne = {
-  appName: "<value>",
-  atTTL: 8711.12,
-  authMethod: "github-webhook",
-  grantType: "urn:ietf:params:oauth:grant-type:device_code",
-  scope: "<value>",
+  deploymentId: "<id>",
+  projectId: "<id>",
+  runId: "<id>",
 };
 ```
 
@@ -6455,6 +6488,27 @@ const value: models.FiveHundredAndNinetyOne = {
 
 ```typescript
 const value: models.FiveHundredAndNinetyTwo = {
+  domain: "narrow-distinction.info",
+  projectId: "<id>",
+};
+```
+
+### `models.FiveHundredAndNinetyThree`
+
+```typescript
+const value: models.FiveHundredAndNinetyThree = {
+  appName: "<value>",
+  atTTL: 1606.05,
+  authMethod: "github",
+  grantType: "urn:ietf:params:oauth:grant-type:token-exchange",
+  scope: "<value>",
+};
+```
+
+### `models.FiveHundredAndNinetyFour`
+
+```typescript
+const value: models.FiveHundredAndNinetyFour = {
   policy: {
     claims: [
       {
@@ -6463,78 +6517,22 @@ const value: models.FiveHundredAndNinetyTwo = {
       },
     ],
     clientId: "<id>",
-    createdAt: 2608.9,
-    issuerUrl: "https://elastic-cinder.biz/",
+    createdAt: 6529.85,
+    issuerUrl: "https://peaceful-dish.info",
     name: "<value>",
     permissions: [
       "<value 1>",
       "<value 2>",
-    ],
-    policyId: "<id>",
-    resources: null,
-    teamId: "<id>",
-    updatedAt: 182.96,
-  },
-};
-```
-
-### `models.FiveHundredAndNinetyThree`
-
-```typescript
-const value: models.FiveHundredAndNinetyThree = {
-  after: {
-    claims: [],
-    clientId: "<id>",
-    createdAt: 4186.59,
-    issuerUrl: "https://warped-tool.info",
-    name: "<value>",
-    permissions: [
-      "<value 1>",
-      "<value 2>",
-      "<value 3>",
     ],
     policyId: "<id>",
     resources: {
       projectIds: [
         "<value 1>",
-        "<value 2>",
       ],
     },
     teamId: "<id>",
-    updatedAt: 1671.92,
+    updatedAt: 2611.56,
   },
-  before: {
-    claims: [],
-    clientId: "<id>",
-    createdAt: 7342.41,
-    issuerUrl: "https://other-wriggler.net/",
-    name: "<value>",
-    permissions: [
-      "<value 1>",
-      "<value 2>",
-      "<value 3>",
-    ],
-    policyId: "<id>",
-    resources: {
-      projectIds: [
-        "<value 1>",
-        "<value 2>",
-      ],
-    },
-    teamId: "<id>",
-    updatedAt: 9258.25,
-  },
-};
-```
-
-### `models.FiveHundredAndNinetyFour`
-
-```typescript
-const value: models.FiveHundredAndNinetyFour = {
-  origin: "saml",
-  scope: "team",
-  tokenId: "<id>",
-  tokenName: "<value>",
 };
 ```
 
@@ -6542,10 +6540,61 @@ const value: models.FiveHundredAndNinetyFour = {
 
 ```typescript
 const value: models.FiveHundredAndNinetyFive = {
-  actorTokenId: "<id>",
-  tokenId: "<id>",
-  tokenName: "<value>",
-  tokenType: "<value>",
+  after: {
+    claims: [
+      {
+        name: "<value>",
+        values: [],
+      },
+    ],
+    clientId: "<id>",
+    createdAt: 4030.47,
+    issuerUrl: "https://tame-goat.org",
+    name: "<value>",
+    permissions: [
+      "<value 1>",
+    ],
+    policyId: "<id>",
+    resources: {
+      projectIds: [
+        "<value 1>",
+        "<value 2>",
+      ],
+    },
+    teamId: "<id>",
+    updatedAt: 2479.49,
+  },
+  before: {
+    claims: [
+      {
+        name: "<value>",
+        values: [
+          {
+            value: "<value>",
+            wildcards: false,
+          },
+        ],
+      },
+    ],
+    clientId: "<id>",
+    createdAt: 6231.21,
+    issuerUrl: "https://putrid-sonar.biz",
+    name: "<value>",
+    permissions: [
+      "<value 1>",
+      "<value 2>",
+      "<value 3>",
+    ],
+    policyId: "<id>",
+    resources: {
+      projectIds: [
+        "<value 1>",
+        "<value 2>",
+      ],
+    },
+    teamId: "<id>",
+    updatedAt: 405.99,
+  },
 };
 ```
 
@@ -6553,8 +6602,30 @@ const value: models.FiveHundredAndNinetyFive = {
 
 ```typescript
 const value: models.FiveHundredAndNinetySix = {
+  origin: "invite",
+  scope: "team",
+  tokenId: "<id>",
+  tokenName: "<value>",
+};
+```
+
+### `models.FiveHundredAndNinetySeven`
+
+```typescript
+const value: models.FiveHundredAndNinetySeven = {
   actorTokenId: "<id>",
-  deletedCount: 6665.3,
+  tokenId: "<id>",
+  tokenName: "<value>",
+  tokenType: "<value>",
+};
+```
+
+### `models.FiveHundredAndNinetyEight`
+
+```typescript
+const value: models.FiveHundredAndNinetyEight = {
+  actorTokenId: "<id>",
+  deletedCount: 6357.39,
 };
 ```
 

@@ -1,37 +1,21 @@
 # GetAllLogDrainsResponseBody
 
-
-## Supported Types
-
-### `models.GetAllLogDrainsResponseBody1[]`
+## Example Usage
 
 ```typescript
-const value: models.GetAllLogDrainsResponseBody1[] = [];
+import { GetAllLogDrainsResponseBody } from "@vercel/sdk/models/getalllogdrainsop.js";
+
+let value: GetAllLogDrainsResponseBody = {};
 ```
 
-### `models.GetAllLogDrainsResponseBody2`
+## Fields
 
-```typescript
-const value: models.GetAllLogDrainsResponseBody2 = {
-  drains: [
-    {
-      createdAt: 1914.38,
-      delivery: {
-        target: "vercel-otel-traces-db",
-        type: "internal",
-      },
-      id: "<id>",
-      name: "<value>",
-      ownerId: "<id>",
-      schemas: {},
-      source: {
-        integrationConfigurationId: "<id>",
-        integrationId: "<id>",
-        kind: "integration",
-      },
-      updatedAt: 49.22,
-    },
-  ],
-};
-```
-
+| Field                                                                                    | Type                                                                                     | Required                                                                                 | Description                                                                              |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `clientId`                                                                               | *string*                                                                                 | :heavy_minus_sign:                                                                       | N/A                                                                                      |
+| `configurationId`                                                                        | *string*                                                                                 | :heavy_minus_sign:                                                                       | N/A                                                                                      |
+| `createdFrom`                                                                            | *string*                                                                                 | :heavy_minus_sign:                                                                       | N/A                                                                                      |
+| `integrationConfigurationUri`                                                            | *string*                                                                                 | :heavy_minus_sign:                                                                       | N/A                                                                                      |
+| `integrationIcon`                                                                        | *string*                                                                                 | :heavy_minus_sign:                                                                       | N/A                                                                                      |
+| `integrationWebsite`                                                                     | *string*                                                                                 | :heavy_minus_sign:                                                                       | N/A                                                                                      |
+| `projectsMetadata`                                                                       | [models.GetAllLogDrainsProjectsMetadata](../models/getalllogdrainsprojectsmetadata.md)[] | :heavy_minus_sign:                                                                       | N/A                                                                                      |

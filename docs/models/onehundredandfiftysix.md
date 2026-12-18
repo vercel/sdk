@@ -5,11 +5,12 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { OneHundredAndFiftySix } from "@vercel/sdk/models/microfrontends1.js";
+import { OneHundredAndFiftySix } from "@vercel/sdk/models/prev.js";
 
 let value: OneHundredAndFiftySix = {
   customEnvironmentId: "<id>",
   customEnvironmentSlug: "<value>",
+  enableSchedulesByDefault: false,
   projectId: "<id>",
   projectName: "<value>",
 };
@@ -21,6 +22,6 @@ let value: OneHundredAndFiftySix = {
 | -------------------------- | -------------------------- | -------------------------- | -------------------------- |
 | `customEnvironmentId`      | *string*                   | :heavy_check_mark:         | N/A                        |
 | `customEnvironmentSlug`    | *string*                   | :heavy_check_mark:         | N/A                        |
-| `enableSchedulesByDefault` | *boolean*                  | :heavy_minus_sign:         | N/A                        |
+| `enableSchedulesByDefault` | *boolean*                  | :heavy_check_mark:         | N/A                        |
 | `projectId`                | *string*                   | :heavy_check_mark:         | N/A                        |
 | `projectName`              | *string*                   | :heavy_check_mark:         | N/A                        |

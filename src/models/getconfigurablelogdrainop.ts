@@ -12,6 +12,10 @@ import { SDKValidationError } from "./sdkvalidationerror.js";
 export type GetConfigurableLogDrainRequest = {
   id: string;
   /**
+   * Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store.
+   */
+  includeSecrets?: boolean | undefined;
+  /**
    * The Team identifier to perform the request on behalf of.
    */
   teamId?: string | undefined;
@@ -121,6 +125,7 @@ export type GetConfigurableLogDrainResponseBody = {
 /** @internal */
 export type GetConfigurableLogDrainRequest$Outbound = {
   id: string;
+  includeSecrets: boolean;
   teamId?: string | undefined;
   slug?: string | undefined;
 };
@@ -133,6 +138,7 @@ export const GetConfigurableLogDrainRequest$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     id: z.string(),
+    includeSecrets: z.boolean().default(false),
     teamId: z.string().optional(),
     slug: z.string().optional(),
   })

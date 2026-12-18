@@ -105,6 +105,7 @@ async function $do(
   const path = pathResult.value;
 
   const query = encodeFormQuery({
+    "includeSecrets": payload.includeSecrets,
     "slug": payload.slug,
     "teamId": payload.teamId,
   });

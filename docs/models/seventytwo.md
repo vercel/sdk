@@ -5,17 +5,17 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { SeventyTwo } from "@vercel/sdk/models/jobproject.js";
+import { SeventyTwo } from "@vercel/sdk/models/usereventjobpayload616headinfo.js";
 
 let value: SeventyTwo = {
+  cdnEnabled: true,
   name: "<value>",
 };
 ```
 
 ## Fields
 
-| Field                                                                      | Type                                                                       | Required                                                                   | Description                                                                |
-| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| `name`                                                                     | *string*                                                                   | :heavy_check_mark:                                                         | N/A                                                                        |
-| `newTeam`                                                                  | [models.UserEventPayload72NewTeam](../models/usereventpayload72newteam.md) | :heavy_minus_sign:                                                         | N/A                                                                        |
-| `oldTeam`                                                                  | [models.UserEventPayload72OldTeam](../models/usereventpayload72oldteam.md) | :heavy_minus_sign:                                                         | N/A                                                                        |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `cdnEnabled`       | *boolean*          | :heavy_check_mark: | N/A                |
+| `name`             | *string*           | :heavy_check_mark: | N/A                |

@@ -419,7 +419,7 @@ export type GetWebhooksResponseBodyFramework = ClosedEnum<
   typeof GetWebhooksResponseBodyFramework
 >;
 
-export type GetWebhooksResponseBodyProjectsMetadata = {
+export type ResponseBodyProjectsMetadata = {
   framework?: GetWebhooksResponseBodyFramework | null | undefined;
   id: string;
   latestDeployment?: string | undefined;
@@ -448,7 +448,7 @@ export type GetWebhooksResponseBody1 = {
    * The ID of the projects the webhook is associated with
    */
   projectIds?: Array<string> | undefined;
-  projectsMetadata: Array<GetWebhooksResponseBodyProjectsMetadata> | null;
+  projectsMetadata: Array<ResponseBodyProjectsMetadata> | null;
   /**
    * A number containing the date when the webhook was updated in in milliseconds
    */
@@ -541,8 +541,8 @@ export const GetWebhooksResponseBodyFramework$inboundSchema: z.ZodNativeEnum<
 );
 
 /** @internal */
-export const GetWebhooksResponseBodyProjectsMetadata$inboundSchema: z.ZodType<
-  GetWebhooksResponseBodyProjectsMetadata,
+export const ResponseBodyProjectsMetadata$inboundSchema: z.ZodType<
+  ResponseBodyProjectsMetadata,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -555,19 +555,13 @@ export const GetWebhooksResponseBodyProjectsMetadata$inboundSchema: z.ZodType<
   })
 );
 
-export function getWebhooksResponseBodyProjectsMetadataFromJSON(
+export function responseBodyProjectsMetadataFromJSON(
   jsonString: string,
-): SafeParseResult<
-  GetWebhooksResponseBodyProjectsMetadata,
-  SDKValidationError
-> {
+): SafeParseResult<ResponseBodyProjectsMetadata, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) =>
-      GetWebhooksResponseBodyProjectsMetadata$inboundSchema.parse(
-        JSON.parse(x),
-      ),
-    `Failed to parse 'GetWebhooksResponseBodyProjectsMetadata' from JSON`,
+    (x) => ResponseBodyProjectsMetadata$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ResponseBodyProjectsMetadata' from JSON`,
   );
 }
 
@@ -584,9 +578,9 @@ export const GetWebhooksResponseBody1$inboundSchema: z.ZodType<
     id: types.string(),
     ownerId: types.string(),
     projectIds: types.optional(z.array(types.string())),
-    projectsMetadata: types.nullable(z.array(z.lazy(() =>
-      GetWebhooksResponseBodyProjectsMetadata$inboundSchema
-    ))),
+    projectsMetadata: types.nullable(
+      z.array(z.lazy(() => ResponseBodyProjectsMetadata$inboundSchema)),
+    ),
     updatedAt: types.number(),
     url: types.string(),
   })

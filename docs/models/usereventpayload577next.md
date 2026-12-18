@@ -1,24 +1,19 @@
 # UserEventPayload577Next
 
-Automatic code review settings
-
 ## Example Usage
 
 ```typescript
-import { UserEventPayload577Next } from "@vercel/sdk/models/fivehundredandsixty.js";
+import { UserEventPayload577Next } from "@vercel/sdk/models/fivehundredandsixtyfour.js";
 
 let value: UserEventPayload577Next = {
   enabled: true,
-  includeDrafts: true,
-  scope: "selected_repos",
+  maximumOverdraft: "<value>",
 };
 ```
 
 ## Fields
 
-| Field                                                                                                                | Type                                                                                                                 | Required                                                                                                             | Description                                                                                                          |
-| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `enabled`                                                                                                            | *boolean*                                                                                                            | :heavy_check_mark:                                                                                                   | Whether automatic code reviews are enabled                                                                           |
-| `includeDrafts`                                                                                                      | *boolean*                                                                                                            | :heavy_check_mark:                                                                                                   | Whether to include draft pull requests in automatic reviews                                                          |
-| `scope`                                                                                                              | [models.UserEventPayload577Scope](../models/usereventpayload577scope.md)                                             | :heavy_check_mark:                                                                                                   | Which repository visibilities get automatic reviews                                                                  |
-| `selectedRepos`                                                                                                      | *string*[]                                                                                                           | :heavy_minus_sign:                                                                                                   | GitHub repos to scope automatic reviews to. Format: "owner/repo" (lowercase). Only used when scope='selected_repos'. |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `enabled`          | *boolean*          | :heavy_check_mark: | N/A                |
+| `maximumOverdraft` | *string*           | :heavy_check_mark: | N/A                |

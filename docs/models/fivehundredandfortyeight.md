@@ -5,17 +5,17 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndFortyEight } from "@vercel/sdk/models/fourhundredandninetyfour.js";
+import { FiveHundredAndFortyEight } from "@vercel/sdk/models/fourhundredandninetyseven.js";
 
 let value: FiveHundredAndFortyEight = {
-  nextProjectCount: 6376.18,
-  previousProjectCount: 1090.53,
+  isDefault: false,
+  minimumSeverity: "<value>",
 };
 ```
 
 ## Fields
 
-| Field                  | Type                   | Required               | Description            |
-| ---------------------- | ---------------------- | ---------------------- | ---------------------- |
-| `nextProjectCount`     | *number*               | :heavy_check_mark:     | N/A                    |
-| `previousProjectCount` | *number*               | :heavy_check_mark:     | N/A                    |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `isDefault`        | *boolean*          | :heavy_check_mark: | N/A                |
+| `minimumSeverity`  | *string*           | :heavy_check_mark: | N/A                |

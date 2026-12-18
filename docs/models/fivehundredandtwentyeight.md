@@ -5,13 +5,12 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndTwentyEight } from "@vercel/sdk/models/fourhundredandninetyfour.js";
+import { FiveHundredAndTwentyEight } from "@vercel/sdk/models/fourhundredandninetyseven.js";
 
 let value: FiveHundredAndTwentyEight = {
-  action: "mutate",
+  action: "resume_plan",
   data: {
-    "key": "<value>",
-    "key1": "<value>",
+    planSlug: "v0_teams",
   },
 };
 ```
@@ -22,4 +21,4 @@ let value: FiveHundredAndTwentyEight = {
 | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
 | `subscriptionId`                                                           | *string*                                                                   | :heavy_minus_sign:                                                         | N/A                                                                        |
 | `action`                                                                   | [models.UserEventPayload528Action](../models/usereventpayload528action.md) | :heavy_check_mark:                                                         | N/A                                                                        |
-| `data`                                                                     | Record<string, *any*>                                                      | :heavy_check_mark:                                                         | N/A                                                                        |
+| `data`                                                                     | [models.PayloadData](../models/payloaddata.md)                             | :heavy_check_mark:                                                         | N/A                                                                        |

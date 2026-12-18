@@ -5,7 +5,7 @@ Builder selected by the resolver.
 ## Example Usage
 
 ```typescript
-import { ServicesBuilder } from "@vercel/sdk/models/matcher.js";
+import { ServicesBuilder } from "@vercel/sdk/models/servicesheaders.js";
 
 let value: ServicesBuilder = {
   use: "<value>",

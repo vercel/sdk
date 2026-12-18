@@ -5,7 +5,7 @@ Vercel Flags activation metadata copied from the project at deployment creation.
 ## Example Usage
 
 ```typescript
-import { ResponseBodyVercelFlags } from "@vercel/sdk/models/createdeploymentservicesarchitecture.js";
+import { ResponseBodyVercelFlags } from "@vercel/sdk/models/createdeploymentservicesaffinity.js";
 
 let value: ResponseBodyVercelFlags = {};
 ```

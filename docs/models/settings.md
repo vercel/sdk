@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { Settings } from "@vercel/sdk/models/threehundredandeleven.js";
+import { Settings } from "@vercel/sdk/models/usereventpayload312apikey.js";
 
 let value: Settings = {
   maximumMonthlySpend: "<value>",

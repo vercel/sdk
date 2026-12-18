@@ -1121,6 +1121,10 @@ export type UpdateProjectMicrofrontends2 = {
    * The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
    */
   groupIds: Array<string>;
+  /**
+   * Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments.
+   */
+  inheritStandardProtectionAsAll?: boolean | undefined;
   isDefaultApp?: false | undefined;
   /**
    * Whether observability data should be routed to this microfrontend project or a root project.
@@ -5207,6 +5211,7 @@ export const UpdateProjectMicrofrontends2$inboundSchema: z.ZodType<
     enabled: types.literal(true),
     freeProjectForLegacyLimits: types.optional(types.boolean()),
     groupIds: z.array(types.string()),
+    inheritStandardProtectionAsAll: types.optional(types.boolean()),
     isDefaultApp: types.optional(types.literal(false)),
     routeObservabilityToThisProject: types.optional(types.boolean()),
     updatedAt: types.number(),

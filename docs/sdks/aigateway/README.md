@@ -1858,7 +1858,7 @@ Set, change, or remove the AI Gateway budget on an API key. Creates the budget i
 
 ### Example Usage
 
-<!-- UsageSnippet language="typescript" operationID="updateApiKeyQuota" method="patch" path="/api-keys/{apiKeyID}/quota" -->
+<!-- UsageSnippet language="typescript" operationID="updateApiKeyQuota" method="patch" path="/v1/api-keys/{apiKeyID}/quota" -->
 ```typescript
 import { Vercel } from "@vercel/sdk";
 

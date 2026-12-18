@@ -3,34 +3,34 @@
 
 ## Supported Types
 
-### `models.UserEventPreviousPayload5731`
+### `models.UserEventPreviousPayload1`
 
 ```typescript
-const value: models.UserEventPreviousPayload5731 = {
-  access: "none",
+const value: models.UserEventPreviousPayload1 = {
+  access: "default",
 };
 ```
 
-### `models.UserEventPreviousPayload5731`
+### `models.UserEventPreviousPayload1`
 
 ```typescript
-const value: models.UserEventPreviousPayload5731 = {
-  access: "none",
+const value: models.UserEventPreviousPayload1 = {
+  access: "default",
 };
 ```
 
-### `models.UserEventPreviousPayload5731`
+### `models.UserEventPreviousPayload1`
 
 ```typescript
-const value: models.UserEventPreviousPayload5731 = {
-  access: "none",
+const value: models.UserEventPreviousPayload1 = {
+  access: "default",
 };
 ```
 
-### `models.UserEventPreviousPayload5732`
+### `models.UserEventPreviousPayload2`
 
 ```typescript
-const value: models.UserEventPreviousPayload5732 = {
+const value: models.UserEventPreviousPayload2 = {
   access: "limited",
   limit: "<value>",
 };

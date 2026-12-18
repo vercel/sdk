@@ -5,24 +5,16 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { TwoHundredAndThirtyThree } from "@vercel/sdk/models/onehundredandseventynine.js";
+import { TwoHundredAndThirtyThree } from "@vercel/sdk/models/onehundredandeightyone.js";
 
-let value: TwoHundredAndThirtyThree = {
-  by: "<value>",
-  slug: "<value>",
-  teamId: "<id>",
-};
+let value: TwoHundredAndThirtyThree = {};
 ```
 
 ## Fields
 
-| Field                                                            | Type                                                             | Required                                                         | Description                                                      |
-| ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
-| `by`                                                             | *string*                                                         | :heavy_check_mark:                                               | N/A                                                              |
-| `byUid`                                                          | *string*                                                         | :heavy_minus_sign:                                               | N/A                                                              |
-| `reasons`                                                        | [models.Reasons](../models/reasons.md)[]                         | :heavy_minus_sign:                                               | N/A                                                              |
-| `removedMemberCount`                                             | *number*                                                         | :heavy_minus_sign:                                               | N/A                                                              |
-| `removedUsers`                                                   | Record<string, [models.RemovedUsers](../models/removedusers.md)> | :heavy_minus_sign:                                               | N/A                                                              |
-| `slug`                                                           | *string*                                                         | :heavy_check_mark:                                               | N/A                                                              |
-| `teamId`                                                         | *string*                                                         | :heavy_check_mark:                                               | N/A                                                              |
-| `timestamp`                                                      | *number*                                                         | :heavy_minus_sign:                                               | N/A                                                              |
+| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `isSystemInitiated`                                                            | *boolean*                                                                      | :heavy_minus_sign:                                                             | N/A                                                                            |
+| `next`                                                                         | [models.UserEventPayload233Next](../models/usereventpayload233next.md)         | :heavy_minus_sign:                                                             | N/A                                                                            |
+| `previous`                                                                     | [models.UserEventPayload233Previous](../models/usereventpayload233previous.md) | :heavy_minus_sign:                                                             | N/A                                                                            |
+| `reason`                                                                       | [models.PayloadReason](../models/payloadreason.md)                             | :heavy_minus_sign:                                                             | N/A                                                                            |

@@ -233,7 +233,7 @@ run();
 
 ### Response
 
-**Promise\<[models.GetAllLogDrainsResponseBody](../../models/getalllogdrainsresponsebody.md)\>**
+**Promise\<[models.GetAllLogDrainsResponseBody[]](../../models/.md)\>**
 
 ### Errors
 

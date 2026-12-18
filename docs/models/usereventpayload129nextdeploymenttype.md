@@ -1,0 +1,15 @@
+# UserEventPayload129NextDeploymentType
+
+## Example Usage
+
+```typescript
+import { UserEventPayload129NextDeploymentType } from "@vercel/sdk/models/prev.js";
+
+let value: UserEventPayload129NextDeploymentType = "all";
+```
+
+## Values
+
+```typescript
+"all" | "all_except_custom_domains" | "preview" | "prod_deployment_urls_and_all_previews"
+```

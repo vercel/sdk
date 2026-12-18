@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { RoutesAction } from "@vercel/sdk/models/matcher.js";
+import { RoutesAction } from "@vercel/sdk/models/servicesheaders.js";
 
 let value: RoutesAction = "deny";
 ```

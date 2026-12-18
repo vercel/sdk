@@ -33,7 +33,7 @@ import { Result } from "../types/fp.js";
  * Verify project domain
  *
  * @remarks
- * Attempts to verify a project domain with `verified = false` by checking the correctness of the project domain's `verification` challenge.
+ * Attempts to verify a project domain with `verified = false` by checking the correctness of the project domain's `verification` challenge. When HTTP verification is enabled and both probes fail, a verification error can include `error.httpVerification.attempts`. The array has one entry for `http://` and one for `https://`. Each entry contains the challenge `url`, a failure `reason`, and the HTTP `status` when available. Possible reasons are `redirect`, `unexpected_status`, `timeout`, `body_mismatch`, `response_too_large`, and `request_failed`.
  *
  * If set, this operation will use {@link Security.bearerToken} from the global security.
  */

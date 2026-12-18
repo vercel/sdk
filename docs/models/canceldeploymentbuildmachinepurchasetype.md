@@ -5,7 +5,7 @@ Machine type purchased for this build.
 ## Example Usage
 
 ```typescript
-import { CancelDeploymentBuildMachinePurchaseType } from "@vercel/sdk/models/matcher.js";
+import { CancelDeploymentBuildMachinePurchaseType } from "@vercel/sdk/models/servicesheaders.js";
 
 let value: CancelDeploymentBuildMachinePurchaseType = "basic";
 ```

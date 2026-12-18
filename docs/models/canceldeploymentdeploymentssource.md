@@ -5,7 +5,7 @@ The external platform that created the deployment (e.g. its display name).
 ## Example Usage
 
 ```typescript
-import { CancelDeploymentDeploymentsSource } from "@vercel/sdk/models/matcher.js";
+import { CancelDeploymentDeploymentsSource } from "@vercel/sdk/models/servicesheaders.js";
 
 let value: CancelDeploymentDeploymentsSource = {
   name: "<value>",

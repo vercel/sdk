@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { OldPasswordProtectionDeploymentType } from "@vercel/sdk/models/onehundredandseventynine.js";
+import { OldPasswordProtectionDeploymentType } from "@vercel/sdk/models/onehundredandeightyone.js";
 
 let value: OldPasswordProtectionDeploymentType = "all_except_custom_domains";
 ```

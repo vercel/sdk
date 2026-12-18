@@ -154,6 +154,10 @@ export type GetAliasMicrofrontends = {
     | Array<GetAliasApplications2>
     | Array<Applications3>;
   defaultApp: GetAliasDefaultApp;
+  /**
+   * Set on the aliases of a child project that protects its production domains. The default app's Standard Protection then protects every path of the alias, including the paths served by other projects in the group.
+   */
+  inheritStandardProtectionAsAll?: true | undefined;
 };
 
 /**
@@ -484,6 +488,7 @@ export const GetAliasMicrofrontends$inboundSchema: z.ZodType<
       z.array(z.lazy(() => Applications3$inboundSchema)),
     ]),
     defaultApp: z.lazy(() => GetAliasDefaultApp$inboundSchema),
+    inheritStandardProtectionAsAll: types.optional(types.literal(true)),
   })
 );
 

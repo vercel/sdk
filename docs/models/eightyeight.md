@@ -5,10 +5,11 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { EightyEight } from "@vercel/sdk/models/jobproject.js";
+import { EightyEight } from "@vercel/sdk/models/usereventjobpayload616headinfo.js";
 
 let value: EightyEight = {
-  drainUrl: "https://sleepy-invite.com",
+  drainName: "<value>",
+  drainUrl: "https://lone-accountability.com",
 };
 ```
 
@@ -16,5 +17,7 @@ let value: EightyEight = {
 
 | Field              | Type               | Required           | Description        |
 | ------------------ | ------------------ | ------------------ | ------------------ |
+| `drainName`        | *string*           | :heavy_check_mark: | N/A                |
 | `drainUrl`         | *string*           | :heavy_check_mark: | N/A                |
+| `id`               | *string*           | :heavy_minus_sign: | N/A                |
 | `integrationName`  | *string*           | :heavy_minus_sign: | N/A                |

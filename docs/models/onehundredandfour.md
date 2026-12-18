@@ -5,12 +5,11 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { OneHundredAndFour } from "@vercel/sdk/models/jobproject.js";
+import { OneHundredAndFour } from "@vercel/sdk/models/usereventjobpayload616headinfo.js";
 
 let value: OneHundredAndFour = {
+  configRevision: 9509.85,
   managedProductId: "<id>",
-  method: "<value>",
-  path: "/var/spool",
   projectId: "<id>",
   projectName: "<value>",
 };
@@ -20,8 +19,7 @@ let value: OneHundredAndFour = {
 
 | Field              | Type               | Required           | Description        |
 | ------------------ | ------------------ | ------------------ | ------------------ |
+| `configRevision`   | *number*           | :heavy_check_mark: | N/A                |
 | `managedProductId` | *string*           | :heavy_check_mark: | N/A                |
-| `method`           | *string*           | :heavy_check_mark: | N/A                |
-| `path`             | *string*           | :heavy_check_mark: | N/A                |
 | `projectId`        | *string*           | :heavy_check_mark: | N/A                |
 | `projectName`      | *string*           | :heavy_check_mark: | N/A                |

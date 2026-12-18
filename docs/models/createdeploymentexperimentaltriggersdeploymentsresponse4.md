@@ -5,7 +5,7 @@ Deprecated alias of `triggers`.
 ## Example Usage
 
 ```typescript
-import { CreateDeploymentExperimentalTriggersDeploymentsResponse4 } from "@vercel/sdk/models/createdeploymentservicesarchitecture.js";
+import { CreateDeploymentExperimentalTriggersDeploymentsResponse4 } from "@vercel/sdk/models/createdeploymentservicesaffinity.js";
 
 let value: CreateDeploymentExperimentalTriggersDeploymentsResponse4 = {
   type: "queue/v1",

@@ -102,6 +102,10 @@ export type PatchEdgeConfigItemsRequestBody = {
 };
 
 export type PatchEdgeConfigItemsRequest = {
+  /**
+   * A single store digest in double quotes. Get the `digest` from `GET /v1/global-config/{edgeConfigId}` before reading the items you plan to change. If your changes build on a previous PATCH, use the `digest` from that response. The item list's `ETag` is a cache validator. Omit `If-Match` for an unconditional update.
+   */
+  ifMatch?: string | undefined;
   edgeConfigId: string;
   /**
    * The Team identifier to perform the request on behalf of.
@@ -115,6 +119,7 @@ export type PatchEdgeConfigItemsRequest = {
 };
 
 export type PatchEdgeConfigItemsResponseBody = {
+  digest: string;
   status: string;
 };
 
@@ -353,6 +358,7 @@ export function patchEdgeConfigItemsRequestBodyToJSON(
 
 /** @internal */
 export type PatchEdgeConfigItemsRequest$Outbound = {
+  "If-Match"?: string | undefined;
   edgeConfigId: string;
   teamId?: string | undefined;
   slug?: string | undefined;
@@ -366,6 +372,9 @@ export const PatchEdgeConfigItemsRequest$outboundSchema: z.ZodType<
   PatchEdgeConfigItemsRequest
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    ifMatch: z.string().refine(matchesPattern$("^\"[0-9a-f]{64}\"$"), {
+      message: "Value must match pattern ^\"[0-9a-f]{64}\"$",
+    }).optional(),
     edgeConfigId: z.string().refine(matchesPattern$("^ecfg_"), {
       message: "Value must match pattern ^ecfg_",
     }),
@@ -375,6 +384,7 @@ export const PatchEdgeConfigItemsRequest$outboundSchema: z.ZodType<
       .optional(),
   }).transform((v) => {
     return remap$(v, {
+      ifMatch: "If-Match",
       requestBody: "RequestBody",
     });
   })
@@ -397,6 +407,7 @@ export const PatchEdgeConfigItemsResponseBody$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    digest: types.string(),
     status: types.string(),
   })
 );

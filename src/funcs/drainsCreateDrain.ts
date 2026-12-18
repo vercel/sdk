@@ -96,6 +96,7 @@ async function $do(
   const path = pathToFunc("/v1/drains")();
 
   const query = encodeFormQuery({
+    "includeSecrets": payload.includeSecrets,
     "slug": payload.slug,
     "teamId": payload.teamId,
   });

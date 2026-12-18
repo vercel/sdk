@@ -189,6 +189,37 @@ test("redacts drain headers and endpoint credentials from response bodies", asyn
   assertDrainCredentialsRedacted(responseBody);
 });
 
+test("redacts credentials from endpoints the URL parser rejects or misreads", async () => {
+  const password = "malformed_password_1234567890";
+  const endpoints = [
+    `https://drain_user:${password}#x@collector.example.com/ingest`,
+    `https://drain_user:${password}/x@collector.example.com/ingest`,
+    `https://drain_user:1234567890/${password}@collector.example.com/ingest`,
+    `https://drain_user:${password}@collector.example.com:99999/ingest`,
+  ];
+
+  for (const endpoint of endpoints) {
+    const { lines, logger } = captureLogger();
+
+    await drainClient(logger)
+      .drains.createDrain({
+        teamId: "team_1234567890",
+        requestBody: {
+          name: "example_drain",
+          projects: "all",
+          schemas: { log: { version: "v1" } },
+          delivery: { ...drainDelivery(), endpoint },
+        },
+      })
+      .catch(() => {});
+
+    const output = lines.join("\n");
+    assert.match(output, /collector\.example\.com/, endpoint);
+    assert.doesNotMatch(output, new RegExp(password), endpoint);
+    assert.doesNotMatch(output, /drain_user/, endpoint);
+  }
+});
+
 test("preserves the debug logger redaction across generations", async () => {
   const patch = await readFile(
     ".speakeasy/patches/src/lib/sdks.ts.patch",

@@ -55,18 +55,26 @@ function isSensitiveQueryParam(name: string): boolean {
 // readable without leaking the credentials.
 function redactUrls(text: string): string {
   return text.replace(URL_PATTERN, (match) => {
+    // Remove user info before parsing. An unencoded `/`, `#`, or bad port in a
+    // password makes the URL parser throw or read the password as the host, so
+    // everything up to the last `@` before the query is dropped instead.
+    const authorityStart = match.indexOf("//") + 2;
+    const queryStart = match.indexOf("?");
+    const at = match.lastIndexOf(
+      "@",
+      queryStart === -1 ? match.length : queryStart,
+    );
+    const stripped = at >= authorityStart
+      ? match.slice(0, authorityStart) + match.slice(at + 1)
+      : match;
+
     let url: URL;
     try {
-      url = new URL(match);
+      url = new URL(stripped);
     } catch {
-      return match;
+      return stripped;
     }
-    let changed = false;
-    if (url.username || url.password) {
-      url.username = "";
-      url.password = "";
-      changed = true;
-    }
+    let changed = stripped !== match;
     for (const name of new Set(url.searchParams.keys())) {
       if (isSensitiveQueryParam(name)) {
         url.searchParams.set(name, REDACTED);

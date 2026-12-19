@@ -265,6 +265,24 @@ export type CreateStorageStoresBlobStorageRegion = ClosedEnum<
   typeof CreateStorageStoresBlobStorageRegion
 >;
 
+export const CreateStorageStoresBlobBillingState = {
+  Active: "active",
+  Suspended: "suspended",
+} as const;
+export type CreateStorageStoresBlobBillingState = ClosedEnum<
+  typeof CreateStorageStoresBlobBillingState
+>;
+
+export const CreateStorageStoresBlobType = {
+  Blob: "blob",
+} as const;
+export type CreateStorageStoresBlobType = ClosedEnum<
+  typeof CreateStorageStoresBlobType
+>;
+
+/**
+ * OpenApiStoreFields for a Blob store. Not a type parameter on OpenApiStoreFields, since the generator can't read those (see above).
+ */
 export type CreateStorageStoresBlobStore = {
   projectFilter?: CreateStorageStoresBlobProjectFilter | undefined;
   projectsMetadata: Array<CreateStorageStoresBlobProjectsMetadata>;
@@ -284,9 +302,23 @@ export type CreateStorageStoresBlobStore = {
   isTokenExpired: boolean;
   region: CreateStorageStoresBlobStorageRegion;
   size: number;
+  billingState: CreateStorageStoresBlobBillingState;
+  createdAt: number;
+  id: string;
+  inactiveDeletesAt?: number | null | undefined;
+  locked?: boolean | undefined;
+  lockedUpdatedAt?: number | undefined;
+  lockedUpdatedBy?: string | undefined;
+  name: string;
+  ownerId: string;
+  type: CreateStorageStoresBlobType;
+  updatedAt: number | null;
 };
 
 export type CreateStorageStoresBlobResponseBody = {
+  /**
+   * OpenApiStoreFields for a Blob store. Not a type parameter on OpenApiStoreFields, since the generator can't read those (see above).
+   */
   store: CreateStorageStoresBlobStore | null;
 };
 
@@ -578,6 +610,20 @@ export const CreateStorageStoresBlobStorageRegion$inboundSchema:
     );
 
 /** @internal */
+export const CreateStorageStoresBlobBillingState$inboundSchema: z.ZodNativeEnum<
+  typeof CreateStorageStoresBlobBillingState
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(CreateStorageStoresBlobBillingState)
+);
+
+/** @internal */
+export const CreateStorageStoresBlobType$inboundSchema: z.ZodNativeEnum<
+  typeof CreateStorageStoresBlobType
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(CreateStorageStoresBlobType)
+);
+
+/** @internal */
 export const CreateStorageStoresBlobStore$inboundSchema: z.ZodType<
   CreateStorageStoresBlobStore,
   z.ZodTypeDef,
@@ -600,6 +646,17 @@ export const CreateStorageStoresBlobStore$inboundSchema: z.ZodType<
     isTokenExpired: types.boolean(),
     region: CreateStorageStoresBlobStorageRegion$inboundSchema,
     size: types.number(),
+    billingState: CreateStorageStoresBlobBillingState$inboundSchema,
+    createdAt: types.number(),
+    id: types.string(),
+    inactiveDeletesAt: z.nullable(types.number()).optional(),
+    locked: types.optional(types.boolean()),
+    lockedUpdatedAt: types.optional(types.number()),
+    lockedUpdatedBy: types.optional(types.string()),
+    name: types.string(),
+    ownerId: types.string(),
+    type: CreateStorageStoresBlobType$inboundSchema,
+    updatedAt: types.nullable(types.number()),
   })
 );
 

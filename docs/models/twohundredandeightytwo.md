@@ -5,22 +5,15 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { TwoHundredAndEightyTwo } from "@vercel/sdk/models/enabled.js";
+import { TwoHundredAndEightyTwo } from "@vercel/sdk/models/twohundredandfortyeight.js";
 
 let value: TwoHundredAndEightyTwo = {
-  cadence: "weekly",
-  projectIds: [],
-  team: {
-    id: "<id>",
-  },
+  blockedUntil: 6756.02,
 };
 ```
 
 ## Fields
 
-| Field                                                                    | Type                                                                     | Required                                                                 | Description                                                              |
-| ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
-| `cadence`                                                                | [models.Cadence](../models/cadence.md)                                   | :heavy_check_mark:                                                       | N/A                                                                      |
-| `projectIds`                                                             | *string*[]                                                               | :heavy_check_mark:                                                       | N/A                                                                      |
-| `scope`                                                                  | [models.UserEventPayload282Scope](../models/usereventpayload282scope.md) | :heavy_minus_sign:                                                       | N/A                                                                      |
-| `team`                                                                   | [models.UserEventPayload282Team](../models/usereventpayload282team.md)   | :heavy_check_mark:                                                       | N/A                                                                      |
+| Field                                                              | Type                                                               | Required                                                           | Description                                                        |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| `blockedUntil`                                                     | *number*                                                           | :heavy_check_mark:                                                 | When the pause would have ended on its own, in epoch milliseconds. |

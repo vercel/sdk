@@ -5,22 +5,24 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndNinetyFour } from "@vercel/sdk/models/fourhundredandtwentyseven.js";
+import { FourHundredAndNinetyFour } from "@vercel/sdk/models/usereventpayload437previous.js";
 
 let value: FourHundredAndNinetyFour = {
-  accessTokenRotation: false,
-  integrationId: "<id>",
-  integrationName: "<value>",
-  integrationSlug: "<value>",
+  next: {
+    enabled: false,
+    totpVerified: true,
+  },
+  previous: {
+    enabled: false,
+    totpVerified: true,
+  },
 };
 ```
 
 ## Fields
 
-| Field                     | Type                      | Required                  | Description               |
-| ------------------------- | ------------------------- | ------------------------- | ------------------------- |
-| `accessTokenRotation`     | *boolean*                 | :heavy_check_mark:        | N/A                       |
-| `integrationId`           | *string*                  | :heavy_check_mark:        | N/A                       |
-| `integrationName`         | *string*                  | :heavy_check_mark:        | N/A                       |
-| `integrationSlug`         | *string*                  | :heavy_check_mark:        | N/A                       |
-| `permanentTokensExpireAt` | *number*                  | :heavy_minus_sign:        | N/A                       |
+| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `method`                                                                       | [models.PayloadMethod](../models/payloadmethod.md)                             | :heavy_minus_sign:                                                             | N/A                                                                            |
+| `next`                                                                         | [models.UserEventPayload494Next](../models/usereventpayload494next.md)         | :heavy_check_mark:                                                             | N/A                                                                            |
+| `previous`                                                                     | [models.UserEventPayload494Previous](../models/usereventpayload494previous.md) | :heavy_check_mark:                                                             | N/A                                                                            |

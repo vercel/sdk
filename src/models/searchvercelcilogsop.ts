@@ -116,16 +116,10 @@ export type SearchVercelCiLogsVercelCiError = {
   message: string;
 };
 
-/**
- * You do not have permission to access this resource.
- */
 export type SearchVercelCiLogsVercelCiResponseResponseBodyData = {
   error: SearchVercelCiLogsVercelCiError;
 };
 
-/**
- * You do not have permission to access this resource.
- */
 export class SearchVercelCiLogsVercelCiResponseResponseBody
   extends VercelError
 {
@@ -191,6 +185,7 @@ export type SearchVercelCiLogsConclusion4 = {
 export type SearchVercelCiLogsConclusion3 = {
   result: "failed";
   reason: string;
+  message?: string | undefined;
 };
 
 export type SearchVercelCiLogsConclusion2 = {
@@ -532,6 +527,7 @@ export const SearchVercelCiLogsConclusion3$inboundSchema: z.ZodType<
   z.object({
     result: types.literal("failed"),
     reason: types.string(),
+    message: types.optional(types.string()),
   })
 );
 

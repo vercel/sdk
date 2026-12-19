@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { CommitInfo } from "@vercel/sdk/models/usereventactasreferenceskind.js";
+import { CommitInfo } from "@vercel/sdk/models/provider.js";
 
 let value: CommitInfo = {
   total: 8159.66,

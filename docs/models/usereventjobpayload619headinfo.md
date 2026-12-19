@@ -5,7 +5,7 @@ Cursor Origin
 ## Example Usage
 
 ```typescript
-import { UserEventJobPayload619HeadInfo } from "@vercel/sdk/models/usereventjobpayload616headinfo.js";
+import { UserEventJobPayload619HeadInfo } from "@vercel/sdk/models/usereventjobpayload618deployhook.js";
 
 let value: UserEventJobPayload619HeadInfo = {
   owner: "<value>",

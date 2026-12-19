@@ -5,15 +5,14 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndTwentyFive } from "@vercel/sdk/models/fourhundredandninetyseven.js";
+import { FiveHundredAndTwentyFive } from "@vercel/sdk/models/fivehundredandfour.js";
 
-let value: FiveHundredAndTwentyFive = {
-  changedFields: [],
-};
+let value: FiveHundredAndTwentyFive = {};
 ```
 
 ## Fields
 
-| Field                                                                                      | Type                                                                                       | Required                                                                                   | Description                                                                                |
-| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| `changedFields`                                                                            | [models.UserEventPayload525ChangedFields](../models/usereventpayload525changedfields.md)[] | :heavy_check_mark:                                                                         | N/A                                                                                        |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `currency`         | *string*           | :heavy_minus_sign: | N/A                |
+| `price`            | *number*           | :heavy_minus_sign: | N/A                |

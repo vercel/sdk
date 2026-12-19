@@ -1,11 +1,9 @@
 # UserEventPayload312AccessPolicy
 
-Access policy bound to the key at creation.
-
 ## Example Usage
 
 ```typescript
-import { UserEventPayload312AccessPolicy } from "@vercel/sdk/models/usereventpayload312apikey.js";
+import { UserEventPayload312AccessPolicy } from "@vercel/sdk/models/twohundredandfortyeight.js";
 
 let value: UserEventPayload312AccessPolicy = {
   id: "<id>",

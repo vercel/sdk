@@ -5,7 +5,7 @@ The token prefix used when showing a safe checksum-style fingerprint.
 ## Example Usage
 
 ```typescript
-import { PayloadTokenPrefix } from "@vercel/sdk/models/fivehundredandsixtyfour.js";
+import { PayloadTokenPrefix } from "@vercel/sdk/models/fivehundredandseventyone.js";
 
 let value: PayloadTokenPrefix = "vcp_";
 ```

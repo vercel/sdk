@@ -15,6 +15,7 @@ import { SDKValidationError } from "./sdkvalidationerror.js";
  */
 export const PathParamKind = {
   ProjectGrant: "project-grant",
+  AppGrant: "app-grant",
   OidcGrant: "oidc-grant",
 } as const;
 /**
@@ -43,7 +44,7 @@ export type UpdateKmsIssuerPolicyRequest = {
    */
   kind: PathParamKind;
   /**
-   * The kind's public ID: the project ID, Connect client ID, integration ID, or OIDC grant's grantId.
+   * The kind's public ID: the project ID, Connect client ID, App ID, integration ID, or OIDC grant's grantId.
    */
   policyKey: string;
   /**

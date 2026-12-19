@@ -5,42 +5,29 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndSeventySeven } from "@vercel/sdk/models/fivehundredandsixtyfour.js";
+import { FiveHundredAndSeventySeven } from "@vercel/sdk/models/fivehundredandseventyone.js";
 
 let value: FiveHundredAndSeventySeven = {
-  action: "enable",
-  codeReviewEnabled: true,
-  cumulativeBalance: "<value>",
-  endpoint: "/v1/vade/usage-billing",
-  ledgerId: "<id>",
-  next: {
-    enabled: false,
-    maximumOverdraft: "<value>",
-  },
-  previous: {
-    enabled: false,
-    maximumOverdraft: "<value>",
-  },
-  removedTopupIds: [
-    "<value 1>",
-  ],
-  source: "<value>",
-  topupCleanupCompleted: true,
+  chatId: "<id>",
+  events: [],
+  inputTokens: 2602.6,
+  messageId: "<id>",
+  model: "Impala",
+  outputTokens: 2316.85,
+  timestamp: 5541.71,
+  useCase: "<value>",
 };
 ```
 
 ## Fields
 
-| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
-| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| `action`                                                                       | [models.UserEventPayload577Action](../models/usereventpayload577action.md)     | :heavy_check_mark:                                                             | N/A                                                                            |
-| `codeReviewEnabled`                                                            | *boolean*                                                                      | :heavy_check_mark:                                                             | N/A                                                                            |
-| `codeReviewSelection`                                                          | [models.CodeReviewSelection](../models/codereviewselection.md)                 | :heavy_minus_sign:                                                             | N/A                                                                            |
-| `cumulativeBalance`                                                            | *string*                                                                       | :heavy_check_mark:                                                             | N/A                                                                            |
-| `endpoint`                                                                     | [models.UserEventPayloadEndpoint](../models/usereventpayloadendpoint.md)       | :heavy_check_mark:                                                             | N/A                                                                            |
-| `ledgerId`                                                                     | *string*                                                                       | :heavy_check_mark:                                                             | N/A                                                                            |
-| `next`                                                                         | [models.UserEventPayload577Next](../models/usereventpayload577next.md)         | :heavy_check_mark:                                                             | N/A                                                                            |
-| `previous`                                                                     | [models.UserEventPayload577Previous](../models/usereventpayload577previous.md) | :heavy_check_mark:                                                             | N/A                                                                            |
-| `removedTopupIds`                                                              | *string*[]                                                                     | :heavy_check_mark:                                                             | N/A                                                                            |
-| `source`                                                                       | *string*                                                                       | :heavy_check_mark:                                                             | N/A                                                                            |
-| `topupCleanupCompleted`                                                        | *boolean*                                                                      | :heavy_check_mark:                                                             | N/A                                                                            |
+| Field                                  | Type                                   | Required                               | Description                            |
+| -------------------------------------- | -------------------------------------- | -------------------------------------- | -------------------------------------- |
+| `chatId`                               | *string*                               | :heavy_check_mark:                     | N/A                                    |
+| `events`                               | [models.Events](../models/events.md)[] | :heavy_check_mark:                     | N/A                                    |
+| `inputTokens`                          | *number*                               | :heavy_check_mark:                     | N/A                                    |
+| `messageId`                            | *string*                               | :heavy_check_mark:                     | N/A                                    |
+| `model`                                | *string*                               | :heavy_check_mark:                     | N/A                                    |
+| `outputTokens`                         | *number*                               | :heavy_check_mark:                     | N/A                                    |
+| `timestamp`                            | *number*                               | :heavy_check_mark:                     | N/A                                    |
+| `useCase`                              | *string*                               | :heavy_check_mark:                     | N/A                                    |

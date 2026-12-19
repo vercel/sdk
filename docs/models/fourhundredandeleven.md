@@ -5,19 +5,20 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndEleven } from "@vercel/sdk/models/usereventpayload380configuration.js";
+import { FourHundredAndEleven } from "@vercel/sdk/models/threehundredandeightynine.js";
 
 let value: FourHundredAndEleven = {
-  mode: "none",
-  previousMode: "none",
-  scope: "organization",
+  expiresAt: 7880.72,
+  originSessionId: "<id>",
+  sessionId: "<id>",
 };
 ```
 
 ## Fields
 
-| Field                                                                    | Type                                                                     | Required                                                                 | Description                                                              |
-| ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
-| `mode`                                                                   | [models.UserEventPayload411Mode](../models/usereventpayload411mode.md)   | :heavy_check_mark:                                                       | N/A                                                                      |
-| `previousMode`                                                           | [models.PreviousMode](../models/previousmode.md)                         | :heavy_check_mark:                                                       | N/A                                                                      |
-| `scope`                                                                  | [models.UserEventPayload411Scope](../models/usereventpayload411scope.md) | :heavy_check_mark:                                                       | N/A                                                                      |
+| Field                            | Type                             | Required                         | Description                      |
+| -------------------------------- | -------------------------------- | -------------------------------- | -------------------------------- |
+| `expiresAt`                      | *number*                         | :heavy_check_mark:               | UNIX timestamp in milliseconds.  |
+| `name`                           | *string*                         | :heavy_minus_sign:               | N/A                              |
+| `originSessionId`                | *string*                         | :heavy_check_mark:               | The session it was started from. |
+| `sessionId`                      | *string*                         | :heavy_check_mark:               | N/A                              |

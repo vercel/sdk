@@ -5,7 +5,7 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { OneHundredAndTwo } from "@vercel/sdk/models/usereventjobpayload616headinfo.js";
+import { OneHundredAndTwo } from "@vercel/sdk/models/usereventjobpayload618deployhook.js";
 
 let value: OneHundredAndTwo = {
   logDrainUrl: "https://gruesome-address.org/",

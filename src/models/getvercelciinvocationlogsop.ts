@@ -111,16 +111,10 @@ export type GetVercelCiInvocationLogsVercelCiError = {
   message: string;
 };
 
-/**
- * You do not have permission to access this resource.
- */
 export type GetVercelCiInvocationLogsVercelCiResponseResponseBodyData = {
   error: GetVercelCiInvocationLogsVercelCiError;
 };
 
-/**
- * You do not have permission to access this resource.
- */
 export class GetVercelCiInvocationLogsVercelCiResponseResponseBody
   extends VercelError
 {

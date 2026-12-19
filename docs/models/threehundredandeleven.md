@@ -5,22 +5,18 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndEleven } from "@vercel/sdk/models/enabled.js";
+import { ThreeHundredAndEleven } from "@vercel/sdk/models/twohundredandfortyeight.js";
 
 let value: ThreeHundredAndEleven = {
   accessPolicy: {
     id: "<id>",
-  },
-  member: {
-    id: "<id>",
-    kind: "user",
+    name: "<value>",
   },
 };
 ```
 
 ## Fields
 
-| Field                                                                                  | Type                                                                                   | Required                                                                               | Description                                                                            |
-| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| `accessPolicy`                                                                         | [models.UserEventPayload311AccessPolicy](../models/usereventpayload311accesspolicy.md) | :heavy_check_mark:                                                                     | N/A                                                                                    |
-| `member`                                                                               | [models.Member](../models/member.md)                                                   | :heavy_check_mark:                                                                     | N/A                                                                                    |
+| Field                                                                            | Type                                                                             | Required                                                                         | Description                                                                      |
+| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `accessPolicy`                                                                   | [models.UserEventPayloadAccessPolicy](../models/usereventpayloadaccesspolicy.md) | :heavy_check_mark:                                                               | N/A                                                                              |

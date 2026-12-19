@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { DefaultMode } from "@vercel/sdk/models/usereventpayload312apikey.js";
+import { DefaultMode } from "@vercel/sdk/models/changedfields.js";
 
 let value: DefaultMode = "until-requested";
 ```

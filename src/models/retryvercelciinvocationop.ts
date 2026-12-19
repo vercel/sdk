@@ -94,16 +94,10 @@ export type RetryVercelCiInvocationVercelCiError = {
   message: string;
 };
 
-/**
- * You do not have permission to access this resource.
- */
 export type RetryVercelCiInvocationVercelCiResponseResponseBodyData = {
   error: RetryVercelCiInvocationVercelCiError;
 };
 
-/**
- * You do not have permission to access this resource.
- */
 export class RetryVercelCiInvocationVercelCiResponseResponseBody
   extends VercelError
 {

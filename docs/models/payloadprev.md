@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { PayloadPrev } from "@vercel/sdk/models/usereventpayload380configuration.js";
+import { PayloadPrev } from "@vercel/sdk/models/threehundredandeightynine.js";
 
 let value: PayloadPrev = {
   awsServiceName: "<value>",

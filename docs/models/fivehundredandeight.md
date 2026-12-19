@@ -5,10 +5,9 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndEight } from "@vercel/sdk/models/fourhundredandninetyseven.js";
+import { FiveHundredAndEight } from "@vercel/sdk/models/fivehundredandfour.js";
 
 let value: FiveHundredAndEight = {
-  activation: "automatic",
   integrationId: "<id>",
   integrationName: "<value>",
   integrationSlug: "<value>",
@@ -17,10 +16,8 @@ let value: FiveHundredAndEight = {
 
 ## Fields
 
-| Field                                        | Type                                         | Required                                     | Description                                  |
-| -------------------------------------------- | -------------------------------------------- | -------------------------------------------- | -------------------------------------------- |
-| `activation`                                 | [models.Activation](../models/activation.md) | :heavy_check_mark:                           | N/A                                          |
-| `integrationId`                              | *string*                                     | :heavy_check_mark:                           | N/A                                          |
-| `integrationName`                            | *string*                                     | :heavy_check_mark:                           | N/A                                          |
-| `integrationSlug`                            | *string*                                     | :heavy_check_mark:                           | N/A                                          |
-| `revokePreviousAfterHours`                   | *number*                                     | :heavy_minus_sign:                           | N/A                                          |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `integrationId`    | *string*           | :heavy_check_mark: | N/A                |
+| `integrationName`  | *string*           | :heavy_check_mark: | N/A                |
+| `integrationSlug`  | *string*           | :heavy_check_mark: | N/A                |

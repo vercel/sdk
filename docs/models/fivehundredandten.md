@@ -5,25 +5,28 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndTen } from "@vercel/sdk/models/fourhundredandninetyseven.js";
+import { FiveHundredAndTen } from "@vercel/sdk/models/fivehundredandfour.js";
 
 let value: FiveHundredAndTen = {
+  configurationId: "<id>",
   integrationId: "<id>",
-  integrationName: "<value>",
+  integrationProductSlug: "<value>",
   integrationSlug: "<value>",
-  rotationPolicy: {
-    activationDelayHours: 5468.49,
-    intervalHours: 2664.74,
-    revokePreviousAfterHours: 3408.98,
-  },
+  resourceId: "<id>",
+  requestKind: "list_keys",
 };
 ```
 
 ## Fields
 
-| Field                                                | Type                                                 | Required                                             | Description                                          |
-| ---------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------- |
-| `integrationId`                                      | *string*                                             | :heavy_check_mark:                                   | N/A                                                  |
-| `integrationName`                                    | *string*                                             | :heavy_check_mark:                                   | N/A                                                  |
-| `integrationSlug`                                    | *string*                                             | :heavy_check_mark:                                   | N/A                                                  |
-| `rotationPolicy`                                     | [models.RotationPolicy](../models/rotationpolicy.md) | :heavy_check_mark:                                   | N/A                                                  |
+| Field                                                        | Type                                                         | Required                                                     | Description                                                  |
+| ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| `configurationId`                                            | *string*                                                     | :heavy_check_mark:                                           | N/A                                                          |
+| `errorCode`                                                  | *string*                                                     | :heavy_minus_sign:                                           | N/A                                                          |
+| `integrationId`                                              | *string*                                                     | :heavy_check_mark:                                           | N/A                                                          |
+| `integrationProductSlug`                                     | *string*                                                     | :heavy_check_mark:                                           | N/A                                                          |
+| `integrationSlug`                                            | *string*                                                     | :heavy_check_mark:                                           | N/A                                                          |
+| `resourceId`                                                 | *string*                                                     | :heavy_check_mark:                                           | N/A                                                          |
+| `pattern`                                                    | *string*                                                     | :heavy_minus_sign:                                           | N/A                                                          |
+| `requestKind`                                                | [models.PayloadRequestKind](../models/payloadrequestkind.md) | :heavy_check_mark:                                           | N/A                                                          |
+| `type`                                                       | *string*                                                     | :heavy_minus_sign:                                           | N/A                                                          |

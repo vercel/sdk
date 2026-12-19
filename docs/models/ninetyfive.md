@@ -5,7 +5,7 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { NinetyFive } from "@vercel/sdk/models/usereventjobpayload616headinfo.js";
+import { NinetyFive } from "@vercel/sdk/models/usereventjobpayload618deployhook.js";
 
 let value: NinetyFive = {
   created: new Date("2021-02-10T13:11:49.180Z"),

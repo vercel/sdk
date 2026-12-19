@@ -5,22 +5,25 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndSixteen } from "@vercel/sdk/models/fourhundredandninetyseven.js";
+import { FiveHundredAndSixteen } from "@vercel/sdk/models/fivehundredandfour.js";
 
 let value: FiveHundredAndSixteen = {
-  store: {
-    id: "<id>",
-    type: "blob",
+  integrationId: "<id>",
+  integrationName: "<value>",
+  integrationSlug: "<value>",
+  rotationPolicy: {
+    activationDelayHours: 9118.75,
+    intervalHours: 3723.28,
+    revokePreviousAfterHours: 1351.81,
   },
-  destinationTeamId: "<id>",
-  destinationTeamName: "<value>",
 };
 ```
 
 ## Fields
 
-| Field                                                              | Type                                                               | Required                                                           | Description                                                        |
-| ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ |
-| `store`                                                            | [models.UserEventPayloadStore](../models/usereventpayloadstore.md) | :heavy_check_mark:                                                 | N/A                                                                |
-| `destinationTeamId`                                                | *string*                                                           | :heavy_check_mark:                                                 | N/A                                                                |
-| `destinationTeamName`                                              | *string*                                                           | :heavy_check_mark:                                                 | N/A                                                                |
+| Field                                                | Type                                                 | Required                                             | Description                                          |
+| ---------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------- |
+| `integrationId`                                      | *string*                                             | :heavy_check_mark:                                   | N/A                                                  |
+| `integrationName`                                    | *string*                                             | :heavy_check_mark:                                   | N/A                                                  |
+| `integrationSlug`                                    | *string*                                             | :heavy_check_mark:                                   | N/A                                                  |
+| `rotationPolicy`                                     | [models.RotationPolicy](../models/rotationpolicy.md) | :heavy_check_mark:                                   | N/A                                                  |

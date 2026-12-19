@@ -5,10 +5,10 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndEightyFour } from "@vercel/sdk/models/fourhundredandtwentyseven.js";
+import { FourHundredAndEightyFour } from "@vercel/sdk/models/usereventpayload437previous.js";
 
 let value: FourHundredAndEightyFour = {
-  scope: "team",
+  previousRole: "<value>",
 };
 ```
 
@@ -16,5 +16,15 @@ let value: FourHundredAndEightyFour = {
 
 | Field                                                                    | Type                                                                     | Required                                                                 | Description                                                              |
 | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
-| `scope`                                                                  | [models.UserEventPayload484Scope](../models/usereventpayload484scope.md) | :heavy_check_mark:                                                       | N/A                                                                      |
-| `scopeId`                                                                | *string*                                                                 | :heavy_minus_sign:                                                       | N/A                                                                      |
+| `directoryType`                                                          | *string*                                                                 | :heavy_minus_sign:                                                       | N/A                                                                      |
+| `origin`                                                                 | *string*                                                                 | :heavy_minus_sign:                                                       | N/A                                                                      |
+| `previousRole`                                                           | *string*                                                                 | :heavy_check_mark:                                                       | N/A                                                                      |
+| `previousTeamPermissions`                                                | [models.PreviousTeamPermissions](../models/previousteampermissions.md)[] | :heavy_minus_sign:                                                       | N/A                                                                      |
+| `previousTeamRoles`                                                      | [models.PreviousTeamRoles](../models/previousteamroles.md)[]             | :heavy_minus_sign:                                                       | N/A                                                                      |
+| `role`                                                                   | *string*                                                                 | :heavy_minus_sign:                                                       | N/A                                                                      |
+| `ssoType`                                                                | *string*                                                                 | :heavy_minus_sign:                                                       | N/A                                                                      |
+| `teamPermissions`                                                        | [models.PayloadTeamPermissions](../models/payloadteampermissions.md)[]   | :heavy_minus_sign:                                                       | N/A                                                                      |
+| `teamRoles`                                                              | [models.PayloadTeamRoles](../models/payloadteamroles.md)[]               | :heavy_minus_sign:                                                       | N/A                                                                      |
+| `teamSlug`                                                               | *string*                                                                 | :heavy_minus_sign:                                                       | N/A                                                                      |
+| `updatedUid`                                                             | *string*                                                                 | :heavy_minus_sign:                                                       | N/A                                                                      |
+| `updatedUser`                                                            | [models.PayloadUpdatedUser](../models/payloadupdateduser.md)             | :heavy_minus_sign:                                                       | N/A                                                                      |

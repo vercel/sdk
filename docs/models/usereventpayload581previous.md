@@ -1,20 +1,38 @@
 # UserEventPayload581Previous
 
-## Example Usage
+
+## Supported Types
+
+### `models.UserEventPreviousPayload5811`
 
 ```typescript
-import { UserEventPayload581Previous } from "@vercel/sdk/models/fivehundredandsixtyfour.js";
-
-let value: UserEventPayload581Previous = {
-  enabled: true,
+const value: models.UserEventPreviousPayload5811 = {
+  access: "unlimited",
 };
 ```
 
-## Fields
+### `models.UserEventPreviousPayload5811`
 
-| Field                                                                                                        | Type                                                                                                         | Required                                                                                                     | Description                                                                                                  |
-| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| `enabled`                                                                                                    | *boolean*                                                                                                    | :heavy_check_mark:                                                                                           | N/A                                                                                                          |
-| `repositoryScope`                                                                                            | [models.UserEventPayload581PreviousRepositoryScope](../models/usereventpayload581previousrepositoryscope.md) | :heavy_minus_sign:                                                                                           | N/A                                                                                                          |
-| `attachScreenshots`                                                                                          | *boolean*                                                                                                    | :heavy_minus_sign:                                                                                           | N/A                                                                                                          |
-| `autofix`                                                                                                    | *boolean*                                                                                                    | :heavy_minus_sign:                                                                                           | N/A                                                                                                          |
+```typescript
+const value: models.UserEventPreviousPayload5811 = {
+  access: "unlimited",
+};
+```
+
+### `models.UserEventPreviousPayload5811`
+
+```typescript
+const value: models.UserEventPreviousPayload5811 = {
+  access: "unlimited",
+};
+```
+
+### `models.UserEventPreviousPayload5812`
+
+```typescript
+const value: models.UserEventPreviousPayload5812 = {
+  access: "limited",
+  limit: "<value>",
+};
+```
+

@@ -1,22 +1,38 @@
 # UserEventPayload580Previous
 
-Mirrors the `security-review` setting value in `@api/api-settings`.
 
-## Example Usage
+## Supported Types
+
+### `models.UserEventPreviousPayload1`
 
 ```typescript
-import { UserEventPayload580Previous } from "@vercel/sdk/models/fivehundredandsixtyfour.js";
-
-let value: UserEventPayload580Previous = {
-  enabled: false,
+const value: models.UserEventPreviousPayload1 = {
+  access: "default",
 };
 ```
 
-## Fields
+### `models.UserEventPreviousPayload1`
 
-| Field                                                                                        | Type                                                                                         | Required                                                                                     | Description                                                                                  |
-| -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `enabled`                                                                                    | *boolean*                                                                                    | :heavy_check_mark:                                                                           | N/A                                                                                          |
-| `projectIds`                                                                                 | *string*[]                                                                                   | :heavy_minus_sign:                                                                           | N/A                                                                                          |
-| `projectScope`                                                                               | [models.PayloadProjectScope](../models/payloadprojectscope.md)                               | :heavy_minus_sign:                                                                           | N/A                                                                                          |
-| `repositoryScope`                                                                            | [models.UserEventPayload580RepositoryScope](../models/usereventpayload580repositoryscope.md) | :heavy_minus_sign:                                                                           | N/A                                                                                          |
+```typescript
+const value: models.UserEventPreviousPayload1 = {
+  access: "default",
+};
+```
+
+### `models.UserEventPreviousPayload1`
+
+```typescript
+const value: models.UserEventPreviousPayload1 = {
+  access: "default",
+};
+```
+
+### `models.UserEventPreviousPayload2`
+
+```typescript
+const value: models.UserEventPreviousPayload2 = {
+  access: "limited",
+  limit: "<value>",
+};
+```
+

@@ -5,7 +5,7 @@ Present when `scope` is `'project'`.
 ## Example Usage
 
 ```typescript
-import { ProjectScope } from "@vercel/sdk/models/fivehundredandsixtyfour.js";
+import { ProjectScope } from "@vercel/sdk/models/fivehundredandseventyone.js";
 
 let value: ProjectScope = "project-only";
 ```

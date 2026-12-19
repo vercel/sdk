@@ -5,23 +5,28 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndFiftySeven } from "@vercel/sdk/models/fourhundredandtwentyseven.js";
+import { FourHundredAndFiftySeven } from "@vercel/sdk/models/usereventpayload437previous.js";
 
 let value: FourHundredAndFiftySeven = {
-  connectionId: "<id>",
-  certificateFingerprints: [],
-  liveCertificateFingerprints: [
-    "<value 1>",
-  ],
+  deliveryMode: "directed",
+  originAccountId: "<id>",
+  originAccountName: "<value>",
+  projectId: "<id>",
+  projectName: "<value>",
+  expiresAt: "1744010573515",
 };
 ```
 
 ## Fields
 
-| Field                         | Type                          | Required                      | Description                   |
-| ----------------------------- | ----------------------------- | ----------------------------- | ----------------------------- |
-| `connectionId`                | *string*                      | :heavy_check_mark:            | N/A                           |
-| `certificateFingerprints`     | *string*[]                    | :heavy_check_mark:            | N/A                           |
-| `attributeMappingChanged`     | *true*                        | :heavy_minus_sign:            | N/A                           |
-| `attributeMappingOnly`        | *true*                        | :heavy_minus_sign:            | N/A                           |
-| `liveCertificateFingerprints` | *string*[]                    | :heavy_check_mark:            | N/A                           |
+| Field                                                          | Type                                                           | Required                                                       | Description                                                    |
+| -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- |
+| `deliveryMode`                                                 | [models.PayloadDeliveryMode](../models/payloaddeliverymode.md) | :heavy_check_mark:                                             | N/A                                                            |
+| `destinationAccountId`                                         | *string*                                                       | :heavy_minus_sign:                                             | N/A                                                            |
+| `destinationAccountName`                                       | *string*                                                       | :heavy_minus_sign:                                             | N/A                                                            |
+| `originAccountId`                                              | *string*                                                       | :heavy_check_mark:                                             | N/A                                                            |
+| `originAccountName`                                            | *string*                                                       | :heavy_check_mark:                                             | N/A                                                            |
+| `projectId`                                                    | *string*                                                       | :heavy_check_mark:                                             | N/A                                                            |
+| `projectName`                                                  | *string*                                                       | :heavy_check_mark:                                             | N/A                                                            |
+| `requestedByUserId`                                            | *string*                                                       | :heavy_minus_sign:                                             | N/A                                                            |
+| `expiresAt`                                                    | *string*                                                       | :heavy_check_mark:                                             | N/A                                                            |

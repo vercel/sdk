@@ -17,7 +17,7 @@ let value: UserEvent = {
   payload: {
     store: {
       id: "<id>",
-      type: "blob",
+      type: "redis",
     },
     destinationTeamId: "<id>",
     destinationTeamName: "<value>",

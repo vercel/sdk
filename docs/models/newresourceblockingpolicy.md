@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { NewResourceBlockingPolicy } from "@vercel/sdk/models/prev.js";
+import { NewResourceBlockingPolicy } from "@vercel/sdk/models/usereventjobpayload618deployhook.js";
 
 let value: NewResourceBlockingPolicy = "block";
 ```

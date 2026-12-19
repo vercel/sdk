@@ -5,7 +5,7 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThirtyFour } from "@vercel/sdk/models/usereventactasreferenceskind.js";
+import { ThirtyFour } from "@vercel/sdk/models/provider.js";
 
 let value: ThirtyFour = {
   bulkRedirectsLimit: 1619.73,

@@ -5,21 +5,21 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndSixtyFive } from "@vercel/sdk/models/fivehundredandsixtyfour.js";
+import { FiveHundredAndSixtyFive } from "@vercel/sdk/models/fivehundredandfour.js";
 
 let value: FiveHundredAndSixtyFive = {
+  expiryNotificationLeadTime: 2944.35,
   projectId: "<id>",
   projectName: "<value>",
-  reference: "<value>",
-  repositoryName: "<value>",
+  sandboxName: "<value>",
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `projectId`        | *string*           | :heavy_check_mark: | N/A                |
-| `projectName`      | *string*           | :heavy_check_mark: | N/A                |
-| `reference`        | *string*           | :heavy_check_mark: | N/A                |
-| `repositoryName`   | *string*           | :heavy_check_mark: | N/A                |
+| Field                        | Type                         | Required                     | Description                  |
+| ---------------------------- | ---------------------------- | ---------------------------- | ---------------------------- |
+| `expiryNotificationLeadTime` | *number*                     | :heavy_check_mark:           | N/A                          |
+| `projectId`                  | *string*                     | :heavy_check_mark:           | N/A                          |
+| `projectName`                | *string*                     | :heavy_check_mark:           | N/A                          |
+| `sandboxName`                | *string*                     | :heavy_check_mark:           | N/A                          |

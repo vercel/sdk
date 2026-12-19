@@ -1,22 +1,38 @@
 # UserEventPayload580Next
 
-Mirrors the `security-review` setting value in `@api/api-settings`.
 
-## Example Usage
+## Supported Types
+
+### `models.UserEventNext1`
 
 ```typescript
-import { UserEventPayload580Next } from "@vercel/sdk/models/fivehundredandsixtyfour.js";
-
-let value: UserEventPayload580Next = {
-  enabled: true,
+const value: models.UserEventNext1 = {
+  access: "default",
 };
 ```
 
-## Fields
+### `models.UserEventNext1`
 
-| Field                                                                                  | Type                                                                                   | Required                                                                               | Description                                                                            |
-| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| `enabled`                                                                              | *boolean*                                                                              | :heavy_check_mark:                                                                     | N/A                                                                                    |
-| `projectIds`                                                                           | *string*[]                                                                             | :heavy_minus_sign:                                                                     | N/A                                                                                    |
-| `projectScope`                                                                         | [models.UserEventPayloadProjectScope](../models/usereventpayloadprojectscope.md)       | :heavy_minus_sign:                                                                     | N/A                                                                                    |
-| `repositoryScope`                                                                      | [models.UserEventPayloadRepositoryScope](../models/usereventpayloadrepositoryscope.md) | :heavy_minus_sign:                                                                     | N/A                                                                                    |
+```typescript
+const value: models.UserEventNext1 = {
+  access: "default",
+};
+```
+
+### `models.UserEventNext1`
+
+```typescript
+const value: models.UserEventNext1 = {
+  access: "default",
+};
+```
+
+### `models.UserEventNext2`
+
+```typescript
+const value: models.UserEventNext2 = {
+  access: "limited",
+  limit: "<value>",
+};
+```
+

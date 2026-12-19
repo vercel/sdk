@@ -5,11 +5,10 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndTwentyNine } from "@vercel/sdk/models/usereventpayload312apikey.js";
+import { ThreeHundredAndTwentyNine } from "@vercel/sdk/models/changedfields.js";
 
 let value: ThreeHundredAndTwentyNine = {
   endpointOrigin: "<value>",
-  host: "caring-edge.name",
 };
 ```
 
@@ -18,4 +17,3 @@ let value: ThreeHundredAndTwentyNine = {
 | Field              | Type               | Required           | Description        |
 | ------------------ | ------------------ | ------------------ | ------------------ |
 | `endpointOrigin`   | *string*           | :heavy_check_mark: | N/A                |
-| `host`             | *string*           | :heavy_check_mark: | N/A                |

@@ -5,20 +5,21 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndTwentyEight } from "@vercel/sdk/models/fourhundredandninetyseven.js";
+import { FiveHundredAndTwentyEight } from "@vercel/sdk/models/fivehundredandfour.js";
 
 let value: FiveHundredAndTwentyEight = {
-  action: "resume_plan",
-  data: {
-    planSlug: "v0_teams",
-  },
+  invoiceId: "<id>",
+  modificationCount: 7319.99,
+  newInvoiceId: "<id>",
+  originalInvoiceLinked: false,
 };
 ```
 
 ## Fields
 
-| Field                                                                      | Type                                                                       | Required                                                                   | Description                                                                |
-| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| `subscriptionId`                                                           | *string*                                                                   | :heavy_minus_sign:                                                         | N/A                                                                        |
-| `action`                                                                   | [models.UserEventPayload528Action](../models/usereventpayload528action.md) | :heavy_check_mark:                                                         | N/A                                                                        |
-| `data`                                                                     | [models.PayloadData](../models/payloaddata.md)                             | :heavy_check_mark:                                                         | N/A                                                                        |
+| Field                                                                           | Type                                                                            | Required                                                                        | Description                                                                     |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `invoiceId`                                                                     | *string*                                                                        | :heavy_check_mark:                                                              | N/A                                                                             |
+| `modificationCount`                                                             | *number*                                                                        | :heavy_check_mark:                                                              | N/A                                                                             |
+| `newInvoiceId`                                                                  | *string*                                                                        | :heavy_check_mark:                                                              | N/A                                                                             |
+| `originalInvoiceLinked`                                                         | *boolean*                                                                       | :heavy_check_mark:                                                              | False when the new invoice was sent but the original wasn't updated to list it. |

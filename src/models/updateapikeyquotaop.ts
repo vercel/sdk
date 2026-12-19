@@ -137,16 +137,10 @@ export type UpdateApiKeyQuotaAiGatewayError = {
   message: string;
 };
 
-/**
- * You do not have permission to access this resource.
- */
 export type UpdateApiKeyQuotaAiGatewayResponseResponseBodyData = {
   error: UpdateApiKeyQuotaAiGatewayError;
 };
 
-/**
- * You do not have permission to access this resource.
- */
 export class UpdateApiKeyQuotaAiGatewayResponseResponseBody
   extends VercelError
 {

@@ -95,16 +95,10 @@ export type ListVercelCiJobDefinitionsVercelCiError = {
   message: string;
 };
 
-/**
- * You do not have permission to access this resource.
- */
 export type ListVercelCiJobDefinitionsVercelCiResponseResponseBodyData = {
   error: ListVercelCiJobDefinitionsVercelCiError;
 };
 
-/**
- * You do not have permission to access this resource.
- */
 export class ListVercelCiJobDefinitionsVercelCiResponseResponseBody
   extends VercelError
 {

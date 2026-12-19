@@ -5,21 +5,17 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndEightyTwo } from "@vercel/sdk/models/fivehundredandsixtyfour.js";
+import { FiveHundredAndEightyTwo } from "@vercel/sdk/models/fivehundredandseventyone.js";
 
 let value: FiveHundredAndEightyTwo = {
-  amount: "831.93",
-  currency: "Peso Uruguayo",
-  expiresAt: "1753408031778",
-  trialCreditsIssuedAt: 9962.42,
+  decision: "turn_off",
+  version: "<value>",
 };
 ```
 
 ## Fields
 
-| Field                  | Type                   | Required               | Description            |
-| ---------------------- | ---------------------- | ---------------------- | ---------------------- |
-| `amount`               | *string*               | :heavy_check_mark:     | N/A                    |
-| `currency`             | *string*               | :heavy_check_mark:     | N/A                    |
-| `expiresAt`            | *string*               | :heavy_check_mark:     | N/A                    |
-| `trialCreditsIssuedAt` | *number*               | :heavy_check_mark:     | N/A                    |
+| Field                                                  | Type                                                   | Required                                               | Description                                            |
+| ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------ |
+| `decision`                                             | [models.PayloadDecision](../models/payloaddecision.md) | :heavy_check_mark:                                     | N/A                                                    |
+| `version`                                              | *string*                                               | :heavy_check_mark:                                     | N/A                                                    |

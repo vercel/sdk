@@ -5,18 +5,22 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndFourteen } from "@vercel/sdk/models/fourhundredandninetyseven.js";
+import { FiveHundredAndFourteen } from "@vercel/sdk/models/fivehundredandfour.js";
 
 let value: FiveHundredAndFourteen = {
-  enabled: true,
+  activation: "automatic",
+  integrationId: "<id>",
+  integrationName: "<value>",
+  integrationSlug: "<value>",
 };
 ```
 
 ## Fields
 
-| Field                          | Type                           | Required                       | Description                    |
-| ------------------------------ | ------------------------------ | ------------------------------ | ------------------------------ |
-| `allowedIntegrationCount`      | *number*                       | :heavy_minus_sign:             | N/A                            |
-| `allowedIntegrationIds`        | *string*[]                     | :heavy_minus_sign:             | N/A                            |
-| `enabled`                      | *boolean*                      | :heavy_check_mark:             | N/A                            |
-| `resourceOnlyIntegrationCount` | *number*                       | :heavy_minus_sign:             | N/A                            |
+| Field                                        | Type                                         | Required                                     | Description                                  |
+| -------------------------------------------- | -------------------------------------------- | -------------------------------------------- | -------------------------------------------- |
+| `activation`                                 | [models.Activation](../models/activation.md) | :heavy_check_mark:                           | N/A                                          |
+| `integrationId`                              | *string*                                     | :heavy_check_mark:                           | N/A                                          |
+| `integrationName`                            | *string*                                     | :heavy_check_mark:                           | N/A                                          |
+| `integrationSlug`                            | *string*                                     | :heavy_check_mark:                           | N/A                                          |
+| `revokePreviousAfterHours`                   | *number*                                     | :heavy_minus_sign:                           | N/A                                          |

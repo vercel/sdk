@@ -5,27 +5,17 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndSixtyFour } from "@vercel/sdk/models/fivehundredandsixtyfour.js";
+import { FiveHundredAndSixtyFour } from "@vercel/sdk/models/fivehundredandfour.js";
 
 let value: FiveHundredAndSixtyFour = {
-  digest: "<value>",
-  projectName: "<value>",
-  pullingTeamId: "<id>",
-  reference: "<value>",
-  repositoryName: "<value>",
-  repositoryOwnerTeamId: "<id>",
+  projectId: "<id>",
+  sandboxId: "<id>",
 };
 ```
 
 ## Fields
 
-| Field                   | Type                    | Required                | Description             |
-| ----------------------- | ----------------------- | ----------------------- | ----------------------- |
-| `digest`                | *string*                | :heavy_check_mark:      | N/A                     |
-| `projectId`             | *string*                | :heavy_minus_sign:      | N/A                     |
-| `projectName`           | *string*                | :heavy_check_mark:      | N/A                     |
-| `pullingTeamId`         | *string*                | :heavy_check_mark:      | N/A                     |
-| `reference`             | *string*                | :heavy_check_mark:      | N/A                     |
-| `repositoryName`        | *string*                | :heavy_check_mark:      | N/A                     |
-| `repositoryOwnerTeamId` | *string*                | :heavy_check_mark:      | N/A                     |
-| `repositoryProjectId`   | *string*                | :heavy_minus_sign:      | N/A                     |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `projectId`        | *string*           | :heavy_check_mark: | N/A                |
+| `sandboxId`        | *string*           | :heavy_check_mark: | N/A                |

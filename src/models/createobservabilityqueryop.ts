@@ -10,7 +10,7 @@ import { Result as SafeParseResult } from "../types/fp.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
 
 /**
- * Owner or project scope for the query
+ * Owner or project scope for the query. For a team: {"type":"owner","ownerId":"team_xxx"}. For one project: {"type":"project","ownerId":"team_xxx","projectIds":["prj_xxx"]}, where projectIds has one project ID or name. ownerId is the ID of the team of the request.
  */
 export type CreateObservabilityQueryScope = {};
 
@@ -37,7 +37,7 @@ export type CreateObservabilityQueryRequestBody = {
    */
   metric: string;
   /**
-   * Owner or project scope for the query
+   * Owner or project scope for the query. For a team: {"type":"owner","ownerId":"team_xxx"}. For one project: {"type":"project","ownerId":"team_xxx","projectIds":["prj_xxx"]}, where projectIds has one project ID or name. ownerId is the ID of the team of the request.
    */
   scope: CreateObservabilityQueryScope;
   /**
@@ -53,7 +53,7 @@ export type CreateObservabilityQueryRequestBody = {
    */
   filter?: string | undefined;
   /**
-   * Maximum number of results
+   * Maximum number of results, from 1 to 500. Defaults to 10.
    */
   limit?: number | undefined;
   /**
@@ -69,11 +69,11 @@ export type CreateObservabilityQueryRequestBody = {
    */
   granularity?: Granularity | undefined;
   /**
-   * Start timestamp
+   * Start timestamp in ISO 8601 format in UTC, for example 2026-12-16T00:00:00Z
    */
   startTime?: string | undefined;
   /**
-   * End timestamp
+   * End timestamp in ISO 8601 format in UTC, for example 2026-12-17T00:00:00Z
    */
   endTime?: string | undefined;
   /**

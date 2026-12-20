@@ -5,17 +5,22 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { TwoHundredAndFortyFive } from "@vercel/sdk/models/enabled.js";
+import { TwoHundredAndFortyFive } from "@vercel/sdk/models/oldpasswordprotection1.js";
 
 let value: TwoHundredAndFortyFive = {
-  nextConcurrentBuilds: 7779.39,
-  previousConcurrentBuilds: 1761.55,
+  requestedTeamName: "<value>",
 };
 ```
 
 ## Fields
 
-| Field                      | Type                       | Required                   | Description                |
-| -------------------------- | -------------------------- | -------------------------- | -------------------------- |
-| `nextConcurrentBuilds`     | *number*                   | :heavy_check_mark:         | N/A                        |
-| `previousConcurrentBuilds` | *number*                   | :heavy_check_mark:         | N/A                        |
+| Field                                              | Type                                               | Required                                           | Description                                        |
+| -------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- |
+| `bitbucketUsername`                                | *string*                                           | :heavy_minus_sign:                                 | N/A                                                |
+| `githubUsername`                                   | *string*                                           | :heavy_minus_sign:                                 | N/A                                                |
+| `gitlabUsername`                                   | *string*                                           | :heavy_minus_sign:                                 | N/A                                                |
+| `gitUsername`                                      | *string*                                           | :heavy_minus_sign:                                 | N/A                                                |
+| `requestedTeamName`                                | *string*                                           | :heavy_check_mark:                                 | N/A                                                |
+| `requestedTeamSlug`                                | *string*                                           | :heavy_minus_sign:                                 | N/A                                                |
+| `requestedUserName`                                | *string*                                           | :heavy_minus_sign:                                 | N/A                                                |
+| `source`                                           | [models.PayloadSource](../models/payloadsource.md) | :heavy_minus_sign:                                 | N/A                                                |

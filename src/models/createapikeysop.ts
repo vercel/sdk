@@ -141,16 +141,10 @@ export type CreateApiKeysResponseError = {
   message: string;
 };
 
-/**
- * You do not have permission to access this resource.
- */
 export type CreateApiKeysResponse403ResponseBodyData = {
   error: CreateApiKeysResponseError;
 };
 
-/**
- * You do not have permission to access this resource.
- */
 export class CreateApiKeysResponse403ResponseBody extends VercelError {
   error: CreateApiKeysResponseError;
 

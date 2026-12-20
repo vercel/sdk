@@ -105,16 +105,10 @@ export type GetVercelCiRepositorySettingsVercelCiError = {
   message: string;
 };
 
-/**
- * You do not have permission to access this resource.
- */
 export type GetVercelCiRepositorySettingsVercelCiResponseResponseBodyData = {
   error: GetVercelCiRepositorySettingsVercelCiError;
 };
 
-/**
- * You do not have permission to access this resource.
- */
 export class GetVercelCiRepositorySettingsVercelCiResponseResponseBody
   extends VercelError
 {

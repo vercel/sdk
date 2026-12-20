@@ -56,6 +56,20 @@ export type GetProjectBoxesRequest = {
   slug?: string | undefined;
 };
 
+/**
+ * Target CPU architecture. Defaults to amd64.
+ */
+export const GetProjectBoxesArchitecture = {
+  Amd64: "amd64",
+  Arm64: "arm64",
+} as const;
+/**
+ * Target CPU architecture. Defaults to amd64.
+ */
+export type GetProjectBoxesArchitecture = ClosedEnum<
+  typeof GetProjectBoxesArchitecture
+>;
+
 export type ConfiguredInstances = number | { [k: string]: number };
 
 export type Image = {
@@ -102,6 +116,10 @@ export type GetProjectBoxesResources = {
 };
 
 export type GetProjectBoxesConfig = {
+  /**
+   * Target CPU architecture. Defaults to amd64.
+   */
+  architecture?: GetProjectBoxesArchitecture | undefined;
   command?: Array<string> | undefined;
   configuredInstances?: number | { [k: string]: number } | undefined;
   image: Image;
@@ -116,6 +134,20 @@ export type GetProjectBoxesConfig = {
 };
 
 /**
+ * CPU architecture at launch. Defaults to amd64.
+ */
+export const GetProjectBoxesDaemonsArchitecture = {
+  Amd64: "amd64",
+  Arm64: "arm64",
+} as const;
+/**
+ * CPU architecture at launch. Defaults to amd64.
+ */
+export type GetProjectBoxesDaemonsArchitecture = ClosedEnum<
+  typeof GetProjectBoxesDaemonsArchitecture
+>;
+
+/**
  * Quick restarts of the user container in a row. Absent when there are none.
  */
 export type Process = {
@@ -126,6 +158,10 @@ export type Process = {
 
 export type GetProjectBoxesItems = {
   alive?: boolean | undefined;
+  /**
+   * CPU architecture at launch. Defaults to amd64.
+   */
+  architecture?: GetProjectBoxesDaemonsArchitecture | undefined;
   id: string;
   image?: string | undefined;
   lastCheckedAt?: string | undefined;
@@ -250,6 +286,13 @@ export function getProjectBoxesRequestToJSON(
     GetProjectBoxesRequest$outboundSchema.parse(getProjectBoxesRequest),
   );
 }
+
+/** @internal */
+export const GetProjectBoxesArchitecture$inboundSchema: z.ZodNativeEnum<
+  typeof GetProjectBoxesArchitecture
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(GetProjectBoxesArchitecture)
+);
 
 /** @internal */
 export const ConfiguredInstances$inboundSchema: z.ZodType<
@@ -433,6 +476,7 @@ export const GetProjectBoxesConfig$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    architecture: types.optional(GetProjectBoxesArchitecture$inboundSchema),
     command: types.optional(z.array(types.string())),
     configuredInstances: types.optional(
       smartUnion([types.number(), z.record(types.number())]),
@@ -455,6 +499,13 @@ export function getProjectBoxesConfigFromJSON(
     `Failed to parse 'GetProjectBoxesConfig' from JSON`,
   );
 }
+
+/** @internal */
+export const GetProjectBoxesDaemonsArchitecture$inboundSchema: z.ZodNativeEnum<
+  typeof GetProjectBoxesDaemonsArchitecture
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(GetProjectBoxesDaemonsArchitecture)
+);
 
 /** @internal */
 export const Process$inboundSchema: z.ZodType<Process, z.ZodTypeDef, unknown> =
@@ -484,6 +535,9 @@ export const GetProjectBoxesItems$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     alive: types.optional(types.boolean()),
+    architecture: types.optional(
+      GetProjectBoxesDaemonsArchitecture$inboundSchema,
+    ),
     id: types.string(),
     image: types.optional(types.string()),
     lastCheckedAt: types.optional(types.string()),

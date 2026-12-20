@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { CeilingMode } from "@vercel/sdk/models/usereventpayload312apikey.js";
+import { CeilingMode } from "@vercel/sdk/models/threehundredandnineteen.js";
 
 let value: CeilingMode = "until-requested";
 ```

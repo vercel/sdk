@@ -5,19 +5,20 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndThirtySix } from "@vercel/sdk/models/fourhundredandninetyseven.js";
+import { FiveHundredAndThirtySix } from "@vercel/sdk/models/fivehundredandfive.js";
 
 let value: FiveHundredAndThirtySix = {
-  projectId: "<id>",
+  action: "mutate",
+  data: {
+    "key": "<value>",
+  },
 };
 ```
 
 ## Fields
 
-| Field                                                                                | Type                                                                                 | Required                                                                             | Description                                                                          |
-| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
-| `budgetId`                                                                           | *string*                                                                             | :heavy_minus_sign:                                                                   | The budget that paused the project, for `BUDGET_REACHED`. Absent on older events.    |
-| `budgetScope`                                                                        | [models.BudgetScope](../models/budgetscope.md)                                       | :heavy_minus_sign:                                                                   | N/A                                                                                  |
-| `projectId`                                                                          | *string*                                                                             | :heavy_check_mark:                                                                   | N/A                                                                                  |
-| `projectName`                                                                        | *string*                                                                             | :heavy_minus_sign:                                                                   | Display name for Activity links. Optional for events stored before it was published. |
-| `reasonCode`                                                                         | [models.ReasonCode](../models/reasoncode.md)                                         | :heavy_minus_sign:                                                                   | N/A                                                                                  |
+| Field                                                                      | Type                                                                       | Required                                                                   | Description                                                                |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `subscriptionId`                                                           | *string*                                                                   | :heavy_minus_sign:                                                         | N/A                                                                        |
+| `action`                                                                   | [models.UserEventPayload536Action](../models/usereventpayload536action.md) | :heavy_check_mark:                                                         | N/A                                                                        |
+| `data`                                                                     | Record<string, *any*>                                                      | :heavy_check_mark:                                                         | N/A                                                                        |

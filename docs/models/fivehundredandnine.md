@@ -5,23 +5,35 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndNine } from "@vercel/sdk/models/fourhundredandninetyseven.js";
+import { FiveHundredAndNine } from "@vercel/sdk/models/fivehundredandfive.js";
 
 let value: FiveHundredAndNine = {
+  configurationId: "<id>",
   integrationId: "<id>",
-  integrationName: "<value>",
+  integrationProductSlug: "<value>",
   integrationSlug: "<value>",
-  keyId: "<id>",
-  revokePreviousAfterHours: 7043.95,
+  resourceId: "<id>",
+  commands: [
+    {
+      command: "<value>",
+    },
+  ],
+  readonly: true,
+  requestKind: "raw_commands",
 };
 ```
 
 ## Fields
 
-| Field                      | Type                       | Required                   | Description                |
-| -------------------------- | -------------------------- | -------------------------- | -------------------------- |
-| `integrationId`            | *string*                   | :heavy_check_mark:         | N/A                        |
-| `integrationName`          | *string*                   | :heavy_check_mark:         | N/A                        |
-| `integrationSlug`          | *string*                   | :heavy_check_mark:         | N/A                        |
-| `keyId`                    | *string*                   | :heavy_check_mark:         | N/A                        |
-| `revokePreviousAfterHours` | *number*                   | :heavy_check_mark:         | N/A                        |
+| Field                                          | Type                                           | Required                                       | Description                                    |
+| ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- |
+| `configurationId`                              | *string*                                       | :heavy_check_mark:                             | N/A                                            |
+| `errorCode`                                    | *string*                                       | :heavy_minus_sign:                             | N/A                                            |
+| `integrationId`                                | *string*                                       | :heavy_check_mark:                             | N/A                                            |
+| `integrationProductSlug`                       | *string*                                       | :heavy_check_mark:                             | N/A                                            |
+| `integrationSlug`                              | *string*                                       | :heavy_check_mark:                             | N/A                                            |
+| `resourceId`                                   | *string*                                       | :heavy_check_mark:                             | N/A                                            |
+| `commands`                                     | [models.Commands](../models/commands.md)[]     | :heavy_check_mark:                             | N/A                                            |
+| `errorIndex`                                   | *number*                                       | :heavy_minus_sign:                             | N/A                                            |
+| `readonly`                                     | *boolean*                                      | :heavy_check_mark:                             | N/A                                            |
+| `requestKind`                                  | [models.RequestKind](../models/requestkind.md) | :heavy_check_mark:                             | N/A                                            |

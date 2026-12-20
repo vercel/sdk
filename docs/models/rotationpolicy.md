@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { RotationPolicy } from "@vercel/sdk/models/fourhundredandninetyseven.js";
+import { RotationPolicy } from "@vercel/sdk/models/fivehundredandfive.js";
 
 let value: RotationPolicy = {
   activationDelayHours: 7210.08,

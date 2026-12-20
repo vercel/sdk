@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { FailureMode } from "@vercel/sdk/models/usereventpayload312apikey.js";
+import { FailureMode } from "@vercel/sdk/models/threehundredandnineteen.js";
 
 let value: FailureMode = "open";
 ```

@@ -1,6 +1,6 @@
 # CreateObservabilityQueryScope
 
-Owner or project scope for the query
+Owner or project scope for the query. For a team: {"type":"owner","ownerId":"team_xxx"}. For one project: {"type":"project","ownerId":"team_xxx","projectIds":["prj_xxx"]}, where projectIds has one project ID or name. ownerId is the ID of the team of the request.
 
 ## Example Usage
 

@@ -301,6 +301,10 @@ export type GetMicrofrontendsInGroupPermissions = {
   /**
    * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
    */
+  aiGatewayInferenceHooks?: Array<ACLAction> | undefined;
+  /**
+   * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+   */
   aiGatewayPrivateModels?: Array<ACLAction> | undefined;
   /**
    * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -789,6 +793,10 @@ export type GetMicrofrontendsInGroupPermissions = {
   /**
    * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
    */
+  kmsSignature?: Array<ACLAction> | undefined;
+  /**
+   * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+   */
   logDrain?: Array<ACLAction> | undefined;
   /**
    * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -1026,6 +1034,14 @@ export type GetMicrofrontendsInGroupPermissions = {
    * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
    */
   postgres?: Array<ACLAction> | undefined;
+  /**
+   * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+   */
+  postgresDatabase?: Array<ACLAction> | undefined;
+  /**
+   * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+   */
+  postgresDatabasePreview?: Array<ACLAction> | undefined;
   /**
    * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
    */
@@ -3311,6 +3327,7 @@ export const GetMicrofrontendsInGroupPermissions$inboundSchema: z.ZodType<
     aiGatewayByokCredentials: types.optional(z.array(ACLAction$inboundSchema)),
     aiGatewayCredits: types.optional(z.array(ACLAction$inboundSchema)),
     aiGatewayGuardrails: types.optional(z.array(ACLAction$inboundSchema)),
+    aiGatewayInferenceHooks: types.optional(z.array(ACLAction$inboundSchema)),
     aiGatewayPrivateModels: types.optional(z.array(ACLAction$inboundSchema)),
     aiGatewayRules: types.optional(z.array(ACLAction$inboundSchema)),
     aiGatewaySettings: types.optional(z.array(ACLAction$inboundSchema)),
@@ -3459,6 +3476,7 @@ export const GetMicrofrontendsInGroupPermissions$inboundSchema: z.ZodType<
     jobGlobal: types.optional(z.array(ACLAction$inboundSchema)),
     kmsIssuer: types.optional(z.array(ACLAction$inboundSchema)),
     kmsProjectGrant: types.optional(z.array(ACLAction$inboundSchema)),
+    kmsSignature: types.optional(z.array(ACLAction$inboundSchema)),
     logDrain: types.optional(z.array(ACLAction$inboundSchema)),
     logs: types.optional(z.array(ACLAction$inboundSchema)),
     logsPreset: types.optional(z.array(ACLAction$inboundSchema)),
@@ -3545,6 +3563,8 @@ export const GetMicrofrontendsInGroupPermissions$inboundSchema: z.ZodType<
     perimeterLink: types.optional(z.array(ACLAction$inboundSchema)),
     permissions: types.optional(z.array(ACLAction$inboundSchema)),
     postgres: types.optional(z.array(ACLAction$inboundSchema)),
+    postgresDatabase: types.optional(z.array(ACLAction$inboundSchema)),
+    postgresDatabasePreview: types.optional(z.array(ACLAction$inboundSchema)),
     postgresStoreTokenSet: types.optional(z.array(ACLAction$inboundSchema)),
     previewDeploymentSuffix: types.optional(z.array(ACLAction$inboundSchema)),
     privateCloudAccount: types.optional(z.array(ACLAction$inboundSchema)),

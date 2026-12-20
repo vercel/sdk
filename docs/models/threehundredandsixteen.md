@@ -5,17 +5,18 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndSixteen } from "@vercel/sdk/models/usereventpayload312apikey.js";
+import { ThreeHundredAndSixteen } from "@vercel/sdk/models/twohundredandfortynine.js";
 
 let value: ThreeHundredAndSixteen = {
-  autoRouter: {
-    id: "<id>",
-  },
+  change: "update-commitment",
 };
 ```
 
 ## Fields
 
-| Field                                        | Type                                         | Required                                     | Description                                  |
-| -------------------------------------------- | -------------------------------------------- | -------------------------------------------- | -------------------------------------------- |
-| `autoRouter`                                 | [models.AutoRouter](../models/autorouter.md) | :heavy_check_mark:                           | N/A                                          |
+| Field                                              | Type                                               | Required                                           | Description                                        |
+| -------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- |
+| `change`                                           | [models.PayloadChange](../models/payloadchange.md) | :heavy_check_mark:                                 | N/A                                                |
+| `commitment`                                       | [models.Commitment](../models/commitment.md)       | :heavy_minus_sign:                                 | N/A                                                |
+| `previous`                                         | *models.UserEventPayload316Previous*               | :heavy_minus_sign:                                 | N/A                                                |
+| `settings`                                         | [models.Settings](../models/settings.md)           | :heavy_minus_sign:                                 | N/A                                                |

@@ -5,7 +5,7 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FortyNine } from "@vercel/sdk/models/usereventactasreferenceskind.js";
+import { FortyNine } from "@vercel/sdk/models/payloadprovider.js";
 
 let value: FortyNine = {
   installationId: "<id>",

@@ -33,7 +33,7 @@ import { Result } from "../types/fp.js";
  * Update an issuer policy
  *
  * @remarks
- * Update an existing KMS issuer policy. A project grant's environments, an OIDC grant's claim matchers, and either kind's token claims can change. An OIDC grant keeps its `grantId` when its matchers change; its issuer URL can't change, so changing issuers is a delete and a create.
+ * Update an existing KMS issuer policy. A project grant's environments, an OIDC grant's claim matchers, and the token claims of a project, App or OIDC grant can change. An OIDC grant keeps its `grantId` when its matchers change; its issuer URL can't change, so changing issuers is a delete and a create.
  *
  * If set, this operation will use {@link Security.bearerToken} from the global security.
  */

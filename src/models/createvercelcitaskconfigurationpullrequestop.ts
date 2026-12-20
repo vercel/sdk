@@ -112,17 +112,11 @@ export type CreateVercelCiTaskConfigurationPullRequestVercelCiError = {
   message: string;
 };
 
-/**
- * You do not have permission to access this resource.
- */
 export type CreateVercelCiTaskConfigurationPullRequestVercelCiResponseResponseBodyData =
   {
     error: CreateVercelCiTaskConfigurationPullRequestVercelCiError;
   };
 
-/**
- * You do not have permission to access this resource.
- */
 export class CreateVercelCiTaskConfigurationPullRequestVercelCiResponseResponseBody
   extends VercelError
 {

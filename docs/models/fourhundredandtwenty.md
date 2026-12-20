@@ -5,25 +5,15 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndTwenty } from "@vercel/sdk/models/usereventpayload380configuration.js";
+import { FourHundredAndTwenty } from "@vercel/sdk/models/usereventpayloadendpoint.js";
 
-let value: FourHundredAndTwenty = {
-  issuerId: "<id>",
-  issuerName: "<value>",
-  kind: "<value>",
-  policyKey: "<value>",
-};
+let value: FourHundredAndTwenty = {};
 ```
 
 ## Fields
 
-| Field                                                                                                             | Type                                                                                                              | Required                                                                                                          | Description                                                                                                       |
-| ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `appId`                                                                                                           | *string*                                                                                                          | :heavy_minus_sign:                                                                                                | N/A                                                                                                               |
-| `changedFields`                                                                                                   | *string*[]                                                                                                        | :heavy_minus_sign:                                                                                                | The names of the fields the update changed. Their values stay out of the event, which every team member can read. |
-| `grantId`                                                                                                         | *string*                                                                                                          | :heavy_minus_sign:                                                                                                | N/A                                                                                                               |
-| `issuerId`                                                                                                        | *string*                                                                                                          | :heavy_check_mark:                                                                                                | N/A                                                                                                               |
-| `issuerName`                                                                                                      | *string*                                                                                                          | :heavy_check_mark:                                                                                                | N/A                                                                                                               |
-| `issuerUrl`                                                                                                       | *string*                                                                                                          | :heavy_minus_sign:                                                                                                | N/A                                                                                                               |
-| `kind`                                                                                                            | *string*                                                                                                          | :heavy_check_mark:                                                                                                | N/A                                                                                                               |
-| `policyKey`                                                                                                       | *string*                                                                                                          | :heavy_check_mark:                                                                                                | N/A                                                                                                               |
+| Field                                                        | Type                                                         | Required                                                     | Description                                                  |
+| ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| `deletedUid`                                                 | *string*                                                     | :heavy_minus_sign:                                           | N/A                                                          |
+| `deletedUser`                                                | [models.PayloadDeletedUser](../models/payloaddeleteduser.md) | :heavy_minus_sign:                                           | N/A                                                          |
+| `emailDomain`                                                | *string*                                                     | :heavy_minus_sign:                                           | N/A                                                          |

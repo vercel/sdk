@@ -1,0 +1,15 @@
+# UserEventPayload279Provider
+
+## Example Usage
+
+```typescript
+import { UserEventPayload279Provider } from "@vercel/sdk/models/twohundredandfortynine.js";
+
+let value: UserEventPayload279Provider = "google";
+```
+
+## Values
+
+```typescript
+"google"
+```

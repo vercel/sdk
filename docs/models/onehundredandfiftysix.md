@@ -5,7 +5,7 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { OneHundredAndFiftySix } from "@vercel/sdk/models/prev.js";
+import { OneHundredAndFiftySix } from "@vercel/sdk/models/onehundredandtwenty.js";
 
 let value: OneHundredAndFiftySix = {
   customEnvironmentId: "<id>",

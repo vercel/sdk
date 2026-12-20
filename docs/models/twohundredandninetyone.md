@@ -5,23 +5,23 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { TwoHundredAndNinetyOne } from "@vercel/sdk/models/enabled.js";
+import { TwoHundredAndNinetyOne } from "@vercel/sdk/models/twohundredandfortynine.js";
 
 let value: TwoHundredAndNinetyOne = {
-  attempt: 8974.99,
+  commitSha: "<value>",
   invocationId: "<id>",
-  mode: "cancel",
   organizationId: "<id>",
+  pullRequestNumber: 8974.99,
   repository: "<value>",
 };
 ```
 
 ## Fields
 
-| Field                                                                  | Type                                                                   | Required                                                               | Description                                                            |
-| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `attempt`                                                              | *number*                                                               | :heavy_check_mark:                                                     | N/A                                                                    |
-| `invocationId`                                                         | *string*                                                               | :heavy_check_mark:                                                     | N/A                                                                    |
-| `mode`                                                                 | [models.UserEventPayload291Mode](../models/usereventpayload291mode.md) | :heavy_check_mark:                                                     | N/A                                                                    |
-| `organizationId`                                                       | *string*                                                               | :heavy_check_mark:                                                     | N/A                                                                    |
-| `repository`                                                           | *string*                                                               | :heavy_check_mark:                                                     | N/A                                                                    |
+| Field               | Type                | Required            | Description         |
+| ------------------- | ------------------- | ------------------- | ------------------- |
+| `commitSha`         | *string*            | :heavy_check_mark:  | N/A                 |
+| `invocationId`      | *string*            | :heavy_check_mark:  | N/A                 |
+| `organizationId`    | *string*            | :heavy_check_mark:  | N/A                 |
+| `pullRequestNumber` | *number*            | :heavy_check_mark:  | N/A                 |
+| `repository`        | *string*            | :heavy_check_mark:  | N/A                 |

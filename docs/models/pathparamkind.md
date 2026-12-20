@@ -13,5 +13,5 @@ let value: PathParamKind = "project-grant";
 ## Values
 
 ```typescript
-"project-grant" | "oidc-grant"
+"project-grant" | "app-grant" | "oidc-grant"
 ```

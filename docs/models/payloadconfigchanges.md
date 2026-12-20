@@ -3,12 +3,17 @@
 ## Example Usage
 
 ```typescript
-import { PayloadConfigChanges } from "@vercel/sdk/models/usereventpayload312apikey.js";
+import { PayloadConfigChanges } from "@vercel/sdk/models/threehundredandnineteen.js";
 
-let value: PayloadConfigChanges = {};
+let value: PayloadConfigChanges = {
+  action: "<value>",
+  id: "<id>",
+};
 ```
 
 ## Fields
 
-| Field       | Type        | Required    | Description |
-| ----------- | ----------- | ----------- | ----------- |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `action`           | *string*           | :heavy_check_mark: | N/A                |
+| `id`               | *string*           | :heavy_check_mark: | N/A                |

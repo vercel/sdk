@@ -23,12 +23,19 @@ let value: CreateStorageStoresBlobResponseBody = {
     isTokenExpired: false,
     region: "cle1",
     size: 4373.28,
+    billingState: "suspended",
+    createdAt: 863.54,
+    id: "<id>",
+    name: "<value>",
+    ownerId: "<id>",
+    type: "blob",
+    updatedAt: 3025.13,
   },
 };
 ```
 
 ## Fields
 
-| Field                                                                            | Type                                                                             | Required                                                                         | Description                                                                      |
-| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `store`                                                                          | [models.CreateStorageStoresBlobStore](../models/createstoragestoresblobstore.md) | :heavy_check_mark:                                                               | N/A                                                                              |
+| Field                                                                                                                              | Type                                                                                                                               | Required                                                                                                                           | Description                                                                                                                        |
+| ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `store`                                                                                                                            | [models.CreateStorageStoresBlobStore](../models/createstoragestoresblobstore.md)                                                   | :heavy_check_mark:                                                                                                                 | OpenApiStoreFields for a Blob store. Not a type parameter on OpenApiStoreFields, since the generator can't read those (see above). |

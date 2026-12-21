@@ -5,22 +5,17 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndNine } from "@vercel/sdk/models/usereventpayload380configuration.js";
+import { FourHundredAndNine } from "@vercel/sdk/models/threehundredandninetyone.js";
 
 let value: FourHundredAndNine = {
-  oldPasswordProtection: {
-    deploymentType: "preview",
-  },
-  passwordProtection: null,
-  scope: "team",
+  appName: "<value>",
 };
 ```
 
 ## Fields
 
-| Field                                                                            | Type                                                                             | Required                                                                         | Description                                                                      |
-| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `oldPasswordProtection`                                                          | [models.PayloadOldPasswordProtection](../models/payloadoldpasswordprotection.md) | :heavy_check_mark:                                                               | N/A                                                                              |
-| `passwordChanged`                                                                | *boolean*                                                                        | :heavy_minus_sign:                                                               | N/A                                                                              |
-| `passwordProtection`                                                             | [models.PayloadPasswordProtection](../models/payloadpasswordprotection.md)       | :heavy_check_mark:                                                               | N/A                                                                              |
-| `scope`                                                                          | [models.UserEventPayload409Scope](../models/usereventpayload409scope.md)         | :heavy_check_mark:                                                               | N/A                                                                              |
+| Field                 | Type                  | Required              | Description           |
+| --------------------- | --------------------- | --------------------- | --------------------- |
+| `appId`               | *string*              | :heavy_minus_sign:    | N/A                   |
+| `appName`             | *string*              | :heavy_check_mark:    | N/A                   |
+| `secretLastFourChars` | *string*              | :heavy_minus_sign:    | N/A                   |

@@ -17,3 +17,4 @@ let value: GetVercelCiInvocationTreeConclusionVercelCi3 = {
 | ------------------ | ------------------ | ------------------ | ------------------ |
 | `result`           | *"failed"*         | :heavy_check_mark: | N/A                |
 | `reason`           | *string*           | :heavy_check_mark: | N/A                |
+| `message`          | *string*           | :heavy_minus_sign: | N/A                |

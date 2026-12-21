@@ -5,21 +5,15 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndSixtyNine } from "@vercel/sdk/models/usereventpayload312apikey.js";
+import { ThreeHundredAndSixtyNine } from "@vercel/sdk/models/payloadpreviousbudget.js";
 
 let value: ThreeHundredAndSixtyNine = {
-  edgeConfigDigest: "<value>",
-  edgeConfigId: "<id>",
-  edgeConfigSlug: "<value>",
-  edgeConfigBackupVersionId: "<id>",
+  action: "enable",
 };
 ```
 
 ## Fields
 
-| Field                       | Type                        | Required                    | Description                 |
-| --------------------------- | --------------------------- | --------------------------- | --------------------------- |
-| `edgeConfigDigest`          | *string*                    | :heavy_check_mark:          | N/A                         |
-| `edgeConfigId`              | *string*                    | :heavy_check_mark:          | N/A                         |
-| `edgeConfigSlug`            | *string*                    | :heavy_check_mark:          | N/A                         |
-| `edgeConfigBackupVersionId` | *string*                    | :heavy_check_mark:          | N/A                         |
+| Field                                                                      | Type                                                                       | Required                                                                   | Description                                                                |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `action`                                                                   | [models.UserEventPayload369Action](../models/usereventpayload369action.md) | :heavy_check_mark:                                                         | N/A                                                                        |

@@ -1,13 +1,11 @@
 # UserEventPayload97Target
 
-environments this env variable targets
-
 ## Example Usage
 
 ```typescript
-import { UserEventPayload97Target } from "@vercel/sdk/models/usereventjobpayload616headinfo.js";
+import { UserEventPayload97Target } from "@vercel/sdk/models/usereventjobpayload629nsnbsideeffect.js";
 
-let value: UserEventPayload97Target = "production";
+let value: UserEventPayload97Target = "preview";
 ```
 
 ## Values

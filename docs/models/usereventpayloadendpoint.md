@@ -3,13 +3,17 @@
 ## Example Usage
 
 ```typescript
-import { UserEventPayloadEndpoint } from "@vercel/sdk/models/fivehundredandsixtyfour.js";
+import { UserEventPayloadEndpoint } from "@vercel/sdk/models/payloadpreviousbudget.js";
 
-let value: UserEventPayloadEndpoint = "/v1/vade/usage-billing";
+let value: UserEventPayloadEndpoint = {
+  id: "<id>",
+  name: "<value>",
+};
 ```
 
-## Values
+## Fields
 
-```typescript
-"/v1/vade/usage-billing"
-```
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `id`               | *string*           | :heavy_check_mark: | N/A                |
+| `name`             | *string*           | :heavy_check_mark: | N/A                |

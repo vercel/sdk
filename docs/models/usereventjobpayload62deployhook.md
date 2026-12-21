@@ -1,0 +1,23 @@
+# UserEventJobPayload62DeployHook
+
+## Example Usage
+
+```typescript
+import { UserEventJobPayload62DeployHook } from "@vercel/sdk/models/usereventpayloadprovider.js";
+
+let value: UserEventJobPayload62DeployHook = {
+  createdAt: 837.66,
+  id: "<id>",
+  name: "<value>",
+  ref: "<value>",
+};
+```
+
+## Fields
+
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `createdAt`        | *number*           | :heavy_check_mark: | N/A                |
+| `id`               | *string*           | :heavy_check_mark: | N/A                |
+| `name`             | *string*           | :heavy_check_mark: | N/A                |
+| `ref`              | *string*           | :heavy_check_mark: | N/A                |

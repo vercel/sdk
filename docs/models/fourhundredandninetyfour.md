@@ -5,22 +5,17 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndNinetyFour } from "@vercel/sdk/models/fourhundredandtwentyseven.js";
+import { FourHundredAndNinetyFour } from "@vercel/sdk/models/payloadorganizationpermissions.js";
 
 let value: FourHundredAndNinetyFour = {
-  accessTokenRotation: false,
-  integrationId: "<id>",
-  integrationName: "<value>",
-  integrationSlug: "<value>",
+  action: "remove-passkey",
+  reason: "<value>",
 };
 ```
 
 ## Fields
 
-| Field                     | Type                      | Required                  | Description               |
-| ------------------------- | ------------------------- | ------------------------- | ------------------------- |
-| `accessTokenRotation`     | *boolean*                 | :heavy_check_mark:        | N/A                       |
-| `integrationId`           | *string*                  | :heavy_check_mark:        | N/A                       |
-| `integrationName`         | *string*                  | :heavy_check_mark:        | N/A                       |
-| `integrationSlug`         | *string*                  | :heavy_check_mark:        | N/A                       |
-| `permanentTokensExpireAt` | *number*                  | :heavy_minus_sign:        | N/A                       |
+| Field                                                                      | Type                                                                       | Required                                                                   | Description                                                                |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `action`                                                                   | [models.UserEventPayload494Action](../models/usereventpayload494action.md) | :heavy_check_mark:                                                         | N/A                                                                        |
+| `reason`                                                                   | *string*                                                                   | :heavy_check_mark:                                                         | N/A                                                                        |

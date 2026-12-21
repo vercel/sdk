@@ -1700,12 +1700,12 @@ export type GetDeploymentResponseBodyAffinity = {
   mode: GetDeploymentResponseBodyMode;
 };
 
-export const GetDeploymentResponseBodyArchitecture = {
+export const ResponseBodyArchitecture = {
   Arm64: "arm64",
   X8664: "x86_64",
 } as const;
-export type GetDeploymentResponseBodyArchitecture = ClosedEnum<
-  typeof GetDeploymentResponseBodyArchitecture
+export type ResponseBodyArchitecture = ClosedEnum<
+  typeof ResponseBodyArchitecture
 >;
 
 export const GetDeploymentMaxDuration2 = {
@@ -1787,7 +1787,7 @@ export type GetDeploymentResponseBodyTriggers =
 
 export type GetDeploymentResponseBodyFunctions = {
   affinity?: GetDeploymentResponseBodyAffinity | undefined;
-  architecture?: GetDeploymentResponseBodyArchitecture | undefined;
+  architecture?: ResponseBodyArchitecture | undefined;
   excludeFiles?: string | undefined;
   functionFailoverRegions?: Array<string> | undefined;
   includeFiles?: string | undefined;
@@ -4624,11 +4624,9 @@ export function getDeploymentResponseBodyAffinityFromJSON(
 }
 
 /** @internal */
-export const GetDeploymentResponseBodyArchitecture$inboundSchema:
-  z.ZodNativeEnum<typeof GetDeploymentResponseBodyArchitecture> =
-    /* @__PURE__ */ lazySchema$(() =>
-      z.nativeEnum(GetDeploymentResponseBodyArchitecture)
-    );
+export const ResponseBodyArchitecture$inboundSchema: z.ZodNativeEnum<
+  typeof ResponseBodyArchitecture
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ResponseBodyArchitecture));
 
 /** @internal */
 export const GetDeploymentMaxDuration2$inboundSchema: z.ZodNativeEnum<
@@ -4914,9 +4912,7 @@ export const GetDeploymentResponseBodyFunctions$inboundSchema: z.ZodType<
     affinity: types.optional(
       z.lazy(() => GetDeploymentResponseBodyAffinity$inboundSchema),
     ),
-    architecture: types.optional(
-      GetDeploymentResponseBodyArchitecture$inboundSchema,
-    ),
+    architecture: types.optional(ResponseBodyArchitecture$inboundSchema),
     excludeFiles: types.optional(types.string()),
     functionFailoverRegions: types.optional(z.array(types.string())),
     includeFiles: types.optional(types.string()),

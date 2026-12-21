@@ -5,18 +5,17 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndEighteen } from "@vercel/sdk/models/usereventpayload380configuration.js";
+import { FourHundredAndEighteen } from "@vercel/sdk/models/threehundredandninetyone.js";
 
 let value: FourHundredAndEighteen = {
-  issuerId: "<id>",
-  issuerName: "<value>",
+  mode: "none",
+  previousMode: "all",
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `issuerId`         | *string*           | :heavy_check_mark: | N/A                |
-| `issuerName`       | *string*           | :heavy_check_mark: | N/A                |
-| `keyId`            | *string*           | :heavy_minus_sign: | N/A                |
+| Field                                                                  | Type                                                                   | Required                                                               | Description                                                            |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `mode`                                                                 | [models.UserEventPayload418Mode](../models/usereventpayload418mode.md) | :heavy_check_mark:                                                     | N/A                                                                    |
+| `previousMode`                                                         | [models.PayloadPreviousMode](../models/payloadpreviousmode.md)         | :heavy_check_mark:                                                     | N/A                                                                    |

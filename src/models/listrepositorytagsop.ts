@@ -44,6 +44,9 @@ export type ListRepositoryTagsRequest = {
   projectId: string;
   idOrName: string;
   limit?: number | undefined;
+  /**
+   * Opaque pagination cursor returned by a previous list response.
+   */
   cursor?: string | undefined;
   /**
    * Field to sort the non-pinned tags by.

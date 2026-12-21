@@ -5,16 +5,13 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { OneHundredAndNine } from "@vercel/sdk/models/usereventjobpayload616headinfo.js";
+import { OneHundredAndNine } from "@vercel/sdk/models/usereventjobpayload629nsnbsideeffect.js";
 
 let value: OneHundredAndNine = {
   group: {
     id: "<id>",
     name: "<value>",
     slug: "<value>",
-  },
-  prev: {
-    project: {},
   },
   project: {
     id: "<id>",
@@ -27,6 +24,5 @@ let value: OneHundredAndNine = {
 
 | Field                                                                        | Type                                                                         | Required                                                                     | Description                                                                  |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| `group`                                                                      | [models.PayloadGroup](../models/payloadgroup.md)                             | :heavy_check_mark:                                                           | N/A                                                                          |
-| `prev`                                                                       | [models.Prev](../models/prev.md)                                             | :heavy_check_mark:                                                           | N/A                                                                          |
+| `group`                                                                      | [models.Group](../models/group.md)                                           | :heavy_check_mark:                                                           | N/A                                                                          |
 | `project`                                                                    | [models.UserEventPayload109Project](../models/usereventpayload109project.md) | :heavy_check_mark:                                                           | N/A                                                                          |

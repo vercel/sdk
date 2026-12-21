@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { EdgeConfigSchema } from "@vercel/sdk/models/usereventpayload312apikey.js";
+import { EdgeConfigSchema } from "@vercel/sdk/models/payloadpreviousbudget.js";
 
 let value: EdgeConfigSchema = {};
 ```

@@ -5,21 +5,17 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { SeventyFour } from "@vercel/sdk/models/usereventjobpayload616headinfo.js";
+import { SeventyFour } from "@vercel/sdk/models/usereventjobpayload629nsnbsideeffect.js";
 
 let value: SeventyFour = {
   name: "<value>",
-  ownerName: "<value>",
-  teamId: "<id>",
-  userId: "<id>",
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `name`             | *string*           | :heavy_check_mark: | N/A                |
-| `ownerName`        | *string*           | :heavy_check_mark: | N/A                |
-| `teamId`           | *string*           | :heavy_check_mark: | N/A                |
-| `userId`           | *string*           | :heavy_check_mark: | N/A                |
+| Field                                                                      | Type                                                                       | Required                                                                   | Description                                                                |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `name`                                                                     | *string*                                                                   | :heavy_check_mark:                                                         | N/A                                                                        |
+| `newTeam`                                                                  | [models.UserEventPayload74NewTeam](../models/usereventpayload74newteam.md) | :heavy_minus_sign:                                                         | N/A                                                                        |
+| `oldTeam`                                                                  | [models.UserEventPayload74OldTeam](../models/usereventpayload74oldteam.md) | :heavy_minus_sign:                                                         | N/A                                                                        |

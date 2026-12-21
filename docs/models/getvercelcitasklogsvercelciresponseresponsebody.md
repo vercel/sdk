@@ -1,7 +1,5 @@
 # GetVercelCiTaskLogsVercelCiResponseResponseBody
 
-You do not have permission to access this resource.
-
 ## Example Usage
 
 ```typescript

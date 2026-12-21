@@ -5,21 +5,21 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndFortyThree } from "@vercel/sdk/models/fourhundredandtwentyseven.js";
+import { FourHundredAndFortyThree } from "@vercel/sdk/models/payloadorganizationpermissions.js";
 
 let value: FourHundredAndFortyThree = {
-  enforced: true,
-  organizationId: "<id>",
-  organizationSlug: "<value>",
-  previousEnforced: true,
+  next: {
+    mode: "optional",
+  },
+  previous: {
+    mode: "optional",
+  },
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `enforced`         | *boolean*          | :heavy_check_mark: | N/A                |
-| `organizationId`   | *string*           | :heavy_check_mark: | N/A                |
-| `organizationSlug` | *string*           | :heavy_check_mark: | N/A                |
-| `previousEnforced` | *boolean*          | :heavy_check_mark: | N/A                |
+| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `next`                                                                         | [models.UserEventPayload443Next](../models/usereventpayload443next.md)         | :heavy_check_mark:                                                             | N/A                                                                            |
+| `previous`                                                                     | [models.UserEventPayload443Previous](../models/usereventpayload443previous.md) | :heavy_check_mark:                                                             | N/A                                                                            |

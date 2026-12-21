@@ -104,16 +104,10 @@ export type GetVercelCiInvocationTreeVercelCiError = {
   message: string;
 };
 
-/**
- * You do not have permission to access this resource.
- */
 export type GetVercelCiInvocationTreeVercelCiResponseResponseBodyData = {
   error: GetVercelCiInvocationTreeVercelCiError;
 };
 
-/**
- * You do not have permission to access this resource.
- */
 export class GetVercelCiInvocationTreeVercelCiResponseResponseBody
   extends VercelError
 {
@@ -519,6 +513,7 @@ export type GetVercelCiInvocationTreeConclusion4 = {
 export type GetVercelCiInvocationTreeConclusionVercelCi3 = {
   result: "failed";
   reason: string;
+  message?: string | undefined;
 };
 
 export type GetVercelCiInvocationTreeConclusionVercelCi2 = {
@@ -1822,6 +1817,7 @@ export const GetVercelCiInvocationTreeConclusionVercelCi3$inboundSchema:
     z.object({
       result: types.literal("failed"),
       reason: types.string(),
+      message: types.optional(types.string()),
     })
   );
 

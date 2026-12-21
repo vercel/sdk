@@ -5,23 +5,25 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndEightyThree } from "@vercel/sdk/models/fivehundredandsixtyfour.js";
+import { FiveHundredAndEightyThree } from "@vercel/sdk/models/fivehundredandseventyfour.js";
 
 let value: FiveHundredAndEightyThree = {
-  eventId: "<id>",
-  occurredAt: 4083.35,
-  sessionId: "<id>",
-  sessionKind: "<value>",
-  surface: "<value>",
+  next: {
+    access: "none",
+  },
+  previous: {
+    access: "limited",
+    limit: "<value>",
+  },
+  userId: "<id>",
 };
 ```
 
 ## Fields
 
-| Field                                                                       | Type                                                                        | Required                                                                    | Description                                                                 |
-| --------------------------------------------------------------------------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| `eventId`                                                                   | *string*                                                                    | :heavy_check_mark:                                                          | N/A                                                                         |
-| `occurredAt`                                                                | *number*                                                                    | :heavy_check_mark:                                                          | N/A                                                                         |
-| `sessionId`                                                                 | *string*                                                                    | :heavy_check_mark:                                                          | N/A                                                                         |
-| `sessionKind`                                                               | *string*                                                                    | :heavy_check_mark:                                                          | Currently emitted session kinds: chat, investigation.                       |
-| `surface`                                                                   | *string*                                                                    | :heavy_check_mark:                                                          | Currently emitted surfaces: dashboard, internal, slack, automation, github. |
+| Field                                | Type                                 | Required                             | Description                          |
+| ------------------------------------ | ------------------------------------ | ------------------------------------ | ------------------------------------ |
+| `next`                               | *models.UserEventPayload583Next*     | :heavy_check_mark:                   | N/A                                  |
+| `previous`                           | *models.UserEventPayload583Previous* | :heavy_check_mark:                   | N/A                                  |
+| `userId`                             | *string*                             | :heavy_check_mark:                   | N/A                                  |
+| `userName`                           | *string*                             | :heavy_minus_sign:                   | N/A                                  |

@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { PreviousParentAccessPolicy } from "@vercel/sdk/models/enabled.js";
+import { PreviousParentAccessPolicy } from "@vercel/sdk/models/twohundredandfiftytwo.js";
 
 let value: PreviousParentAccessPolicy = {
   id: "<id>",

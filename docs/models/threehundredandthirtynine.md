@@ -5,17 +5,17 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndThirtyNine } from "@vercel/sdk/models/usereventpayload312apikey.js";
+import { ThreeHundredAndThirtyNine } from "@vercel/sdk/models/payloadpreviousbudget.js";
 
 let value: ThreeHundredAndThirtyNine = {
-  router: {
-    id: "<id>",
+  privateModel: {
+    slug: "<value>",
   },
 };
 ```
 
 ## Fields
 
-| Field                                | Type                                 | Required                             | Description                          |
-| ------------------------------------ | ------------------------------------ | ------------------------------------ | ------------------------------------ |
-| `router`                             | [models.Router](../models/router.md) | :heavy_check_mark:                   | N/A                                  |
+| Field                                                          | Type                                                           | Required                                                       | Description                                                    |
+| -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- |
+| `privateModel`                                                 | [models.PayloadPrivateModel](../models/payloadprivatemodel.md) | :heavy_check_mark:                                             | N/A                                                            |

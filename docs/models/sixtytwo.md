@@ -5,17 +5,32 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { SixtyTwo } from "@vercel/sdk/models/usereventjobpayload616headinfo.js";
+import { SixtyTwo } from "@vercel/sdk/models/usereventpayloadprovider.js";
 
 let value: SixtyTwo = {
-  url: "https://severe-cash.info",
+  job: {
+    headInfo: {
+      owner: "<value>",
+      ref: "<value>",
+      repo: "<value>",
+      repoId: "<id>",
+      sha: "<value>",
+    },
+    installationId: "<id>",
+    owner: "<value>",
+    ownerId: "<id>",
+    provider: "entire",
+    ref: "<value>",
+    repo: "<value>",
+    repoId: "<id>",
+    sha: "<value>",
+    type: "entire-push",
+  },
 };
 ```
 
 ## Fields
 
-| Field                                                                  | Type                                                                   | Required                                                               | Description                                                            |
-| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `newTeam`                                                              | [models.UserEventPayloadNewTeam](../models/usereventpayloadnewteam.md) | :heavy_minus_sign:                                                     | N/A                                                                    |
-| `oldTeam`                                                              | [models.UserEventPayloadOldTeam](../models/usereventpayloadoldteam.md) | :heavy_minus_sign:                                                     | N/A                                                                    |
-| `url`                                                                  | *string*                                                               | :heavy_check_mark:                                                     | N/A                                                                    |
+| Field               | Type                | Required            | Description         |
+| ------------------- | ------------------- | ------------------- | ------------------- |
+| `job`               | *models.PayloadJob* | :heavy_check_mark:  | N/A                 |

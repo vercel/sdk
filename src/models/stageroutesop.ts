@@ -51,18 +51,18 @@ export type StageRoutesProjectRoutesRequestType = ClosedEnum<
   typeof StageRoutesProjectRoutesRequestType
 >;
 
-export const Op = {
+export const StageRoutesOp = {
   Append: "append",
   Set: "set",
   Delete: "delete",
 } as const;
-export type Op = ClosedEnum<typeof Op>;
+export type StageRoutesOp = ClosedEnum<typeof StageRoutesOp>;
 
 export type StageRoutesTarget = {};
 
 export type StageRoutesTransforms = {
   type?: StageRoutesProjectRoutesRequestType | undefined;
-  op?: Op | undefined;
+  op?: StageRoutesOp | undefined;
   target?: StageRoutesTarget | undefined;
   args?: any | undefined;
   env?: Array<string> | undefined;
@@ -237,8 +237,9 @@ export const StageRoutesProjectRoutesRequestType$outboundSchema:
     );
 
 /** @internal */
-export const Op$outboundSchema: z.ZodNativeEnum<typeof Op> =
-  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Op));
+export const StageRoutesOp$outboundSchema: z.ZodNativeEnum<
+  typeof StageRoutesOp
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(StageRoutesOp));
 
 /** @internal */
 export type StageRoutesTarget$Outbound = {};
@@ -275,7 +276,7 @@ export const StageRoutesTransforms$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     type: StageRoutesProjectRoutesRequestType$outboundSchema.optional(),
-    op: Op$outboundSchema.optional(),
+    op: StageRoutesOp$outboundSchema.optional(),
     target: z.lazy(() => StageRoutesTarget$outboundSchema).optional(),
     args: z.any().optional(),
     env: z.array(z.string()).optional(),

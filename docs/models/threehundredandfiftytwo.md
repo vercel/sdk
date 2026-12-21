@@ -5,21 +5,24 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndFiftyTwo } from "@vercel/sdk/models/usereventpayload312apikey.js";
+import { ThreeHundredAndFiftyTwo } from "@vercel/sdk/models/payloadpreviousbudget.js";
 
 let value: ThreeHundredAndFiftyTwo = {
+  databaseId: "<id>",
+  environment: "<value>",
   projectId: "<id>",
   projectName: "<value>",
-  srcImages: [
-    "<value 1>",
-  ],
+  expiresAt: 3984.46,
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `projectId`        | *string*           | :heavy_check_mark: | N/A                |
-| `projectName`      | *string*           | :heavy_check_mark: | N/A                |
-| `srcImages`        | *string*[]         | :heavy_check_mark: | N/A                |
+| Field                                                      | Type                                                       | Required                                                   | Description                                                |
+| ---------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- |
+| `branch`                                                   | *string*                                                   | :heavy_minus_sign:                                         | N/A                                                        |
+| `databaseId`                                               | *string*                                                   | :heavy_check_mark:                                         | N/A                                                        |
+| `environment`                                              | *string*                                                   | :heavy_check_mark:                                         | N/A                                                        |
+| `projectId`                                                | *string*                                                   | :heavy_check_mark:                                         | N/A                                                        |
+| `projectName`                                              | *string*                                                   | :heavy_check_mark:                                         | N/A                                                        |
+| `expiresAt`                                                | *number*                                                   | :heavy_check_mark:                                         | When the token stops opening connections, in milliseconds. |

@@ -5,26 +5,20 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { OneHundredAndNinetyFour } from "@vercel/sdk/models/onehundredandeightyone.js";
+import { OneHundredAndNinetyFour } from "@vercel/sdk/models/approvalscope.js";
 
 let value: OneHundredAndNinetyFour = {
-  next: [],
-  previous: [
-    {
-      envId: "production",
-      perimeterId: "<id>",
-    },
-  ],
-  projectId: "<id>",
-  projectName: "<value>",
+  oldPasswordProtection: "preview",
+  passwordProtection: "all_except_custom_domains",
 };
 ```
 
 ## Fields
 
-| Field                                                                            | Type                                                                             | Required                                                                         | Description                                                                      |
-| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `next`                                                                           | [models.UserEventPayload194Next](../models/usereventpayload194next.md)[]         | :heavy_check_mark:                                                               | N/A                                                                              |
-| `previous`                                                                       | [models.UserEventPayload194Previous](../models/usereventpayload194previous.md)[] | :heavy_check_mark:                                                               | N/A                                                                              |
-| `projectId`                                                                      | *string*                                                                         | :heavy_check_mark:                                                               | N/A                                                                              |
-| `projectName`                                                                    | *string*                                                                         | :heavy_check_mark:                                                               | N/A                                                                              |
+| Field                                       | Type                                        | Required                                    | Description                                 |
+| ------------------------------------------- | ------------------------------------------- | ------------------------------------------- | ------------------------------------------- |
+| `oldPasswordProtection`                     | *models.OldPasswordProtection*              | :heavy_check_mark:                          | N/A                                         |
+| `passwordChanged`                           | *boolean*                                   | :heavy_minus_sign:                          | N/A                                         |
+| `passwordProtection`                        | *models.UserEventPayloadPasswordProtection* | :heavy_check_mark:                          | N/A                                         |
+| `projectId`                                 | *string*                                    | :heavy_minus_sign:                          | N/A                                         |
+| `projectName`                               | *string*                                    | :heavy_minus_sign:                          | N/A                                         |

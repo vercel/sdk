@@ -97,16 +97,10 @@ export type ListVercelCiTaskDefinitionsVercelCiError = {
   message: string;
 };
 
-/**
- * You do not have permission to access this resource.
- */
 export type ListVercelCiTaskDefinitionsVercelCiResponseResponseBodyData = {
   error: ListVercelCiTaskDefinitionsVercelCiError;
 };
 
-/**
- * You do not have permission to access this resource.
- */
 export class ListVercelCiTaskDefinitionsVercelCiResponseResponseBody
   extends VercelError
 {

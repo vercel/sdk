@@ -5,17 +5,28 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndTwentySix } from "@vercel/sdk/models/usereventpayload312apikey.js";
+import { ThreeHundredAndTwentySix } from "@vercel/sdk/models/payloadpreviousbudget.js";
 
 let value: ThreeHundredAndTwentySix = {
-  enabled: true,
-  mode: "enforce",
+  moderationPolicyCount: 1856.3,
+  piiRedaction: {
+    from: true,
+    to: false,
+  },
+  policiesAdded: [
+    "<value 1>",
+  ],
+  policiesModified: [],
+  policiesRemoved: [],
 };
 ```
 
 ## Fields
 
-| Field                                          | Type                                           | Required                                       | Description                                    |
-| ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- |
-| `enabled`                                      | *boolean*                                      | :heavy_check_mark:                             | N/A                                            |
-| `mode`                                         | [models.PayloadMode](../models/payloadmode.md) | :heavy_check_mark:                             | N/A                                            |
+| Field                                            | Type                                             | Required                                         | Description                                      |
+| ------------------------------------------------ | ------------------------------------------------ | ------------------------------------------------ | ------------------------------------------------ |
+| `moderationPolicyCount`                          | *number*                                         | :heavy_check_mark:                               | N/A                                              |
+| `piiRedaction`                                   | [models.PiiRedaction](../models/piiredaction.md) | :heavy_check_mark:                               | N/A                                              |
+| `policiesAdded`                                  | *string*[]                                       | :heavy_check_mark:                               | N/A                                              |
+| `policiesModified`                               | *string*[]                                       | :heavy_check_mark:                               | N/A                                              |
+| `policiesRemoved`                                | *string*[]                                       | :heavy_check_mark:                               | N/A                                              |

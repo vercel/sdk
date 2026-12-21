@@ -5,23 +5,27 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndSeventyFour } from "@vercel/sdk/models/fivehundredandsixtyfour.js";
+import { FiveHundredAndSeventyFour } from "@vercel/sdk/models/fivehundredandseventyfour.js";
 
 let value: FiveHundredAndSeventyFour = {
-  next: {
-    access: "limited",
-    limit: "<value>",
-  },
-  previous: {
-    access: "limited",
-    limit: "<value>",
-  },
+  digest: "<value>",
+  projectName: "<value>",
+  pullingTeamId: "<id>",
+  reference: "<value>",
+  repositoryName: "<value>",
+  repositoryOwnerTeamId: "<id>",
 };
 ```
 
 ## Fields
 
-| Field                                | Type                                 | Required                             | Description                          |
-| ------------------------------------ | ------------------------------------ | ------------------------------------ | ------------------------------------ |
-| `next`                               | *models.UserEventPayload574Next*     | :heavy_check_mark:                   | N/A                                  |
-| `previous`                           | *models.UserEventPayload574Previous* | :heavy_check_mark:                   | N/A                                  |
+| Field                   | Type                    | Required                | Description             |
+| ----------------------- | ----------------------- | ----------------------- | ----------------------- |
+| `digest`                | *string*                | :heavy_check_mark:      | N/A                     |
+| `projectId`             | *string*                | :heavy_minus_sign:      | N/A                     |
+| `projectName`           | *string*                | :heavy_check_mark:      | N/A                     |
+| `pullingTeamId`         | *string*                | :heavy_check_mark:      | N/A                     |
+| `reference`             | *string*                | :heavy_check_mark:      | N/A                     |
+| `repositoryName`        | *string*                | :heavy_check_mark:      | N/A                     |
+| `repositoryOwnerTeamId` | *string*                | :heavy_check_mark:      | N/A                     |
+| `repositoryProjectId`   | *string*                | :heavy_minus_sign:      | N/A                     |

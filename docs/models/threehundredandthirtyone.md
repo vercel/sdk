@@ -5,13 +5,17 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndThirtyOne } from "@vercel/sdk/models/usereventpayload312apikey.js";
+import { ThreeHundredAndThirtyOne } from "@vercel/sdk/models/payloadpreviousbudget.js";
 
-let value: ThreeHundredAndThirtyOne = {};
+let value: ThreeHundredAndThirtyOne = {
+  endpointOrigin: "<value>",
+  host: "elegant-analogy.name",
+};
 ```
 
 ## Fields
 
-| Field                            | Type                             | Required                         | Description                      |
-| -------------------------------- | -------------------------------- | -------------------------------- | -------------------------------- |
-| `previousSecretGracePeriodHours` | *number*                         | :heavy_minus_sign:               | N/A                              |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `endpointOrigin`   | *string*           | :heavy_check_mark: | N/A                |
+| `host`             | *string*           | :heavy_check_mark: | N/A                |

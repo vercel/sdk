@@ -5,24 +5,22 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndFortySix } from "@vercel/sdk/models/fourhundredandninetyseven.js";
+import { FiveHundredAndFortySix } from "@vercel/sdk/models/fivehundredandseven.js";
 
 let value: FiveHundredAndFortySix = {
-  actionId: "<id>",
-  groupId: "<id>",
-  occurredAt: 5696.87,
-  projectId: "<id>",
+  blockedUntil: 5696.87,
+  budgetId: "<id>",
+  feature: "<value>",
 };
 ```
 
 ## Fields
 
-| Field                                              | Type                                               | Required                                           | Description                                        |
-| -------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- |
-| `actionId`                                         | *string*                                           | :heavy_check_mark:                                 | N/A                                                |
-| `detectionId`                                      | *string*                                           | :heavy_minus_sign:                                 | N/A                                                |
-| `expiresAt`                                        | *number*                                           | :heavy_minus_sign:                                 | N/A                                                |
-| `groupId`                                          | *string*                                           | :heavy_check_mark:                                 | N/A                                                |
-| `occurredAt`                                       | *number*                                           | :heavy_check_mark:                                 | N/A                                                |
-| `projectId`                                        | *string*                                           | :heavy_check_mark:                                 | N/A                                                |
-| `rules`                                            | [models.PayloadRules](../models/payloadrules.md)[] | :heavy_minus_sign:                                 | N/A                                                |
+| Field                                                                  | Type                                                                   | Required                                                               | Description                                                            |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `blockedUntil`                                                         | *number*                                                               | :heavy_check_mark:                                                     | When the pause ends unless the team resumes it, in epoch milliseconds. |
+| `budgetId`                                                             | *string*                                                               | :heavy_check_mark:                                                     | The budget that paused the product.                                    |
+| `budgetScope`                                                          | [models.PayloadBudgetScope](../models/payloadbudgetscope.md)           | :heavy_minus_sign:                                                     | N/A                                                                    |
+| `budgetScopeId`                                                        | *string*                                                               | :heavy_minus_sign:                                                     | The budget's product group slug.                                       |
+| `feature`                                                              | *string*                                                               | :heavy_check_mark:                                                     | The feature block that holds the pause, such as `sandbox`.             |
+| `productName`                                                          | *string*                                                               | :heavy_minus_sign:                                                     | Stored because Activity clients can't resolve product names.           |

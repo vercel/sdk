@@ -5,15 +5,13 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndNinety } from "@vercel/sdk/models/fourhundredandtwentyseven.js";
+import { FourHundredAndNinety } from "@vercel/sdk/models/payloadorganizationpermissions.js";
 
-let value: FourHundredAndNinety = {
-  mfaEnabled: false,
-};
+let value: FourHundredAndNinety = {};
 ```
 
 ## Fields
 
 | Field              | Type               | Required           | Description        |
 | ------------------ | ------------------ | ------------------ | ------------------ |
-| `mfaEnabled`       | *boolean*          | :heavy_check_mark: | N/A                |
+| `teamName`         | *string*           | :heavy_minus_sign: | N/A                |

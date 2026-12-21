@@ -5,17 +5,22 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndThree } from "@vercel/sdk/models/usereventpayload380configuration.js";
+import { FourHundredAndThree } from "@vercel/sdk/models/threehundredandninetyone.js";
 
 let value: FourHundredAndThree = {
-  appName: "<value>",
+  apiKey: {
+    id: "<id>",
+    name: "<value>",
+    purpose: "<value>",
+  },
+  changedFields: [],
 };
 ```
 
 ## Fields
 
-| Field                 | Type                  | Required              | Description           |
-| --------------------- | --------------------- | --------------------- | --------------------- |
-| `appId`               | *string*              | :heavy_minus_sign:    | N/A                   |
-| `appName`             | *string*              | :heavy_check_mark:    | N/A                   |
-| `secretLastFourChars` | *string*              | :heavy_minus_sign:    | N/A                   |
+| Field                                                                      | Type                                                                       | Required                                                                   | Description                                                                |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `apiKey`                                                                   | [models.UserEventPayload403ApiKey](../models/usereventpayload403apikey.md) | :heavy_check_mark:                                                         | N/A                                                                        |
+| `changedFields`                                                            | *string*[]                                                                 | :heavy_check_mark:                                                         | N/A                                                                        |
+| `previousName`                                                             | *string*                                                                   | :heavy_minus_sign:                                                         | N/A                                                                        |

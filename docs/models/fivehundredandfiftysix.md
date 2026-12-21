@@ -5,25 +5,24 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndFiftySix } from "@vercel/sdk/models/fourhundredandninetyseven.js";
+import { FiveHundredAndFiftySix } from "@vercel/sdk/models/fivehundredandseven.js";
 
 let value: FiveHundredAndFiftySix = {
-  driveName: "<value>",
+  actionId: "<id>",
+  groupId: "<id>",
+  occurredAt: 42,
   projectId: "<id>",
-  projectName: "<value>",
-  region: "<value>",
-  snapshotId: "<id>",
-  snapshotName: "<value>",
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `driveName`        | *string*           | :heavy_check_mark: | N/A                |
-| `projectId`        | *string*           | :heavy_check_mark: | N/A                |
-| `projectName`      | *string*           | :heavy_check_mark: | N/A                |
-| `region`           | *string*           | :heavy_check_mark: | N/A                |
-| `snapshotId`       | *string*           | :heavy_check_mark: | N/A                |
-| `snapshotName`     | *string*           | :heavy_check_mark: | N/A                |
+| Field                                              | Type                                               | Required                                           | Description                                        |
+| -------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- |
+| `actionId`                                         | *string*                                           | :heavy_check_mark:                                 | N/A                                                |
+| `detectionId`                                      | *string*                                           | :heavy_minus_sign:                                 | N/A                                                |
+| `expiresAt`                                        | *number*                                           | :heavy_minus_sign:                                 | N/A                                                |
+| `groupId`                                          | *string*                                           | :heavy_check_mark:                                 | N/A                                                |
+| `occurredAt`                                       | *number*                                           | :heavy_check_mark:                                 | N/A                                                |
+| `projectId`                                        | *string*                                           | :heavy_check_mark:                                 | N/A                                                |
+| `rules`                                            | [models.PayloadRules](../models/payloadrules.md)[] | :heavy_minus_sign:                                 | N/A                                                |

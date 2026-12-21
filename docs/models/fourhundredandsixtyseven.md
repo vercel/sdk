@@ -5,25 +5,15 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndSixtySeven } from "@vercel/sdk/models/fourhundredandtwentyseven.js";
+import { FourHundredAndSixtySeven } from "@vercel/sdk/models/payloadorganizationpermissions.js";
 
-let value: FourHundredAndSixtySeven = {
-  email: "Lauretta44@gmail.com",
-  gitlabEmail: "<value>",
-  gitlabLogin: "<value>",
-  gitlabName: "<value>",
-  zeitAccount: "<value>",
-  zeitAccountType: "<value>",
-};
+let value: FourHundredAndSixtySeven = {};
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `email`            | *string*           | :heavy_check_mark: | N/A                |
-| `gitlabEmail`      | *string*           | :heavy_check_mark: | N/A                |
-| `gitlabLogin`      | *string*           | :heavy_check_mark: | N/A                |
-| `gitlabName`       | *string*           | :heavy_check_mark: | N/A                |
-| `zeitAccount`      | *string*           | :heavy_check_mark: | N/A                |
-| `zeitAccountType`  | *string*           | :heavy_check_mark: | N/A                |
+| Field                        | Type                         | Required                     | Description                  |
+| ---------------------------- | ---------------------------- | ---------------------------- | ---------------------------- |
+| `connectionId`               | *string*                     | :heavy_minus_sign:           | N/A                          |
+| `to`                         | [models.To](../models/to.md) | :heavy_minus_sign:           | N/A                          |
+| `certificateFingerprints`    | *string*[]                   | :heavy_minus_sign:           | N/A                          |

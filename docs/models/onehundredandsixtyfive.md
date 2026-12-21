@@ -5,14 +5,14 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { OneHundredAndSixtyFive } from "@vercel/sdk/models/prev.js";
+import { OneHundredAndSixtyFive } from "@vercel/sdk/models/approvalscope.js";
 
 let value: OneHundredAndSixtyFive = {
   next: {
-    functionZeroConfigFailover: true,
+    functionDefaultRegions: [],
   },
   previous: {
-    functionZeroConfigFailover: true,
+    functionDefaultRegions: [],
   },
   projectId: "<id>",
   projectName: "<value>",

@@ -5,27 +5,30 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndNinetyOne } from "@vercel/sdk/models/usereventpayload380configuration.js";
+import { ThreeHundredAndNinetyOne } from "@vercel/sdk/models/threehundredandninetyone.js";
 
 let value: ThreeHundredAndNinetyOne = {
-  configuration: {
-    id: "<id>",
-  },
-  peering: {
-    id: "<id>",
-  },
-  team: {
+  action: "accept",
+  awsState: "<value>",
+  previousStatus: "<value>",
+  status: "<value>",
+  configurationId: "<id>",
+  endpoint: {
     id: "<id>",
     name: "<value>",
   },
+  scope: "network",
 };
 ```
 
 ## Fields
 
-| Field                                                                                    | Type                                                                                     | Required                                                                                 | Description                                                                              |
-| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `configuration`                                                                          | [models.UserEventPayload391Configuration](../models/usereventpayload391configuration.md) | :heavy_check_mark:                                                                       | N/A                                                                                      |
-| `newName`                                                                                | *string*                                                                                 | :heavy_minus_sign:                                                                       | N/A                                                                                      |
-| `peering`                                                                                | [models.UserEventPayloadPeering](../models/usereventpayloadpeering.md)                   | :heavy_check_mark:                                                                       | N/A                                                                                      |
-| `team`                                                                                   | [models.UserEventPayload391Team](../models/usereventpayload391team.md)                   | :heavy_check_mark:                                                                       | N/A                                                                                      |
+| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `action`                                                                       | [models.UserEventPayload391Action](../models/usereventpayload391action.md)     | :heavy_check_mark:                                                             | N/A                                                                            |
+| `awsState`                                                                     | *string*                                                                       | :heavy_check_mark:                                                             | N/A                                                                            |
+| `previousStatus`                                                               | *string*                                                                       | :heavy_check_mark:                                                             | N/A                                                                            |
+| `status`                                                                       | *string*                                                                       | :heavy_check_mark:                                                             | N/A                                                                            |
+| `configurationId`                                                              | *string*                                                                       | :heavy_check_mark:                                                             | N/A                                                                            |
+| `endpoint`                                                                     | [models.UserEventPayload391Endpoint](../models/usereventpayload391endpoint.md) | :heavy_check_mark:                                                             | N/A                                                                            |
+| `scope`                                                                        | [models.UserEventPayload391Scope](../models/usereventpayload391scope.md)       | :heavy_check_mark:                                                             | N/A                                                                            |

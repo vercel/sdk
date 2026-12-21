@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { PayloadOldPasswordProtection } from "@vercel/sdk/models/usereventpayload380configuration.js";
+import { PayloadOldPasswordProtection } from "@vercel/sdk/models/threehundredandninetyone.js";
 
 let value: PayloadOldPasswordProtection = {
   deploymentType: "all",
@@ -14,4 +14,4 @@ let value: PayloadOldPasswordProtection = {
 
 | Field                                                                                      | Type                                                                                       | Required                                                                                   | Description                                                                                |
 | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| `deploymentType`                                                                           | [models.UserEventPayload409DeploymentType](../models/usereventpayload409deploymenttype.md) | :heavy_check_mark:                                                                         | N/A                                                                                        |
+| `deploymentType`                                                                           | [models.UserEventPayload415DeploymentType](../models/usereventpayload415deploymenttype.md) | :heavy_check_mark:                                                                         | N/A                                                                                        |

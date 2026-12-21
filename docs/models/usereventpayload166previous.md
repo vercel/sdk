@@ -3,13 +3,15 @@
 ## Example Usage
 
 ```typescript
-import { UserEventPayload166Previous } from "@vercel/sdk/models/payloadimportflowgitnamespaceid.js";
+import { UserEventPayload166Previous } from "@vercel/sdk/models/approvalscope.js";
 
-let value: UserEventPayload166Previous = {};
+let value: UserEventPayload166Previous = {
+  functionZeroConfigFailover: false,
+};
 ```
 
 ## Fields
 
-| Field                                              | Type                                               | Required                                           | Description                                        |
-| -------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- |
-| `branchMatcher`                                    | [models.BranchMatcher](../models/branchmatcher.md) | :heavy_minus_sign:                                 | N/A                                                |
+| Field                        | Type                         | Required                     | Description                  |
+| ---------------------------- | ---------------------------- | ---------------------------- | ---------------------------- |
+| `functionZeroConfigFailover` | *boolean*                    | :heavy_check_mark:           | N/A                          |

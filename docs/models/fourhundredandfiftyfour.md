@@ -5,17 +5,19 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndFiftyFour } from "@vercel/sdk/models/fourhundredandtwentyseven.js";
+import { FourHundredAndFiftyFour } from "@vercel/sdk/models/payloadorganizationpermissions.js";
 
 let value: FourHundredAndFiftyFour = {
-  connectionId: "<id>",
-  connectionType: "<value>",
+  project: {
+    invitedUserName: "<value>",
+    name: "<value>",
+    role: "ADMIN",
+  },
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `connectionId`     | *string*           | :heavy_check_mark: | N/A                |
-| `connectionType`   | *string*           | :heavy_check_mark: | N/A                |
+| Field                                                                        | Type                                                                         | Required                                                                     | Description                                                                  |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `project`                                                                    | [models.UserEventPayload454Project](../models/usereventpayload454project.md) | :heavy_check_mark:                                                           | N/A                                                                          |

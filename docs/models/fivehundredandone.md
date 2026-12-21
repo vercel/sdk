@@ -5,24 +5,22 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndOne } from "@vercel/sdk/models/fourhundredandninetyseven.js";
+import { FiveHundredAndOne } from "@vercel/sdk/models/payloadorganizationpermissions.js";
 
 let value: FiveHundredAndOne = {
-  configurationId: "<id>",
+  accessTokenRotation: true,
   integrationId: "<id>",
   integrationName: "<value>",
   integrationSlug: "<value>",
-  ownerId: "<id>",
 };
 ```
 
 ## Fields
 
-| Field               | Type                | Required            | Description         |
-| ------------------- | ------------------- | ------------------- | ------------------- |
-| `configurationId`   | *string*            | :heavy_check_mark:  | N/A                 |
-| `integrationId`     | *string*            | :heavy_check_mark:  | N/A                 |
-| `integrationName`   | *string*            | :heavy_check_mark:  | N/A                 |
-| `integrationSlug`   | *string*            | :heavy_check_mark:  | N/A                 |
-| `ownerId`           | *string*            | :heavy_check_mark:  | N/A                 |
-| `projectIds`        | *models.ProjectIds* | :heavy_minus_sign:  | N/A                 |
+| Field                     | Type                      | Required                  | Description               |
+| ------------------------- | ------------------------- | ------------------------- | ------------------------- |
+| `accessTokenRotation`     | *boolean*                 | :heavy_check_mark:        | N/A                       |
+| `integrationId`           | *string*                  | :heavy_check_mark:        | N/A                       |
+| `integrationName`         | *string*                  | :heavy_check_mark:        | N/A                       |
+| `integrationSlug`         | *string*                  | :heavy_check_mark:        | N/A                       |
+| `permanentTokensExpireAt` | *number*                  | :heavy_minus_sign:        | N/A                       |

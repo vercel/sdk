@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { Commitment } from "@vercel/sdk/models/usereventpayload312apikey.js";
+import { Commitment } from "@vercel/sdk/models/twohundredandfiftytwo.js";
 
 let value: Commitment = {
   deferredInvoiceTargetBalance: "<value>",

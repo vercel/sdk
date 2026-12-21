@@ -1137,12 +1137,12 @@ export type ResponseBodyAffinity = {
   mode: ResponseBodyMode;
 };
 
-export const ResponseBodyArchitecture = {
+export const CreateDeploymentResponseBodyArchitecture = {
   Arm64: "arm64",
   X8664: "x86_64",
 } as const;
-export type ResponseBodyArchitecture = ClosedEnum<
-  typeof ResponseBodyArchitecture
+export type CreateDeploymentResponseBodyArchitecture = ClosedEnum<
+  typeof CreateDeploymentResponseBodyArchitecture
 >;
 
 export const CreateDeploymentMaxDuration2 = {
@@ -1222,7 +1222,7 @@ export type ResponseBodyTriggers =
 
 export type ResponseBodyFunctions = {
   affinity?: ResponseBodyAffinity | undefined;
-  architecture?: ResponseBodyArchitecture | undefined;
+  architecture?: CreateDeploymentResponseBodyArchitecture | undefined;
   excludeFiles?: string | undefined;
   functionFailoverRegions?: Array<string> | undefined;
   includeFiles?: string | undefined;
@@ -3483,9 +3483,11 @@ export function responseBodyAffinityFromJSON(
 }
 
 /** @internal */
-export const ResponseBodyArchitecture$inboundSchema: z.ZodNativeEnum<
-  typeof ResponseBodyArchitecture
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ResponseBodyArchitecture));
+export const CreateDeploymentResponseBodyArchitecture$inboundSchema:
+  z.ZodNativeEnum<typeof CreateDeploymentResponseBodyArchitecture> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(CreateDeploymentResponseBodyArchitecture)
+    );
 
 /** @internal */
 export const CreateDeploymentMaxDuration2$inboundSchema: z.ZodNativeEnum<
@@ -3763,7 +3765,9 @@ export const ResponseBodyFunctions$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     affinity: types.optional(z.lazy(() => ResponseBodyAffinity$inboundSchema)),
-    architecture: types.optional(ResponseBodyArchitecture$inboundSchema),
+    architecture: types.optional(
+      CreateDeploymentResponseBodyArchitecture$inboundSchema,
+    ),
     excludeFiles: types.optional(types.string()),
     functionFailoverRegions: types.optional(z.array(types.string())),
     includeFiles: types.optional(types.string()),

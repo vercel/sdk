@@ -5,18 +5,22 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndThirteen } from "@vercel/sdk/models/usereventpayload312apikey.js";
+import { ThreeHundredAndThirteen } from "@vercel/sdk/models/twohundredandfiftytwo.js";
 
 let value: ThreeHundredAndThirteen = {
-  apiKey: {
+  accessPolicy: {
     id: "<id>",
-    name: "<value>",
+  },
+  member: {
+    id: "<id>",
+    kind: "iam-access-group",
   },
 };
 ```
 
 ## Fields
 
-| Field                                              | Type                                               | Required                                           | Description                                        |
-| -------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- |
-| `apiKey`                                           | [models.PayloadApiKey](../models/payloadapikey.md) | :heavy_check_mark:                                 | N/A                                                |
+| Field                                                                                  | Type                                                                                   | Required                                                                               | Description                                                                            |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `accessPolicy`                                                                         | [models.UserEventPayload313AccessPolicy](../models/usereventpayload313accesspolicy.md) | :heavy_check_mark:                                                                     | N/A                                                                                    |
+| `member`                                                                               | [models.Member](../models/member.md)                                                   | :heavy_check_mark:                                                                     | N/A                                                                                    |

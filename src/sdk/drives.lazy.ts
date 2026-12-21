@@ -4,6 +4,10 @@
 
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import {
+  BatchDriveFsRequest,
+  BatchDriveFsResponseBody,
+} from "../models/batchdrivefsop.js";
+import {
   CreateDriveSnapshotRequest,
   CreateDriveSnapshotResponseBody,
 } from "../models/createdrivesnapshotop.js";
@@ -15,6 +19,11 @@ import {
   DeleteDriveV1Request,
   DeleteDriveV1ResponseBody,
 } from "../models/deletedrivev1op.js";
+import { ExportDriveFsRequest } from "../models/exportdrivefsop.js";
+import {
+  FlushDriveFsRequest,
+  FlushDriveFsResponseBody,
+} from "../models/flushdrivefsop.js";
 import {
   ForkDriveSnapshotV1Request,
   ForkDriveSnapshotV1ResponseBody,
@@ -23,6 +32,14 @@ import {
   ForkDriveV1Request,
   ForkDriveV1ResponseBody,
 } from "../models/forkdrivev1op.js";
+import {
+  GetDriveFsCapabilitiesRequest,
+  GetDriveFsCapabilitiesResponseBody,
+} from "../models/getdrivefscapabilitiesop.js";
+import {
+  GetDriveFsStatRequest,
+  GetDriveFsStatResponseBody,
+} from "../models/getdrivefsstatop.js";
 import {
   GetDriveSnapshotRequest,
   GetDriveSnapshotResponseBody,
@@ -36,6 +53,14 @@ import {
   GetOrCreateDriveV1Response,
 } from "../models/getorcreatedrivev1op.js";
 import {
+  ImportDriveFsRequest,
+  ImportDriveFsResponseBody,
+} from "../models/importdrivefsop.js";
+import {
+  ListDriveFsFilesRequest,
+  ListDriveFsFilesResponseBody,
+} from "../models/listdrivefsfilesop.js";
+import {
   ListDriveSnapshotsRequest,
   ListDriveSnapshotsResponseBody,
 } from "../models/listdrivesnapshotsop.js";
@@ -43,6 +68,22 @@ import {
   ListDrivesV1Request,
   ListDrivesV1ResponseBody,
 } from "../models/listdrivesv1op.js";
+import {
+  ReadDriveFsFileRequest,
+  ReadDriveFsFileResponse,
+} from "../models/readdrivefsfileop.js";
+import {
+  RemoveDriveFsFileRequest,
+  RemoveDriveFsFileResponseBody,
+} from "../models/removedrivefsfileop.js";
+import {
+  RenameDriveFsFileRequest,
+  RenameDriveFsFileResponseBody,
+} from "../models/renamedrivefsfileop.js";
+import {
+  WriteDriveFsFileRequest,
+  WriteDriveFsFileResponseBody,
+} from "../models/writedrivefsfileop.js";
 import { APIPromise } from "../types/async.js";
 import { unwrapAsync } from "../types/fp.js";
 
@@ -229,6 +270,202 @@ const drivesDeleteDriveSnapshot =
       ),
     )) as typeof import("../funcs/drivesDeleteDriveSnapshot.js").drivesDeleteDriveSnapshot;
 
+let drivesGetDriveFsCapabilities$module:
+  | Promise<typeof import("../funcs/drivesGetDriveFsCapabilities.js")>
+  | undefined;
+const drivesGetDriveFsCapabilities =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/drivesGetDriveFsCapabilities.js").drivesGetDriveFsCapabilities
+    >
+  ) =>
+    new APIPromise(
+      (drivesGetDriveFsCapabilities$module ??= import(
+        "../funcs/drivesGetDriveFsCapabilities.js"
+      ).catch((error: unknown) => {
+        drivesGetDriveFsCapabilities$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.drivesGetDriveFsCapabilities(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/drivesGetDriveFsCapabilities.js").drivesGetDriveFsCapabilities;
+
+let drivesGetDriveFsStat$module:
+  | Promise<typeof import("../funcs/drivesGetDriveFsStat.js")>
+  | undefined;
+const drivesGetDriveFsStat =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/drivesGetDriveFsStat.js").drivesGetDriveFsStat
+    >
+  ) =>
+    new APIPromise(
+      (drivesGetDriveFsStat$module ??= import(
+        "../funcs/drivesGetDriveFsStat.js"
+      ).catch((error: unknown) => {
+        drivesGetDriveFsStat$module = undefined;
+        throw error;
+      })).then((module) => module.drivesGetDriveFsStat(...args).$inspect()),
+    )) as typeof import("../funcs/drivesGetDriveFsStat.js").drivesGetDriveFsStat;
+
+let drivesListDriveFsFiles$module:
+  | Promise<typeof import("../funcs/drivesListDriveFsFiles.js")>
+  | undefined;
+const drivesListDriveFsFiles =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/drivesListDriveFsFiles.js").drivesListDriveFsFiles
+    >
+  ) =>
+    new APIPromise(
+      (drivesListDriveFsFiles$module ??= import(
+        "../funcs/drivesListDriveFsFiles.js"
+      ).catch((error: unknown) => {
+        drivesListDriveFsFiles$module = undefined;
+        throw error;
+      })).then((module) => module.drivesListDriveFsFiles(...args).$inspect()),
+    )) as typeof import("../funcs/drivesListDriveFsFiles.js").drivesListDriveFsFiles;
+
+let drivesReadDriveFsFile$module:
+  | Promise<typeof import("../funcs/drivesReadDriveFsFile.js")>
+  | undefined;
+const drivesReadDriveFsFile =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/drivesReadDriveFsFile.js").drivesReadDriveFsFile
+    >
+  ) =>
+    new APIPromise(
+      (drivesReadDriveFsFile$module ??= import(
+        "../funcs/drivesReadDriveFsFile.js"
+      ).catch((error: unknown) => {
+        drivesReadDriveFsFile$module = undefined;
+        throw error;
+      })).then((module) => module.drivesReadDriveFsFile(...args).$inspect()),
+    )) as typeof import("../funcs/drivesReadDriveFsFile.js").drivesReadDriveFsFile;
+
+let drivesFlushDriveFs$module:
+  | Promise<typeof import("../funcs/drivesFlushDriveFs.js")>
+  | undefined;
+const drivesFlushDriveFs =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/drivesFlushDriveFs.js").drivesFlushDriveFs
+    >
+  ) =>
+    new APIPromise(
+      (drivesFlushDriveFs$module ??= import("../funcs/drivesFlushDriveFs.js")
+        .catch((error: unknown) => {
+          drivesFlushDriveFs$module = undefined;
+          throw error;
+        })).then((module) => module.drivesFlushDriveFs(...args).$inspect()),
+    )) as typeof import("../funcs/drivesFlushDriveFs.js").drivesFlushDriveFs;
+
+let drivesWriteDriveFsFile$module:
+  | Promise<typeof import("../funcs/drivesWriteDriveFsFile.js")>
+  | undefined;
+const drivesWriteDriveFsFile =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/drivesWriteDriveFsFile.js").drivesWriteDriveFsFile
+    >
+  ) =>
+    new APIPromise(
+      (drivesWriteDriveFsFile$module ??= import(
+        "../funcs/drivesWriteDriveFsFile.js"
+      ).catch((error: unknown) => {
+        drivesWriteDriveFsFile$module = undefined;
+        throw error;
+      })).then((module) => module.drivesWriteDriveFsFile(...args).$inspect()),
+    )) as typeof import("../funcs/drivesWriteDriveFsFile.js").drivesWriteDriveFsFile;
+
+let drivesImportDriveFs$module:
+  | Promise<typeof import("../funcs/drivesImportDriveFs.js")>
+  | undefined;
+const drivesImportDriveFs =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/drivesImportDriveFs.js").drivesImportDriveFs
+    >
+  ) =>
+    new APIPromise(
+      (drivesImportDriveFs$module ??= import("../funcs/drivesImportDriveFs.js")
+        .catch((error: unknown) => {
+          drivesImportDriveFs$module = undefined;
+          throw error;
+        })).then((module) => module.drivesImportDriveFs(...args).$inspect()),
+    )) as typeof import("../funcs/drivesImportDriveFs.js").drivesImportDriveFs;
+
+let drivesRemoveDriveFsFile$module:
+  | Promise<typeof import("../funcs/drivesRemoveDriveFsFile.js")>
+  | undefined;
+const drivesRemoveDriveFsFile =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/drivesRemoveDriveFsFile.js").drivesRemoveDriveFsFile
+    >
+  ) =>
+    new APIPromise(
+      (drivesRemoveDriveFsFile$module ??= import(
+        "../funcs/drivesRemoveDriveFsFile.js"
+      ).catch((error: unknown) => {
+        drivesRemoveDriveFsFile$module = undefined;
+        throw error;
+      })).then((module) => module.drivesRemoveDriveFsFile(...args).$inspect()),
+    )) as typeof import("../funcs/drivesRemoveDriveFsFile.js").drivesRemoveDriveFsFile;
+
+let drivesRenameDriveFsFile$module:
+  | Promise<typeof import("../funcs/drivesRenameDriveFsFile.js")>
+  | undefined;
+const drivesRenameDriveFsFile =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/drivesRenameDriveFsFile.js").drivesRenameDriveFsFile
+    >
+  ) =>
+    new APIPromise(
+      (drivesRenameDriveFsFile$module ??= import(
+        "../funcs/drivesRenameDriveFsFile.js"
+      ).catch((error: unknown) => {
+        drivesRenameDriveFsFile$module = undefined;
+        throw error;
+      })).then((module) => module.drivesRenameDriveFsFile(...args).$inspect()),
+    )) as typeof import("../funcs/drivesRenameDriveFsFile.js").drivesRenameDriveFsFile;
+
+let drivesBatchDriveFs$module:
+  | Promise<typeof import("../funcs/drivesBatchDriveFs.js")>
+  | undefined;
+const drivesBatchDriveFs =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/drivesBatchDriveFs.js").drivesBatchDriveFs
+    >
+  ) =>
+    new APIPromise(
+      (drivesBatchDriveFs$module ??= import("../funcs/drivesBatchDriveFs.js")
+        .catch((error: unknown) => {
+          drivesBatchDriveFs$module = undefined;
+          throw error;
+        })).then((module) => module.drivesBatchDriveFs(...args).$inspect()),
+    )) as typeof import("../funcs/drivesBatchDriveFs.js").drivesBatchDriveFs;
+
+let drivesExportDriveFs$module:
+  | Promise<typeof import("../funcs/drivesExportDriveFs.js")>
+  | undefined;
+const drivesExportDriveFs =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/drivesExportDriveFs.js").drivesExportDriveFs
+    >
+  ) =>
+    new APIPromise(
+      (drivesExportDriveFs$module ??= import("../funcs/drivesExportDriveFs.js")
+        .catch((error: unknown) => {
+          drivesExportDriveFs$module = undefined;
+          throw error;
+        })).then((module) => module.drivesExportDriveFs(...args).$inspect()),
+    )) as typeof import("../funcs/drivesExportDriveFs.js").drivesExportDriveFs;
+
 export class Drives extends ClientSDK {
   /**
    * List drives
@@ -394,6 +631,193 @@ export class Drives extends ClientSDK {
     options?: RequestOptions,
   ): Promise<DeleteDriveSnapshotResponseBody> {
     return unwrapAsync(drivesDeleteDriveSnapshot(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Get drive filesystem capabilities
+   *
+   * @remarks
+   * Gets what the filesystem API supports for a drive at a ref.
+   */
+  async getDriveFsCapabilities(
+    request: GetDriveFsCapabilitiesRequest,
+    options?: RequestOptions,
+  ): Promise<GetDriveFsCapabilitiesResponseBody> {
+    return unwrapAsync(drivesGetDriveFsCapabilities(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Get a drive file
+   *
+   * @remarks
+   * Describes a path on a drive at a ref. A symlink is described itself, not its target. At `head`, it can lag the drive by up to about a minute, and the `Drive-Revision` header gives the revision it read, to pass as `ifRevision`. A drive that was never flushed has no revision.
+   */
+  async getDriveFsStat(
+    request: GetDriveFsStatRequest,
+    options?: RequestOptions,
+  ): Promise<GetDriveFsStatResponseBody> {
+    return unwrapAsync(drivesGetDriveFsStat(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List drive files
+   *
+   * @remarks
+   * Lists a directory of a drive at a ref, a page at a time, in a stable order: a directory comes right before its contents. Symlinks are not followed. At `head`, it can lag the drive by up to about a minute, pages can come from different versions of the drive, and the `Drive-Revision` header gives the revision that the page read, to pass as `ifRevision`. A drive that was never flushed has no revision.
+   */
+  async listDriveFsFiles(
+    request: ListDriveFsFilesRequest,
+    options?: RequestOptions,
+  ): Promise<ListDriveFsFilesResponseBody> {
+    return unwrapAsync(drivesListDriveFsFiles(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Read a drive file
+   *
+   * @remarks
+   * Reads a regular file of a drive at a ref. Symlinks that stay inside the drive are followed. Supports a single byte range with `Range`, and conditional requests with `If-None-Match` and `If-Range` at a snapshot. At `head`, it can lag the drive by up to about a minute, and the `Drive-Revision` header gives the revision it read, to pass as `ifRevision`. A drive that was never flushed has no revision.
+   */
+  async readDriveFsFile(
+    request: ReadDriveFsFileRequest,
+    options?: RequestOptions,
+  ): Promise<ReadDriveFsFileResponse | undefined> {
+    return unwrapAsync(drivesReadDriveFsFile(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Flush a drive
+   *
+   * @remarks
+   * Saves the pending writes of a drive and returns its revision. A drive with no pending writes keeps its revision. A new drive usually already has a revision, for its empty file system; the revision is `null` until it has one. It fails with `drive_busy` while another write to the drive runs.
+   */
+  async flushDriveFs(
+    request: FlushDriveFsRequest,
+    options?: RequestOptions,
+  ): Promise<FlushDriveFsResponseBody> {
+    return unwrapAsync(drivesFlushDriveFs(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Write a drive file
+   *
+   * @remarks
+   * Writes a file on the head of a drive with the request body as its content, up to 3.5 MiB. It replaces a file or symlink at the path and creates missing parents. The write stays pending until the drive is flushed. A `revision_conflict` error has `pending`, true when the drive has writes that are not flushed and false when it is at another revision.
+   */
+  async writeDriveFsFile(
+    request: WriteDriveFsFileRequest,
+    options?: RequestOptions,
+  ): Promise<WriteDriveFsFileResponseBody> {
+    return unwrapAsync(drivesWriteDriveFsFile(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Import a tar archive into a drive
+   *
+   * @remarks
+   * Unpacks a tar archive, the request body, into a directory on the head of a drive, then flushes the drive and returns its revision, null when the drive has none. The directory is `path`, or the root of the drive, and is created when it is missing. The archive merges into what is there: it replaces files and symlinks, never directories. It takes directories, regular files, symlinks and hard links to files earlier in the archive, up to 1,000,000 entries and 64 GiB of file data. The drive saves the import as it goes, so other readers of the drive can see part of it before it ends. A failed import can leave part of the archive in the drive: `entriesApplied`, when set, counts the entries that landed. A long import can also be interrupted. Import the archive again in either case. The import fails with `request_timeout` when the body sends nothing for 30 seconds, or after 60 minutes. A 429 `rate_limit_exceeded` means that nothing changed. A 503 `throttled` means that the drive got too busy after the directory was created and before the archive was sent, so `entriesApplied` is 0. A `revision_conflict` error has `pending`, true when the drive has writes that are not flushed and false when it is at another revision.
+   */
+  async importDriveFs(
+    request: ImportDriveFsRequest,
+    options?: RequestOptions,
+  ): Promise<ImportDriveFsResponseBody> {
+    return unwrapAsync(drivesImportDriveFs(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Remove a drive file
+   *
+   * @remarks
+   * Removes a file, symlink or directory from the head of a drive, never what a symlink points to. A directory that is not empty needs `recursive`. The removal stays pending until the drive is flushed.
+   */
+  async removeDriveFsFile(
+    request: RemoveDriveFsFileRequest,
+    options?: RequestOptions,
+  ): Promise<RemoveDriveFsFileResponseBody> {
+    return unwrapAsync(drivesRemoveDriveFsFile(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Rename a drive file
+   *
+   * @remarks
+   * Renames a path on the head of a drive as rename(2) does, and creates the missing parents of `to`. A symlink is renamed itself. The rename stays pending until the drive is flushed.
+   */
+  async renameDriveFsFile(
+    request: RenameDriveFsFileRequest,
+    options?: RequestOptions,
+  ): Promise<RenameDriveFsFileResponseBody> {
+    return unwrapAsync(drivesRenameDriveFsFile(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Change drive files in a batch
+   *
+   * @remarks
+   * Runs writes, removals, renames and directory creations on a drive in order. With `flush`, it flushes the drive after the last op and returns its revision. A batch is not atomic: it stops at the first op that fails, and the ops before it stay pending without the batch flushing them. A drive can also flush on its own, which can save part of a batch. In the error, `opIndex` is the index of the op that failed. `appliedOps`, when set, is the number of ops known to have been applied. `revision` is set when the flush finished before the error. A 429 `rate_limit_exceeded` means that no op ran; a 503 `throttled` means that the drive got too busy after an op ran, so check `appliedOps` before you send the rest again.
+   */
+  async batchDriveFs(
+    request: BatchDriveFsRequest,
+    options?: RequestOptions,
+  ): Promise<BatchDriveFsResponseBody> {
+    return unwrapAsync(drivesBatchDriveFs(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Export drive files
+   *
+   * @remarks
+   * Exports a path of a drive, or the whole drive, as a tar archive taken from a new snapshot of the drive, named by the `Drive-Snapshot` header. With `since`, the archive has only the changes since an earlier export. Flush the drive first to include pending writes. Only the 10 newest export snapshots of a drive are kept, plus the one of `since`.
+   */
+  async exportDriveFs(
+    request: ExportDriveFsRequest,
+    options?: RequestOptions,
+  ): Promise<ReadableStream<Uint8Array>> {
+    return unwrapAsync(drivesExportDriveFs(
       this,
       request,
       options,

@@ -180,7 +180,7 @@ async function $do(
   >(
     M.nil("2XX", z.void()),
     M.fail([400, 401, 403, 404, 410, "4XX"]),
-    M.fail("5XX"),
+    M.fail([500, 503, "5XX"]),
   )(response, req);
   if (!result.ok) {
     return [result, { status: "complete", request: req, response }];

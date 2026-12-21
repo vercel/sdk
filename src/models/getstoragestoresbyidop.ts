@@ -167,15 +167,49 @@ export type GetStorageStoresByIdStatus = ClosedEnum<
   typeof GetStorageStoresByIdStatus
 >;
 
+export const BillingState = {
+  Active: "active",
+  Suspended: "suspended",
+} as const;
+export type BillingState = ClosedEnum<typeof BillingState>;
+
+export const GetStorageStoresByIdType = {
+  Blob: "blob",
+  EdgeConfig: "edge-config",
+  Integration: "integration",
+  Postgres: "postgres",
+  Redis: "redis",
+} as const;
+export type GetStorageStoresByIdType = ClosedEnum<
+  typeof GetStorageStoresByIdType
+>;
+
+/**
+ * The fields `SerializedStoreBase` picks from the store record, restated so that the OpenAPI spec documents them. The OpenAPI generator reads each property's type where it is declared. These fields are declared on the generic `DynamoDbStoreBase<T, S>`, eg. `type: T`, and the generator can't convert an unresolved type parameter. It then drops every picked field, so the spec listed no `id` or `name` for a store. Intersect a serialized store with this type where a handler sends it. The generator reads these declarations instead, and assigning a serialized store fails to compile if a field here stops matching the store record.
+ */
 export type GetStorageStoresByIdStore = {
   projectFilter?: ProjectFilter | undefined;
   projectsMetadata: Array<GetStorageStoresByIdProjectsMetadata>;
   status: GetStorageStoresByIdStatus | null;
   totalConnectedProjects?: number | undefined;
   usageQuotaExceeded: boolean;
+  billingState: BillingState;
+  createdAt: number;
+  id: string;
+  inactiveDeletesAt?: number | null | undefined;
+  locked?: boolean | undefined;
+  lockedUpdatedAt?: number | undefined;
+  lockedUpdatedBy?: string | undefined;
+  name: string;
+  ownerId: string;
+  type: GetStorageStoresByIdType;
+  updatedAt: number | null;
 };
 
 export type GetStorageStoresByIdResponseBody = {
+  /**
+   * The fields `SerializedStoreBase` picks from the store record, restated so that the OpenAPI spec documents them. The OpenAPI generator reads each property's type where it is declared. These fields are declared on the generic `DynamoDbStoreBase<T, S>`, eg. `type: T`, and the generator can't convert an unresolved type parameter. It then drops every picked field, so the spec listed no `id` or `name` for a store. Intersect a serialized store with this type where a handler sends it. The generator reads these declarations instead, and assigning a serialized store fails to compile if a field here stops matching the store record.
+   */
   store: GetStorageStoresByIdStore;
 };
 
@@ -381,6 +415,15 @@ export const GetStorageStoresByIdStatus$inboundSchema: z.ZodNativeEnum<
 > = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(GetStorageStoresByIdStatus));
 
 /** @internal */
+export const BillingState$inboundSchema: z.ZodNativeEnum<typeof BillingState> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(BillingState));
+
+/** @internal */
+export const GetStorageStoresByIdType$inboundSchema: z.ZodNativeEnum<
+  typeof GetStorageStoresByIdType
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(GetStorageStoresByIdType));
+
+/** @internal */
 export const GetStorageStoresByIdStore$inboundSchema: z.ZodType<
   GetStorageStoresByIdStore,
   z.ZodTypeDef,
@@ -394,6 +437,17 @@ export const GetStorageStoresByIdStore$inboundSchema: z.ZodType<
     status: types.nullable(GetStorageStoresByIdStatus$inboundSchema),
     totalConnectedProjects: types.optional(types.number()),
     usageQuotaExceeded: types.boolean(),
+    billingState: BillingState$inboundSchema,
+    createdAt: types.number(),
+    id: types.string(),
+    inactiveDeletesAt: z.nullable(types.number()).optional(),
+    locked: types.optional(types.boolean()),
+    lockedUpdatedAt: types.optional(types.number()),
+    lockedUpdatedBy: types.optional(types.string()),
+    name: types.string(),
+    ownerId: types.string(),
+    type: GetStorageStoresByIdType$inboundSchema,
+    updatedAt: types.nullable(types.number()),
   })
 );
 

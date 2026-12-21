@@ -179,16 +179,10 @@ export type ListVercelCiInvocationsVercelCiError = {
   message: string;
 };
 
-/**
- * You do not have permission to access this resource.
- */
 export type ListVercelCiInvocationsVercelCiResponseResponseBodyData = {
   error: ListVercelCiInvocationsVercelCiError;
 };
 
-/**
- * You do not have permission to access this resource.
- */
 export class ListVercelCiInvocationsVercelCiResponseResponseBody
   extends VercelError
 {

@@ -91,16 +91,10 @@ export type GetVercelCiTaskAnalysisVercelCiError = {
   message: string;
 };
 
-/**
- * You do not have permission to access this resource.
- */
 export type GetVercelCiTaskAnalysisVercelCiResponseResponseBodyData = {
   error: GetVercelCiTaskAnalysisVercelCiError;
 };
 
-/**
- * You do not have permission to access this resource.
- */
 export class GetVercelCiTaskAnalysisVercelCiResponseResponseBody
   extends VercelError
 {

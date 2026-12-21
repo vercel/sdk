@@ -5,15 +5,24 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndFifteen } from "@vercel/sdk/models/usereventpayload380configuration.js";
+import { FourHundredAndFifteen } from "@vercel/sdk/models/threehundredandninetyone.js";
 
-let value: FourHundredAndFifteen = {};
+let value: FourHundredAndFifteen = {
+  oldPasswordProtection: {
+    deploymentType: "all_except_custom_domains",
+  },
+  passwordProtection: {
+    deploymentType: "all",
+  },
+  scope: "team",
+};
 ```
 
 ## Fields
 
-| Field                                                        | Type                                                         | Required                                                     | Description                                                  |
-| ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| `deletedUid`                                                 | *string*                                                     | :heavy_minus_sign:                                           | N/A                                                          |
-| `deletedUser`                                                | [models.PayloadDeletedUser](../models/payloaddeleteduser.md) | :heavy_minus_sign:                                           | N/A                                                          |
-| `emailDomain`                                                | *string*                                                     | :heavy_minus_sign:                                           | N/A                                                          |
+| Field                                                                            | Type                                                                             | Required                                                                         | Description                                                                      |
+| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `oldPasswordProtection`                                                          | [models.PayloadOldPasswordProtection](../models/payloadoldpasswordprotection.md) | :heavy_check_mark:                                                               | N/A                                                                              |
+| `passwordChanged`                                                                | *boolean*                                                                        | :heavy_minus_sign:                                                               | N/A                                                                              |
+| `passwordProtection`                                                             | [models.PayloadPasswordProtection](../models/payloadpasswordprotection.md)       | :heavy_check_mark:                                                               | N/A                                                                              |
+| `scope`                                                                          | [models.UserEventPayload415Scope](../models/usereventpayload415scope.md)         | :heavy_check_mark:                                                               | N/A                                                                              |

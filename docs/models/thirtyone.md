@@ -5,7 +5,7 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThirtyOne } from "@vercel/sdk/models/usereventactasreferenceskind.js";
+import { ThirtyOne } from "@vercel/sdk/models/usereventpayloadprovider.js";
 
 let value: ThirtyOne = {};
 ```
@@ -15,6 +15,5 @@ let value: ThirtyOne = {};
 | Field              | Type               | Required           | Description        |
 | ------------------ | ------------------ | ------------------ | ------------------ |
 | `alias`            | *string*           | :heavy_minus_sign: | N/A                |
-| `aliasId`          | *string*           | :heavy_minus_sign: | N/A                |
 | `userId`           | *string*           | :heavy_minus_sign: | N/A                |
 | `username`         | *string*           | :heavy_minus_sign: | N/A                |

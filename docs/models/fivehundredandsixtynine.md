@@ -5,24 +5,19 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndSixtyNine } from "@vercel/sdk/models/fivehundredandsixtyfour.js";
+import { FiveHundredAndSixtyNine } from "@vercel/sdk/models/fivehundredandseven.js";
 
 let value: FiveHundredAndSixtyNine = {
+  processes: "stop",
   projectId: "<id>",
-  projectName: "<value>",
-  removedTeamIds: [
-    "<value 1>",
-    "<value 2>",
-  ],
-  repositoryName: "<value>",
+  sandboxName: "<value>",
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `projectId`        | *string*           | :heavy_check_mark: | N/A                |
-| `projectName`      | *string*           | :heavy_check_mark: | N/A                |
-| `removedTeamIds`   | *string*[]         | :heavy_check_mark: | N/A                |
-| `repositoryName`   | *string*           | :heavy_check_mark: | N/A                |
+| Field                                      | Type                                       | Required                                   | Description                                |
+| ------------------------------------------ | ------------------------------------------ | ------------------------------------------ | ------------------------------------------ |
+| `processes`                                | [models.Processes](../models/processes.md) | :heavy_check_mark:                         | N/A                                        |
+| `projectId`                                | *string*                                   | :heavy_check_mark:                         | N/A                                        |
+| `sandboxName`                              | *string*                                   | :heavy_check_mark:                         | N/A                                        |

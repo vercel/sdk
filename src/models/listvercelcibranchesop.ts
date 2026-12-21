@@ -91,16 +91,10 @@ export type ListVercelCiBranchesVercelCiError = {
   message: string;
 };
 
-/**
- * You do not have permission to access this resource.
- */
 export type ListVercelCiBranchesVercelCiResponseResponseBodyData = {
   error: ListVercelCiBranchesVercelCiError;
 };
 
-/**
- * You do not have permission to access this resource.
- */
 export class ListVercelCiBranchesVercelCiResponseResponseBody
   extends VercelError
 {

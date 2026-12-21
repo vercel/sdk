@@ -1,0 +1,25 @@
+# UserEventJobPayload627HeadInfo
+
+GitLab
+
+## Example Usage
+
+```typescript
+import { UserEventJobPayload627HeadInfo } from "@vercel/sdk/models/usereventpayloadprovider.js";
+
+let value: UserEventJobPayload627HeadInfo = {
+  project: {
+    id: "<id>",
+  },
+  ref: "<value>",
+  sha: "<value>",
+};
+```
+
+## Fields
+
+| Field                                                                        | Type                                                                         | Required                                                                     | Description                                                                  |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `project`                                                                    | [models.UserEventJobPayloadProject](../models/usereventjobpayloadproject.md) | :heavy_check_mark:                                                           | N/A                                                                          |
+| `ref`                                                                        | *string*                                                                     | :heavy_check_mark:                                                           | N/A                                                                          |
+| `sha`                                                                        | *string*                                                                     | :heavy_check_mark:                                                           | N/A                                                                          |

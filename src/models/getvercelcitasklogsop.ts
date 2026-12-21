@@ -139,16 +139,10 @@ export type GetVercelCiTaskLogsVercelCiError = {
   message: string;
 };
 
-/**
- * You do not have permission to access this resource.
- */
 export type GetVercelCiTaskLogsVercelCiResponseResponseBodyData = {
   error: GetVercelCiTaskLogsVercelCiError;
 };
 
-/**
- * You do not have permission to access this resource.
- */
 export class GetVercelCiTaskLogsVercelCiResponseResponseBody
   extends VercelError
 {
@@ -214,6 +208,7 @@ export type Conclusion4 = {
 export type Conclusion3 = {
   result: "failed";
   reason: string;
+  message?: string | undefined;
 };
 
 export type Conclusion2 = {
@@ -552,6 +547,7 @@ export const Conclusion3$inboundSchema: z.ZodType<
   z.object({
     result: types.literal("failed"),
     reason: types.string(),
+    message: types.optional(types.string()),
   })
 );
 

@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { EnvironmentVariables } from "@vercel/sdk/models/createprojecthasprojectsvalue.js";
+import { EnvironmentVariables } from "@vercel/sdk/models/createprojectgitcomments.js";
 
 let value: EnvironmentVariables = {
   key: "<key>",

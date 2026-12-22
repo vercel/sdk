@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { UpdateProjectBuildMachineElasticReason } from "@vercel/sdk/models/updateprojectsources.js";
+import { UpdateProjectBuildMachineElasticReason } from "@vercel/sdk/models/updateprojectenvironmentsprojectsresponse2002.js";
 
 let value: UpdateProjectBuildMachineElasticReason = "enterprise-floor";
 ```

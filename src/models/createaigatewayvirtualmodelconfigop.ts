@@ -70,20 +70,6 @@ export type CreateAiGatewayVirtualModelConfigModels =
 /**
  * The pin scope: `zone` (a geo zone) or `global`.
  */
-export const CreateAiGatewayVirtualModelConfigAiGatewayScope = {
-  Zone: "zone",
-  Global: "global",
-} as const;
-/**
- * The pin scope: `zone` (a geo zone) or `global`.
- */
-export type CreateAiGatewayVirtualModelConfigAiGatewayScope = ClosedEnum<
-  typeof CreateAiGatewayVirtualModelConfigAiGatewayScope
->;
-
-/**
- * The pin scope: `zone` (a geo zone) or `global`.
- */
 export const CreateAiGatewayVirtualModelConfigScope = {
   Zone: "zone",
   Global: "global",
@@ -95,11 +81,25 @@ export type CreateAiGatewayVirtualModelConfigScope = ClosedEnum<
   typeof CreateAiGatewayVirtualModelConfigScope
 >;
 
+/**
+ * The pin scope: `zone` (a geo zone) or `global`.
+ */
+export const CreateAiGatewayVirtualModelConfigAiGatewayScope = {
+  Zone: "zone",
+  Global: "global",
+} as const;
+/**
+ * The pin scope: `zone` (a geo zone) or `global`.
+ */
+export type CreateAiGatewayVirtualModelConfigAiGatewayScope = ClosedEnum<
+  typeof CreateAiGatewayVirtualModelConfigAiGatewayScope
+>;
+
 export type CreateAiGatewayVirtualModelConfigProviders = {
   /**
    * The pin scope: `zone` (a geo zone) or `global`.
    */
-  scope?: CreateAiGatewayVirtualModelConfigScope | undefined;
+  scope?: CreateAiGatewayVirtualModelConfigAiGatewayScope | undefined;
   /**
    * The geo zone, for example `us` or `eu`. Required when `scope` is `zone`.
    */
@@ -113,7 +113,7 @@ export type CreateAiGatewayVirtualModelConfigInferenceRegion = {
   /**
    * The pin scope: `zone` (a geo zone) or `global`.
    */
-  scope?: CreateAiGatewayVirtualModelConfigAiGatewayScope | undefined;
+  scope?: CreateAiGatewayVirtualModelConfigScope | undefined;
   /**
    * The geo zone, for example `us` or `eu`. Required when `scope` is `zone`.
    */
@@ -473,17 +473,17 @@ export function createAiGatewayVirtualModelConfigModelsToJSON(
 }
 
 /** @internal */
-export const CreateAiGatewayVirtualModelConfigAiGatewayScope$outboundSchema:
-  z.ZodNativeEnum<typeof CreateAiGatewayVirtualModelConfigAiGatewayScope> =
-    /* @__PURE__ */ lazySchema$(() =>
-      z.nativeEnum(CreateAiGatewayVirtualModelConfigAiGatewayScope)
-    );
-
-/** @internal */
 export const CreateAiGatewayVirtualModelConfigScope$outboundSchema:
   z.ZodNativeEnum<typeof CreateAiGatewayVirtualModelConfigScope> =
     /* @__PURE__ */ lazySchema$(() =>
       z.nativeEnum(CreateAiGatewayVirtualModelConfigScope)
+    );
+
+/** @internal */
+export const CreateAiGatewayVirtualModelConfigAiGatewayScope$outboundSchema:
+  z.ZodNativeEnum<typeof CreateAiGatewayVirtualModelConfigAiGatewayScope> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(CreateAiGatewayVirtualModelConfigAiGatewayScope)
     );
 
 /** @internal */
@@ -500,7 +500,8 @@ export const CreateAiGatewayVirtualModelConfigProviders$outboundSchema:
     CreateAiGatewayVirtualModelConfigProviders
   > = /* @__PURE__ */ lazySchema$(() =>
     z.object({
-      scope: CreateAiGatewayVirtualModelConfigScope$outboundSchema.optional(),
+      scope: CreateAiGatewayVirtualModelConfigAiGatewayScope$outboundSchema
+        .optional(),
       geoRegion: z.string().optional(),
     })
   );
@@ -533,8 +534,7 @@ export const CreateAiGatewayVirtualModelConfigInferenceRegion$outboundSchema:
     CreateAiGatewayVirtualModelConfigInferenceRegion
   > = /* @__PURE__ */ lazySchema$(() =>
     z.object({
-      scope: CreateAiGatewayVirtualModelConfigAiGatewayScope$outboundSchema
-        .optional(),
+      scope: CreateAiGatewayVirtualModelConfigScope$outboundSchema.optional(),
       geoRegion: z.string().optional(),
       providers: z.record(z.nullable(z.lazy(() =>
         CreateAiGatewayVirtualModelConfigProviders$outboundSchema

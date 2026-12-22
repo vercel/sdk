@@ -5,7 +5,7 @@ Password protection settings returned without the secret password hash.
 ## Example Usage
 
 ```typescript
-import { GetProjectPasswordProtection } from "@vercel/sdk/models/getprojectfrom2.js";
+import { GetProjectPasswordProtection } from "@vercel/sdk/models/getprojectto1.js";
 
 let value: GetProjectPasswordProtection = {
   deploymentType: "all",

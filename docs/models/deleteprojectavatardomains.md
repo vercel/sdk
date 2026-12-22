@@ -5,7 +5,7 @@ List of domains associated with this environment
 ## Example Usage
 
 ```typescript
-import { DeleteProjectAvatarDomains } from "@vercel/sdk/models/deleteprojectavatarchecksconclusion.js";
+import { DeleteProjectAvatarDomains } from "@vercel/sdk/models/deleteprojectavatarprojectsbranchmatcher.js";
 
 let value: DeleteProjectAvatarDomains = {
   apexName: "<value>",

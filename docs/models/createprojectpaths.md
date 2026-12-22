@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { CreateProjectPaths } from "@vercel/sdk/models/createprojectprojectsoidctokenclaims.js";
+import { CreateProjectPaths } from "@vercel/sdk/models/createprojectprojectsresponse200applicationjsonresponsebodytargetsbranchmatchertype.js";
 
 let value: CreateProjectPaths = {
   value: "<value>",

@@ -57,8 +57,6 @@ import {
   GetMicrofrontendsInGroupLastRollbackTarget$inboundSchema,
   GetMicrofrontendsInGroupLatestDeployments,
   GetMicrofrontendsInGroupLatestDeployments$inboundSchema,
-  GetMicrofrontendsInGroupLink1,
-  GetMicrofrontendsInGroupLink1$inboundSchema,
   GetMicrofrontendsInGroupLink2,
   GetMicrofrontendsInGroupLink2$inboundSchema,
   GetMicrofrontendsInGroupLink3,
@@ -75,8 +73,36 @@ import {
   GetMicrofrontendsInGroupLink8$inboundSchema,
   GetMicrofrontendsInGroupLink9,
   GetMicrofrontendsInGroupLink9$inboundSchema,
-} from "./getmicrofrontendsingrouplink1.js";
+} from "./getmicrofrontendsingrouplink2.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
+
+export type GetMicrofrontendsInGroupLinkMicrofrontendsResponse200ApplicationJSONResponseBodyProjects1DeployHooks =
+  {
+    createdAt?: number | undefined;
+    id: string;
+    name: string;
+    ref: string;
+    url: string;
+  };
+
+export type GetMicrofrontendsInGroupLink1 = {
+  createdAt?: number | undefined;
+  deployHooks: Array<
+    GetMicrofrontendsInGroupLinkMicrofrontendsResponse200ApplicationJSONResponseBodyProjects1DeployHooks
+  >;
+  gitCredentialId: string;
+  org: string;
+  productionBranch: string;
+  repo?: string | undefined;
+  repoId?: number | undefined;
+  /**
+   * A new field, should be included in all new project links, is being added just in time when a deployment is created. This is needed for Protected Git scopes.
+   */
+  repoOwnerId?: number | undefined;
+  sourceless?: boolean | undefined;
+  type: "github";
+  updatedAt?: number | undefined;
+};
 
 export type GetMicrofrontendsInGroupLink =
   | GetMicrofrontendsInGroupLink1
@@ -1561,6 +1587,18 @@ export type GetMicrofrontendsInGroupProtectionConfig = {
   sandboxUrls?: GetMicrofrontendsInGroupSandboxUrls | undefined;
 };
 
+export const GetMicrofrontendsInGroupMicrofrontendsArchitecture = {
+  Arm64: "arm64",
+  X8664: "x86_64",
+} as const;
+export type GetMicrofrontendsInGroupMicrofrontendsArchitecture = ClosedEnum<
+  typeof GetMicrofrontendsInGroupMicrofrontendsArchitecture
+>;
+
+export type GetMicrofrontendsInGroupMicrofrontendsBuildMachine = {
+  architecture?: GetMicrofrontendsInGroupMicrofrontendsArchitecture | undefined;
+};
+
 export const GetMicrofrontendsInGroupBuildMachineElasticReason = {
   BasicFloor: "basic-floor",
   BuildTimeoutFailure: "build-timeout-failure",
@@ -1681,6 +1719,7 @@ export type GetMicrofrontendsInGroupBuildMachineType = ClosedEnum<
  * Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
  */
 export type GetMicrofrontendsInGroupResourceConfig = {
+  buildMachine?: GetMicrofrontendsInGroupMicrofrontendsBuildMachine | undefined;
   buildMachineElasticLastUpdated?: number | undefined;
   buildMachineElasticReason?:
     | GetMicrofrontendsInGroupBuildMachineElasticReason
@@ -2149,6 +2188,7 @@ export type GetMicrofrontendsInGroupSecurity = {
  */
 export const GetMicrofrontendsInGroupMicrofrontendsFramework = {
   ActixWeb: "actix-web",
+  Adonisjs: "adonisjs",
   Angular: "angular",
   Ash: "ash",
   Astro: "astro",
@@ -2846,7 +2886,9 @@ export type GetMicrofrontendsInGroupProjects = {
    */
   defaultResourceConfig: GetMicrofrontendsInGroupDefaultResourceConfig;
   /**
-   * Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+   * Deprecated. Use /v1/settings/deployment-retention instead.
+   *
+   * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
    */
   deploymentExpiration: GetMicrofrontendsInGroupDeploymentExpiration;
   /**
@@ -2996,13 +3038,77 @@ export type GetMicrofrontendsInGroupResponseBody = {
 };
 
 /** @internal */
+export const GetMicrofrontendsInGroupLinkMicrofrontendsResponse200ApplicationJSONResponseBodyProjects1DeployHooks$inboundSchema:
+  z.ZodType<
+    GetMicrofrontendsInGroupLinkMicrofrontendsResponse200ApplicationJSONResponseBodyProjects1DeployHooks,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      createdAt: types.optional(types.number()),
+      id: types.string(),
+      name: types.string(),
+      ref: types.string(),
+      url: types.string(),
+    })
+  );
+
+export function getMicrofrontendsInGroupLinkMicrofrontendsResponse200ApplicationJSONResponseBodyProjects1DeployHooksFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  GetMicrofrontendsInGroupLinkMicrofrontendsResponse200ApplicationJSONResponseBodyProjects1DeployHooks,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetMicrofrontendsInGroupLinkMicrofrontendsResponse200ApplicationJSONResponseBodyProjects1DeployHooks$inboundSchema
+        .parse(JSON.parse(x)),
+    `Failed to parse 'GetMicrofrontendsInGroupLinkMicrofrontendsResponse200ApplicationJSONResponseBodyProjects1DeployHooks' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetMicrofrontendsInGroupLink1$inboundSchema: z.ZodType<
+  GetMicrofrontendsInGroupLink1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    createdAt: types.optional(types.number()),
+    deployHooks: z.array(z.lazy(() =>
+      GetMicrofrontendsInGroupLinkMicrofrontendsResponse200ApplicationJSONResponseBodyProjects1DeployHooks$inboundSchema
+    )),
+    gitCredentialId: types.string(),
+    org: types.string(),
+    productionBranch: types.string(),
+    repo: types.optional(types.string()),
+    repoId: types.optional(types.number()),
+    repoOwnerId: types.optional(types.number()),
+    sourceless: types.optional(types.boolean()),
+    type: types.literal("github"),
+    updatedAt: types.optional(types.number()),
+  })
+);
+
+export function getMicrofrontendsInGroupLink1FromJSON(
+  jsonString: string,
+): SafeParseResult<GetMicrofrontendsInGroupLink1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetMicrofrontendsInGroupLink1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetMicrofrontendsInGroupLink1' from JSON`,
+  );
+}
+
+/** @internal */
 export const GetMicrofrontendsInGroupLink$inboundSchema: z.ZodType<
   GetMicrofrontendsInGroupLink,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.union([
-    GetMicrofrontendsInGroupLink1$inboundSchema,
+    z.lazy(() => GetMicrofrontendsInGroupLink1$inboundSchema),
     GetMicrofrontendsInGroupLink2$inboundSchema,
     GetMicrofrontendsInGroupLink3$inboundSchema,
     GetMicrofrontendsInGroupLink4$inboundSchema,
@@ -3895,6 +4001,43 @@ export function getMicrofrontendsInGroupProtectionConfigFromJSON(
 }
 
 /** @internal */
+export const GetMicrofrontendsInGroupMicrofrontendsArchitecture$inboundSchema:
+  z.ZodNativeEnum<typeof GetMicrofrontendsInGroupMicrofrontendsArchitecture> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetMicrofrontendsInGroupMicrofrontendsArchitecture)
+    );
+
+/** @internal */
+export const GetMicrofrontendsInGroupMicrofrontendsBuildMachine$inboundSchema:
+  z.ZodType<
+    GetMicrofrontendsInGroupMicrofrontendsBuildMachine,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      architecture: types.optional(
+        GetMicrofrontendsInGroupMicrofrontendsArchitecture$inboundSchema,
+      ),
+    })
+  );
+
+export function getMicrofrontendsInGroupMicrofrontendsBuildMachineFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  GetMicrofrontendsInGroupMicrofrontendsBuildMachine,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetMicrofrontendsInGroupMicrofrontendsBuildMachine$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'GetMicrofrontendsInGroupMicrofrontendsBuildMachine' from JSON`,
+  );
+}
+
+/** @internal */
 export const GetMicrofrontendsInGroupBuildMachineElasticReason$inboundSchema:
   z.ZodNativeEnum<typeof GetMicrofrontendsInGroupBuildMachineElasticReason> =
     /* @__PURE__ */ lazySchema$(() =>
@@ -4154,6 +4297,9 @@ export const GetMicrofrontendsInGroupResourceConfig$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    buildMachine: types.optional(z.lazy(() =>
+      GetMicrofrontendsInGroupMicrofrontendsBuildMachine$inboundSchema
+    )),
     buildMachineElasticLastUpdated: types.optional(types.number()),
     buildMachineElasticReason: types.optional(
       GetMicrofrontendsInGroupBuildMachineElasticReason$inboundSchema,
@@ -6381,7 +6527,7 @@ export const GetMicrofrontendsInGroupProjects$inboundSchema: z.ZodType<
     ),
     link: types.optional(
       z.union([
-        GetMicrofrontendsInGroupLink1$inboundSchema,
+        z.lazy(() => GetMicrofrontendsInGroupLink1$inboundSchema),
         GetMicrofrontendsInGroupLink2$inboundSchema,
         GetMicrofrontendsInGroupLink3$inboundSchema,
         GetMicrofrontendsInGroupLink4$inboundSchema,

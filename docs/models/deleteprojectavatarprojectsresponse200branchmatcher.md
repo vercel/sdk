@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { DeleteProjectAvatarProjectsResponse200BranchMatcher } from "@vercel/sdk/models/deleteprojectavatarchecksconclusion.js";
+import { DeleteProjectAvatarProjectsResponse200BranchMatcher } from "@vercel/sdk/models/deleteprojectavatarprojectsbranchmatcher.js";
 
 let value: DeleteProjectAvatarProjectsResponse200BranchMatcher = {
   pattern: "<value>",

@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { UploadProjectAvatarDirection } from "@vercel/sdk/models/uploadprojectavatarchecksconclusion.js";
+import { UploadProjectAvatarDirection } from "@vercel/sdk/models/uploadprojectavatarprojectsbranchmatcher.js";
 
 let value: UploadProjectAvatarDirection = "downgrade";
 ```

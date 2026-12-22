@@ -5,11 +5,11 @@
 ```typescript
 import { UserEventActAsReferencesKind } from "@vercel/sdk/models/userevent.js";
 
-let value: UserEventActAsReferencesKind = "id";
+let value: UserEventActAsReferencesKind = "username";
 ```
 
 ## Values
 
 ```typescript
-"id"
+"username"
 ```

@@ -5,7 +5,7 @@ Passport configuration for the project.
 ## Example Usage
 
 ```typescript
-import { UpdateProjectPassport } from "@vercel/sdk/models/updateprojectsources.js";
+import { UpdateProjectPassport } from "@vercel/sdk/models/updateprojectenvironmentsprojectsresponse2002.js";
 
 let value: UpdateProjectPassport = {
   connectorId: "<id>",

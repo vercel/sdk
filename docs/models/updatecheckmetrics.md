@@ -1,36 +1,47 @@
 # UpdateCheckMetrics
 
+Metrics about the page
+
 ## Example Usage
 
 ```typescript
 import { UpdateCheckMetrics } from "@vercel/sdk/models/updatecheckop.js";
 
 let value: UpdateCheckMetrics = {
-  cls: {
-    source: "web-vitals",
-    value: 1319.71,
-  },
   fcp: {
+    value: 1200,
+    previousValue: 900,
     source: "web-vitals",
-    value: 4415.23,
   },
   lcp: {
+    value: 1200,
+    previousValue: 1000,
     source: "web-vitals",
-    value: 4556.81,
+  },
+  cls: {
+    value: 4,
+    previousValue: 2,
+    source: "web-vitals",
   },
   tbt: {
+    value: 3000,
+    previousValue: 3500,
     source: "web-vitals",
-    value: 285.9,
+  },
+  virtualExperienceScore: {
+    value: 30,
+    previousValue: 35,
+    source: "web-vitals",
   },
 };
 ```
 
 ## Fields
 
-| Field                                                                                      | Type                                                                                       | Required                                                                                   | Description                                                                                |
-| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| `cls`                                                                                      | [models.UpdateCheckCLS](../models/updatecheckcls.md)                                       | :heavy_check_mark:                                                                         | N/A                                                                                        |
-| `fcp`                                                                                      | [models.UpdateCheckFCP](../models/updatecheckfcp.md)                                       | :heavy_check_mark:                                                                         | N/A                                                                                        |
-| `lcp`                                                                                      | [models.UpdateCheckLCP](../models/updatechecklcp.md)                                       | :heavy_check_mark:                                                                         | N/A                                                                                        |
-| `tbt`                                                                                      | [models.UpdateCheckTBT](../models/updatechecktbt.md)                                       | :heavy_check_mark:                                                                         | N/A                                                                                        |
-| `virtualExperienceScore`                                                                   | [models.UpdateCheckVirtualExperienceScore](../models/updatecheckvirtualexperiencescore.md) | :heavy_minus_sign:                                                                         | N/A                                                                                        |
+| Field                                                                | Type                                                                 | Required                                                             | Description                                                          |
+| -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `fcp`                                                                | [models.Fcp](../models/fcp.md)                                       | :heavy_check_mark:                                                   | N/A                                                                  |
+| `lcp`                                                                | [models.Lcp](../models/lcp.md)                                       | :heavy_check_mark:                                                   | N/A                                                                  |
+| `cls`                                                                | [models.Cls](../models/cls.md)                                       | :heavy_check_mark:                                                   | N/A                                                                  |
+| `tbt`                                                                | [models.Tbt](../models/tbt.md)                                       | :heavy_check_mark:                                                   | N/A                                                                  |
+| `virtualExperienceScore`                                             | [models.VirtualExperienceScore](../models/virtualexperiencescore.md) | :heavy_minus_sign:                                                   | N/A                                                                  |

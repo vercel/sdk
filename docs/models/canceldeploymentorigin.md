@@ -5,7 +5,7 @@ Reference back to the entity on the platform that initiated the deployment.
 ## Example Usage
 
 ```typescript
-import { CancelDeploymentOrigin } from "@vercel/sdk/models/servicesheaders.js";
+import { CancelDeploymentOrigin } from "@vercel/sdk/models/canceldeploymentmissing1.js";
 
 let value: CancelDeploymentOrigin = {
   type: "id",

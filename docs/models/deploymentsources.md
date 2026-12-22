@@ -23,8 +23,8 @@ let value: DeploymentSources = {
 
 ## Fields
 
-| Field                                    | Type                                     | Required                                 | Description                              |
-| ---------------------------------------- | ---------------------------------------- | ---------------------------------------- | ---------------------------------------- |
-| `enabled`                                | *boolean*                                | :heavy_check_mark:                       | N/A                                      |
-| `environments`                           | *models.TeamEnvironments*[]              | :heavy_check_mark:                       | N/A                                      |
-| `sources`                                | [models.Sources](../models/sources.md)[] | :heavy_check_mark:                       | N/A                                      |
+| Field                                            | Type                                             | Required                                         | Description                                      |
+| ------------------------------------------------ | ------------------------------------------------ | ------------------------------------------------ | ------------------------------------------------ |
+| `enabled`                                        | *boolean*                                        | :heavy_check_mark:                               | N/A                                              |
+| `environments`                                   | *models.TeamEnvironments*[]                      | :heavy_check_mark:                               | N/A                                              |
+| `sources`                                        | [models.TeamSources](../models/teamsources.md)[] | :heavy_check_mark:                               | N/A                                              |

@@ -1,17 +1,19 @@
 # UserEventPayload589Previous
 
-Mirrors the `code-review` setting value in `@api/api-settings`.
-
 ## Example Usage
 
 ```typescript
-import { UserEventPayload589Previous } from "@vercel/sdk/models/fivehundredandseventyfour.js";
+import { UserEventPayload589Previous } from "@vercel/sdk/models/fivehundredandseventysix.js";
 
-let value: UserEventPayload589Previous = {};
+let value: UserEventPayload589Previous = {
+  enabled: false,
+  maximumOverdraft: "<value>",
+};
 ```
 
 ## Fields
 
-| Field                                                                | Type                                                                 | Required                                                             | Description                                                          |
-| -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `repositoryScope`                                                    | [models.PayloadRepositoryScope](../models/payloadrepositoryscope.md) | :heavy_minus_sign:                                                   | N/A                                                                  |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `enabled`          | *boolean*          | :heavy_check_mark: | N/A                |
+| `maximumOverdraft` | *string*           | :heavy_check_mark: | N/A                |

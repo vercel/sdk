@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetProjectSsoProtection } from "@vercel/sdk/models/getprojectfrom2.js";
+import { GetProjectSsoProtection } from "@vercel/sdk/models/getprojectto1.js";
 
 let value: GetProjectSsoProtection = {
   deploymentType: "preview",

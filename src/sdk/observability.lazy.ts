@@ -4,15 +4,182 @@
 
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import {
+  CreateObservabilityQueryRequest,
+  CreateObservabilityQueryResponseBody,
+} from "../models/createobservabilityqueryop.js";
+import {
+  DeleteObservabilityMetricMetadataRequest,
+  DeleteObservabilityMetricMetadataResponse,
+} from "../models/deleteobservabilitymetricmetadataop.js";
+import {
   GetObservabilityConfigurationProjectsRequest,
   GetObservabilityConfigurationProjectsResponseBody,
 } from "../models/getobservabilityconfigurationprojectsop.js";
 import {
+  GetObservabilityMetricMetadataRequest,
+  GetObservabilityMetricMetadataResponse,
+} from "../models/getobservabilitymetricmetadataop.js";
+import {
+  GetObservabilitySchemaByMetricIdRequest,
+  GetObservabilitySchemaByMetricIdResponseBody,
+} from "../models/getobservabilityschemabymetricidop.js";
+import {
+  GetObservabilitySchemaRequest,
+  GetObservabilitySchemaResponseBody,
+} from "../models/getobservabilityschemaop.js";
+import {
+  ListObservabilityMetricAttributesRequest,
+  ListObservabilityMetricAttributesResponse,
+} from "../models/listobservabilitymetricattributesop.js";
+import {
+  ListObservabilityMetricsRequest,
+  ListObservabilityMetricsResponse,
+} from "../models/listobservabilitymetricsop.js";
+import {
+  QueryObservabilityMetricsRequest,
+  QueryObservabilityMetricsResponse,
+} from "../models/queryobservabilitymetricsop.js";
+import {
   UpdateObservabilityConfigurationProjectRequest,
   UpdateObservabilityConfigurationProjectResponseBody,
 } from "../models/updateobservabilityconfigurationprojectop.js";
+import {
+  UpdateObservabilityMetricMetadataRequest,
+  UpdateObservabilityMetricMetadataResponse,
+} from "../models/updateobservabilitymetricmetadataop.js";
 import { APIPromise } from "../types/async.js";
 import { unwrapAsync } from "../types/fp.js";
+
+let observabilityListObservabilityMetrics$module:
+  | Promise<typeof import("../funcs/observabilityListObservabilityMetrics.js")>
+  | undefined;
+const observabilityListObservabilityMetrics =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/observabilityListObservabilityMetrics.js").observabilityListObservabilityMetrics
+    >
+  ) =>
+    new APIPromise(
+      (observabilityListObservabilityMetrics$module ??= import(
+        "../funcs/observabilityListObservabilityMetrics.js"
+      ).catch((error: unknown) => {
+        observabilityListObservabilityMetrics$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.observabilityListObservabilityMetrics(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/observabilityListObservabilityMetrics.js").observabilityListObservabilityMetrics;
+
+let observabilityQueryObservabilityMetrics$module:
+  | Promise<typeof import("../funcs/observabilityQueryObservabilityMetrics.js")>
+  | undefined;
+const observabilityQueryObservabilityMetrics =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/observabilityQueryObservabilityMetrics.js").observabilityQueryObservabilityMetrics
+    >
+  ) =>
+    new APIPromise(
+      (observabilityQueryObservabilityMetrics$module ??= import(
+        "../funcs/observabilityQueryObservabilityMetrics.js"
+      ).catch((error: unknown) => {
+        observabilityQueryObservabilityMetrics$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.observabilityQueryObservabilityMetrics(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/observabilityQueryObservabilityMetrics.js").observabilityQueryObservabilityMetrics;
+
+let observabilityListObservabilityMetricAttributes$module:
+  | Promise<
+    typeof import("../funcs/observabilityListObservabilityMetricAttributes.js")
+  >
+  | undefined;
+const observabilityListObservabilityMetricAttributes =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/observabilityListObservabilityMetricAttributes.js").observabilityListObservabilityMetricAttributes
+    >
+  ) =>
+    new APIPromise(
+      (observabilityListObservabilityMetricAttributes$module ??= import(
+        "../funcs/observabilityListObservabilityMetricAttributes.js"
+      ).catch((error: unknown) => {
+        observabilityListObservabilityMetricAttributes$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.observabilityListObservabilityMetricAttributes(...args)
+          .$inspect()
+      ),
+    )) as typeof import("../funcs/observabilityListObservabilityMetricAttributes.js").observabilityListObservabilityMetricAttributes;
+
+let observabilityGetObservabilityMetricMetadata$module:
+  | Promise<
+    typeof import("../funcs/observabilityGetObservabilityMetricMetadata.js")
+  >
+  | undefined;
+const observabilityGetObservabilityMetricMetadata =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/observabilityGetObservabilityMetricMetadata.js").observabilityGetObservabilityMetricMetadata
+    >
+  ) =>
+    new APIPromise(
+      (observabilityGetObservabilityMetricMetadata$module ??= import(
+        "../funcs/observabilityGetObservabilityMetricMetadata.js"
+      ).catch((error: unknown) => {
+        observabilityGetObservabilityMetricMetadata$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.observabilityGetObservabilityMetricMetadata(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/observabilityGetObservabilityMetricMetadata.js").observabilityGetObservabilityMetricMetadata;
+
+let observabilityUpdateObservabilityMetricMetadata$module:
+  | Promise<
+    typeof import("../funcs/observabilityUpdateObservabilityMetricMetadata.js")
+  >
+  | undefined;
+const observabilityUpdateObservabilityMetricMetadata =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/observabilityUpdateObservabilityMetricMetadata.js").observabilityUpdateObservabilityMetricMetadata
+    >
+  ) =>
+    new APIPromise(
+      (observabilityUpdateObservabilityMetricMetadata$module ??= import(
+        "../funcs/observabilityUpdateObservabilityMetricMetadata.js"
+      ).catch((error: unknown) => {
+        observabilityUpdateObservabilityMetricMetadata$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.observabilityUpdateObservabilityMetricMetadata(...args)
+          .$inspect()
+      ),
+    )) as typeof import("../funcs/observabilityUpdateObservabilityMetricMetadata.js").observabilityUpdateObservabilityMetricMetadata;
+
+let observabilityDeleteObservabilityMetricMetadata$module:
+  | Promise<
+    typeof import("../funcs/observabilityDeleteObservabilityMetricMetadata.js")
+  >
+  | undefined;
+const observabilityDeleteObservabilityMetricMetadata =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/observabilityDeleteObservabilityMetricMetadata.js").observabilityDeleteObservabilityMetricMetadata
+    >
+  ) =>
+    new APIPromise(
+      (observabilityDeleteObservabilityMetricMetadata$module ??= import(
+        "../funcs/observabilityDeleteObservabilityMetricMetadata.js"
+      ).catch((error: unknown) => {
+        observabilityDeleteObservabilityMetricMetadata$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.observabilityDeleteObservabilityMetricMetadata(...args)
+          .$inspect()
+      ),
+    )) as typeof import("../funcs/observabilityDeleteObservabilityMetricMetadata.js").observabilityDeleteObservabilityMetricMetadata;
 
 let observabilityGetObservabilityConfigurationProjects$module:
   | Promise<
@@ -60,7 +227,185 @@ const observabilityUpdateObservabilityConfigurationProject =
       ),
     )) as typeof import("../funcs/observabilityUpdateObservabilityConfigurationProject.js").observabilityUpdateObservabilityConfigurationProject;
 
+let observabilityCreateObservabilityQuery$module:
+  | Promise<typeof import("../funcs/observabilityCreateObservabilityQuery.js")>
+  | undefined;
+const observabilityCreateObservabilityQuery =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/observabilityCreateObservabilityQuery.js").observabilityCreateObservabilityQuery
+    >
+  ) =>
+    new APIPromise(
+      (observabilityCreateObservabilityQuery$module ??= import(
+        "../funcs/observabilityCreateObservabilityQuery.js"
+      ).catch((error: unknown) => {
+        observabilityCreateObservabilityQuery$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.observabilityCreateObservabilityQuery(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/observabilityCreateObservabilityQuery.js").observabilityCreateObservabilityQuery;
+
+let observabilityGetObservabilitySchema$module:
+  | Promise<typeof import("../funcs/observabilityGetObservabilitySchema.js")>
+  | undefined;
+const observabilityGetObservabilitySchema =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/observabilityGetObservabilitySchema.js").observabilityGetObservabilitySchema
+    >
+  ) =>
+    new APIPromise(
+      (observabilityGetObservabilitySchema$module ??= import(
+        "../funcs/observabilityGetObservabilitySchema.js"
+      ).catch((error: unknown) => {
+        observabilityGetObservabilitySchema$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.observabilityGetObservabilitySchema(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/observabilityGetObservabilitySchema.js").observabilityGetObservabilitySchema;
+
+let observabilityGetObservabilitySchemaByMetricId$module:
+  | Promise<
+    typeof import("../funcs/observabilityGetObservabilitySchemaByMetricId.js")
+  >
+  | undefined;
+const observabilityGetObservabilitySchemaByMetricId =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/observabilityGetObservabilitySchemaByMetricId.js").observabilityGetObservabilitySchemaByMetricId
+    >
+  ) =>
+    new APIPromise(
+      (observabilityGetObservabilitySchemaByMetricId$module ??= import(
+        "../funcs/observabilityGetObservabilitySchemaByMetricId.js"
+      ).catch((error: unknown) => {
+        observabilityGetObservabilitySchemaByMetricId$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.observabilityGetObservabilitySchemaByMetricId(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/observabilityGetObservabilitySchemaByMetricId.js").observabilityGetObservabilitySchemaByMetricId;
+
 export class Observability extends ClientSDK {
+  /**
+   * List metrics
+   *
+   * @remarks
+   * Returns the system metrics available to a team and the custom metrics recently observed for its projects.
+   *
+   * Each metric includes its identifier, description, unit, supported aggregations and dimensions for use with `POST /v1/observability/metrics`. Query access is checked separately.
+   *
+   * Results are paginated and searchable by metric ID. Project and activity filters apply only to custom metrics. A custom metric can have historical data but no activity in the default 24-hour window. An earlier `activeSince` includes older activity.
+   */
+  async listObservabilityMetrics(
+    request: ListObservabilityMetricsRequest,
+    options?: RequestOptions,
+  ): Promise<ListObservabilityMetricsResponse> {
+    return unwrapAsync(observabilityListObservabilityMetrics(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Query metrics
+   *
+   * @remarks
+   * Calculates one or more system or custom metrics over a time range for a team or selected projects.
+   *
+   * Queries can filter events using KQL, group results by dimensions and combine metrics using arithmetic formulas. For example, a query can calculate the percentage of function invocations that returned a server error, grouped by route.
+   *
+   * The response includes a summary for the full time range. Setting `bucketSeconds` or `calendarBucket` also returns a time series. Groups can be ranked by their values over the full range.
+   *
+   * When all metrics are custom, `groupBy` and KQL filters accept `plan`, `attributes.plan` and `attributes/'plan'` for the same key. Built-in and reserved names take precedence: `deploymentId` is a built-in dimension, while `attributes/'deploymentId'` is a custom attribute.
+   *
+   * See `GET /v1/observability/metrics/schema` for available metrics, aggregations and dimensions.
+   */
+  async queryObservabilityMetrics(
+    request: QueryObservabilityMetricsRequest,
+    options?: RequestOptions,
+  ): Promise<QueryObservabilityMetricsResponse> {
+    return unwrapAsync(observabilityQueryObservabilityMetrics(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List custom metric attributes
+   *
+   * @remarks
+   * Returns the attribute keys recently observed for a custom metric. `GET /v1/observability/metrics/schema` already includes these keys in `dimensions` for grouping and filtering. This endpoint searches just the attribute keys.
+   *
+   * For example, a `checkout.latency` metric might have `region`, `plan` and `paymentMethod` attributes. Results are paginated and include keys, not values.
+   */
+  async listObservabilityMetricAttributes(
+    request: ListObservabilityMetricAttributesRequest,
+    options?: RequestOptions,
+  ): Promise<ListObservabilityMetricAttributesResponse> {
+    return unwrapAsync(observabilityListObservabilityMetricAttributes(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Get custom metric metadata
+   *
+   * @remarks
+   * Returns the description and unit configured for a custom metric across the team. A null `metadata` field means no metadata is configured, not that the metric is unknown. Requires permission to read Observability data.
+   */
+  async getObservabilityMetricMetadata(
+    request: GetObservabilityMetricMetadataRequest,
+    options?: RequestOptions,
+  ): Promise<GetObservabilityMetricMetadataResponse> {
+    return unwrapAsync(observabilityGetObservabilityMetricMetadata(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Set custom metric metadata
+   *
+   * @remarks
+   * Creates or replaces the description and unit of a custom metric for the team without changing recorded observations. Omitting `description` removes the previous description. Requires permission to update Observability notebooks.
+   */
+  async updateObservabilityMetricMetadata(
+    request: UpdateObservabilityMetricMetadataRequest,
+    options?: RequestOptions,
+  ): Promise<UpdateObservabilityMetricMetadataResponse> {
+    return unwrapAsync(observabilityUpdateObservabilityMetricMetadata(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Delete custom metric metadata
+   *
+   * @remarks
+   * Removes the description and unit configured for a custom metric across all projects in the team. The metric and its recorded observations are not deleted. Requires permission to update Observability notebooks.
+   */
+  async deleteObservabilityMetricMetadata(
+    request: DeleteObservabilityMetricMetadataRequest,
+    options?: RequestOptions,
+  ): Promise<DeleteObservabilityMetricMetadataResponse> {
+    return unwrapAsync(observabilityDeleteObservabilityMetricMetadata(
+      this,
+      request,
+      options,
+    ));
+  }
+
   /**
    * Lists disabled Observability Plus projects
    *
@@ -89,6 +434,63 @@ export class Observability extends ClientSDK {
     options?: RequestOptions,
   ): Promise<UpdateObservabilityConfigurationProjectResponseBody> {
     return unwrapAsync(observabilityUpdateObservabilityConfigurationProject(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Deprecated: Use POST /v1/observability/metrics instead. Query observability metrics
+   *
+   * @remarks
+   * Runs a legacy observability metrics query for a team or project. This endpoint is deprecated. Use `POST /v1/observability/metrics` instead.
+   *
+   * @deprecated method: This will be removed in a future release, please migrate away from it as soon as possible.
+   */
+  async createObservabilityQuery(
+    request: CreateObservabilityQueryRequest,
+    options?: RequestOptions,
+  ): Promise<CreateObservabilityQueryResponseBody> {
+    return unwrapAsync(observabilityCreateObservabilityQuery(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Deprecated: Use GET /v1/observability/metrics/schema instead. List observability metrics schema
+   *
+   * @remarks
+   * Lists the queryable observability metrics for a team. This endpoint is deprecated. Use `GET /v1/observability/metrics/schema` instead.
+   *
+   * @deprecated method: This will be removed in a future release, please migrate away from it as soon as possible.
+   */
+  async getObservabilitySchema(
+    request: GetObservabilitySchemaRequest,
+    options?: RequestOptions,
+  ): Promise<GetObservabilitySchemaResponseBody> {
+    return unwrapAsync(observabilityGetObservabilitySchema(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Deprecated: Use GET /v1/observability/metrics/schema instead. Get observability metric schema detail
+   *
+   * @remarks
+   * Returns the dimensions, unit, and aggregations for one or more observability metrics matching `metricId`. This endpoint is deprecated. Use `GET /v1/observability/metrics/schema` instead.
+   *
+   * @deprecated method: This will be removed in a future release, please migrate away from it as soon as possible.
+   */
+  async getObservabilitySchemaByMetricId(
+    request: GetObservabilitySchemaByMetricIdRequest,
+    options?: RequestOptions,
+  ): Promise<Array<GetObservabilitySchemaByMetricIdResponseBody>> {
+    return unwrapAsync(observabilityGetObservabilitySchemaByMetricId(
       this,
       request,
       options,

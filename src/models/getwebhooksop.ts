@@ -341,6 +341,7 @@ export type ResponseBodyEvents = ClosedEnum<typeof ResponseBodyEvents>;
 
 export const GetWebhooksResponseBodyFramework = {
   ActixWeb: "actix-web",
+  Adonisjs: "adonisjs",
   Angular: "angular",
   Ash: "ash",
   Astro: "astro",

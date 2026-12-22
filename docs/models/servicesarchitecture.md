@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ServicesArchitecture } from "@vercel/sdk/models/servicesheaders.js";
+import { ServicesArchitecture } from "@vercel/sdk/models/canceldeploymentmissing1.js";
 
 let value: ServicesArchitecture = "x86_64";
 ```

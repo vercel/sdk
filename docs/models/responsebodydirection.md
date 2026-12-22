@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ResponseBodyDirection } from "@vercel/sdk/models/responsebodyssoprotection.js";
+import { ResponseBodyDirection } from "@vercel/sdk/models/responsebodyratelimit.js";
 
 let value: ResponseBodyDirection = "upgrade";
 ```

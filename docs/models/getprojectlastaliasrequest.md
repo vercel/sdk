@@ -5,7 +5,7 @@ The last promote or rollback request for the project and its job status. Only po
 ## Example Usage
 
 ```typescript
-import { GetProjectLastAliasRequest } from "@vercel/sdk/models/getprojectprojectsbranchmatcher.js";
+import { GetProjectLastAliasRequest } from "@vercel/sdk/models/getprojectaliaserror.js";
 
 let value: GetProjectLastAliasRequest = {
   fromDeploymentId: "<id>",

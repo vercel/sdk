@@ -8,6 +8,17 @@ import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
 
+export type GetObservabilitySchemaRequest = {
+  /**
+   * The Team identifier to perform the request on behalf of.
+   */
+  teamId?: string | undefined;
+  /**
+   * The Team slug to perform the request on behalf of.
+   */
+  slug?: string | undefined;
+};
+
 export type GetObservabilitySchemaMetrics = {
   description: string;
   id: string;
@@ -16,6 +27,34 @@ export type GetObservabilitySchemaMetrics = {
 export type GetObservabilitySchemaResponseBody = {
   metrics: Array<GetObservabilitySchemaMetrics>;
 };
+
+/** @internal */
+export type GetObservabilitySchemaRequest$Outbound = {
+  teamId?: string | undefined;
+  slug?: string | undefined;
+};
+
+/** @internal */
+export const GetObservabilitySchemaRequest$outboundSchema: z.ZodType<
+  GetObservabilitySchemaRequest$Outbound,
+  z.ZodTypeDef,
+  GetObservabilitySchemaRequest
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    teamId: z.string().optional(),
+    slug: z.string().optional(),
+  })
+);
+
+export function getObservabilitySchemaRequestToJSON(
+  getObservabilitySchemaRequest: GetObservabilitySchemaRequest,
+): string {
+  return JSON.stringify(
+    GetObservabilitySchemaRequest$outboundSchema.parse(
+      getObservabilitySchemaRequest,
+    ),
+  );
+}
 
 /** @internal */
 export const GetObservabilitySchemaMetrics$inboundSchema: z.ZodType<

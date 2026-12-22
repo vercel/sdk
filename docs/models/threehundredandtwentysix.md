@@ -5,28 +5,17 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndTwentySix } from "@vercel/sdk/models/payloadpreviousbudget.js";
+import { ThreeHundredAndTwentySix } from "@vercel/sdk/models/usereventpayloadappliesto.js";
 
 let value: ThreeHundredAndTwentySix = {
-  moderationPolicyCount: 1856.3,
-  piiRedaction: {
-    from: true,
-    to: false,
-  },
-  policiesAdded: [
-    "<value 1>",
-  ],
-  policiesModified: [],
-  policiesRemoved: [],
+  amount: "185.63",
+  purchaseIntentId: "<id>",
 };
 ```
 
 ## Fields
 
-| Field                                            | Type                                             | Required                                         | Description                                      |
-| ------------------------------------------------ | ------------------------------------------------ | ------------------------------------------------ | ------------------------------------------------ |
-| `moderationPolicyCount`                          | *number*                                         | :heavy_check_mark:                               | N/A                                              |
-| `piiRedaction`                                   | [models.PiiRedaction](../models/piiredaction.md) | :heavy_check_mark:                               | N/A                                              |
-| `policiesAdded`                                  | *string*[]                                       | :heavy_check_mark:                               | N/A                                              |
-| `policiesModified`                               | *string*[]                                       | :heavy_check_mark:                               | N/A                                              |
-| `policiesRemoved`                                | *string*[]                                       | :heavy_check_mark:                               | N/A                                              |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `amount`           | *string*           | :heavy_check_mark: | N/A                |
+| `purchaseIntentId` | *string*           | :heavy_check_mark: | N/A                |

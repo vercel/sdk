@@ -29,6 +29,7 @@ export type GetAllLogDrainsRequest = {
 
 export const GetAllLogDrainsFramework = {
   ActixWeb: "actix-web",
+  Adonisjs: "adonisjs",
   Angular: "angular",
   Ash: "ash",
   Astro: "astro",

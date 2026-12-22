@@ -20,6 +20,10 @@ export type EnvVarEnvironmentsTarget = EnvVarEnvironments | string;
 export type ConnectIntegrationResourceToProjectRequestBody = {
   projectId: string;
   /**
+   * Custom prefix for this connection’s environment variables. For example, `MY_APP` produces `MY_APP_DATABASE_URL`. Use uppercase letters, digits and single underscores between words. Start with a letter. Omit the field or pass `null` or an empty string to keep provider defaults. If a name is reserved, retry with a different prefix on the same resource.
+   */
+  envVarPrefix?: string | null | undefined;
+  /**
    * The environments to add the environment variables to. Defaults to `production`, `preview` and `development`. When `makeEnvVarsSensitive` is `true`, defaults to `production` and `preview`. Locked resources can only target `production`, which is also their default.
    */
   envVarEnvironments?: Array<EnvVarEnvironments | string> | undefined;
@@ -71,6 +75,7 @@ export function envVarEnvironmentsTargetToJSON(
 /** @internal */
 export type ConnectIntegrationResourceToProjectRequestBody$Outbound = {
   projectId: string;
+  envVarPrefix?: string | null | undefined;
   envVarEnvironments?: Array<string | string> | undefined;
   makeEnvVarsSensitive?: boolean | undefined;
 };
@@ -84,6 +89,7 @@ export const ConnectIntegrationResourceToProjectRequestBody$outboundSchema:
   > = /* @__PURE__ */ lazySchema$(() =>
     z.object({
       projectId: z.string(),
+      envVarPrefix: z.nullable(z.string()).optional(),
       envVarEnvironments: z.array(
         smartUnion([EnvVarEnvironments$outboundSchema, z.string()]),
       ).optional(),

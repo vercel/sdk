@@ -5,7 +5,7 @@ Bindings to services in the same deployment.
 ## Example Usage
 
 ```typescript
-import { GetDeploymentServicesDeploymentsResponseBindings } from "@vercel/sdk/models/getdeploymentroutesdeploymentshas.js";
+import { GetDeploymentServicesDeploymentsResponseBindings } from "@vercel/sdk/models/getdeploymenthasdeploymentsresponse200applicationjsonresponsebody2services2routesvalue.js";
 
 let value: GetDeploymentServicesDeploymentsResponseBindings = {
   env: "<value>",

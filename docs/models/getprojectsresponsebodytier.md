@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetProjectsResponseBodyTier } from "@vercel/sdk/models/getprojectscontenthint8.js";
+import { GetProjectsResponseBodyTier } from "@vercel/sdk/models/getprojectscontenthint14.js";
 
 let value: GetProjectsResponseBodyTier = "critical";
 ```

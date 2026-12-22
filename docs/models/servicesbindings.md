@@ -5,7 +5,7 @@ Caller-side bindings to other services.
 ## Example Usage
 
 ```typescript
-import { ServicesBindings } from "@vercel/sdk/models/createdeploymentservicesaffinity.js";
+import { ServicesBindings } from "@vercel/sdk/models/createdeploymentservicesdeploymentsbuilder.js";
 
 let value: ServicesBindings = {
   env: "<value>",

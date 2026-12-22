@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetProjectsResponseBodyTransforms } from "@vercel/sdk/models/responsebodyssoprotection.js";
+import { GetProjectsResponseBodyTransforms } from "@vercel/sdk/models/responsebodyratelimit.js";
 
 let value: GetProjectsResponseBodyTransforms = {
   args: "<value>",

@@ -133,7 +133,7 @@ export type VirtualExperienceScore = {
 /**
  * Metrics about the page
  */
-export type Metrics = {
+export type UpdateCheckMetrics = {
   fcp: Fcp;
   lcp: Lcp;
   cls: Cls;
@@ -148,7 +148,7 @@ export type UpdateCheckOutput = {
   /**
    * Metrics about the page
    */
-  metrics?: Metrics | undefined;
+  metrics?: UpdateCheckMetrics | undefined;
 };
 
 export type UpdateCheckRequestBody = {
@@ -282,7 +282,7 @@ export type UpdateCheckVirtualExperienceScore = {
   value: number | null;
 };
 
-export type UpdateCheckMetrics = {
+export type UpdateCheckChecksMetrics = {
   cls: UpdateCheckCLS;
   fcp: UpdateCheckFCP;
   lcp: UpdateCheckLCP;
@@ -291,7 +291,7 @@ export type UpdateCheckMetrics = {
 };
 
 export type UpdateCheckChecksOutput = {
-  metrics?: UpdateCheckMetrics | undefined;
+  metrics?: UpdateCheckChecksMetrics | undefined;
 };
 
 export const UpdateCheckChecksStatus = {
@@ -476,7 +476,7 @@ export function virtualExperienceScoreToJSON(
 }
 
 /** @internal */
-export type Metrics$Outbound = {
+export type UpdateCheckMetrics$Outbound = {
   FCP: Fcp$Outbound;
   LCP: Lcp$Outbound;
   CLS: Cls$Outbound;
@@ -485,10 +485,10 @@ export type Metrics$Outbound = {
 };
 
 /** @internal */
-export const Metrics$outboundSchema: z.ZodType<
-  Metrics$Outbound,
+export const UpdateCheckMetrics$outboundSchema: z.ZodType<
+  UpdateCheckMetrics$Outbound,
   z.ZodTypeDef,
-  Metrics
+  UpdateCheckMetrics
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     fcp: z.lazy(() => Fcp$outboundSchema),
@@ -507,13 +507,17 @@ export const Metrics$outboundSchema: z.ZodType<
   })
 );
 
-export function metricsToJSON(metrics: Metrics): string {
-  return JSON.stringify(Metrics$outboundSchema.parse(metrics));
+export function updateCheckMetricsToJSON(
+  updateCheckMetrics: UpdateCheckMetrics,
+): string {
+  return JSON.stringify(
+    UpdateCheckMetrics$outboundSchema.parse(updateCheckMetrics),
+  );
 }
 
 /** @internal */
 export type UpdateCheckOutput$Outbound = {
-  metrics?: Metrics$Outbound | undefined;
+  metrics?: UpdateCheckMetrics$Outbound | undefined;
 };
 
 /** @internal */
@@ -523,7 +527,7 @@ export const UpdateCheckOutput$outboundSchema: z.ZodType<
   UpdateCheckOutput
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    metrics: z.lazy(() => Metrics$outboundSchema).optional(),
+    metrics: z.lazy(() => UpdateCheckMetrics$outboundSchema).optional(),
   })
 );
 
@@ -771,8 +775,8 @@ export function updateCheckVirtualExperienceScoreFromJSON(
 }
 
 /** @internal */
-export const UpdateCheckMetrics$inboundSchema: z.ZodType<
-  UpdateCheckMetrics,
+export const UpdateCheckChecksMetrics$inboundSchema: z.ZodType<
+  UpdateCheckChecksMetrics,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -794,13 +798,13 @@ export const UpdateCheckMetrics$inboundSchema: z.ZodType<
   })
 );
 
-export function updateCheckMetricsFromJSON(
+export function updateCheckChecksMetricsFromJSON(
   jsonString: string,
-): SafeParseResult<UpdateCheckMetrics, SDKValidationError> {
+): SafeParseResult<UpdateCheckChecksMetrics, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => UpdateCheckMetrics$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UpdateCheckMetrics' from JSON`,
+    (x) => UpdateCheckChecksMetrics$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UpdateCheckChecksMetrics' from JSON`,
   );
 }
 
@@ -811,7 +815,9 @@ export const UpdateCheckChecksOutput$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    metrics: types.optional(z.lazy(() => UpdateCheckMetrics$inboundSchema)),
+    metrics: types.optional(
+      z.lazy(() => UpdateCheckChecksMetrics$inboundSchema),
+    ),
   })
 );
 

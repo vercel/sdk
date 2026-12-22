@@ -5,7 +5,7 @@ The Vercel region sandboxes in this project are created in by default.
 ## Example Usage
 
 ```typescript
-import { CreateProjectRegion } from "@vercel/sdk/models/createprojecthasprojectsvalue.js";
+import { CreateProjectRegion } from "@vercel/sdk/models/createprojectgitcomments.js";
 
 let value: CreateProjectRegion = "iad1";
 ```

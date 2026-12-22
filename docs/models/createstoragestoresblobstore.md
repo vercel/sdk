@@ -1,6 +1,6 @@
 # CreateStorageStoresBlobStore
 
-OpenApiStoreFields for a Blob store. Not a type parameter on OpenApiStoreFields, since the generator can't read those (see above).
+The newly created Blob store.
 
 ## Example Usage
 

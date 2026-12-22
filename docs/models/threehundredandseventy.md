@@ -5,29 +5,15 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndSeventy } from "@vercel/sdk/models/payloadpreviousbudget.js";
+import { ThreeHundredAndSeventy } from "@vercel/sdk/models/usereventpayloadappliesto.js";
 
 let value: ThreeHundredAndSeventy = {
-  environment: "<value>",
-  expiresIn: 5059.93,
-  flags: [
-    "<value 1>",
-  ],
-  projectId: "<id>",
-  projectIds: [
-    "<value 1>",
-    "<value 2>",
-  ],
+  action: "enable",
 };
 ```
 
 ## Fields
 
-| Field                                                                 | Type                                                                  | Required                                                              | Description                                                           |
-| --------------------------------------------------------------------- | --------------------------------------------------------------------- | --------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| `environment`                                                         | *string*                                                              | :heavy_check_mark:                                                    | N/A                                                                   |
-| `expiresIn`                                                           | *number*                                                              | :heavy_check_mark:                                                    | Seconds until the overrides expire.                                   |
-| `flags`                                                               | *string*[]                                                            | :heavy_check_mark:                                                    | The keys of the overridden flags, never their values.                 |
-| `projectId`                                                           | *string*                                                              | :heavy_check_mark:                                                    | N/A                                                                   |
-| `projectIds`                                                          | *string*[]                                                            | :heavy_check_mark:                                                    | The projects that accept the overrides: a whole microfrontends group. |
-| `projectName`                                                         | *string*                                                              | :heavy_minus_sign:                                                    | N/A                                                                   |
+| Field                                                                      | Type                                                                       | Required                                                                   | Description                                                                |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `action`                                                                   | [models.UserEventPayload370Action](../models/usereventpayload370action.md) | :heavy_check_mark:                                                         | N/A                                                                        |

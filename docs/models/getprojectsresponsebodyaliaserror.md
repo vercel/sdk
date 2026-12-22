@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetProjectsResponseBodyAliasError } from "@vercel/sdk/models/responsebodyssoprotection.js";
+import { GetProjectsResponseBodyAliasError } from "@vercel/sdk/models/responsebodyratelimit.js";
 
 let value: GetProjectsResponseBodyAliasError = {
   code: "<value>",

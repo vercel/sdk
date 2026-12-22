@@ -5,7 +5,7 @@ A Kubernetes-style HTTP liveness probe.
 ## Example Usage
 
 ```typescript
-import { CancelDeploymentServicesLivenessProbe } from "@vercel/sdk/models/servicesheaders.js";
+import { CancelDeploymentServicesLivenessProbe } from "@vercel/sdk/models/canceldeploymentmissing1.js";
 
 let value: CancelDeploymentServicesLivenessProbe = {
   httpGet: {

@@ -5,7 +5,7 @@ Routing Middleware for this service.
 ## Example Usage
 
 ```typescript
-import { GetDeploymentServicesProxy } from "@vercel/sdk/models/getdeploymentroutesdeploymentshas.js";
+import { GetDeploymentServicesProxy } from "@vercel/sdk/models/getdeploymenthasdeploymentsresponse200applicationjsonresponsebody2services2routesvalue.js";
 
 let value: GetDeploymentServicesProxy = {
   entrypoint: "<value>",

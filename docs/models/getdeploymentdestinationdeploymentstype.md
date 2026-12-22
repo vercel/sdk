@@ -5,7 +5,7 @@ Optional explicit format marker. The destination is identified by the presence o
 ## Example Usage
 
 ```typescript
-import { GetDeploymentDestinationDeploymentsType } from "@vercel/sdk/models/getdeploymentroutesdeploymentshas.js";
+import { GetDeploymentDestinationDeploymentsType } from "@vercel/sdk/models/getdeploymenthasdeploymentsresponse200applicationjsonresponsebody2services2routesvalue.js";
 
 let value: GetDeploymentDestinationDeploymentsType = "service";
 ```

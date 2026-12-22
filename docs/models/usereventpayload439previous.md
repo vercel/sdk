@@ -1,11 +1,11 @@
 # UserEventPayload439Previous
 
-The deleted configuration's assignments — the audit record's before-side.
+The overwritten assignments; `null` when the upsert created the group.
 
 ## Example Usage
 
 ```typescript
-import { UserEventPayload439Previous } from "@vercel/sdk/models/payloadorganizationpermissions.js";
+import { UserEventPayload439Previous } from "@vercel/sdk/models/usereventpayload392scope.js";
 
 let value: UserEventPayload439Previous = {
   organizationPermissions: [
@@ -18,8 +18,8 @@ let value: UserEventPayload439Previous = {
 
 ## Fields
 
-| Field                                                                                                    | Type                                                                                                     | Required                                                                                                 | Description                                                                                              |
-| -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `organizationPermissions`                                                                                | [models.UserEventPayloadOrganizationPermissions](../models/usereventpayloadorganizationpermissions.md)[] | :heavy_check_mark:                                                                                       | N/A                                                                                                      |
-| `teamRoles`                                                                                              | [models.UserEventPayloadTeamRoles](../models/usereventpayloadteamroles.md)[]                             | :heavy_check_mark:                                                                                       | N/A                                                                                                      |
-| `teams`                                                                                                  | Record<string, [models.UserEventPayloadTeams](../models/usereventpayloadteams.md)>                       | :heavy_check_mark:                                                                                       | N/A                                                                                                      |
+| Field                                                                                              | Type                                                                                               | Required                                                                                           | Description                                                                                        |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `organizationPermissions`                                                                          | [models.PayloadOrganizationPermissions](../models/payloadorganizationpermissions.md)[]             | :heavy_check_mark:                                                                                 | N/A                                                                                                |
+| `teamRoles`                                                                                        | [models.UserEventPayload439PreviousTeamRoles](../models/usereventpayload439previousteamroles.md)[] | :heavy_check_mark:                                                                                 | N/A                                                                                                |
+| `teams`                                                                                            | Record<string, [models.PayloadTeams](../models/payloadteams.md)>                                   | :heavy_check_mark:                                                                                 | N/A                                                                                                |

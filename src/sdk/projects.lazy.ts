@@ -19,7 +19,7 @@ import {
   CreateProjectEnvRequest,
   CreateProjectEnvResponseBody,
 } from "../models/createprojectenvop.js";
-import { CreateProjectRequest } from "../models/createprojecthasprojectsvalue.js";
+import { CreateProjectRequest } from "../models/createprojectgitcomments.js";
 import { CreateProjectResponseBody } from "../models/createprojectresponsebody.js";
 import {
   CreateProjectTransferRequestRequest,
@@ -29,7 +29,7 @@ import {
   CreateTraceSessionRequest,
   CreateTraceSessionResponseBody,
 } from "../models/createtracesessionop.js";
-import { DeleteProjectAvatarRequest } from "../models/deleteprojectavatarchecksconclusion.js";
+import { DeleteProjectAvatarRequest } from "../models/deleteprojectavatarprojectsbranchmatcher.js";
 import { DeleteProjectAvatarResponseBody } from "../models/deleteprojectavatarresponsebody.js";
 import { DeleteProjectRequest } from "../models/deleteprojectop.js";
 import {
@@ -40,6 +40,7 @@ import {
   FilterProjectEnvsRequest,
   FilterProjectEnvsResponseBody,
 } from "../models/filterprojectenvsop.js";
+import { GetProjectRequest } from "../models/getprojectaliaserror.js";
 import {
   GetProjectDomainRequest,
   GetProjectDomainResponseBody,
@@ -52,9 +53,9 @@ import {
   GetProjectEnvRequest,
   GetProjectEnvResponseBody,
 } from "../models/getprojectenvop.js";
-import { GetProjectRequest } from "../models/getprojectprojectsbranchmatcher.js";
 import { GetProjectResponseBody } from "../models/getprojectresponsebody.js";
 import { GetProjectsResponseBody } from "../models/getprojectsresponsebody.js";
+import { GetProjectsRequest } from "../models/getprojectsresponsebodyprojectsresponse200applicationjson3projectslastaliasrequesttype.js";
 import {
   GetProjectTokenRequest,
   GetProjectTokenResponseBody,
@@ -63,6 +64,10 @@ import {
   GetProjectTraceRequest,
   GetProjectTraceResponseBody,
 } from "../models/getprojecttraceop.js";
+import {
+  GetProjectTrustedSourcesRequest,
+  GetProjectTrustedSourcesResponseBody,
+} from "../models/getprojecttrustedsourcesop.js";
 import {
   ListPromoteAliasesRequest,
   ListPromoteAliasesResponseBody,
@@ -82,22 +87,25 @@ import {
 } from "../models/removeprojectenvop.js";
 import { RequestPromoteRequest } from "../models/requestpromoteop.js";
 import { RequestRollbackRequest } from "../models/requestrollbackop.js";
-import { GetProjectsRequest } from "../models/responsebodylastrollbacktarget.js";
 import { UnpauseProjectRequest } from "../models/unpauseprojectop.js";
-import { UpdateMicrofrontendsRequest } from "../models/updatemicrofrontendsbuilds.js";
+import { UpdateMicrofrontendsRequest } from "../models/updatemicrofrontendsprojectsresponse200applicationjsonresponsebodylatestdeploymentstype.js";
 import { UpdateMicrofrontendsResponseBody } from "../models/updatemicrofrontendsresponsebody.js";
 import {
   UpdateProjectDomainRequest,
   UpdateProjectDomainResponseBody,
 } from "../models/updateprojectdomainop.js";
+import { UpdateProjectRequest } from "../models/updateprojectenvironmentsprojectsresponse2002.js";
 import {
   UpdateProjectProtectionBypassRequest,
   UpdateProjectProtectionBypassResponseBody,
 } from "../models/updateprojectprotectionbypassop.js";
 import { UpdateProjectResponseBody } from "../models/updateprojectresponsebody.js";
 import { UpdateProjectsByProjectIdRollbackByDeploymentIdUpdateDescriptionRequest } from "../models/updateprojectsbyprojectidrollbackbydeploymentidupdatedescriptionop.js";
-import { UpdateProjectRequest } from "../models/updateprojectsources.js";
-import { UploadProjectAvatarRequest } from "../models/uploadprojectavatarchecksconclusion.js";
+import {
+  UpdateProjectTrustedSourcesRequest,
+  UpdateProjectTrustedSourcesResponseBody,
+} from "../models/updateprojecttrustedsourcesop.js";
+import { UploadProjectAvatarRequest } from "../models/uploadprojectavatarprojectsbranchmatcher.js";
 import { UploadProjectAvatarResponseBody } from "../models/uploadprojectavatarresponsebody.js";
 import {
   VerifyProjectDomainRequest,
@@ -597,6 +605,46 @@ const projectsUpdateProjectProtectionBypass =
         module.projectsUpdateProjectProtectionBypass(...args).$inspect()
       ),
     )) as typeof import("../funcs/projectsUpdateProjectProtectionBypass.js").projectsUpdateProjectProtectionBypass;
+
+let projectsGetProjectTrustedSources$module:
+  | Promise<typeof import("../funcs/projectsGetProjectTrustedSources.js")>
+  | undefined;
+const projectsGetProjectTrustedSources =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/projectsGetProjectTrustedSources.js").projectsGetProjectTrustedSources
+    >
+  ) =>
+    new APIPromise(
+      (projectsGetProjectTrustedSources$module ??= import(
+        "../funcs/projectsGetProjectTrustedSources.js"
+      ).catch((error: unknown) => {
+        projectsGetProjectTrustedSources$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.projectsGetProjectTrustedSources(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/projectsGetProjectTrustedSources.js").projectsGetProjectTrustedSources;
+
+let projectsUpdateProjectTrustedSources$module:
+  | Promise<typeof import("../funcs/projectsUpdateProjectTrustedSources.js")>
+  | undefined;
+const projectsUpdateProjectTrustedSources =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/projectsUpdateProjectTrustedSources.js").projectsUpdateProjectTrustedSources
+    >
+  ) =>
+    new APIPromise(
+      (projectsUpdateProjectTrustedSources$module ??= import(
+        "../funcs/projectsUpdateProjectTrustedSources.js"
+      ).catch((error: unknown) => {
+        projectsUpdateProjectTrustedSources$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.projectsUpdateProjectTrustedSources(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/projectsUpdateProjectTrustedSources.js").projectsUpdateProjectTrustedSources;
 
 let projectsRequestRollback$module:
   | Promise<typeof import("../funcs/projectsRequestRollback.js")>
@@ -1174,6 +1222,40 @@ export class Projects extends ClientSDK {
     options?: RequestOptions,
   ): Promise<UpdateProjectProtectionBypassResponseBody> {
     return unwrapAsync(projectsUpdateProjectProtectionBypass(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Get Trusted Sources
+   *
+   * @remarks
+   * Get the Deployment Protection Trusted Sources of a project.
+   */
+  async getProjectTrustedSources(
+    request: GetProjectTrustedSourcesRequest,
+    options?: RequestOptions,
+  ): Promise<GetProjectTrustedSourcesResponseBody> {
+    return unwrapAsync(projectsGetProjectTrustedSources(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update Trusted Sources
+   *
+   * @remarks
+   * Replace the Deployment Protection Trusted Sources of a project. Send `null` to clear them.
+   */
+  async updateProjectTrustedSources(
+    request: UpdateProjectTrustedSourcesRequest,
+    options?: RequestOptions,
+  ): Promise<UpdateProjectTrustedSourcesResponseBody> {
+    return unwrapAsync(projectsUpdateProjectTrustedSources(
       this,
       request,
       options,

@@ -5,7 +5,7 @@
 ## Example Usage
 
 ```typescript
-import { CreateProjectGitSources } from "@vercel/sdk/models/createprojecthasprojectsvalue.js";
+import { CreateProjectGitSources } from "@vercel/sdk/models/createprojectgitcomments.js";
 
 let value: CreateProjectGitSources = {
   enabled: true,

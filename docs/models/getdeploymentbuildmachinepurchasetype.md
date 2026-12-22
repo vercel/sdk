@@ -5,7 +5,7 @@ Machine type purchased for this build.
 ## Example Usage
 
 ```typescript
-import { GetDeploymentBuildMachinePurchaseType } from "@vercel/sdk/models/getdeploymenttransforms1.js";
+import { GetDeploymentBuildMachinePurchaseType } from "@vercel/sdk/models/getdeploymenttransformstarget.js";
 
 let value: GetDeploymentBuildMachinePurchaseType = "enhanced";
 ```

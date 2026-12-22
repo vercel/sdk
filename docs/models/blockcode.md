@@ -5,7 +5,7 @@ The NSNB decision code for the seat block. TODO: We should consolidate block typ
 ## Example Usage
 
 ```typescript
-import { BlockCode } from "@vercel/sdk/models/servicesheaders.js";
+import { BlockCode } from "@vercel/sdk/models/canceldeploymentmissing1.js";
 
 let value: BlockCode = "COMMIT_AUTHOR_REQUIRED";
 ```

@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ResponseBodyGitComments } from "@vercel/sdk/models/responsebodyssoprotection.js";
+import { ResponseBodyGitComments } from "@vercel/sdk/models/responsebodyratelimit.js";
 
 let value: ResponseBodyGitComments = {
   onCommit: true,

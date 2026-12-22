@@ -13,7 +13,7 @@ import { extractSecurity, resolveGlobalSecurity } from "../lib/security.js";
 import {
   DeleteProjectAvatarRequest,
   DeleteProjectAvatarRequest$outboundSchema,
-} from "../models/deleteprojectavatarchecksconclusion.js";
+} from "../models/deleteprojectavatarprojectsbranchmatcher.js";
 import {
   DeleteProjectAvatarResponseBody,
   DeleteProjectAvatarResponseBody$inboundSchema,

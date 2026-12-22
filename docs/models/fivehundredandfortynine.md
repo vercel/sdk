@@ -5,24 +5,24 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndFortyNine } from "@vercel/sdk/models/fivehundredandseven.js";
+import { FiveHundredAndFortyNine } from "@vercel/sdk/models/fivehundredandnine.js";
 
 let value: FiveHundredAndFortyNine = {
   budget: {
-    createdAt: 3522.78,
-    fixedBudget: 5946.46,
-    id: "<id>",
-    isActive: false,
-    notifiedAt: [
-      2653.95,
-      1267.75,
-      137.31,
-    ],
-    previousSpend: [
-      1710.2,
-    ],
-    teamId: "<id>",
-    type: "fixed",
+    budgetItem: {
+      createdAt: 8737.7,
+      fixedBudget: 6486.88,
+      id: "<id>",
+      isActive: true,
+      notifiedAt: [],
+      previousSpend: [
+        8768.88,
+        3731.72,
+        4957.43,
+      ],
+      teamId: "<id>",
+      type: "fixed",
+    },
   },
 };
 ```
@@ -31,8 +31,6 @@ let value: FiveHundredAndFortyNine = {
 
 | Field                                                                      | Type                                                                       | Required                                                                   | Description                                                                |
 | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| `budget`                                                                   | [models.UserEventPayload549Budget](../models/usereventpayload549budget.md) | :heavy_check_mark:                                                         | Represents a budget for tracking and notifying teams on their spending.    |
+| `budget`                                                                   | [models.UserEventPayload549Budget](../models/usereventpayload549budget.md) | :heavy_check_mark:                                                         | N/A                                                                        |
 | `projectId`                                                                | *string*                                                                   | :heavy_minus_sign:                                                         | Stored for project budgets. Same value as `budget.scopeId`.                |
 | `projectName`                                                              | *string*                                                                   | :heavy_minus_sign:                                                         | N/A                                                                        |
-| `scopeName`                                                                | *string*                                                                   | :heavy_minus_sign:                                                         | Stored when activity clients can't resolve the name, as for products.      |
-| `webhookUrl`                                                               | *string*                                                                   | :heavy_minus_sign:                                                         | N/A                                                                        |

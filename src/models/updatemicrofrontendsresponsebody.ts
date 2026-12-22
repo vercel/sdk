@@ -56,12 +56,8 @@ import {
   UpdateMicrofrontendsLastAliasRequest$inboundSchema,
   UpdateMicrofrontendsLastRollbackTarget,
   UpdateMicrofrontendsLastRollbackTarget$inboundSchema,
-} from "./updatemicrofrontendsbuilds.js";
+} from "./updatemicrofrontendsprojectsresponse200applicationjsonresponsebodylatestdeploymentstype.js";
 import {
-  UpdateMicrofrontendsFrom2,
-  UpdateMicrofrontendsFrom2$inboundSchema,
-  UpdateMicrofrontendsFromPreset,
-  UpdateMicrofrontendsFromPreset$inboundSchema,
   UpdateMicrofrontendsLatestDeployments,
   UpdateMicrofrontendsLatestDeployments$inboundSchema,
   UpdateMicrofrontendsLink,
@@ -70,8 +66,6 @@ import {
   UpdateMicrofrontendsMicrofrontends$inboundSchema,
   UpdateMicrofrontendsNodeVersion,
   UpdateMicrofrontendsNodeVersion$inboundSchema,
-  UpdateMicrofrontendsOidcProviders,
-  UpdateMicrofrontendsOidcProviders$inboundSchema,
   UpdateMicrofrontendsOidcTokenConfig,
   UpdateMicrofrontendsOidcTokenConfig$inboundSchema,
   UpdateMicrofrontendsOptionsAllowlist,
@@ -108,11 +102,44 @@ import {
   UpdateMicrofrontendsTargets$inboundSchema,
   UpdateMicrofrontendsTier,
   UpdateMicrofrontendsTier$inboundSchema,
+  UpdateMicrofrontendsTo,
+  UpdateMicrofrontendsTo$inboundSchema,
   UpdateMicrofrontendsTracing,
   UpdateMicrofrontendsTracing$inboundSchema,
   UpdateMicrofrontendsTrustedIps,
   UpdateMicrofrontendsTrustedIps$inboundSchema,
-} from "./updatemicrofrontendsfrompreset.js";
+} from "./updatemicrofrontendsto.js";
+
+export type UpdateMicrofrontendsOidcProviders = {
+  to: UpdateMicrofrontendsTo;
+  claims: { [k: string]: Array<string> };
+  label?: string | undefined;
+};
+
+export const UpdateMicrofrontendsFromProjectsPreset = {
+  AllCustom: "all-custom",
+} as const;
+export type UpdateMicrofrontendsFromProjectsPreset = ClosedEnum<
+  typeof UpdateMicrofrontendsFromProjectsPreset
+>;
+
+/**
+ * The source envs on the trusted project that are allowed to access `to`.
+ */
+export type UpdateMicrofrontendsFrom2 = {
+  preset: UpdateMicrofrontendsFromProjectsPreset;
+  /**
+   * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+   */
+  slugs?: Array<string> | undefined;
+};
+
+export const UpdateMicrofrontendsFromPreset = {
+  AllCustom: "all-custom",
+} as const;
+export type UpdateMicrofrontendsFromPreset = ClosedEnum<
+  typeof UpdateMicrofrontendsFromPreset
+>;
 
 /**
  * The source envs on the trusted project that are allowed to access `to`.
@@ -280,7 +307,9 @@ export type UpdateMicrofrontendsResponseBody = {
    */
   defaultResourceConfig: UpdateMicrofrontendsDefaultResourceConfig;
   /**
-   * Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+   * Deprecated. Use /v1/settings/deployment-retention instead.
+   *
+   * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
    */
   deploymentExpiration: UpdateMicrofrontendsDeploymentExpiration;
   /**
@@ -395,6 +424,65 @@ export type UpdateMicrofrontendsResponseBody = {
 };
 
 /** @internal */
+export const UpdateMicrofrontendsOidcProviders$inboundSchema: z.ZodType<
+  UpdateMicrofrontendsOidcProviders,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    to: UpdateMicrofrontendsTo$inboundSchema,
+    claims: z.record(z.array(types.string())),
+    label: types.optional(types.string()),
+  })
+);
+
+export function updateMicrofrontendsOidcProvidersFromJSON(
+  jsonString: string,
+): SafeParseResult<UpdateMicrofrontendsOidcProviders, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UpdateMicrofrontendsOidcProviders$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UpdateMicrofrontendsOidcProviders' from JSON`,
+  );
+}
+
+/** @internal */
+export const UpdateMicrofrontendsFromProjectsPreset$inboundSchema:
+  z.ZodNativeEnum<typeof UpdateMicrofrontendsFromProjectsPreset> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(UpdateMicrofrontendsFromProjectsPreset)
+    );
+
+/** @internal */
+export const UpdateMicrofrontendsFrom2$inboundSchema: z.ZodType<
+  UpdateMicrofrontendsFrom2,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    preset: UpdateMicrofrontendsFromProjectsPreset$inboundSchema,
+    slugs: types.optional(z.array(types.string())),
+  })
+);
+
+export function updateMicrofrontendsFrom2FromJSON(
+  jsonString: string,
+): SafeParseResult<UpdateMicrofrontendsFrom2, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UpdateMicrofrontendsFrom2$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UpdateMicrofrontendsFrom2' from JSON`,
+  );
+}
+
+/** @internal */
+export const UpdateMicrofrontendsFromPreset$inboundSchema: z.ZodNativeEnum<
+  typeof UpdateMicrofrontendsFromPreset
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(UpdateMicrofrontendsFromPreset)
+);
+
+/** @internal */
 export const UpdateMicrofrontendsFrom1$inboundSchema: z.ZodType<
   UpdateMicrofrontendsFrom1,
   z.ZodTypeDef,
@@ -424,7 +512,7 @@ export const UpdateMicrofrontendsFrom$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   smartUnion([
     z.lazy(() => UpdateMicrofrontendsFrom1$inboundSchema),
-    UpdateMicrofrontendsFrom2$inboundSchema,
+    z.lazy(() => UpdateMicrofrontendsFrom2$inboundSchema),
   ])
 );
 
@@ -529,7 +617,7 @@ export const UpdateMicrofrontendsCustomAllow$inboundSchema: z.ZodType<
   z.object({
     from: smartUnion([
       z.lazy(() => UpdateMicrofrontendsFrom1$inboundSchema),
-      UpdateMicrofrontendsFrom2$inboundSchema,
+      z.lazy(() => UpdateMicrofrontendsFrom2$inboundSchema),
     ]),
     to: smartUnion([
       z.lazy(() => UpdateMicrofrontendsToProjects1$inboundSchema),
@@ -580,12 +668,12 @@ export const UpdateMicrofrontendsTrustedSources$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     enableVercelCiSameRepository: types.optional(types.boolean()),
-    oidcProviders: types.optional(
-      z.record(z.array(UpdateMicrofrontendsOidcProviders$inboundSchema)),
-    ),
-    projects: types.optional(
-      z.record(z.lazy(() => UpdateMicrofrontendsProjects$inboundSchema)),
-    ),
+    oidcProviders: types.optional(z.record(z.array(z.lazy(() =>
+      UpdateMicrofrontendsOidcProviders$inboundSchema
+    )))),
+    projects: types.optional(z.record(z.lazy(() =>
+      UpdateMicrofrontendsProjects$inboundSchema
+    ))),
   })
 );
 

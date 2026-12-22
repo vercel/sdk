@@ -5,7 +5,7 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndFortyTwo } from "@vercel/sdk/models/payloadpreviousbudget.js";
+import { ThreeHundredAndFortyTwo } from "@vercel/sdk/models/usereventpayloadappliesto.js";
 
 let value: ThreeHundredAndFortyTwo = {
   router: {
@@ -16,7 +16,6 @@ let value: ThreeHundredAndFortyTwo = {
 
 ## Fields
 
-| Field                                                              | Type                                                               | Required                                                           | Description                                                        |
-| ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ |
-| `changedFields`                                                    | [models.PayloadChangedFields](../models/payloadchangedfields.md)[] | :heavy_minus_sign:                                                 | N/A                                                                |
-| `router`                                                           | [models.PayloadRouter](../models/payloadrouter.md)                 | :heavy_check_mark:                                                 | N/A                                                                |
+| Field                                | Type                                 | Required                             | Description                          |
+| ------------------------------------ | ------------------------------------ | ------------------------------------ | ------------------------------------ |
+| `router`                             | [models.Router](../models/router.md) | :heavy_check_mark:                   | N/A                                  |

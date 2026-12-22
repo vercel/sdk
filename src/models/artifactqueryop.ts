@@ -45,7 +45,7 @@ export type ArtifactQueryResponseBody1 = {
   taskDurationMs: number;
 };
 
-export type ArtifactQueryResponseBody =
+export type ResponseBody =
   | ArtifactQueryResponseBody1
   | ArtifactQueryResponseBody2;
 
@@ -173,8 +173,8 @@ export function artifactQueryResponseBody1FromJSON(
 }
 
 /** @internal */
-export const ArtifactQueryResponseBody$inboundSchema: z.ZodType<
-  ArtifactQueryResponseBody,
+export const ResponseBody$inboundSchema: z.ZodType<
+  ResponseBody,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -184,12 +184,12 @@ export const ArtifactQueryResponseBody$inboundSchema: z.ZodType<
   ])
 );
 
-export function artifactQueryResponseBodyFromJSON(
+export function responseBodyFromJSON(
   jsonString: string,
-): SafeParseResult<ArtifactQueryResponseBody, SDKValidationError> {
+): SafeParseResult<ResponseBody, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => ArtifactQueryResponseBody$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'ArtifactQueryResponseBody' from JSON`,
+    (x) => ResponseBody$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ResponseBody' from JSON`,
   );
 }

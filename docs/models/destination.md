@@ -5,7 +5,7 @@ Tracing destination this rule applies to. Derived server-side when project traci
 ## Example Usage
 
 ```typescript
-import { Destination } from "@vercel/sdk/models/updateprojectsources.js";
+import { Destination } from "@vercel/sdk/models/updateprojectenvironmentsprojectsresponse2002.js";
 
 let value: Destination = "internal";
 ```

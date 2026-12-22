@@ -1354,6 +1354,10 @@ export type CancelDeploymentDeploymentsStatus = ClosedEnum<
 export type Integrations = {
   claimedAt?: number | undefined;
   completedAt?: number | undefined;
+  /**
+   * Customer-facing guidance for the first resource variable or action override skipped during integration provisioning due to a reserved or invalid name. This warning alone does not fail the build. Omit names, prefixes, and values.
+   */
+  envVarWarning?: string | undefined;
   skippedAt?: number | undefined;
   skippedBy?: string | undefined;
   startedAt: number;
@@ -4136,6 +4140,7 @@ export const Integrations$inboundSchema: z.ZodType<
   z.object({
     claimedAt: types.optional(types.number()),
     completedAt: types.optional(types.number()),
+    envVarWarning: types.optional(types.string()),
     skippedAt: types.optional(types.number()),
     skippedBy: types.optional(types.string()),
     startedAt: types.number(),

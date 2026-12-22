@@ -3,13 +3,13 @@
 ## Example Usage
 
 ```typescript
-import { PayloadReason } from "@vercel/sdk/models/oldpasswordprotection2.js";
+import { PayloadReason } from "@vercel/sdk/models/usereventjobpayload629gitcomments.js";
 
-let value: PayloadReason = "oom-failure";
+let value: PayloadReason = "ip_allow_list";
 ```
 
 ## Values
 
 ```typescript
-"basic-floor" | "build-timeout-failure" | "enospc-failure" | "enterprise-floor" | "high-peak-disk" | "high-peak-memory" | "long-build-duration" | "low-utilization" | "oom-failure" | "plan-change" | "project-transfer" | "short-build-duration" | "sustained-high-cpu"
+"ip_allow_list"
 ```

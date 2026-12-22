@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ResponseBodyFlagDefinitionsPresent } from "@vercel/sdk/models/responsebodylastrollbacktarget.js";
+import { ResponseBodyFlagDefinitionsPresent } from "@vercel/sdk/models/getprojectsresponsebodyprojectsresponse200applicationjson3projectslastaliasrequesttype.js";
 
 let value: ResponseBodyFlagDefinitionsPresent = {
   targets: [

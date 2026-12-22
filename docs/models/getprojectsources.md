@@ -5,7 +5,7 @@ Customer-configurable deployment sources. Every deploy classifies to exactly one
 ## Example Usage
 
 ```typescript
-import { GetProjectSources } from "@vercel/sdk/models/getprojectprojectsbranchmatcher.js";
+import { GetProjectSources } from "@vercel/sdk/models/getprojectaliaserror.js";
 
 let value: GetProjectSources = "v0";
 ```

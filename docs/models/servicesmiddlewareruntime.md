@@ -5,7 +5,7 @@ Enforced runtime for explicitly configured Routing Middleware.
 ## Example Usage
 
 ```typescript
-import { ServicesMiddlewareRuntime } from "@vercel/sdk/models/servicesheaders.js";
+import { ServicesMiddlewareRuntime } from "@vercel/sdk/models/canceldeploymentmissing1.js";
 
 let value: ServicesMiddlewareRuntime = "nodejs";
 ```

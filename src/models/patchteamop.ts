@@ -230,6 +230,11 @@ export const ExpirationErrored = {
  */
 export type ExpirationErrored = ClosedEnum<typeof ExpirationErrored>;
 
+/**
+ * Deprecated. Use /v1/settings/deployment-retention instead.
+ *
+ * @deprecated class: This will be removed in a future release, please migrate away from it as soon as possible.
+ */
 export type PatchTeamDefaultExpirationSettings = {
   /**
    * The time period to keep non-production deployments for
@@ -569,6 +574,11 @@ export type PatchTeamRequestBody = {
    * Default Passport configuration for new projects.
    */
   defaultPassport?: PatchTeamDefaultPassport | null | undefined;
+  /**
+   * Deprecated. Use /v1/settings/deployment-retention instead.
+   *
+   * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
+   */
   defaultExpirationSettings?: PatchTeamDefaultExpirationSettings | undefined;
   deploymentPolicy?: PatchTeamDeploymentPolicy1 | string | undefined;
   /**

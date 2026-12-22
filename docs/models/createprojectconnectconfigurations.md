@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { CreateProjectConnectConfigurations } from "@vercel/sdk/models/createprojecthasprojectsvalue.js";
+import { CreateProjectConnectConfigurations } from "@vercel/sdk/models/createprojectgitcomments.js";
 
 let value: CreateProjectConnectConfigurations = {
   buildsEnabled: true,

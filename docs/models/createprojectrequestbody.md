@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { CreateProjectRequestBody } from "@vercel/sdk/models/createprojecthasprojectsvalue.js";
+import { CreateProjectRequestBody } from "@vercel/sdk/models/createprojectgitcomments.js";
 
 let value: CreateProjectRequestBody = {
   name: "a-project-name",

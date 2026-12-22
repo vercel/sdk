@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetProjectProjectsResponseBranchMatcher } from "@vercel/sdk/models/getprojectfrom2.js";
+import { GetProjectProjectsResponseBranchMatcher } from "@vercel/sdk/models/getprojectto1.js";
 
 let value: GetProjectProjectsResponseBranchMatcher = {
   pattern: "<value>",

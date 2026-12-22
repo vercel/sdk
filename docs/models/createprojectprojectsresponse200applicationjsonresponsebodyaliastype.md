@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { CreateProjectProjectsResponse200ApplicationJSONResponseBodyAliasType } from "@vercel/sdk/models/createprojecthasprojectsvalue.js";
+import { CreateProjectProjectsResponse200ApplicationJSONResponseBodyAliasType } from "@vercel/sdk/models/createprojectgitcomments.js";
 
 let value:
   CreateProjectProjectsResponse200ApplicationJSONResponseBodyAliasType =

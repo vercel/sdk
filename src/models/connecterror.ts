@@ -16,7 +16,7 @@ import { VercelError } from "./vercelerror.js";
 /**
  * Error details.
  */
-export type ErrorT = {
+export type ConnectErrorError = {
   /**
    * Stable machine-readable error code.
    */
@@ -35,7 +35,7 @@ export type ConnectErrorData = {
   /**
    * Error details.
    */
-  error: ErrorT;
+  error: ConnectErrorError;
 };
 
 /**
@@ -45,7 +45,7 @@ export class ConnectError extends VercelError {
   /**
    * Error details.
    */
-  error: ErrorT;
+  error: ConnectErrorError;
 
   /** The original data that was passed to this error instance. */
   data$: ConnectErrorData;
@@ -65,25 +65,28 @@ export class ConnectError extends VercelError {
 }
 
 /** @internal */
-export const ErrorT$inboundSchema: z.ZodType<ErrorT, z.ZodTypeDef, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    collectExtraKeys$(
-      z.object({
-        code: types.string(),
-        message: types.string(),
-      }).catchall(z.any()),
-      "additionalProperties",
-      true,
-    )
-  );
+export const ConnectErrorError$inboundSchema: z.ZodType<
+  ConnectErrorError,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  collectExtraKeys$(
+    z.object({
+      code: types.string(),
+      message: types.string(),
+    }).catchall(z.any()),
+    "additionalProperties",
+    true,
+  )
+);
 
-export function errorFromJSON(
+export function connectErrorErrorFromJSON(
   jsonString: string,
-): SafeParseResult<ErrorT, SDKValidationError> {
+): SafeParseResult<ConnectErrorError, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => ErrorT$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'ErrorT' from JSON`,
+    (x) => ConnectErrorError$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ConnectErrorError' from JSON`,
   );
 }
 
@@ -94,7 +97,7 @@ export const ConnectError$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    error: z.lazy(() => ErrorT$inboundSchema),
+    error: z.lazy(() => ConnectErrorError$inboundSchema),
     request$: z.instanceof(Request),
     response$: z.instanceof(Response),
     body$: z.string(),

@@ -5,7 +5,7 @@ Set when this build produces the named daemon.
 ## Example Usage
 
 ```typescript
-import { ServicesDaemon } from "@vercel/sdk/models/servicesheaders.js";
+import { ServicesDaemon } from "@vercel/sdk/models/canceldeploymentmissing1.js";
 
 let value: ServicesDaemon = {
   name: "<value>",

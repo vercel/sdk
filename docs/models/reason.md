@@ -3,13 +3,13 @@
 ## Example Usage
 
 ```typescript
-import { Reason } from "@vercel/sdk/models/authuser.js";
+import { Reason } from "@vercel/sdk/models/observabilityapierrorresponse.js";
 
-let value: Reason = "SUBSCRIPTION_EXPIRED";
+let value: Reason = "query_bytes_limit";
 ```
 
 ## Values
 
 ```typescript
-"BLOCKED_FOR_PLATFORM_ABUSE" | "DOMAIN_OWNER_DELETION_REQUEST" | "ENTERPRISE_TRIAL_ENDED" | "ENTERPRISE_UNPAID_INVOICE" | "EXPOSURE_CAP_EXCEEDED" | "FAIR_USE_LIMITS_EXCEEDED" | "SUBSCRIPTION_CANCELED" | "SUBSCRIPTION_EXPIRED" | "UNPAID_INVOICE"
+"timeout" | "observability_plus_required" | "priority_project_required" | "request_rate_limit" | "query_bytes_limit"
 ```

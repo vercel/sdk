@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { CreateProjectProjectsBuildMachineElasticTransition } from "@vercel/sdk/models/createprojectprojectsoidctokenclaims.js";
+import { CreateProjectProjectsBuildMachineElasticTransition } from "@vercel/sdk/models/createprojectprojectsresponse200applicationjsonresponsebodytargetsbranchmatchertype.js";
 
 let value: CreateProjectProjectsBuildMachineElasticTransition = {
   algorithmVersion: "<value>",
@@ -14,8 +14,8 @@ let value: CreateProjectProjectsBuildMachineElasticTransition = {
 
 ## Fields
 
-| Field                                                                                | Type                                                                                 | Required                                                                             | Description                                                                          |
-| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
-| `algorithmVersion`                                                                   | *string*                                                                             | :heavy_check_mark:                                                                   | N/A                                                                                  |
-| `at`                                                                                 | *number*                                                                             | :heavy_check_mark:                                                                   | N/A                                                                                  |
-| `direction`                                                                          | [models.CreateProjectProjectsDirection](../models/createprojectprojectsdirection.md) | :heavy_check_mark:                                                                   | N/A                                                                                  |
+| Field                                                                                                | Type                                                                                                 | Required                                                                                             | Description                                                                                          |
+| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `algorithmVersion`                                                                                   | *string*                                                                                             | :heavy_check_mark:                                                                                   | N/A                                                                                                  |
+| `at`                                                                                                 | *number*                                                                                             | :heavy_check_mark:                                                                                   | N/A                                                                                                  |
+| `direction`                                                                                          | [models.CreateProjectProjectsResponseDirection](../models/createprojectprojectsresponsedirection.md) | :heavy_check_mark:                                                                                   | N/A                                                                                                  |

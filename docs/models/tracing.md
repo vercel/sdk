@@ -5,7 +5,7 @@ Tracing configuration for this project
 ## Example Usage
 
 ```typescript
-import { Tracing } from "@vercel/sdk/models/updateprojectsources.js";
+import { Tracing } from "@vercel/sdk/models/updateprojectenvironmentsprojectsresponse2002.js";
 
 let value: Tracing = {};
 ```

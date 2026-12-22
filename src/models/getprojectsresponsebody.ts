@@ -20,16 +20,24 @@ import {
   ResponseBodyAnalytics$inboundSchema,
   ResponseBodyDeploymentExpiration,
   ResponseBodyDeploymentExpiration$inboundSchema,
-} from "./getprojectscontenthint8.js";
+} from "./getprojectscontenthint14.js";
 import {
   GetProjectsResponseBody3,
   GetProjectsResponseBody3$inboundSchema,
-} from "./getprojectselasticbuildmachineprojects4.js";
+} from "./getprojectsresponsebodybuildmachineelasticreason.js";
 import {
+  FirewallRoutes,
+  FirewallRoutes$inboundSchema,
+  GetProjectsResponseBodyLogHeaders,
+  GetProjectsResponseBodyLogHeaders$inboundSchema,
   GetProjectsResponseBodyNodeVersion,
   GetProjectsResponseBodyNodeVersion$inboundSchema,
+  GetProjectsResponseBodyProjectsAction,
+  GetProjectsResponseBodyProjectsAction$inboundSchema,
   GetProjectsResponseBodyResourceConfig,
   GetProjectsResponseBodyResourceConfig$inboundSchema,
+  ResponseBodyBotIdRoutes,
+  ResponseBodyBotIdRoutes$inboundSchema,
   ResponseBodyEnv,
   ResponseBodyEnv$inboundSchema,
   ResponseBodyExpiration,
@@ -48,22 +56,114 @@ import {
   ResponseBodyLatestDeployments$inboundSchema,
   ResponseBodyLink,
   ResponseBodyLink$inboundSchema,
+  ResponseBodyLogHeaders,
+  ResponseBodyLogHeaders$inboundSchema,
+  ResponseBodyManagedRules,
+  ResponseBodyManagedRules$inboundSchema,
   ResponseBodyOidcTokenConfig,
   ResponseBodyOidcTokenConfig$inboundSchema,
   ResponseBodyPassport,
   ResponseBodyPassport$inboundSchema,
   ResponseBodyPasswordProtection,
   ResponseBodyPasswordProtection$inboundSchema,
+  ResponseBodyRateLimit,
+  ResponseBodyRateLimit$inboundSchema,
   ResponseBodyRollingRelease,
   ResponseBodyRollingRelease$inboundSchema,
-  ResponseBodySecurity,
-  ResponseBodySecurity$inboundSchema,
-  ResponseBodySpeedInsights,
-  ResponseBodySpeedInsights$inboundSchema,
-  ResponseBodySsoProtection,
-  ResponseBodySsoProtection$inboundSchema,
-} from "./responsebodyssoprotection.js";
+} from "./responsebodyratelimit.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
+
+export type ResponseBodyRedirect = {
+  location: string;
+  permanent: boolean;
+};
+
+export type ResponseBodyRulesets = {
+  action: GetProjectsResponseBodyProjectsAction;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?: GetProjectsResponseBodyLogHeaders | undefined;
+  rateLimit?: ResponseBodyRateLimit | null | undefined;
+  redirect?: ResponseBodyRedirect | null | undefined;
+};
+
+export type ResponseBodySecurity = {
+  attackModeActiveUntil?: number | null | undefined;
+  attackModeEnabled?: boolean | undefined;
+  attackModeUpdatedAt?: number | undefined;
+  botIdEnabled?: boolean | undefined;
+  botIdRoutes?: Array<ResponseBodyBotIdRoutes> | undefined;
+  firewallBypassIps?: Array<string> | undefined;
+  firewallConfigVersion?: number | undefined;
+  firewallEnabled?: boolean | undefined;
+  firewallRoutes?: Array<FirewallRoutes> | undefined;
+  firewallSeawallEnabled?: boolean | undefined;
+  firewallUpdatedAt?: number | undefined;
+  ja3Enabled?: boolean | undefined;
+  ja4Enabled?: boolean | undefined;
+  logHeaders?: ResponseBodyLogHeaders | undefined;
+  managedRules?: ResponseBodyManagedRules | null | undefined;
+  /**
+   * Whether Page Integrity is enabled for this project. Used by the metadata service to gate DynamoDB lookups against the page-integrity-inventory table.
+   */
+  pageIntegrityEnabled?: boolean | undefined;
+  requestLogsKey?: Array<string> | undefined;
+  rulesets?: { [k: string]: ResponseBodyRulesets } | undefined;
+};
+
+export type ResponseBodySpeedInsights = {
+  canceledAt?: number | undefined;
+  /**
+   * When the first free (not Speed Insights Plus) production data point was observed, in ms. Set once by subscriber-analytics-events; projects that already had data before this field shipped get it backfilled on their next batch, so it reads "first free data point observed", not necessarily "first ever".
+   */
+  dataReceivedAt?: number | undefined;
+  disabledAt?: number | undefined;
+  enabledAt?: number | undefined;
+  hasData?: boolean | undefined;
+  id: string;
+  paidAt?: number | undefined;
+};
+
+export const ResponseBodyApril2026SecurityIncidentMigrationAppliedFrom = {
+  All: "all",
+  AllExceptCustomDomains: "all_except_custom_domains",
+  Preview: "preview",
+  ProdDeploymentUrlsAndAllPreviews: "prod_deployment_urls_and_all_previews",
+} as const;
+export type ResponseBodyApril2026SecurityIncidentMigrationAppliedFrom =
+  ClosedEnum<typeof ResponseBodyApril2026SecurityIncidentMigrationAppliedFrom>;
+
+export const ResponseBodyCve55182MigrationAppliedFrom = {
+  All: "all",
+  AllExceptCustomDomains: "all_except_custom_domains",
+  Preview: "preview",
+  ProdDeploymentUrlsAndAllPreviews: "prod_deployment_urls_and_all_previews",
+} as const;
+export type ResponseBodyCve55182MigrationAppliedFrom = ClosedEnum<
+  typeof ResponseBodyCve55182MigrationAppliedFrom
+>;
+
+export const GetProjectsResponseBodyDeploymentType = {
+  All: "all",
+  AllExceptCustomDomains: "all_except_custom_domains",
+  Preview: "preview",
+  ProdDeploymentUrlsAndAllPreviews: "prod_deployment_urls_and_all_previews",
+} as const;
+export type GetProjectsResponseBodyDeploymentType = ClosedEnum<
+  typeof GetProjectsResponseBodyDeploymentType
+>;
+
+export type ResponseBodySsoProtection = {
+  april2026SecurityIncidentMigrationAppliedFrom?:
+    | ResponseBodyApril2026SecurityIncidentMigrationAppliedFrom
+    | null
+    | undefined;
+  cve55182MigrationAppliedFrom?:
+    | ResponseBodyCve55182MigrationAppliedFrom
+    | null
+    | undefined;
+  deploymentType: GetProjectsResponseBodyDeploymentType;
+};
 
 export type GetProjectsResponseBodyAliasAssigned = number | boolean;
 
@@ -407,7 +507,9 @@ export type GetProjectsResponseBody1 = {
   creator?: GetProjectsResponseBodyCreator | undefined;
   customerSupportCodeVisibility?: boolean | undefined;
   /**
-   * Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+   * Deprecated. Use /v1/settings/deployment-retention instead.
+   *
+   * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
    */
   deploymentExpiration: ResponseBodyDeploymentExpiration;
   devCommand?: string | null | undefined;
@@ -464,6 +566,175 @@ export type GetProjectsResponseBody =
   | GetProjectsResponseBody2
   | GetProjectsResponseBody3
   | Array<GetProjectsResponseBody1>;
+
+/** @internal */
+export const ResponseBodyRedirect$inboundSchema: z.ZodType<
+  ResponseBodyRedirect,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    location: types.string(),
+    permanent: types.boolean(),
+  })
+);
+
+export function responseBodyRedirectFromJSON(
+  jsonString: string,
+): SafeParseResult<ResponseBodyRedirect, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ResponseBodyRedirect$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ResponseBodyRedirect' from JSON`,
+  );
+}
+
+/** @internal */
+export const ResponseBodyRulesets$inboundSchema: z.ZodType<
+  ResponseBodyRulesets,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    action: GetProjectsResponseBodyProjectsAction$inboundSchema,
+    actionDuration: z.nullable(types.string()).optional(),
+    bypassSystem: z.nullable(types.boolean()).optional(),
+    logHeaders: types.optional(GetProjectsResponseBodyLogHeaders$inboundSchema),
+    rateLimit: z.nullable(ResponseBodyRateLimit$inboundSchema).optional(),
+    redirect: z.nullable(z.lazy(() => ResponseBodyRedirect$inboundSchema))
+      .optional(),
+  })
+);
+
+export function responseBodyRulesetsFromJSON(
+  jsonString: string,
+): SafeParseResult<ResponseBodyRulesets, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ResponseBodyRulesets$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ResponseBodyRulesets' from JSON`,
+  );
+}
+
+/** @internal */
+export const ResponseBodySecurity$inboundSchema: z.ZodType<
+  ResponseBodySecurity,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    attackModeActiveUntil: z.nullable(types.number()).optional(),
+    attackModeEnabled: types.optional(types.boolean()),
+    attackModeUpdatedAt: types.optional(types.number()),
+    botIdEnabled: types.optional(types.boolean()),
+    botIdRoutes: types.optional(z.array(ResponseBodyBotIdRoutes$inboundSchema)),
+    firewallBypassIps: types.optional(z.array(types.string())),
+    firewallConfigVersion: types.optional(types.number()),
+    firewallEnabled: types.optional(types.boolean()),
+    firewallRoutes: types.optional(z.array(FirewallRoutes$inboundSchema)),
+    firewallSeawallEnabled: types.optional(types.boolean()),
+    firewallUpdatedAt: types.optional(types.number()),
+    ja3Enabled: types.optional(types.boolean()),
+    ja4Enabled: types.optional(types.boolean()),
+    log_headers: types.optional(ResponseBodyLogHeaders$inboundSchema),
+    managedRules: z.nullable(ResponseBodyManagedRules$inboundSchema).optional(),
+    pageIntegrityEnabled: types.optional(types.boolean()),
+    requestLogsKey: types.optional(z.array(types.string())),
+    rulesets: types.optional(
+      z.record(z.lazy(() => ResponseBodyRulesets$inboundSchema)),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "log_headers": "logHeaders",
+    });
+  })
+);
+
+export function responseBodySecurityFromJSON(
+  jsonString: string,
+): SafeParseResult<ResponseBodySecurity, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ResponseBodySecurity$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ResponseBodySecurity' from JSON`,
+  );
+}
+
+/** @internal */
+export const ResponseBodySpeedInsights$inboundSchema: z.ZodType<
+  ResponseBodySpeedInsights,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    canceledAt: types.optional(types.number()),
+    dataReceivedAt: types.optional(types.number()),
+    disabledAt: types.optional(types.number()),
+    enabledAt: types.optional(types.number()),
+    hasData: types.optional(types.boolean()),
+    id: types.string(),
+    paidAt: types.optional(types.number()),
+  })
+);
+
+export function responseBodySpeedInsightsFromJSON(
+  jsonString: string,
+): SafeParseResult<ResponseBodySpeedInsights, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ResponseBodySpeedInsights$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ResponseBodySpeedInsights' from JSON`,
+  );
+}
+
+/** @internal */
+export const ResponseBodyApril2026SecurityIncidentMigrationAppliedFrom$inboundSchema:
+  z.ZodNativeEnum<
+    typeof ResponseBodyApril2026SecurityIncidentMigrationAppliedFrom
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(ResponseBodyApril2026SecurityIncidentMigrationAppliedFrom)
+  );
+
+/** @internal */
+export const ResponseBodyCve55182MigrationAppliedFrom$inboundSchema:
+  z.ZodNativeEnum<typeof ResponseBodyCve55182MigrationAppliedFrom> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(ResponseBodyCve55182MigrationAppliedFrom)
+    );
+
+/** @internal */
+export const GetProjectsResponseBodyDeploymentType$inboundSchema:
+  z.ZodNativeEnum<typeof GetProjectsResponseBodyDeploymentType> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetProjectsResponseBodyDeploymentType)
+    );
+
+/** @internal */
+export const ResponseBodySsoProtection$inboundSchema: z.ZodType<
+  ResponseBodySsoProtection,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    april2026SecurityIncidentMigrationAppliedFrom: z.nullable(
+      ResponseBodyApril2026SecurityIncidentMigrationAppliedFrom$inboundSchema,
+    ).optional(),
+    cve55182MigrationAppliedFrom: z.nullable(
+      ResponseBodyCve55182MigrationAppliedFrom$inboundSchema,
+    ).optional(),
+    deploymentType: GetProjectsResponseBodyDeploymentType$inboundSchema,
+  })
+);
+
+export function responseBodySsoProtectionFromJSON(
+  jsonString: string,
+): SafeParseResult<ResponseBodySsoProtection, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ResponseBodySsoProtection$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ResponseBodySsoProtection' from JSON`,
+  );
+}
 
 /** @internal */
 export const GetProjectsResponseBodyAliasAssigned$inboundSchema: z.ZodType<
@@ -1203,14 +1474,17 @@ export const GetProjectsResponseBody1$inboundSchema: z.ZodType<
     rollingRelease: z.nullable(ResponseBodyRollingRelease$inboundSchema)
       .optional(),
     rootDirectory: z.nullable(types.string()).optional(),
-    security: types.optional(ResponseBodySecurity$inboundSchema),
+    security: types.optional(z.lazy(() => ResponseBodySecurity$inboundSchema)),
     serverlessFunctionRegion: types.string(),
     serverlessFunctionZeroConfigFailover: types.optional(types.boolean()),
     skipGitConnectDuringLink: types.optional(types.boolean()),
     sourceFilesOutsideRootDirectory: types.optional(types.boolean()),
-    speedInsights: types.optional(ResponseBodySpeedInsights$inboundSchema),
-    ssoProtection: z.nullable(ResponseBodySsoProtection$inboundSchema)
-      .optional(),
+    speedInsights: types.optional(
+      z.lazy(() => ResponseBodySpeedInsights$inboundSchema),
+    ),
+    ssoProtection: z.nullable(
+      z.lazy(() => ResponseBodySsoProtection$inboundSchema),
+    ).optional(),
     targets: types.optional(
       z.record(types.nullable(z.lazy(() => ResponseBodyTargets$inboundSchema))),
     ),

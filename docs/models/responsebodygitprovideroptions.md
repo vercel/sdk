@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ResponseBodyGitProviderOptions } from "@vercel/sdk/models/responsebodyssoprotection.js";
+import { ResponseBodyGitProviderOptions } from "@vercel/sdk/models/responsebodyratelimit.js";
 
 let value: ResponseBodyGitProviderOptions = {
   createDeployments: "disabled",

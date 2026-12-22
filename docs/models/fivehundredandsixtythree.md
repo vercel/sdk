@@ -5,7 +5,7 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndSixtyThree } from "@vercel/sdk/models/fivehundredandseven.js";
+import { FiveHundredAndSixtyThree } from "@vercel/sdk/models/fivehundredandnine.js";
 
 let value: FiveHundredAndSixtyThree = {
   alertType: "<value>",
@@ -17,11 +17,10 @@ let value: FiveHundredAndSixtyThree = {
 
 ## Fields
 
-| Field                                                          | Type                                                           | Required                                                       | Description                                                    |
-| -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- |
-| `alertType`                                                    | *string*                                                       | :heavy_check_mark:                                             | N/A                                                            |
-| `groupId`                                                      | *string*                                                       | :heavy_check_mark:                                             | N/A                                                            |
-| `projectId`                                                    | *string*                                                       | :heavy_check_mark:                                             | N/A                                                            |
-| `severity`                                                     | *string*                                                       | :heavy_minus_sign:                                             | N/A                                                            |
-| `destinations`                                                 | [models.PayloadDestinations](../models/payloaddestinations.md) | :heavy_check_mark:                                             | N/A                                                            |
-| `title`                                                        | *string*                                                       | :heavy_minus_sign:                                             | N/A                                                            |
+| Field                                            | Type                                             | Required                                         | Description                                      |
+| ------------------------------------------------ | ------------------------------------------------ | ------------------------------------------------ | ------------------------------------------------ |
+| `alertType`                                      | *string*                                         | :heavy_check_mark:                               | N/A                                              |
+| `groupId`                                        | *string*                                         | :heavy_check_mark:                               | N/A                                              |
+| `projectId`                                      | *string*                                         | :heavy_check_mark:                               | N/A                                              |
+| `severity`                                       | *string*                                         | :heavy_minus_sign:                               | N/A                                              |
+| `destinations`                                   | [models.Destinations](../models/destinations.md) | :heavy_check_mark:                               | N/A                                              |

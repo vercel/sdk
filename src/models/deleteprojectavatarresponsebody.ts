@@ -9,58 +9,6 @@ import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { smartUnion } from "../types/smartUnion.js";
 import {
-  DeleteProjectAvatarAlias,
-  DeleteProjectAvatarAlias$inboundSchema,
-  DeleteProjectAvatarAnalytics,
-  DeleteProjectAvatarAnalytics$inboundSchema,
-  DeleteProjectAvatarBlobs,
-  DeleteProjectAvatarBlobs$inboundSchema,
-  DeleteProjectAvatarConnectConfigurations,
-  DeleteProjectAvatarConnectConfigurations$inboundSchema,
-  DeleteProjectAvatarCreator,
-  DeleteProjectAvatarCreator$inboundSchema,
-  DeleteProjectAvatarCrons,
-  DeleteProjectAvatarCrons$inboundSchema,
-  DeleteProjectAvatarCustomEnvironments,
-  DeleteProjectAvatarCustomEnvironments$inboundSchema,
-  DeleteProjectAvatarDataCache,
-  DeleteProjectAvatarDataCache$inboundSchema,
-  DeleteProjectAvatarDefaultResourceConfig,
-  DeleteProjectAvatarDefaultResourceConfig$inboundSchema,
-  DeleteProjectAvatarDeploymentExpiration,
-  DeleteProjectAvatarDeploymentExpiration$inboundSchema,
-  DeleteProjectAvatarDeploymentPolicy,
-  DeleteProjectAvatarDeploymentPolicy$inboundSchema,
-  DeleteProjectAvatarDismissedToasts,
-  DeleteProjectAvatarDismissedToasts$inboundSchema,
-  DeleteProjectAvatarEnv,
-  DeleteProjectAvatarEnv$inboundSchema,
-  DeleteProjectAvatarExpiration,
-  DeleteProjectAvatarExpiration$inboundSchema,
-  DeleteProjectAvatarFeatures,
-  DeleteProjectAvatarFeatures$inboundSchema,
-  DeleteProjectAvatarFramework,
-  DeleteProjectAvatarFramework$inboundSchema,
-  DeleteProjectAvatarGitComments,
-  DeleteProjectAvatarGitComments$inboundSchema,
-  DeleteProjectAvatarGitProviderOptions,
-  DeleteProjectAvatarGitProviderOptions$inboundSchema,
-  DeleteProjectAvatarInternalRoutes,
-  DeleteProjectAvatarInternalRoutes$inboundSchema,
-  DeleteProjectAvatarIpBuckets,
-  DeleteProjectAvatarIpBuckets$inboundSchema,
-  DeleteProjectAvatarJobs,
-  DeleteProjectAvatarJobs$inboundSchema,
-  DeleteProjectAvatarLastAliasRequest,
-  DeleteProjectAvatarLastAliasRequest$inboundSchema,
-  DeleteProjectAvatarLastRollbackTarget,
-  DeleteProjectAvatarLastRollbackTarget$inboundSchema,
-} from "./deleteprojectavatarchecksconclusion.js";
-import {
-  DeleteProjectAvatarFrom1,
-  DeleteProjectAvatarFrom1$inboundSchema,
-  DeleteProjectAvatarFrom2,
-  DeleteProjectAvatarFrom2$inboundSchema,
   DeleteProjectAvatarLatestDeployments,
   DeleteProjectAvatarLatestDeployments$inboundSchema,
   DeleteProjectAvatarLink,
@@ -111,8 +59,92 @@ import {
   DeleteProjectAvatarTracing$inboundSchema,
   DeleteProjectAvatarTrustedIps,
   DeleteProjectAvatarTrustedIps$inboundSchema,
-} from "./deleteprojectavatarfrom1.js";
+} from "./deleteprojectavataroidcproviders.js";
+import {
+  DeleteProjectAvatarAlias,
+  DeleteProjectAvatarAlias$inboundSchema,
+  DeleteProjectAvatarAnalytics,
+  DeleteProjectAvatarAnalytics$inboundSchema,
+  DeleteProjectAvatarBlobs,
+  DeleteProjectAvatarBlobs$inboundSchema,
+  DeleteProjectAvatarConnectConfigurations,
+  DeleteProjectAvatarConnectConfigurations$inboundSchema,
+  DeleteProjectAvatarCreator,
+  DeleteProjectAvatarCreator$inboundSchema,
+  DeleteProjectAvatarCrons,
+  DeleteProjectAvatarCrons$inboundSchema,
+  DeleteProjectAvatarCustomEnvironments,
+  DeleteProjectAvatarCustomEnvironments$inboundSchema,
+  DeleteProjectAvatarDataCache,
+  DeleteProjectAvatarDataCache$inboundSchema,
+  DeleteProjectAvatarDefaultResourceConfig,
+  DeleteProjectAvatarDefaultResourceConfig$inboundSchema,
+  DeleteProjectAvatarDeploymentExpiration,
+  DeleteProjectAvatarDeploymentExpiration$inboundSchema,
+  DeleteProjectAvatarDeploymentPolicy,
+  DeleteProjectAvatarDeploymentPolicy$inboundSchema,
+  DeleteProjectAvatarDismissedToasts,
+  DeleteProjectAvatarDismissedToasts$inboundSchema,
+  DeleteProjectAvatarEnv,
+  DeleteProjectAvatarEnv$inboundSchema,
+  DeleteProjectAvatarExpiration,
+  DeleteProjectAvatarExpiration$inboundSchema,
+  DeleteProjectAvatarFeatures,
+  DeleteProjectAvatarFeatures$inboundSchema,
+  DeleteProjectAvatarFramework,
+  DeleteProjectAvatarFramework$inboundSchema,
+  DeleteProjectAvatarGitComments,
+  DeleteProjectAvatarGitComments$inboundSchema,
+  DeleteProjectAvatarGitProviderOptions,
+  DeleteProjectAvatarGitProviderOptions$inboundSchema,
+  DeleteProjectAvatarInternalRoutes,
+  DeleteProjectAvatarInternalRoutes$inboundSchema,
+  DeleteProjectAvatarIpBuckets,
+  DeleteProjectAvatarIpBuckets$inboundSchema,
+  DeleteProjectAvatarJobs,
+  DeleteProjectAvatarJobs$inboundSchema,
+  DeleteProjectAvatarLastAliasRequest,
+  DeleteProjectAvatarLastAliasRequest$inboundSchema,
+  DeleteProjectAvatarLastRollbackTarget,
+  DeleteProjectAvatarLastRollbackTarget$inboundSchema,
+} from "./deleteprojectavatarprojectsbranchmatcher.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
+
+export const DeleteProjectAvatarFromProjectsPreset = {
+  AllCustom: "all-custom",
+} as const;
+export type DeleteProjectAvatarFromProjectsPreset = ClosedEnum<
+  typeof DeleteProjectAvatarFromProjectsPreset
+>;
+
+/**
+ * The source envs on the trusted project that are allowed to access `to`.
+ */
+export type DeleteProjectAvatarFrom2 = {
+  preset: DeleteProjectAvatarFromProjectsPreset;
+  /**
+   * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+   */
+  slugs?: Array<string> | undefined;
+};
+
+export const DeleteProjectAvatarFromPreset = {
+  AllCustom: "all-custom",
+} as const;
+export type DeleteProjectAvatarFromPreset = ClosedEnum<
+  typeof DeleteProjectAvatarFromPreset
+>;
+
+/**
+ * The source envs on the trusted project that are allowed to access `to`.
+ */
+export type DeleteProjectAvatarFrom1 = {
+  preset?: DeleteProjectAvatarFromPreset | undefined;
+  /**
+   * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+   */
+  slugs: Array<string>;
+};
 
 export type DeleteProjectAvatarFrom =
   | DeleteProjectAvatarFrom1
@@ -267,7 +299,9 @@ export type DeleteProjectAvatarResponseBody = {
    */
   defaultResourceConfig: DeleteProjectAvatarDefaultResourceConfig;
   /**
-   * Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+   * Deprecated. Use /v1/settings/deployment-retention instead.
+   *
+   * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
    */
   deploymentExpiration: DeleteProjectAvatarDeploymentExpiration;
   /**
@@ -376,14 +410,72 @@ export type DeleteProjectAvatarResponseBody = {
 };
 
 /** @internal */
+export const DeleteProjectAvatarFromProjectsPreset$inboundSchema:
+  z.ZodNativeEnum<typeof DeleteProjectAvatarFromProjectsPreset> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(DeleteProjectAvatarFromProjectsPreset)
+    );
+
+/** @internal */
+export const DeleteProjectAvatarFrom2$inboundSchema: z.ZodType<
+  DeleteProjectAvatarFrom2,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    preset: DeleteProjectAvatarFromProjectsPreset$inboundSchema,
+    slugs: types.optional(z.array(types.string())),
+  })
+);
+
+export function deleteProjectAvatarFrom2FromJSON(
+  jsonString: string,
+): SafeParseResult<DeleteProjectAvatarFrom2, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => DeleteProjectAvatarFrom2$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'DeleteProjectAvatarFrom2' from JSON`,
+  );
+}
+
+/** @internal */
+export const DeleteProjectAvatarFromPreset$inboundSchema: z.ZodNativeEnum<
+  typeof DeleteProjectAvatarFromPreset
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(DeleteProjectAvatarFromPreset)
+);
+
+/** @internal */
+export const DeleteProjectAvatarFrom1$inboundSchema: z.ZodType<
+  DeleteProjectAvatarFrom1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    preset: types.optional(DeleteProjectAvatarFromPreset$inboundSchema),
+    slugs: z.array(types.string()),
+  })
+);
+
+export function deleteProjectAvatarFrom1FromJSON(
+  jsonString: string,
+): SafeParseResult<DeleteProjectAvatarFrom1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => DeleteProjectAvatarFrom1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'DeleteProjectAvatarFrom1' from JSON`,
+  );
+}
+
+/** @internal */
 export const DeleteProjectAvatarFrom$inboundSchema: z.ZodType<
   DeleteProjectAvatarFrom,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   smartUnion([
-    DeleteProjectAvatarFrom1$inboundSchema,
-    DeleteProjectAvatarFrom2$inboundSchema,
+    z.lazy(() => DeleteProjectAvatarFrom1$inboundSchema),
+    z.lazy(() => DeleteProjectAvatarFrom2$inboundSchema),
   ])
 );
 
@@ -487,8 +579,8 @@ export const DeleteProjectAvatarCustomAllow$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     from: smartUnion([
-      DeleteProjectAvatarFrom1$inboundSchema,
-      DeleteProjectAvatarFrom2$inboundSchema,
+      z.lazy(() => DeleteProjectAvatarFrom1$inboundSchema),
+      z.lazy(() => DeleteProjectAvatarFrom2$inboundSchema),
     ]),
     to: smartUnion([
       z.lazy(() => DeleteProjectAvatarToProjects1$inboundSchema),

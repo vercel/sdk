@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { CreateProjectBotIdRoutes } from "@vercel/sdk/models/createprojectprojectsoidctokenclaims.js";
+import { CreateProjectBotIdRoutes } from "@vercel/sdk/models/createprojectprojectsresponse200applicationjsonresponsebodytargetsbranchmatchertype.js";
 
 let value: CreateProjectBotIdRoutes = {
   method: "<value>",

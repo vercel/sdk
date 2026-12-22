@@ -26,6 +26,21 @@ let value: BuyDomainsRequest = {
       state: "Indiana",
       zip: "08371",
       country: "Seychelles",
+      additional: {
+        "ca": {
+          "firstName": "Jane",
+          "lastName": "Doe",
+          "email": "jane.doe@example.com",
+          "phone": "+16135550123",
+          "address1": "123 Example Street",
+          "city": "Ottawa",
+          "state": "CA-ON",
+          "zip": "K1A 0B1",
+          "country": "CA",
+          "legal_type": "CCT",
+          "lang_pref": "EN",
+        },
+      },
     },
   },
 };

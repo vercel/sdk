@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ResponseBodyBuildMachineElasticTransition } from "@vercel/sdk/models/responsebodyssoprotection.js";
+import { ResponseBodyBuildMachineElasticTransition } from "@vercel/sdk/models/responsebodyratelimit.js";
 
 let value: ResponseBodyBuildMachineElasticTransition = {
   algorithmVersion: "<value>",

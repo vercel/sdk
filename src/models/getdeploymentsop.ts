@@ -950,6 +950,7 @@ export type GetDeploymentsPlatform = {
 
 export const GetDeploymentsFramework = {
   ActixWeb: "actix-web",
+  Adonisjs: "adonisjs",
   Angular: "angular",
   Ash: "ash",
   Astro: "astro",

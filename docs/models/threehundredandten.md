@@ -5,19 +5,17 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndTen } from "@vercel/sdk/models/twohundredandfiftytwo.js";
+import { ThreeHundredAndTen } from "@vercel/sdk/models/usereventpayload253actortype.js";
 
 let value: ThreeHundredAndTen = {
-  accessPolicy: {
-    id: "<id>",
-    name: "<value>",
-  },
+  operationId: "<id>",
+  schemaId: "<id>",
 };
 ```
 
 ## Fields
 
-| Field                                                        | Type                                                         | Required                                                     | Description                                                  |
-| ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| `accessPolicy`                                               | [models.AccessPolicy](../models/accesspolicy.md)             | :heavy_check_mark:                                           | N/A                                                          |
-| `parentAccessPolicy`                                         | [models.ParentAccessPolicy](../models/parentaccesspolicy.md) | :heavy_minus_sign:                                           | N/A                                                          |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `operationId`      | *string*           | :heavy_check_mark: | N/A                |
+| `schemaId`         | *string*           | :heavy_check_mark: | N/A                |

@@ -7,7 +7,7 @@ The type of matching to perform
 ```typescript
 import {
   CreateProjectProjectsResponse200ApplicationJSONResponseBodyTargetsBranchMatcherType,
-} from "@vercel/sdk/models/createprojectprojectsoidctokenclaims.js";
+} from "@vercel/sdk/models/createprojectprojectsresponse200applicationjsonresponsebodytargetsbranchmatchertype.js";
 
 let value:
   CreateProjectProjectsResponse200ApplicationJSONResponseBodyTargetsBranchMatcherType =

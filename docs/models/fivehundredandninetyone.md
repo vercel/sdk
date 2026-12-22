@@ -5,15 +5,11 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndNinetyOne } from "@vercel/sdk/models/fivehundredandseventyfour.js";
+import { FiveHundredAndNinetyOne } from "@vercel/sdk/models/fivehundredandseventysix.js";
 
 let value: FiveHundredAndNinetyOne = {
-  next: {
-    enabled: false,
-  },
-  previous: {
-    enabled: true,
-  },
+  next: {},
+  previous: {},
 };
 ```
 
@@ -21,5 +17,5 @@ let value: FiveHundredAndNinetyOne = {
 
 | Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
 | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| `next`                                                                         | [models.UserEventPayload591Next](../models/usereventpayload591next.md)         | :heavy_check_mark:                                                             | N/A                                                                            |
-| `previous`                                                                     | [models.UserEventPayload591Previous](../models/usereventpayload591previous.md) | :heavy_check_mark:                                                             | N/A                                                                            |
+| `next`                                                                         | [models.UserEventPayload591Next](../models/usereventpayload591next.md)         | :heavy_check_mark:                                                             | Mirrors the `code-review` setting value in `@api/api-settings`.                |
+| `previous`                                                                     | [models.UserEventPayload591Previous](../models/usereventpayload591previous.md) | :heavy_check_mark:                                                             | Mirrors the `code-review` setting value in `@api/api-settings`.                |

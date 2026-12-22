@@ -5,18 +5,18 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndTwentyNine } from "@vercel/sdk/models/payloadpreviousbudget.js";
+import { ThreeHundredAndTwentyNine } from "@vercel/sdk/models/usereventpayloadappliesto.js";
 
 let value: ThreeHundredAndTwentyNine = {
-  kind: "custom",
-  previousKind: "vercel",
+  enabled: true,
+  mode: "enforce",
 };
 ```
 
 ## Fields
 
-| Field                                                            | Type                                                             | Required                                                         | Description                                                      |
-| ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
-| `kind`                                                           | [models.UserEventPayloadKind](../models/usereventpayloadkind.md) | :heavy_check_mark:                                               | N/A                                                              |
-| `previousKind`                                                   | [models.PreviousKind](../models/previouskind.md)                 | :heavy_check_mark:                                               | `null` when there was no config before: a set-up, not a switch.  |
-| `via`                                                            | [models.PayloadVia](../models/payloadvia.md)                     | :heavy_minus_sign:                                               | Only a set-up with the Vercel credential scan can come this way. |
+| Field                                                                | Type                                                                 | Required                                                             | Description                                                          |
+| -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `enabled`                                                            | *boolean*                                                            | :heavy_check_mark:                                                   | N/A                                                                  |
+| `mode`                                                               | [models.PayloadMode](../models/payloadmode.md)                       | :heavy_check_mark:                                                   | N/A                                                                  |
+| `via`                                                                | [models.UserEventPayload329Via](../models/usereventpayload329via.md) | :heavy_minus_sign:                                                   | N/A                                                                  |

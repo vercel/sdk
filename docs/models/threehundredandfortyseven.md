@@ -5,16 +5,18 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndFortySeven } from "@vercel/sdk/models/payloadpreviousbudget.js";
+import { ThreeHundredAndFortySeven } from "@vercel/sdk/models/usereventpayloadappliesto.js";
 
 let value: ThreeHundredAndFortySeven = {
-  retention: "<value>",
+  retention: {
+    ceilingMode: "until-requested",
+    defaultMode: "until-requested",
+  },
 };
 ```
 
 ## Fields
 
-| Field               | Type                | Required            | Description         |
-| ------------------- | ------------------- | ------------------- | ------------------- |
-| `previousRetention` | *string*            | :heavy_minus_sign:  | N/A                 |
-| `retention`         | *string*            | :heavy_check_mark:  | N/A                 |
+| Field                                      | Type                                       | Required                                   | Description                                |
+| ------------------------------------------ | ------------------------------------------ | ------------------------------------------ | ------------------------------------------ |
+| `retention`                                | [models.Retention](../models/retention.md) | :heavy_check_mark:                         | N/A                                        |

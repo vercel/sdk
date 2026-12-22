@@ -5,7 +5,7 @@ Queue trigger input event for v2beta (from vercel.json config). Consumer name is
 ## Example Usage
 
 ```typescript
-import { CreateDeploymentTriggersDeploymentsResponse2 } from "@vercel/sdk/models/createdeploymentservicesaffinity.js";
+import { CreateDeploymentTriggersDeploymentsResponse2 } from "@vercel/sdk/models/createdeploymentservicesdeploymentsbuilder.js";
 
 let value: CreateDeploymentTriggersDeploymentsResponse2 = {
   topic: "<value>",

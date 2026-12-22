@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetProjectsContentHint2 } from "@vercel/sdk/models/responsebodyssoprotection.js";
+import { GetProjectsContentHint2 } from "@vercel/sdk/models/responsebodyratelimit.js";
 
 let value: GetProjectsContentHint2 = {
   storeId: "<id>",

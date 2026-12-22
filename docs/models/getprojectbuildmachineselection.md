@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetProjectBuildMachineSelection } from "@vercel/sdk/models/getprojectprojectsbranchmatcher.js";
+import { GetProjectBuildMachineSelection } from "@vercel/sdk/models/getprojectaliaserror.js";
 
 let value: GetProjectBuildMachineSelection = "elastic";
 ```

@@ -1689,15 +1689,13 @@ export type GetDeploymentResponseBodyFlags =
   | GetDeploymentFlags1
   | Array<GetDeploymentFlags2>;
 
-export const GetDeploymentResponseBodyMode = {
+export const ResponseBodyMode = {
   Strict: "strict",
 } as const;
-export type GetDeploymentResponseBodyMode = ClosedEnum<
-  typeof GetDeploymentResponseBodyMode
->;
+export type ResponseBodyMode = ClosedEnum<typeof ResponseBodyMode>;
 
 export type GetDeploymentResponseBodyAffinity = {
-  mode: GetDeploymentResponseBodyMode;
+  mode: ResponseBodyMode;
 };
 
 export const ResponseBodyArchitecture = {
@@ -4596,11 +4594,9 @@ export function getDeploymentResponseBodyFlagsFromJSON(
 }
 
 /** @internal */
-export const GetDeploymentResponseBodyMode$inboundSchema: z.ZodNativeEnum<
-  typeof GetDeploymentResponseBodyMode
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.nativeEnum(GetDeploymentResponseBodyMode)
-);
+export const ResponseBodyMode$inboundSchema: z.ZodNativeEnum<
+  typeof ResponseBodyMode
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ResponseBodyMode));
 
 /** @internal */
 export const GetDeploymentResponseBodyAffinity$inboundSchema: z.ZodType<
@@ -4609,7 +4605,7 @@ export const GetDeploymentResponseBodyAffinity$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    mode: GetDeploymentResponseBodyMode$inboundSchema,
+    mode: ResponseBodyMode$inboundSchema,
   })
 );
 

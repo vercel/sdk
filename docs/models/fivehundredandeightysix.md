@@ -5,17 +5,21 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndEightySix } from "@vercel/sdk/models/fivehundredandseventyfour.js";
+import { FiveHundredAndEightySix } from "@vercel/sdk/models/fivehundredandseventysix.js";
 
 let value: FiveHundredAndEightySix = {
-  billingConsent: "security-review-usage-billing-v1",
-  source: "<value>",
+  next: {
+    access: "default",
+  },
+  previous: {
+    access: "none",
+  },
 };
 ```
 
 ## Fields
 
-| Field                                                | Type                                                 | Required                                             | Description                                          |
-| ---------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------- |
-| `billingConsent`                                     | [models.BillingConsent](../models/billingconsent.md) | :heavy_check_mark:                                   | N/A                                                  |
-| `source`                                             | *string*                                             | :heavy_check_mark:                                   | N/A                                                  |
+| Field                                | Type                                 | Required                             | Description                          |
+| ------------------------------------ | ------------------------------------ | ------------------------------------ | ------------------------------------ |
+| `next`                               | *models.UserEventPayload586Next*     | :heavy_check_mark:                   | N/A                                  |
+| `previous`                           | *models.UserEventPayload586Previous* | :heavy_check_mark:                   | N/A                                  |

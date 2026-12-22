@@ -143,6 +143,7 @@ export type CreateIntegrationStoreDirectDeployments = {
 
 export const CreateIntegrationStoreDirectFramework = {
   ActixWeb: "actix-web",
+  Adonisjs: "adonisjs",
   Angular: "angular",
   Ash: "ash",
   Astro: "astro",

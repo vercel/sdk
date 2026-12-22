@@ -767,12 +767,6 @@ async function run() {
       dpAccessRequestsMode: "none",
       requireVerifiedCommits: true,
       disableRepositoryDispatchEvents: false,
-      defaultExpirationSettings: {
-        expiration: "1y",
-        expirationProduction: "1y",
-        expirationCanceled: "1y",
-        expirationErrored: "1y",
-      },
       strictDeploymentProtectionSettings: {
         enabled: true,
       },
@@ -839,12 +833,6 @@ async function run() {
       dpAccessRequestsMode: "none",
       requireVerifiedCommits: true,
       disableRepositoryDispatchEvents: false,
-      defaultExpirationSettings: {
-        expiration: "1y",
-        expirationProduction: "1y",
-        expirationCanceled: "1y",
-        expirationErrored: "1y",
-      },
       strictDeploymentProtectionSettings: {
         enabled: true,
       },

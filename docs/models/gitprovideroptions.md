@@ -5,7 +5,7 @@ Miscellaneous options related to how this projects interacts with the linked git
 ## Example Usage
 
 ```typescript
-import { GitProviderOptions } from "@vercel/sdk/models/updateprojectsources.js";
+import { GitProviderOptions } from "@vercel/sdk/models/updateprojectenvironmentsprojectsresponse2002.js";
 
 let value: GitProviderOptions = {};
 ```

@@ -5,7 +5,7 @@ Set when a Vercel App or Integration acts on behalf of a {@link User}. Captures 
 ## Example Usage
 
 ```typescript
-import { GetProjectsViaProjectsResponse2001 } from "@vercel/sdk/models/getprojectstoprojectsresponse2001.js";
+import { GetProjectsViaProjectsResponse2001 } from "@vercel/sdk/models/responsebodytrustedips.js";
 
 let value: GetProjectsViaProjectsResponse2001 = {
   app: {

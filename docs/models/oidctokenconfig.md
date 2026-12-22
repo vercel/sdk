@@ -5,7 +5,7 @@ OpenID Connect JSON Web Token generation configuration.
 ## Example Usage
 
 ```typescript
-import { OidcTokenConfig } from "@vercel/sdk/models/createprojecthasprojectsvalue.js";
+import { OidcTokenConfig } from "@vercel/sdk/models/createprojectgitcomments.js";
 
 let value: OidcTokenConfig = {};
 ```

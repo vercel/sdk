@@ -5,7 +5,7 @@ Specific project IDs or all projects on the team (`['*']`).
 ## Example Usage
 
 ```typescript
-import { PayloadProjectIds } from "@vercel/sdk/models/threehundredandninetyone.js";
+import { PayloadProjectIds } from "@vercel/sdk/models/usereventpayload392scope.js";
 
 let value: PayloadProjectIds = {
   items: {
@@ -22,4 +22,4 @@ let value: PayloadProjectIds = {
 | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
 | `items`                                                                | [models.Items](../models/items.md)                                     | :heavy_check_mark:                                                     | N/A                                                                    |
 | `required`                                                             | *true*                                                                 | :heavy_check_mark:                                                     | N/A                                                                    |
-| `type`                                                                 | [models.UserEventPayload408Type](../models/usereventpayload408type.md) | :heavy_check_mark:                                                     | N/A                                                                    |
+| `type`                                                                 | [models.UserEventPayload409Type](../models/usereventpayload409type.md) | :heavy_check_mark:                                                     | N/A                                                                    |

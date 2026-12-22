@@ -3,13 +3,13 @@
 ## Example Usage
 
 ```typescript
-import { CreateProjectDirection } from "@vercel/sdk/models/createprojecthasprojectsvalue.js";
+import { CreateProjectDirection } from "@vercel/sdk/models/createprojectgitcomments.js";
 
-let value: CreateProjectDirection = "downgrade";
+let value: CreateProjectDirection = "upgrade";
 ```
 
 ## Values
 
 ```typescript
-"downgrade" | "upgrade"
+"upgrade" | "downgrade"
 ```

@@ -13,7 +13,7 @@ import { extractSecurity, resolveGlobalSecurity } from "../lib/security.js";
 import {
   GetProjectRequest,
   GetProjectRequest$outboundSchema,
-} from "../models/getprojectprojectsbranchmatcher.js";
+} from "../models/getprojectaliaserror.js";
 import {
   GetProjectResponseBody,
   GetProjectResponseBody$inboundSchema,

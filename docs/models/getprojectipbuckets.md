@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetProjectIpBuckets } from "@vercel/sdk/models/getprojectprojectsbranchmatcher.js";
+import { GetProjectIpBuckets } from "@vercel/sdk/models/getprojectaliaserror.js";
 
 let value: GetProjectIpBuckets = {
   bucket: "<value>",

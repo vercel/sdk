@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ResponseBodyAlgo } from "@vercel/sdk/models/responsebodyssoprotection.js";
+import { ResponseBodyAlgo } from "@vercel/sdk/models/responsebodyratelimit.js";
 
 let value: ResponseBodyAlgo = "fixed_window";
 ```

@@ -5,7 +5,7 @@ Mirrors `PushFailureStage` in `api-git-providers`.
 ## Example Usage
 
 ```typescript
-import { FailureStage } from "@vercel/sdk/models/twohundredandfiftytwo.js";
+import { FailureStage } from "@vercel/sdk/models/usereventpayload253actortype.js";
 
 let value: FailureStage = "push";
 ```

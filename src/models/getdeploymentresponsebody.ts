@@ -47,14 +47,16 @@ import {
   ResponseBodyDuration$inboundSchema,
 } from "./getdeploymentgitrepo6.js";
 import {
+  GetDeploymentHasDeploymentsResponse200ApplicationJson2,
+  GetDeploymentHasDeploymentsResponse200ApplicationJson2$inboundSchema,
+  GetDeploymentHasDeploymentsResponse200ApplicationJSONResponseBody2Services2RoutesValue,
+  GetDeploymentHasDeploymentsResponse200ApplicationJSONResponseBody2Services2RoutesValue$inboundSchema,
   GetDeploymentResponseBodySeatBlock,
   GetDeploymentResponseBodySeatBlock$inboundSchema,
   GetDeploymentRoutesDeployments2,
   GetDeploymentRoutesDeployments2$inboundSchema,
   GetDeploymentRoutesDeploymentsDestination,
   GetDeploymentRoutesDeploymentsDestination$inboundSchema,
-  GetDeploymentRoutesDeploymentsHas,
-  GetDeploymentRoutesDeploymentsHas$inboundSchema,
   GetDeploymentServicesBindings,
   GetDeploymentServicesBindings$inboundSchema,
   GetDeploymentServicesDeploymentsBuilder,
@@ -71,7 +73,7 @@ import {
   GetDeploymentServicesRewrites$inboundSchema,
   ResponseBodyRoutes,
   ResponseBodyRoutes$inboundSchema,
-} from "./getdeploymentroutesdeploymentshas.js";
+} from "./getdeploymenthasdeploymentsresponse200applicationjsonresponsebody2services2routesvalue.js";
 import {
   GetDeploymentResponseBodyGitRepo,
   GetDeploymentResponseBodyGitRepo$inboundSchema,
@@ -107,8 +109,26 @@ import {
   ResponseBodyProjectSettings$inboundSchema,
   ResponseBodyReadyState,
   ResponseBodyReadyState$inboundSchema,
-} from "./getdeploymenttransforms1.js";
+} from "./getdeploymenttransformstarget.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
+
+export type GetDeploymentHasDeploymentsResponse200ApplicationJson1 = {
+  type: "host";
+  value:
+    GetDeploymentHasDeploymentsResponse200ApplicationJSONResponseBody2Services2RoutesValue;
+};
+
+export type GetDeploymentRoutesDeploymentsHas =
+  | GetDeploymentHasDeploymentsResponse200ApplicationJson1
+  | (GetDeploymentHasDeploymentsResponse200ApplicationJson2 & {
+    type: "cookie";
+  })
+  | (GetDeploymentHasDeploymentsResponse200ApplicationJson2 & {
+    type: "header";
+  })
+  | (GetDeploymentHasDeploymentsResponse200ApplicationJson2 & {
+    type: "query";
+  });
 
 export type GetDeploymentRoutesDeploymentsLocale = {
   cookie?: string | undefined;
@@ -295,7 +315,20 @@ export type GetDeploymentRoutesDeployments1 = {
   dest?: string | undefined;
   destination?: GetDeploymentRoutesDeploymentsDestination | undefined;
   env?: Array<string> | undefined;
-  has?: Array<GetDeploymentRoutesDeploymentsHas> | undefined;
+  has?:
+    | Array<
+      | GetDeploymentHasDeploymentsResponse200ApplicationJson1
+      | (GetDeploymentHasDeploymentsResponse200ApplicationJson2 & {
+        type: "cookie";
+      })
+      | (GetDeploymentHasDeploymentsResponse200ApplicationJson2 & {
+        type: "header";
+      })
+      | (GetDeploymentHasDeploymentsResponse200ApplicationJson2 & {
+        type: "query";
+      })
+    >
+    | undefined;
   headers?: { [k: string]: string } | undefined;
   important?: boolean | undefined;
   locale?: GetDeploymentRoutesDeploymentsLocale | undefined;
@@ -1384,6 +1417,67 @@ export type GetDeploymentResponseBody =
   | GetDeploymentResponseBody1;
 
 /** @internal */
+export const GetDeploymentHasDeploymentsResponse200ApplicationJson1$inboundSchema:
+  z.ZodType<
+    GetDeploymentHasDeploymentsResponse200ApplicationJson1,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      type: types.literal("host"),
+      value:
+        GetDeploymentHasDeploymentsResponse200ApplicationJSONResponseBody2Services2RoutesValue$inboundSchema,
+    })
+  );
+
+export function getDeploymentHasDeploymentsResponse200ApplicationJSON1FromJSON(
+  jsonString: string,
+): SafeParseResult<
+  GetDeploymentHasDeploymentsResponse200ApplicationJson1,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetDeploymentHasDeploymentsResponse200ApplicationJson1$inboundSchema
+        .parse(JSON.parse(x)),
+    `Failed to parse 'GetDeploymentHasDeploymentsResponse200ApplicationJson1' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetDeploymentRoutesDeploymentsHas$inboundSchema: z.ZodType<
+  GetDeploymentRoutesDeploymentsHas,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() =>
+      GetDeploymentHasDeploymentsResponse200ApplicationJson1$inboundSchema
+    ),
+    GetDeploymentHasDeploymentsResponse200ApplicationJson2$inboundSchema.and(
+      z.object({ type: z.literal("cookie") }),
+    ),
+    GetDeploymentHasDeploymentsResponse200ApplicationJson2$inboundSchema.and(
+      z.object({ type: z.literal("header") }),
+    ),
+    GetDeploymentHasDeploymentsResponse200ApplicationJson2$inboundSchema.and(
+      z.object({ type: z.literal("query") }),
+    ),
+  ])
+);
+
+export function getDeploymentRoutesDeploymentsHasFromJSON(
+  jsonString: string,
+): SafeParseResult<GetDeploymentRoutesDeploymentsHas, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetDeploymentRoutesDeploymentsHas$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetDeploymentRoutesDeploymentsHas' from JSON`,
+  );
+}
+
+/** @internal */
 export const GetDeploymentRoutesDeploymentsLocale$inboundSchema: z.ZodType<
   GetDeploymentRoutesDeploymentsLocale,
   z.ZodTypeDef,
@@ -1978,57 +2072,64 @@ export const GetDeploymentRoutesDeployments1$inboundSchema: z.ZodType<
       GetDeploymentRoutesDeploymentsDestination$inboundSchema,
     ),
     env: types.optional(z.array(types.string())),
-    has: types.optional(
-      z.array(GetDeploymentRoutesDeploymentsHas$inboundSchema),
-    ),
+    has: types.optional(z.array(z.union([
+      z.lazy(() =>
+        GetDeploymentHasDeploymentsResponse200ApplicationJson1$inboundSchema
+      ),
+      GetDeploymentHasDeploymentsResponse200ApplicationJson2$inboundSchema.and(
+        z.object({ type: z.literal("cookie") }),
+      ),
+      GetDeploymentHasDeploymentsResponse200ApplicationJson2$inboundSchema.and(
+        z.object({ type: z.literal("header") }),
+      ),
+      GetDeploymentHasDeploymentsResponse200ApplicationJson2$inboundSchema.and(
+        z.object({ type: z.literal("query") }),
+      ),
+    ]))),
     headers: types.optional(z.record(types.string())),
     important: types.optional(types.boolean()),
-    locale: types.optional(
-      z.lazy(() => GetDeploymentRoutesDeploymentsLocale$inboundSchema),
-    ),
+    locale: types.optional(z.lazy(() =>
+      GetDeploymentRoutesDeploymentsLocale$inboundSchema
+    )),
     methods: types.optional(z.array(types.string())),
     middleware: types.optional(types.number()),
     middlewarePath: types.optional(types.string()),
     middlewareRawSrc: types.optional(z.array(types.string())),
-    missing: types.optional(
-      z.array(z.union([
-        z.lazy(() =>
-          GetDeploymentMissingDeploymentsResponse200ApplicationJson1$inboundSchema
-        ),
-        z.lazy(() =>
-          GetDeploymentMissingDeploymentsResponse200ApplicationJson2$inboundSchema
-        ).and(z.object({ type: z.literal("cookie") })),
-        z.lazy(() =>
-          GetDeploymentMissingDeploymentsResponse200ApplicationJson2$inboundSchema
-        ).and(z.object({ type: z.literal("header") })),
-        z.lazy(() =>
-          GetDeploymentMissingDeploymentsResponse200ApplicationJson2$inboundSchema
-        ).and(z.object({ type: z.literal("query") })),
-      ])),
-    ),
-    mitigate: types.optional(
-      z.lazy(() => GetDeploymentRoutesDeploymentsMitigate$inboundSchema),
-    ),
+    missing: types.optional(z.array(z.union([
+      z.lazy(() =>
+        GetDeploymentMissingDeploymentsResponse200ApplicationJson1$inboundSchema
+      ),
+      z.lazy(() =>
+        GetDeploymentMissingDeploymentsResponse200ApplicationJson2$inboundSchema
+      ).and(z.object({ type: z.literal("cookie") })),
+      z.lazy(() =>
+        GetDeploymentMissingDeploymentsResponse200ApplicationJson2$inboundSchema
+      ).and(z.object({ type: z.literal("header") })),
+      z.lazy(() =>
+        GetDeploymentMissingDeploymentsResponse200ApplicationJson2$inboundSchema
+      ).and(z.object({ type: z.literal("query") })),
+    ]))),
+    mitigate: types.optional(z.lazy(() =>
+      GetDeploymentRoutesDeploymentsMitigate$inboundSchema
+    )),
     override: types.optional(types.boolean()),
     respectOriginCacheControl: types.optional(types.boolean()),
     source: types.optional(types.string()),
     src: types.string(),
     status: types.optional(types.number()),
     statusCode: types.optional(types.number()),
-    transforms: types.optional(
-      z.array(z.union([
-        z.lazy(() => GetDeploymentTransformsDeployments1$inboundSchema).and(
-          z.object({ type: z.literal("request.headers") }),
-        ),
-        z.lazy(() => GetDeploymentTransformsDeployments1$inboundSchema).and(
-          z.object({ type: z.literal("request.query") }),
-        ),
-        z.lazy(() => GetDeploymentTransformsDeployments1$inboundSchema).and(
-          z.object({ type: z.literal("response.headers") }),
-        ),
-        z.lazy(() => GetDeploymentTransformsDeployments2$inboundSchema),
-      ])),
-    ),
+    transforms: types.optional(z.array(z.union([
+      z.lazy(() => GetDeploymentTransformsDeployments1$inboundSchema).and(
+        z.object({ type: z.literal("request.headers") }),
+      ),
+      z.lazy(() => GetDeploymentTransformsDeployments1$inboundSchema).and(
+        z.object({ type: z.literal("request.query") }),
+      ),
+      z.lazy(() => GetDeploymentTransformsDeployments1$inboundSchema).and(
+        z.object({ type: z.literal("response.headers") }),
+      ),
+      z.lazy(() => GetDeploymentTransformsDeployments2$inboundSchema),
+    ]))),
   })
 );
 

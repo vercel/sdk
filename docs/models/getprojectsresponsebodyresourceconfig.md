@@ -5,7 +5,7 @@ Project resource config returned by the API. `buildMachineType` is a fixed machi
 ## Example Usage
 
 ```typescript
-import { GetProjectsResponseBodyResourceConfig } from "@vercel/sdk/models/responsebodyssoprotection.js";
+import { GetProjectsResponseBodyResourceConfig } from "@vercel/sdk/models/responsebodyratelimit.js";
 
 let value: GetProjectsResponseBodyResourceConfig = {
   functionDefaultRegions: [],
@@ -16,6 +16,7 @@ let value: GetProjectsResponseBodyResourceConfig = {
 
 | Field                                                                                                      | Type                                                                                                       | Required                                                                                                   | Description                                                                                                |
 | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `buildMachine`                                                                                             | [models.GetProjectsResponseBodyBuildMachine](../models/getprojectsresponsebodybuildmachine.md)             | :heavy_minus_sign:                                                                                         | N/A                                                                                                        |
 | `buildMachineElasticLastUpdated`                                                                           | *number*                                                                                                   | :heavy_minus_sign:                                                                                         | N/A                                                                                                        |
 | `buildMachineElasticReason`                                                                                | [models.ResponseBodyBuildMachineElasticReason](../models/responsebodybuildmachineelasticreason.md)         | :heavy_minus_sign:                                                                                         | N/A                                                                                                        |
 | `buildMachineElasticTransition`                                                                            | [models.ResponseBodyBuildMachineElasticTransition](../models/responsebodybuildmachineelastictransition.md) | :heavy_minus_sign:                                                                                         | N/A                                                                                                        |

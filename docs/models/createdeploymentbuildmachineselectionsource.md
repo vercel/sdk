@@ -5,7 +5,7 @@ The setting which selected the build machine when the deployment was created. Fr
 ## Example Usage
 
 ```typescript
-import { CreateDeploymentBuildMachineSelectionSource } from "@vercel/sdk/models/createdeploymentservicesaffinity.js";
+import { CreateDeploymentBuildMachineSelectionSource } from "@vercel/sdk/models/createdeploymentservicesdeploymentsbuilder.js";
 
 let value: CreateDeploymentBuildMachineSelectionSource = "team-setting";
 ```

@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { TierRequirement } from "@vercel/sdk/models/responsebodyssoprotection.js";
+import { TierRequirement } from "@vercel/sdk/models/responsebodyratelimit.js";
 
 let value: TierRequirement = "priority";
 ```

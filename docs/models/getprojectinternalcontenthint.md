@@ -5,7 +5,7 @@ Similar to `contentHints`, but should not be exposed to the user.
 ## Example Usage
 
 ```typescript
-import { GetProjectInternalContentHint } from "@vercel/sdk/models/getprojectprojectsbranchmatcher.js";
+import { GetProjectInternalContentHint } from "@vercel/sdk/models/getprojectaliaserror.js";
 
 let value: GetProjectInternalContentHint = {
   encryptedValue: "<value>",

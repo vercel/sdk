@@ -27,6 +27,7 @@ export type GetConfigurableLogDrainRequest = {
 
 export const GetConfigurableLogDrainFramework = {
   ActixWeb: "actix-web",
+  Adonisjs: "adonisjs",
   Angular: "angular",
   Ash: "ash",
   Astro: "astro",

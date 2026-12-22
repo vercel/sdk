@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { UploadProjectAvatarRequest } from "@vercel/sdk/models/uploadprojectavatarchecksconclusion.js";
+import { UploadProjectAvatarRequest } from "@vercel/sdk/models/uploadprojectavatarprojectsbranchmatcher.js";
 
 // No examples available for this model
 ```

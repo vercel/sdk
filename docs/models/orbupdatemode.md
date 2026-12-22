@@ -5,11 +5,11 @@
 ```typescript
 import { OrbUpdateMode } from "@vercel/sdk/models/buycreditsop.js";
 
-let value: OrbUpdateMode = "async";
+let value: OrbUpdateMode = "sync";
 ```
 
 ## Values
 
 ```typescript
-"async"
+"sync"
 ```

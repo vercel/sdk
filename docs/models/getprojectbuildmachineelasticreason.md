@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetProjectBuildMachineElasticReason } from "@vercel/sdk/models/getprojectprojectsbranchmatcher.js";
+import { GetProjectBuildMachineElasticReason } from "@vercel/sdk/models/getprojectaliaserror.js";
 
 let value: GetProjectBuildMachineElasticReason = "sustained-high-cpu";
 ```

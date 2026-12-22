@@ -5,7 +5,7 @@ NSNB Blocked metadata
 ## Example Usage
 
 ```typescript
-import { SeatBlock } from "@vercel/sdk/models/servicesheaders.js";
+import { SeatBlock } from "@vercel/sdk/models/canceldeploymentmissing1.js";
 
 let value: SeatBlock = {
   blockCode: "TEAM_ACCESS_REQUIRED",

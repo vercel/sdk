@@ -15,7 +15,7 @@ let value: OrbUpdate2 = {
 
 ## Fields
 
-| Field                                                  | Type                                                   | Required                                               | Description                                            |
-| ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------ |
-| `mode`                                                 | [models.OrbUpdateMode](../models/orbupdatemode.md)     | :heavy_check_mark:                                     | N/A                                                    |
-| `status`                                               | [models.OrbUpdateStatus](../models/orbupdatestatus.md) | :heavy_check_mark:                                     | N/A                                                    |
+| Field                                                                  | Type                                                                   | Required                                                               | Description                                                            |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `mode`                                                                 | [models.BuyCreditsOrbUpdateMode](../models/buycreditsorbupdatemode.md) | :heavy_check_mark:                                                     | N/A                                                                    |
+| `status`                                                               | [models.OrbUpdateStatus](../models/orbupdatestatus.md)                 | :heavy_check_mark:                                                     | N/A                                                                    |

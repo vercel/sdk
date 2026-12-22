@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { BuildMachineElasticTransition } from "@vercel/sdk/models/createprojecthasprojectsvalue.js";
+import { BuildMachineElasticTransition } from "@vercel/sdk/models/createprojectgitcomments.js";
 
 let value: BuildMachineElasticTransition = {
   at: 7987.86,
@@ -14,8 +14,8 @@ let value: BuildMachineElasticTransition = {
 
 ## Fields
 
-| Field                                      | Type                                       | Required                                   | Description                                |
-| ------------------------------------------ | ------------------------------------------ | ------------------------------------------ | ------------------------------------------ |
-| `at`                                       | *number*                                   | :heavy_check_mark:                         | N/A                                        |
-| `direction`                                | [models.Direction](../models/direction.md) | :heavy_check_mark:                         | N/A                                        |
-| `algorithmVersion`                         | *string*                                   | :heavy_check_mark:                         | N/A                                        |
+| Field                                                                | Type                                                                 | Required                                                             | Description                                                          |
+| -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `at`                                                                 | *number*                                                             | :heavy_check_mark:                                                   | N/A                                                                  |
+| `direction`                                                          | [models.CreateProjectDirection](../models/createprojectdirection.md) | :heavy_check_mark:                                                   | N/A                                                                  |
+| `algorithmVersion`                                                   | *string*                                                             | :heavy_check_mark:                                                   | N/A                                                                  |

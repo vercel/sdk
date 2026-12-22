@@ -5,7 +5,7 @@
 ## Example Usage
 
 ```typescript
-import { GetProjectGitSources } from "@vercel/sdk/models/getprojectprojectsbranchmatcher.js";
+import { GetProjectGitSources } from "@vercel/sdk/models/getprojectaliaserror.js";
 
 let value: GetProjectGitSources = {
   enabled: true,

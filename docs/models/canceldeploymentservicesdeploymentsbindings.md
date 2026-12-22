@@ -5,7 +5,7 @@ Bindings to services in the same deployment.
 ## Example Usage
 
 ```typescript
-import { CancelDeploymentServicesDeploymentsBindings } from "@vercel/sdk/models/servicesheaders.js";
+import { CancelDeploymentServicesDeploymentsBindings } from "@vercel/sdk/models/canceldeploymentmissing1.js";
 
 let value: CancelDeploymentServicesDeploymentsBindings = {
   env: "<value>",

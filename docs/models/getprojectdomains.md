@@ -5,7 +5,7 @@ List of domains associated with this environment
 ## Example Usage
 
 ```typescript
-import { GetProjectDomains } from "@vercel/sdk/models/getprojectprojectsbranchmatcher.js";
+import { GetProjectDomains } from "@vercel/sdk/models/getprojectaliaserror.js";
 
 let value: GetProjectDomains = {
   apexName: "<value>",

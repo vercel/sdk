@@ -31,7 +31,7 @@ export type ListTeamFlagsV2QueryParamState = ClosedEnum<
 /**
  * The kind of flags to retrieve.
  */
-export const QueryParamKind = {
+export const ListTeamFlagsV2QueryParamKind = {
   Boolean: "boolean",
   String: "string",
   Number: "number",
@@ -40,7 +40,9 @@ export const QueryParamKind = {
 /**
  * The kind of flags to retrieve.
  */
-export type QueryParamKind = ClosedEnum<typeof QueryParamKind>;
+export type ListTeamFlagsV2QueryParamKind = ClosedEnum<
+  typeof ListTeamFlagsV2QueryParamKind
+>;
 
 export type ListTeamFlagsV2Request = {
   /**
@@ -62,7 +64,7 @@ export type ListTeamFlagsV2Request = {
   /**
    * The kind of flags to retrieve.
    */
-  kind?: QueryParamKind | undefined;
+  kind?: ListTeamFlagsV2QueryParamKind | undefined;
   /**
    * Filter flags by tag. Repeat the parameter for multiple tags (all must match).
    */
@@ -110,9 +112,11 @@ export const ListTeamFlagsV2QueryParamState$outboundSchema: z.ZodNativeEnum<
 );
 
 /** @internal */
-export const QueryParamKind$outboundSchema: z.ZodNativeEnum<
-  typeof QueryParamKind
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(QueryParamKind));
+export const ListTeamFlagsV2QueryParamKind$outboundSchema: z.ZodNativeEnum<
+  typeof ListTeamFlagsV2QueryParamKind
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(ListTeamFlagsV2QueryParamKind)
+);
 
 /** @internal */
 export type ListTeamFlagsV2Request$Outbound = {
@@ -140,7 +144,7 @@ export const ListTeamFlagsV2Request$outboundSchema: z.ZodType<
     limit: z.number().int().default(25),
     cursor: z.string().optional(),
     search: z.string().optional(),
-    kind: QueryParamKind$outboundSchema.optional(),
+    kind: ListTeamFlagsV2QueryParamKind$outboundSchema.optional(),
     tags: z.array(z.string()).optional(),
     createdBy: z.string().optional(),
     maintainerIds: z.array(z.string()).optional(),

@@ -5,7 +5,7 @@ Specifies resource override configuration for the project
 ## Example Usage
 
 ```typescript
-import { UpdateProjectResourceConfig } from "@vercel/sdk/models/updateprojectsources.js";
+import { UpdateProjectResourceConfig } from "@vercel/sdk/models/updateprojectenvironmentsprojectsresponse2002.js";
 
 let value: UpdateProjectResourceConfig = {};
 ```
@@ -28,3 +28,4 @@ let value: UpdateProjectResourceConfig = {};
 | `buildMachineElasticTransition`                                                                              | [models.UpdateProjectBuildMachineElasticTransition](../models/updateprojectbuildmachineelastictransition.md) | :heavy_minus_sign:                                                                                           | N/A                                                                                                          |
 | `isNSNBDisabled`                                                                                             | *boolean*                                                                                                    | :heavy_minus_sign:                                                                                           | N/A                                                                                                          |
 | `enableFunctionsBeta`                                                                                        | *boolean*                                                                                                    | :heavy_minus_sign:                                                                                           | N/A                                                                                                          |
+| `buildMachine`                                                                                               | [models.UpdateProjectBuildMachine](../models/updateprojectbuildmachine.md)                                   | :heavy_minus_sign:                                                                                           | N/A                                                                                                          |

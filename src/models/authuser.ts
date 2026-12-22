@@ -432,7 +432,7 @@ export type BlockedDueToOverageType = ClosedEnum<
   typeof BlockedDueToOverageType
 >;
 
-export const Reason = {
+export const AuthUserReason = {
   BlockedForPlatformAbuse: "BLOCKED_FOR_PLATFORM_ABUSE",
   DomainOwnerDeletionRequest: "DOMAIN_OWNER_DELETION_REQUEST",
   EnterpriseTrialEnded: "ENTERPRISE_TRIAL_ENDED",
@@ -443,7 +443,7 @@ export const Reason = {
   SubscriptionExpired: "SUBSCRIPTION_EXPIRED",
   UnpaidInvoice: "UNPAID_INVOICE",
 } as const;
-export type Reason = ClosedEnum<typeof Reason>;
+export type AuthUserReason = ClosedEnum<typeof AuthUserReason>;
 
 /**
  * When the User account has been "soft blocked", this property will contain the date when the restriction was enacted, and the identifier for why.
@@ -451,7 +451,7 @@ export type Reason = ClosedEnum<typeof Reason>;
 export type SoftBlock = {
   blockedAt: number;
   blockedDueToOverageType?: BlockedDueToOverageType | undefined;
-  reason: Reason;
+  reason: AuthUserReason;
   /**
    * Since September 2026. Set only by `billing-usage-alerts` for usage plans with a `blockDurationMs`; its presence marks a pause that expires on its own.
    */
@@ -1120,8 +1120,9 @@ export const BlockedDueToOverageType$inboundSchema: z.ZodNativeEnum<
 > = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(BlockedDueToOverageType));
 
 /** @internal */
-export const Reason$inboundSchema: z.ZodNativeEnum<typeof Reason> =
-  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Reason));
+export const AuthUserReason$inboundSchema: z.ZodNativeEnum<
+  typeof AuthUserReason
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(AuthUserReason));
 
 /** @internal */
 export const SoftBlock$inboundSchema: z.ZodType<
@@ -1134,7 +1135,7 @@ export const SoftBlock$inboundSchema: z.ZodType<
     blockedDueToOverageType: types.optional(
       BlockedDueToOverageType$inboundSchema,
     ),
-    reason: Reason$inboundSchema,
+    reason: AuthUserReason$inboundSchema,
     unpauseAt: types.optional(types.number()),
   })
 );

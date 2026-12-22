@@ -5,7 +5,7 @@ A bypass a first-party Vercel App holds for itself, when it acts as itself rathe
 ## Example Usage
 
 ```typescript
-import { ProtectionBypass2 } from "@vercel/sdk/models/createprojectprojectsoidctokenclaims.js";
+import { ProtectionBypass2 } from "@vercel/sdk/models/createprojectprojectsresponse200applicationjsonresponsebodytargetsbranchmatchertype.js";
 
 let value: ProtectionBypass2 = {
   appId: "<id>",

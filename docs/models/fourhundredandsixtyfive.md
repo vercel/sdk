@@ -5,16 +5,23 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndSixtyFive } from "@vercel/sdk/models/payloadorganizationpermissions.js";
+import { FourHundredAndSixtyFive } from "@vercel/sdk/models/usereventpayload439next.js";
 
-let value: FourHundredAndSixtyFive = {};
+let value: FourHundredAndSixtyFive = {
+  connectionId: "<id>",
+  certificateFingerprints: [],
+  liveCertificateFingerprints: [
+    "<value 1>",
+  ],
+};
 ```
 
 ## Fields
 
-| Field                                                                            | Type                                                                             | Required                                                                         | Description                                                                      |
-| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `connectionId`                                                                   | *string*                                                                         | :heavy_minus_sign:                                                               | N/A                                                                              |
-| `actorName`                                                                      | *string*                                                                         | :heavy_minus_sign:                                                               | N/A                                                                              |
-| `actorType`                                                                      | [models.UserEventPayload465ActorType](../models/usereventpayload465actortype.md) | :heavy_minus_sign:                                                               | N/A                                                                              |
-| `certificateFingerprints`                                                        | *string*[]                                                                       | :heavy_minus_sign:                                                               | N/A                                                                              |
+| Field                         | Type                          | Required                      | Description                   |
+| ----------------------------- | ----------------------------- | ----------------------------- | ----------------------------- |
+| `connectionId`                | *string*                      | :heavy_check_mark:            | N/A                           |
+| `certificateFingerprints`     | *string*[]                    | :heavy_check_mark:            | N/A                           |
+| `attributeMappingChanged`     | *true*                        | :heavy_minus_sign:            | N/A                           |
+| `attributeMappingOnly`        | *true*                        | :heavy_minus_sign:            | N/A                           |
+| `liveCertificateFingerprints` | *string*[]                    | :heavy_check_mark:            | N/A                           |

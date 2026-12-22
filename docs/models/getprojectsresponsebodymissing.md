@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetProjectsResponseBodyMissing } from "@vercel/sdk/models/responsebodyssoprotection.js";
+import { GetProjectsResponseBodyMissing } from "@vercel/sdk/models/responsebodyratelimit.js";
 
 let value: GetProjectsResponseBodyMissing = {
   type: "cookie",

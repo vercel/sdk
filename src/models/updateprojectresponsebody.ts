@@ -31,7 +31,7 @@ import {
   UpdateProjectDefaultResourceConfig$inboundSchema,
   UpdateProjectDeploymentExpiration,
   UpdateProjectDeploymentExpiration$inboundSchema,
-} from "./updateprojectsources.js";
+} from "./updateprojectenvironmentsprojectsresponse2002.js";
 import {
   UpdateProjectExpiration,
   UpdateProjectExpiration$inboundSchema,
@@ -57,10 +57,6 @@ import {
   UpdateProjectMicrofrontends$inboundSchema,
   UpdateProjectPermissions,
   UpdateProjectPermissions$inboundSchema,
-  UpdateProjectPrincipal2,
-  UpdateProjectPrincipal2$inboundSchema,
-  UpdateProjectPrincipal3,
-  UpdateProjectPrincipal3$inboundSchema,
   UpdateProjectPrincipal4,
   UpdateProjectPrincipal4$inboundSchema,
   UpdateProjectPrincipal5,
@@ -91,9 +87,51 @@ import {
   UpdateProjectProtectionBypass$inboundSchema,
   UpdateProjectProtectionConfig,
   UpdateProjectProtectionConfig$inboundSchema,
-  UpdateProjectViaProjects2,
-  UpdateProjectViaProjects2$inboundSchema,
-} from "./updateprojectviaprojects2.js";
+} from "./updateprojectprincipal4.js";
+
+export type UpdateProjectPrincipalApp = {
+  /**
+   * The protocol-facing OAuth client ID. This may differ from {@link id} when Client ID Metadata Documents (CIMD) are used.
+   */
+  clientId?: string | undefined;
+  /**
+   * The internal ID of the Vercel App backing this principal.
+   */
+  id: string;
+};
+
+/**
+ * The principal who rolled back the project. Absent on historical rollbacks where the principal was a user (in this case, see `userId`).
+ */
+export type UpdateProjectPrincipal3 = {
+  app: UpdateProjectPrincipalApp;
+  type: "app";
+};
+
+export type UpdateProjectPrincipalProject = {
+  id: string;
+};
+
+/**
+ * The principal who rolled back the project. Absent on historical rollbacks where the principal was a user (in this case, see `userId`).
+ */
+export type UpdateProjectPrincipal2 = {
+  project: UpdateProjectPrincipalProject;
+  type: "project";
+};
+
+export type UpdateProjectViaProjectsIntegration = {
+  configurationId: string;
+  integrationId: string;
+};
+
+/**
+ * Set when a Vercel App or Integration acts on behalf of a {@link User}. Captures user-consented OAuth delegation that the ACL layer may inspect to evaluate scope restrictions. This is NOT for impersonation or token-exchange provenance — those live on `auth.token`, not on the principal.
+ */
+export type UpdateProjectViaProjects2 = {
+  integration: UpdateProjectViaProjectsIntegration;
+  type: "integration";
+};
 
 export type UpdateProjectViaProjectsApp = {
   /**
@@ -460,6 +498,7 @@ export type UpdateProjectSecurity = {
  */
 export const UpdateProjectProjectsResponseFramework = {
   ActixWeb: "actix-web",
+  Adonisjs: "adonisjs",
   Angular: "angular",
   Ash: "ash",
   Astro: "astro",
@@ -1133,7 +1172,9 @@ export type UpdateProjectResponseBody = {
    */
   defaultResourceConfig: UpdateProjectDefaultResourceConfig;
   /**
-   * Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+   * Deprecated. Use /v1/settings/deployment-retention instead.
+   *
+   * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
    */
   deploymentExpiration: UpdateProjectDeploymentExpiration;
   /**
@@ -1247,6 +1288,140 @@ export type UpdateProjectResponseBody = {
 };
 
 /** @internal */
+export const UpdateProjectPrincipalApp$inboundSchema: z.ZodType<
+  UpdateProjectPrincipalApp,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    clientId: types.optional(types.string()),
+    id: types.string(),
+  })
+);
+
+export function updateProjectPrincipalAppFromJSON(
+  jsonString: string,
+): SafeParseResult<UpdateProjectPrincipalApp, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UpdateProjectPrincipalApp$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UpdateProjectPrincipalApp' from JSON`,
+  );
+}
+
+/** @internal */
+export const UpdateProjectPrincipal3$inboundSchema: z.ZodType<
+  UpdateProjectPrincipal3,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    app: z.lazy(() => UpdateProjectPrincipalApp$inboundSchema),
+    type: types.literal("app"),
+  })
+);
+
+export function updateProjectPrincipal3FromJSON(
+  jsonString: string,
+): SafeParseResult<UpdateProjectPrincipal3, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UpdateProjectPrincipal3$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UpdateProjectPrincipal3' from JSON`,
+  );
+}
+
+/** @internal */
+export const UpdateProjectPrincipalProject$inboundSchema: z.ZodType<
+  UpdateProjectPrincipalProject,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: types.string(),
+  })
+);
+
+export function updateProjectPrincipalProjectFromJSON(
+  jsonString: string,
+): SafeParseResult<UpdateProjectPrincipalProject, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UpdateProjectPrincipalProject$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UpdateProjectPrincipalProject' from JSON`,
+  );
+}
+
+/** @internal */
+export const UpdateProjectPrincipal2$inboundSchema: z.ZodType<
+  UpdateProjectPrincipal2,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    project: z.lazy(() => UpdateProjectPrincipalProject$inboundSchema),
+    type: types.literal("project"),
+  })
+);
+
+export function updateProjectPrincipal2FromJSON(
+  jsonString: string,
+): SafeParseResult<UpdateProjectPrincipal2, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UpdateProjectPrincipal2$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UpdateProjectPrincipal2' from JSON`,
+  );
+}
+
+/** @internal */
+export const UpdateProjectViaProjectsIntegration$inboundSchema: z.ZodType<
+  UpdateProjectViaProjectsIntegration,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    configurationId: types.string(),
+    integrationId: types.string(),
+  })
+);
+
+export function updateProjectViaProjectsIntegrationFromJSON(
+  jsonString: string,
+): SafeParseResult<UpdateProjectViaProjectsIntegration, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      UpdateProjectViaProjectsIntegration$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UpdateProjectViaProjectsIntegration' from JSON`,
+  );
+}
+
+/** @internal */
+export const UpdateProjectViaProjects2$inboundSchema: z.ZodType<
+  UpdateProjectViaProjects2,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    integration: z.lazy(() =>
+      UpdateProjectViaProjectsIntegration$inboundSchema
+    ),
+    type: types.literal("integration"),
+  })
+);
+
+export function updateProjectViaProjects2FromJSON(
+  jsonString: string,
+): SafeParseResult<UpdateProjectViaProjects2, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UpdateProjectViaProjects2$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UpdateProjectViaProjects2' from JSON`,
+  );
+}
+
+/** @internal */
 export const UpdateProjectViaProjectsApp$inboundSchema: z.ZodType<
   UpdateProjectViaProjectsApp,
   z.ZodTypeDef,
@@ -1298,7 +1473,7 @@ export const UpdateProjectPrincipalVia$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.union([
     z.lazy(() => UpdateProjectViaProjects1$inboundSchema),
-    UpdateProjectViaProjects2$inboundSchema,
+    z.lazy(() => UpdateProjectViaProjects2$inboundSchema),
   ])
 );
 
@@ -1343,7 +1518,7 @@ export const UpdateProjectPrincipal1$inboundSchema: z.ZodType<
     type: types.literal("user"),
     via: types.nullable(z.union([
       z.lazy(() => UpdateProjectViaProjects1$inboundSchema),
-      UpdateProjectViaProjects2$inboundSchema,
+      z.lazy(() => UpdateProjectViaProjects2$inboundSchema),
     ])),
     user: z.lazy(() =>
       UpdateProjectPrincipalUser$inboundSchema
@@ -1369,8 +1544,8 @@ export const UpdateProjectPrincipal$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.union([
     z.lazy(() => UpdateProjectPrincipal1$inboundSchema),
-    UpdateProjectPrincipal2$inboundSchema,
-    UpdateProjectPrincipal3$inboundSchema,
+    z.lazy(() => UpdateProjectPrincipal2$inboundSchema),
+    z.lazy(() => UpdateProjectPrincipal3$inboundSchema),
     UpdateProjectPrincipal4$inboundSchema,
     UpdateProjectPrincipal5$inboundSchema,
   ])
@@ -1397,8 +1572,8 @@ export const UpdateProjectRollbackDescription$inboundSchema: z.ZodType<
     description: types.string(),
     principal: types.optional(z.union([
       z.lazy(() => UpdateProjectPrincipal1$inboundSchema),
-      UpdateProjectPrincipal2$inboundSchema,
-      UpdateProjectPrincipal3$inboundSchema,
+      z.lazy(() => UpdateProjectPrincipal2$inboundSchema),
+      z.lazy(() => UpdateProjectPrincipal3$inboundSchema),
       UpdateProjectPrincipal4$inboundSchema,
       UpdateProjectPrincipal5$inboundSchema,
     ])),

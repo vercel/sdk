@@ -884,11 +884,11 @@ export type ResponseBodyConfiguration =
   | BuyCreditsConfiguration4
   | BuyCreditsConfiguration5;
 
-export const BuyCreditsOrbUpdateMode = {
+export const BuyCreditsOrbUpdateBillingMode = {
   Async: "async",
 } as const;
-export type BuyCreditsOrbUpdateMode = ClosedEnum<
-  typeof BuyCreditsOrbUpdateMode
+export type BuyCreditsOrbUpdateBillingMode = ClosedEnum<
+  typeof BuyCreditsOrbUpdateBillingMode
 >;
 
 export const BuyCreditsOrbUpdateStatus = {
@@ -906,14 +906,16 @@ export type OrbUpdate3 = {
    * The ISO 8601 date-time that the subscription change was applied to Orb.
    */
   appliedAt: string;
-  mode: BuyCreditsOrbUpdateMode;
+  mode: BuyCreditsOrbUpdateBillingMode;
   status: BuyCreditsOrbUpdateStatus;
 };
 
-export const OrbUpdateMode = {
+export const BuyCreditsOrbUpdateMode = {
   Async: "async",
 } as const;
-export type OrbUpdateMode = ClosedEnum<typeof OrbUpdateMode>;
+export type BuyCreditsOrbUpdateMode = ClosedEnum<
+  typeof BuyCreditsOrbUpdateMode
+>;
 
 export const OrbUpdateStatus = {
   Canceled: "canceled",
@@ -927,22 +929,20 @@ export type OrbUpdateStatus = ClosedEnum<typeof OrbUpdateStatus>;
  * How the subscription change is applied to Orb.
  */
 export type OrbUpdate2 = {
-  mode: OrbUpdateMode;
+  mode: BuyCreditsOrbUpdateMode;
   status: OrbUpdateStatus;
 };
 
-export const BuyCreditsOrbUpdateBillingMode = {
+export const OrbUpdateMode = {
   Sync: "sync",
 } as const;
-export type BuyCreditsOrbUpdateBillingMode = ClosedEnum<
-  typeof BuyCreditsOrbUpdateBillingMode
->;
+export type OrbUpdateMode = ClosedEnum<typeof OrbUpdateMode>;
 
 /**
  * How the subscription change is applied to Orb.
  */
 export type OrbUpdate1 = {
-  mode: BuyCreditsOrbUpdateBillingMode;
+  mode: OrbUpdateMode;
 };
 
 export type OrbUpdate = OrbUpdate3 | OrbUpdate2 | OrbUpdate1;
@@ -2872,9 +2872,11 @@ export function responseBodyConfigurationFromJSON(
 }
 
 /** @internal */
-export const BuyCreditsOrbUpdateMode$inboundSchema: z.ZodNativeEnum<
-  typeof BuyCreditsOrbUpdateMode
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(BuyCreditsOrbUpdateMode));
+export const BuyCreditsOrbUpdateBillingMode$inboundSchema: z.ZodNativeEnum<
+  typeof BuyCreditsOrbUpdateBillingMode
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(BuyCreditsOrbUpdateBillingMode)
+);
 
 /** @internal */
 export const BuyCreditsOrbUpdateStatus$inboundSchema: z.ZodNativeEnum<
@@ -2889,7 +2891,7 @@ export const OrbUpdate3$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     appliedAt: types.string(),
-    mode: BuyCreditsOrbUpdateMode$inboundSchema,
+    mode: BuyCreditsOrbUpdateBillingMode$inboundSchema,
     status: BuyCreditsOrbUpdateStatus$inboundSchema,
   })
 );
@@ -2905,9 +2907,9 @@ export function orbUpdate3FromJSON(
 }
 
 /** @internal */
-export const OrbUpdateMode$inboundSchema: z.ZodNativeEnum<
-  typeof OrbUpdateMode
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(OrbUpdateMode));
+export const BuyCreditsOrbUpdateMode$inboundSchema: z.ZodNativeEnum<
+  typeof BuyCreditsOrbUpdateMode
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(BuyCreditsOrbUpdateMode));
 
 /** @internal */
 export const OrbUpdateStatus$inboundSchema: z.ZodNativeEnum<
@@ -2921,7 +2923,7 @@ export const OrbUpdate2$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    mode: OrbUpdateMode$inboundSchema,
+    mode: BuyCreditsOrbUpdateMode$inboundSchema,
     status: OrbUpdateStatus$inboundSchema,
   })
 );
@@ -2937,11 +2939,9 @@ export function orbUpdate2FromJSON(
 }
 
 /** @internal */
-export const BuyCreditsOrbUpdateBillingMode$inboundSchema: z.ZodNativeEnum<
-  typeof BuyCreditsOrbUpdateBillingMode
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.nativeEnum(BuyCreditsOrbUpdateBillingMode)
-);
+export const OrbUpdateMode$inboundSchema: z.ZodNativeEnum<
+  typeof OrbUpdateMode
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(OrbUpdateMode));
 
 /** @internal */
 export const OrbUpdate1$inboundSchema: z.ZodType<
@@ -2950,7 +2950,7 @@ export const OrbUpdate1$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    mode: BuyCreditsOrbUpdateBillingMode$inboundSchema,
+    mode: OrbUpdateMode$inboundSchema,
   })
 );
 

@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ResponseBodyVercelRuleset } from "@vercel/sdk/models/responsebodyssoprotection.js";
+import { ResponseBodyVercelRuleset } from "@vercel/sdk/models/responsebodyratelimit.js";
 
 let value: ResponseBodyVercelRuleset = {
   active: true,

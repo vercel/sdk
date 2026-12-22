@@ -5,7 +5,7 @@ Legacy mirror of `lastAliasRequest` without `type`, kept for CLI compatibility. 
 ## Example Usage
 
 ```typescript
-import { ResponseBodyLastRollbackTarget } from "@vercel/sdk/models/responsebodylastrollbacktarget.js";
+import { ResponseBodyLastRollbackTarget } from "@vercel/sdk/models/responsebodytrustedips.js";
 
 let value: ResponseBodyLastRollbackTarget = {};
 ```

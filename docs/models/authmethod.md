@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { AuthMethod } from "@vercel/sdk/models/fivehundredandseventyfour.js";
+import { AuthMethod } from "@vercel/sdk/models/fivehundredandseventysix.js";
 
 let value: AuthMethod = "google";
 ```

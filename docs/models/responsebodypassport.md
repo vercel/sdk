@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ResponseBodyPassport } from "@vercel/sdk/models/responsebodyssoprotection.js";
+import { ResponseBodyPassport } from "@vercel/sdk/models/responsebodyratelimit.js";
 
 let value: ResponseBodyPassport = {
   connectorId: "<id>",

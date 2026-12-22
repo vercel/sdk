@@ -56,10 +56,8 @@ import {
   TldNotSupported$inboundSchema,
 } from "./tldnotsupported.js";
 
-export type Additional = {};
-
 /**
- * The contact information for the domain. Some TLDs require additional contact information. Use the [Get contact info schema](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/get-contact-info-schema) endpoint to retrieve the required fields.
+ * The contact information for the domain. Some TLDs require additional contact information, which is sent in `additional`. Use the [Get contact info schema](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/get-contact-info-schema) endpoint to retrieve the required fields.
  */
 export type ContactInformation = {
   /**
@@ -110,7 +108,10 @@ export type ContactInformation = {
    * A valid E.164 phone number
    */
   fax?: string | undefined;
-  additional?: Additional | undefined;
+  /**
+   * TLD-specific contact information. Required when the [Get contact info schema](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/get-contact-info-schema) endpoint returns fields for the domain. This is an object keyed by TLD without the leading dot (for example `ca` for `example.ca`), with one entry for each TLD in the request that requires additional fields. Each entry holds the field values for that TLD as strings and must include every field that endpoint marks as required, including fields that are also standard contact fields such as `firstName` or `email`: values are not copied from the top-level contact information. Fields nested under an option are required only when that option is selected. The request fails with `additional_contact_info_required` when the entry for a TLD is missing, and with `invalid_additional_contact_info` when a field in the entry is missing or invalid. The example shows an entry for a `.ca` domain.
+   */
+  additional?: { [k: string]: { [k: string]: string } } | undefined;
 };
 
 export type BuySingleDomainRequestBody = {
@@ -124,7 +125,7 @@ export type BuySingleDomainRequestBody = {
   years: number;
   expectedPrice: number;
   /**
-   * The contact information for the domain. Some TLDs require additional contact information. Use the [Get contact info schema](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/get-contact-info-schema) endpoint to retrieve the required fields.
+   * The contact information for the domain. Some TLDs require additional contact information, which is sent in `additional`. Use the [Get contact info schema](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/get-contact-info-schema) endpoint to retrieve the required fields.
    */
   contactInformation: ContactInformation;
   /**
@@ -187,20 +188,6 @@ export type BuySingleDomainResponseBody = {
 };
 
 /** @internal */
-export type Additional$Outbound = {};
-
-/** @internal */
-export const Additional$outboundSchema: z.ZodType<
-  Additional$Outbound,
-  z.ZodTypeDef,
-  Additional
-> = /* @__PURE__ */ lazySchema$(() => z.object({}));
-
-export function additionalToJSON(additional: Additional): string {
-  return JSON.stringify(Additional$outboundSchema.parse(additional));
-}
-
-/** @internal */
 export type ContactInformation$Outbound = {
   firstName: string;
   lastName: string;
@@ -214,7 +201,7 @@ export type ContactInformation$Outbound = {
   country: string;
   companyName?: string | undefined;
   fax?: string | undefined;
-  additional?: Additional$Outbound | undefined;
+  additional?: { [k: string]: { [k: string]: string } } | undefined;
 };
 
 /** @internal */
@@ -236,7 +223,7 @@ export const ContactInformation$outboundSchema: z.ZodType<
     country: z.string(),
     companyName: z.string().optional(),
     fax: z.string().optional(),
-    additional: z.lazy(() => Additional$outboundSchema).optional(),
+    additional: z.record(z.record(z.string())).optional(),
   })
 );
 

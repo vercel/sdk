@@ -5,7 +5,7 @@ Information about the head commit/branch for a GitHub repository
 ## Example Usage
 
 ```typescript
-import { UserEventJobPayload62HeadInfo } from "@vercel/sdk/models/usereventpayloadprovider.js";
+import { UserEventJobPayload62HeadInfo } from "@vercel/sdk/models/usereventpayload18provider.js";
 
 let value: UserEventJobPayload62HeadInfo = {
   org: "<value>",

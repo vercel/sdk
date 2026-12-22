@@ -1,17 +1,17 @@
 # QueryParamKind
 
-The kind of flags to retrieve.
+Type of metrics to list. The default `all` includes both system and recently observed custom metrics. `system` skips custom metric discovery.
 
 ## Example Usage
 
 ```typescript
-import { QueryParamKind } from "@vercel/sdk/models/listteamflagsv2op.js";
+import { QueryParamKind } from "@vercel/sdk/models/listobservabilitymetricsop.js";
 
-let value: QueryParamKind = "json";
+let value: QueryParamKind = "system";
 ```
 
 ## Values
 
 ```typescript
-"boolean" | "string" | "number" | "json"
+"all" | "system" | "custom"
 ```

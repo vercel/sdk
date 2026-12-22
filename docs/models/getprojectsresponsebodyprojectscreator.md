@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetProjectsResponseBodyProjectsCreator } from "@vercel/sdk/models/responsebodyssoprotection.js";
+import { GetProjectsResponseBodyProjectsCreator } from "@vercel/sdk/models/responsebodyratelimit.js";
 
 let value: GetProjectsResponseBodyProjectsCreator = {
   email: "Adah30@gmail.com",

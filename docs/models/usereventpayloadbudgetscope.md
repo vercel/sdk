@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { UserEventPayloadBudgetScope } from "@vercel/sdk/models/fivehundredandseven.js";
+import { UserEventPayloadBudgetScope } from "@vercel/sdk/models/fivehundredandnine.js";
 
 let value: UserEventPayloadBudgetScope = "product";
 ```
@@ -11,5 +11,5 @@ let value: UserEventPayloadBudgetScope = "product";
 ## Values
 
 ```typescript
-"organization" | "product" | "product_group" | "project" | "team"
+"organization" | "product" | "project" | "team"
 ```

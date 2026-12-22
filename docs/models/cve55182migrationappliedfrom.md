@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { Cve55182MigrationAppliedFrom } from "@vercel/sdk/models/threehundredandninetyone.js";
+import { Cve55182MigrationAppliedFrom } from "@vercel/sdk/models/usereventpayload392scope.js";
 
 let value: Cve55182MigrationAppliedFrom = "preview";
 ```

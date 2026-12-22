@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { CreateProjectDataCache } from "@vercel/sdk/models/createprojecthasprojectsvalue.js";
+import { CreateProjectDataCache } from "@vercel/sdk/models/createprojectgitcomments.js";
 
 let value: CreateProjectDataCache = {
   userDisabled: false,

@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetProjectsResponseBodyProjectsBuildMachineElasticTransition } from "@vercel/sdk/models/responsebodylastrollbacktarget.js";
+import { GetProjectsResponseBodyProjectsBuildMachineElasticTransition } from "@vercel/sdk/models/getprojectsresponsebodyprojectsresponse200applicationjson3projectslastaliasrequesttype.js";
 
 let value: GetProjectsResponseBodyProjectsBuildMachineElasticTransition = {
   algorithmVersion: "<value>",

@@ -12,6 +12,6 @@ import { ConnectError } from "@vercel/sdk/models/connecterror.js";
 
 ## Fields
 
-| Field                                | Type                                 | Required                             | Description                          |
-| ------------------------------------ | ------------------------------------ | ------------------------------------ | ------------------------------------ |
-| `error`                              | [models.ErrorT](../models/errort.md) | :heavy_check_mark:                   | Error details.                       |
+| Field                                                      | Type                                                       | Required                                                   | Description                                                |
+| ---------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- |
+| `error`                                                    | [models.ConnectErrorError](../models/connecterrorerror.md) | :heavy_check_mark:                                         | Error details.                                             |

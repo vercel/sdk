@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { Erl } from "@vercel/sdk/models/responsebodyssoprotection.js";
+import { Erl } from "@vercel/sdk/models/responsebodyratelimit.js";
 
 let value: Erl = {
   algo: "token_bucket",

@@ -5,7 +5,7 @@ An array of all the stages required during a deployment release. Each stage defi
 ## Example Usage
 
 ```typescript
-import { ResponseBodyStages } from "@vercel/sdk/models/responsebodyssoprotection.js";
+import { ResponseBodyStages } from "@vercel/sdk/models/responsebodyratelimit.js";
 
 let value: ResponseBodyStages = {
   duration: 600,

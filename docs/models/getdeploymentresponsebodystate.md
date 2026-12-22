@@ -5,7 +5,7 @@ Current provisioning state
 ## Example Usage
 
 ```typescript
-import { GetDeploymentResponseBodyState } from "@vercel/sdk/models/getdeploymenttransforms1.js";
+import { GetDeploymentResponseBodyState } from "@vercel/sdk/models/getdeploymenttransformstarget.js";
 
 let value: GetDeploymentResponseBodyState = "COMPLETE";
 ```

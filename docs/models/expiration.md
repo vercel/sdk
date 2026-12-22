@@ -5,7 +5,7 @@ Schedules the project for automatic deletion after the given timeframe.
 ## Example Usage
 
 ```typescript
-import { Expiration } from "@vercel/sdk/models/createprojecthasprojectsvalue.js";
+import { Expiration } from "@vercel/sdk/models/createprojectgitcomments.js";
 
 let value: Expiration = {
   timeframe: "2-week",

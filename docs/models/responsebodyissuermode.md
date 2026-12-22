@@ -5,7 +5,7 @@
 ## Example Usage
 
 ```typescript
-import { ResponseBodyIssuerMode } from "@vercel/sdk/models/responsebodyssoprotection.js";
+import { ResponseBodyIssuerMode } from "@vercel/sdk/models/responsebodyratelimit.js";
 
 let value: ResponseBodyIssuerMode = "global";
 ```

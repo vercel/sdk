@@ -10,6 +10,14 @@ import { SDKValidationError } from "./sdkvalidationerror.js";
 
 export type GetObservabilitySchemaByMetricIdRequest = {
   metricId: string;
+  /**
+   * The Team identifier to perform the request on behalf of.
+   */
+  teamId?: string | undefined;
+  /**
+   * The Team slug to perform the request on behalf of.
+   */
+  slug?: string | undefined;
 };
 
 export type Dimensions = {
@@ -18,7 +26,7 @@ export type Dimensions = {
   name: string;
 };
 
-export type ResponseBody = {
+export type GetObservabilitySchemaByMetricIdResponseBody = {
   aggregations: Array<string>;
   defaultAggregation: string;
   description: string;
@@ -30,6 +38,8 @@ export type ResponseBody = {
 /** @internal */
 export type GetObservabilitySchemaByMetricIdRequest$Outbound = {
   metricId: string;
+  teamId?: string | undefined;
+  slug?: string | undefined;
 };
 
 /** @internal */
@@ -40,6 +50,8 @@ export const GetObservabilitySchemaByMetricIdRequest$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     metricId: z.string(),
+    teamId: z.string().optional(),
+    slug: z.string().optional(),
   })
 );
 
@@ -78,27 +90,34 @@ export function dimensionsFromJSON(
 }
 
 /** @internal */
-export const ResponseBody$inboundSchema: z.ZodType<
-  ResponseBody,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    aggregations: z.array(types.string()),
-    defaultAggregation: types.string(),
-    description: types.string(),
-    dimensions: z.array(z.lazy(() => Dimensions$inboundSchema)),
-    id: types.string(),
-    unit: types.string(),
-  })
-);
+export const GetObservabilitySchemaByMetricIdResponseBody$inboundSchema:
+  z.ZodType<
+    GetObservabilitySchemaByMetricIdResponseBody,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      aggregations: z.array(types.string()),
+      defaultAggregation: types.string(),
+      description: types.string(),
+      dimensions: z.array(z.lazy(() => Dimensions$inboundSchema)),
+      id: types.string(),
+      unit: types.string(),
+    })
+  );
 
-export function responseBodyFromJSON(
+export function getObservabilitySchemaByMetricIdResponseBodyFromJSON(
   jsonString: string,
-): SafeParseResult<ResponseBody, SDKValidationError> {
+): SafeParseResult<
+  GetObservabilitySchemaByMetricIdResponseBody,
+  SDKValidationError
+> {
   return safeParse(
     jsonString,
-    (x) => ResponseBody$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'ResponseBody' from JSON`,
+    (x) =>
+      GetObservabilitySchemaByMetricIdResponseBody$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'GetObservabilitySchemaByMetricIdResponseBody' from JSON`,
   );
 }

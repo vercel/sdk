@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { CreateProjectBuildMachineType } from "@vercel/sdk/models/createprojecthasprojectsvalue.js";
+import { CreateProjectBuildMachineType } from "@vercel/sdk/models/createprojectgitcomments.js";
 
 let value: CreateProjectBuildMachineType = "standard";
 ```

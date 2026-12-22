@@ -13,7 +13,7 @@ import { extractSecurity, resolveGlobalSecurity } from "../lib/security.js";
 import {
   GetMicrofrontendsInGroupRequest,
   GetMicrofrontendsInGroupRequest$outboundSchema,
-} from "../models/getmicrofrontendsingrouplink1.js";
+} from "../models/getmicrofrontendsingrouplink2.js";
 import {
   GetMicrofrontendsInGroupResponseBody,
   GetMicrofrontendsInGroupResponseBody$inboundSchema,

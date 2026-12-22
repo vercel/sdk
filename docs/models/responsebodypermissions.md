@@ -5,7 +5,7 @@ Requested and authorized operations when `checkPermissions` is used. Legacy `inc
 ## Example Usage
 
 ```typescript
-import { ResponseBodyPermissions } from "@vercel/sdk/models/getprojectstoprojectsresponse2001.js";
+import { ResponseBodyPermissions } from "@vercel/sdk/models/responsebodytrustedips.js";
 
 let value: ResponseBodyPermissions = {};
 ```

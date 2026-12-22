@@ -5,7 +5,7 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndFortyNine } from "@vercel/sdk/models/payloadpreviousbudget.js";
+import { ThreeHundredAndFortyNine } from "@vercel/sdk/models/usereventpayloadappliesto.js";
 
 let value: ThreeHundredAndFortyNine = {
   virtualModelConfig: {
@@ -16,7 +16,6 @@ let value: ThreeHundredAndFortyNine = {
 
 ## Fields
 
-| Field                                                                                      | Type                                                                                       | Required                                                                                   | Description                                                                                |
-| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| `changedFields`                                                                            | [models.UserEventPayload349ChangedFields](../models/usereventpayload349changedfields.md)[] | :heavy_minus_sign:                                                                         | N/A                                                                                        |
-| `virtualModelConfig`                                                                       | [models.PayloadVirtualModelConfig](../models/payloadvirtualmodelconfig.md)                 | :heavy_check_mark:                                                                         | N/A                                                                                        |
+| Field                                                        | Type                                                         | Required                                                     | Description                                                  |
+| ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| `virtualModelConfig`                                         | [models.VirtualModelConfig](../models/virtualmodelconfig.md) | :heavy_check_mark:                                           | N/A                                                          |

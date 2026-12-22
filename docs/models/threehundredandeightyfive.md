@@ -5,19 +5,24 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndEightyFive } from "@vercel/sdk/models/payloadpreviousbudget.js";
+import { ThreeHundredAndEightyFive } from "@vercel/sdk/models/usereventpayloadappliesto.js";
 
 let value: ThreeHundredAndEightyFive = {
-  perimeter: {
+  configuration: {
+    id: "<id>",
+  },
+  newName: "<value>",
+  team: {
     id: "<id>",
     name: "<value>",
-    version: 9916.46,
   },
 };
 ```
 
 ## Fields
 
-| Field                                                    | Type                                                     | Required                                                 | Description                                              |
-| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
-| `perimeter`                                              | [models.PayloadPerimeter](../models/payloadperimeter.md) | :heavy_check_mark:                                       | N/A                                                      |
+| Field                                                                                    | Type                                                                                     | Required                                                                                 | Description                                                                              |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `configuration`                                                                          | [models.UserEventPayload385Configuration](../models/usereventpayload385configuration.md) | :heavy_check_mark:                                                                       | N/A                                                                                      |
+| `newName`                                                                                | *string*                                                                                 | :heavy_check_mark:                                                                       | N/A                                                                                      |
+| `team`                                                                                   | [models.UserEventPayload385Team](../models/usereventpayload385team.md)                   | :heavy_check_mark:                                                                       | N/A                                                                                      |

@@ -9,6 +9,38 @@ import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { smartUnion } from "../types/smartUnion.js";
 import {
+  Bindings,
+  Bindings$inboundSchema,
+  CancelDeploymentMissing1,
+  CancelDeploymentMissing1$inboundSchema,
+  CancelDeploymentMissing2,
+  CancelDeploymentMissing2$inboundSchema,
+  CancelDeploymentProject,
+  CancelDeploymentProject$inboundSchema,
+  CancelDeploymentProjectSettings,
+  CancelDeploymentProjectSettings$inboundSchema,
+  CancelDeploymentResourceConfig,
+  CancelDeploymentResourceConfig$inboundSchema,
+  CancelDeploymentRoutes,
+  CancelDeploymentRoutes$inboundSchema,
+  CancelDeploymentServicesHeaders,
+  CancelDeploymentServicesHeaders$inboundSchema,
+  Platform,
+  Platform$inboundSchema,
+  ReadyState,
+  ReadyState$inboundSchema,
+  ReadySubstate,
+  ReadySubstate$inboundSchema,
+  SeatBlock,
+  SeatBlock$inboundSchema,
+  ServicesBuilder,
+  ServicesBuilder$inboundSchema,
+  ServicesFunctions,
+  ServicesFunctions$inboundSchema,
+  ServicesHas,
+  ServicesHas$inboundSchema,
+} from "./canceldeploymentmissing1.js";
+import {
   AliasAssignedAt,
   AliasAssignedAt$inboundSchema,
   AliasError,
@@ -67,32 +99,26 @@ import {
   OomReport$inboundSchema,
 } from "./canceldeploymentplan.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
-import {
-  Bindings,
-  Bindings$inboundSchema,
-  CancelDeploymentProject,
-  CancelDeploymentProject$inboundSchema,
-  CancelDeploymentProjectSettings,
-  CancelDeploymentProjectSettings$inboundSchema,
-  CancelDeploymentResourceConfig,
-  CancelDeploymentResourceConfig$inboundSchema,
-  CancelDeploymentRoutes,
-  CancelDeploymentRoutes$inboundSchema,
-  Platform,
-  Platform$inboundSchema,
-  ReadyState,
-  ReadyState$inboundSchema,
-  ReadySubstate,
-  ReadySubstate$inboundSchema,
-  SeatBlock,
-  SeatBlock$inboundSchema,
-  ServicesBuilder,
-  ServicesBuilder$inboundSchema,
-  ServicesFunctions,
-  ServicesFunctions$inboundSchema,
-  ServicesHeaders,
-  ServicesHeaders$inboundSchema,
-} from "./servicesheaders.js";
+
+export type ServicesMissing =
+  | CancelDeploymentMissing1
+  | (CancelDeploymentMissing2 & { type: "cookie" })
+  | (CancelDeploymentMissing2 & { type: "header" })
+  | (CancelDeploymentMissing2 & { type: "query" });
+
+export type ServicesHeaders = {
+  has?: Array<ServicesHas> | undefined;
+  headers: Array<CancelDeploymentServicesHeaders>;
+  missing?:
+    | Array<
+      | CancelDeploymentMissing1
+      | (CancelDeploymentMissing2 & { type: "cookie" })
+      | (CancelDeploymentMissing2 & { type: "header" })
+      | (CancelDeploymentMissing2 & { type: "query" })
+    >
+    | undefined;
+  source: string;
+};
 
 export type Matcher = string | Array<string>;
 
@@ -1773,6 +1799,75 @@ export type CancelDeploymentResponseBody = {
    */
   version: number;
 };
+
+/** @internal */
+export const ServicesMissing$inboundSchema: z.ZodType<
+  ServicesMissing,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    CancelDeploymentMissing1$inboundSchema,
+    CancelDeploymentMissing2$inboundSchema.and(
+      z.object({ type: z.literal("cookie") }),
+    ),
+    CancelDeploymentMissing2$inboundSchema.and(
+      z.object({ type: z.literal("header") }),
+    ),
+    CancelDeploymentMissing2$inboundSchema.and(
+      z.object({ type: z.literal("query") }),
+    ),
+  ])
+);
+
+export function servicesMissingFromJSON(
+  jsonString: string,
+): SafeParseResult<ServicesMissing, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ServicesMissing$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ServicesMissing' from JSON`,
+  );
+}
+
+/** @internal */
+export const ServicesHeaders$inboundSchema: z.ZodType<
+  ServicesHeaders,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    has: types.optional(z.array(ServicesHas$inboundSchema)),
+    headers: z.array(CancelDeploymentServicesHeaders$inboundSchema),
+    missing: types.optional(
+      z.array(
+        z.union([
+          CancelDeploymentMissing1$inboundSchema,
+          CancelDeploymentMissing2$inboundSchema.and(
+            z.object({ type: z.literal("cookie") }),
+          ),
+          CancelDeploymentMissing2$inboundSchema.and(
+            z.object({ type: z.literal("header") }),
+          ),
+          CancelDeploymentMissing2$inboundSchema.and(
+            z.object({ type: z.literal("query") }),
+          ),
+        ]),
+      ),
+    ),
+    source: types.string(),
+  })
+);
+
+export function servicesHeadersFromJSON(
+  jsonString: string,
+): SafeParseResult<ServicesHeaders, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ServicesHeaders$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ServicesHeaders' from JSON`,
+  );
+}
 
 /** @internal */
 export const Matcher$inboundSchema: z.ZodType<Matcher, z.ZodTypeDef, unknown> =
@@ -4212,7 +4307,9 @@ export const Services2$inboundSchema: z.ZodType<
     entrypoint: types.optional(types.string()),
     framework: types.optional(types.string()),
     functions: types.optional(z.record(ServicesFunctions$inboundSchema)),
-    headers: types.optional(z.array(ServicesHeaders$inboundSchema)),
+    headers: types.optional(
+      z.array(z.lazy(() => ServicesHeaders$inboundSchema)),
+    ),
     ignoreCommand: types.optional(types.string()),
     image: types.optional(types.string()),
     installCommand: types.optional(types.string()),
@@ -4224,12 +4321,14 @@ export const Services2$inboundSchema: z.ZodType<
     ),
     rewrites: types.optional(z.array(z.lazy(() => Rewrites$inboundSchema))),
     root: types.string(),
-    routes: types.optional(z.array(smartUnion([
-      z.lazy(() => CancelDeploymentRoutesDeployments1$inboundSchema),
-      z.lazy(() =>
-        CancelDeploymentRoutesDeployments2$inboundSchema
-      ),
-    ]))),
+    routes: types.optional(
+      z.array(smartUnion([
+        z.lazy(() => CancelDeploymentRoutesDeployments1$inboundSchema),
+        z.lazy(() =>
+          CancelDeploymentRoutesDeployments2$inboundSchema
+        ),
+      ])),
+    ),
     runtime: types.optional(types.string()),
     schema: types.literal("experimentalServicesV2"),
     trailingSlash: types.optional(types.boolean()),

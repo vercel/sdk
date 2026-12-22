@@ -5,18 +5,17 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndTwentyEight } from "@vercel/sdk/models/payloadpreviousbudget.js";
+import { ThreeHundredAndTwentyEight } from "@vercel/sdk/models/usereventpayloadappliesto.js";
 
 let value: ThreeHundredAndTwentyEight = {
-  enabled: true,
-  mode: "enforce",
+  countries: [
+    "<value 1>",
+  ],
 };
 ```
 
 ## Fields
 
-| Field                                                                | Type                                                                 | Required                                                             | Description                                                          |
-| -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `enabled`                                                            | *boolean*                                                            | :heavy_check_mark:                                                   | N/A                                                                  |
-| `mode`                                                               | [models.PayloadMode](../models/payloadmode.md)                       | :heavy_check_mark:                                                   | N/A                                                                  |
-| `via`                                                                | [models.UserEventPayload328Via](../models/usereventpayload328via.md) | :heavy_minus_sign:                                                   | N/A                                                                  |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `countries`        | *string*[]         | :heavy_check_mark: | N/A                |

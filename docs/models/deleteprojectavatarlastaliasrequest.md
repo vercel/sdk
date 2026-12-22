@@ -5,7 +5,7 @@ The last promote or rollback request for the project and its job status. Only po
 ## Example Usage
 
 ```typescript
-import { DeleteProjectAvatarLastAliasRequest } from "@vercel/sdk/models/deleteprojectavatarchecksconclusion.js";
+import { DeleteProjectAvatarLastAliasRequest } from "@vercel/sdk/models/deleteprojectavatarprojectsbranchmatcher.js";
 
 let value: DeleteProjectAvatarLastAliasRequest = {
   fromDeploymentId: "<id>",

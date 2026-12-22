@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { PayloadQueryType } from "@vercel/sdk/models/fivehundredandseven.js";
+import { PayloadQueryType } from "@vercel/sdk/models/fivehundredandnine.js";
 
 let value: PayloadQueryType = "user";
 ```

@@ -5,7 +5,7 @@ The principal who rolled back the project. Absent on historical rollbacks where 
 ## Example Usage
 
 ```typescript
-import { UserEventPrincipal2 } from "@vercel/sdk/models/oldpasswordprotection2.js";
+import { UserEventPrincipal2 } from "@vercel/sdk/models/onehundredandninetysix.js";
 
 let value: UserEventPrincipal2 = {
   app: {

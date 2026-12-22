@@ -5,26 +5,15 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndTwentyTwo } from "@vercel/sdk/models/threehundredandninetyone.js";
+import { FourHundredAndTwentyTwo } from "@vercel/sdk/models/usereventpayload392scope.js";
 
-let value: FourHundredAndTwentyTwo = {
-  algorithm: "<value>",
-  issuerId: "<id>",
-  issuerName: "<value>",
-  origin: "<value>",
-};
+let value: FourHundredAndTwentyTwo = {};
 ```
 
 ## Fields
 
-| Field                                                              | Type                                                               | Required                                                           | Description                                                        |
-| ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ |
-| `algorithm`                                                        | *string*                                                           | :heavy_check_mark:                                                 | N/A                                                                |
-| `appId`                                                            | *string*                                                           | :heavy_minus_sign:                                                 | N/A                                                                |
-| `grantId`                                                          | *string*                                                           | :heavy_minus_sign:                                                 | N/A                                                                |
-| `issuerId`                                                         | *string*                                                           | :heavy_check_mark:                                                 | N/A                                                                |
-| `issuerName`                                                       | *string*                                                           | :heavy_check_mark:                                                 | N/A                                                                |
-| `issuerUrl`                                                        | *string*                                                           | :heavy_minus_sign:                                                 | N/A                                                                |
-| `managedBy`                                                        | *string*                                                           | :heavy_minus_sign:                                                 | N/A                                                                |
-| `origin`                                                           | *string*                                                           | :heavy_check_mark:                                                 | N/A                                                                |
-| `policyKind`                                                       | *string*                                                           | :heavy_minus_sign:                                                 | The kind of the policy attached while creating the issuer, if any. |
+| Field                                                        | Type                                                         | Required                                                     | Description                                                  |
+| ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| `deletedUid`                                                 | *string*                                                     | :heavy_minus_sign:                                           | N/A                                                          |
+| `deletedUser`                                                | [models.PayloadDeletedUser](../models/payloaddeleteduser.md) | :heavy_minus_sign:                                           | N/A                                                          |
+| `emailDomain`                                                | *string*                                                     | :heavy_minus_sign:                                           | N/A                                                          |

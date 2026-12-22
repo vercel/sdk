@@ -5,7 +5,7 @@ NSNB Blocked metadata
 ## Example Usage
 
 ```typescript
-import { GetDeploymentResponseBodySeatBlock } from "@vercel/sdk/models/getdeploymentroutesdeploymentshas.js";
+import { GetDeploymentResponseBodySeatBlock } from "@vercel/sdk/models/getdeploymenthasdeploymentsresponse200applicationjsonresponsebody2services2routesvalue.js";
 
 let value: GetDeploymentResponseBodySeatBlock = {
   blockCode: "TEAM_ACCESS_REQUIRED",

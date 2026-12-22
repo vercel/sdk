@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ResponseBodyHealthCheck } from "@vercel/sdk/models/responsebodylastrollbacktarget.js";
+import { ResponseBodyHealthCheck } from "@vercel/sdk/models/getprojectsresponsebodyprojectsresponse200applicationjson3projectslastaliasrequesttype.js";
 
 let value: ResponseBodyHealthCheck = {
   targets: [

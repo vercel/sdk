@@ -1,11 +1,13 @@
-# TrustedSources
+# ~~TrustedSources~~
 
-Deployment Protection Trusted Sources
+Deprecated. Use `PATCH /v1/projects/{idOrName}/trusted-sources` instead.
+
+> :warning: **DEPRECATED**: This will be removed in a future release, please migrate away from it as soon as possible.
 
 ## Example Usage
 
 ```typescript
-import { TrustedSources } from "@vercel/sdk/models/updateprojectsources.js";
+import { TrustedSources } from "@vercel/sdk/models/updateprojectenvironmentsprojectsresponse2002.js";
 
 let value: TrustedSources = {};
 ```

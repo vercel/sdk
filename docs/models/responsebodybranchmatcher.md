@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ResponseBodyBranchMatcher } from "@vercel/sdk/models/responsebodyssoprotection.js";
+import { ResponseBodyBranchMatcher } from "@vercel/sdk/models/responsebodyratelimit.js";
 
 let value: ResponseBodyBranchMatcher = {
   pattern: "<value>",

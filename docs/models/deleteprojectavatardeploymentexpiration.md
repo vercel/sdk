@@ -1,11 +1,13 @@
-# DeleteProjectAvatarDeploymentExpiration
+# ~~DeleteProjectAvatarDeploymentExpiration~~
 
-Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+Deprecated. Use /v1/settings/deployment-retention instead.
+
+> :warning: **DEPRECATED**: This will be removed in a future release, please migrate away from it as soon as possible.
 
 ## Example Usage
 
 ```typescript
-import { DeleteProjectAvatarDeploymentExpiration } from "@vercel/sdk/models/deleteprojectavatarchecksconclusion.js";
+import { DeleteProjectAvatarDeploymentExpiration } from "@vercel/sdk/models/deleteprojectavatarprojectsbranchmatcher.js";
 
 let value: DeleteProjectAvatarDeploymentExpiration = {};
 ```

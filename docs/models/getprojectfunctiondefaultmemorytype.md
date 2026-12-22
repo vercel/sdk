@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetProjectFunctionDefaultMemoryType } from "@vercel/sdk/models/getprojectprojectsbranchmatcher.js";
+import { GetProjectFunctionDefaultMemoryType } from "@vercel/sdk/models/getprojectaliaserror.js";
 
 let value: GetProjectFunctionDefaultMemoryType = "performance_xl";
 ```

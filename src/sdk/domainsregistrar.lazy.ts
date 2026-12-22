@@ -588,7 +588,7 @@ export class DomainsRegistrar extends ClientSDK {
    * Get contact info schema
    *
    * @remarks
-   * Some TLDs require additional contact information. Use this endpoint to get the schema for the tld-specific contact information for a domain.
+   * Some TLDs require additional contact information. Use this endpoint to get the schema for the tld-specific contact information for a domain. When buying the domain, send the values in `contactInformation.additional`, keyed by the TLD without the leading dot.
    */
   async getContactInfoSchema(
     request: GetContactInfoSchemaRequest,

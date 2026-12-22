@@ -83,6 +83,18 @@ export type CreateObservabilityQueryRequestBody = {
   additionalProperties?: { [k: string]: any } | undefined;
 };
 
+export type CreateObservabilityQueryRequest = {
+  /**
+   * The Team identifier to perform the request on behalf of.
+   */
+  teamId?: string | undefined;
+  /**
+   * The Team slug to perform the request on behalf of.
+   */
+  slug?: string | undefined;
+  requestBody?: CreateObservabilityQueryRequestBody | undefined;
+};
+
 export type CreateObservabilityQueryResponseBody = {};
 
 /** @internal */
@@ -177,6 +189,42 @@ export function createObservabilityQueryRequestBodyToJSON(
   return JSON.stringify(
     CreateObservabilityQueryRequestBody$outboundSchema.parse(
       createObservabilityQueryRequestBody,
+    ),
+  );
+}
+
+/** @internal */
+export type CreateObservabilityQueryRequest$Outbound = {
+  teamId?: string | undefined;
+  slug?: string | undefined;
+  RequestBody?: CreateObservabilityQueryRequestBody$Outbound | undefined;
+};
+
+/** @internal */
+export const CreateObservabilityQueryRequest$outboundSchema: z.ZodType<
+  CreateObservabilityQueryRequest$Outbound,
+  z.ZodTypeDef,
+  CreateObservabilityQueryRequest
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    teamId: z.string().optional(),
+    slug: z.string().optional(),
+    requestBody: z.lazy(() =>
+      CreateObservabilityQueryRequestBody$outboundSchema
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      requestBody: "RequestBody",
+    });
+  })
+);
+
+export function createObservabilityQueryRequestToJSON(
+  createObservabilityQueryRequest: CreateObservabilityQueryRequest,
+): string {
+  return JSON.stringify(
+    CreateObservabilityQueryRequest$outboundSchema.parse(
+      createObservabilityQueryRequest,
     ),
   );
 }

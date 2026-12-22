@@ -5,7 +5,7 @@ Configuration for matching git branches to this environment
 ## Example Usage
 
 ```typescript
-import { GetProjectBranchMatcher } from "@vercel/sdk/models/getprojectprojectsbranchmatcher.js";
+import { GetProjectBranchMatcher } from "@vercel/sdk/models/getprojectaliaserror.js";
 
 let value: GetProjectBranchMatcher = {
   pattern: "<value>",

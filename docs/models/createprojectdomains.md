@@ -5,7 +5,7 @@ List of domains associated with this environment
 ## Example Usage
 
 ```typescript
-import { CreateProjectDomains } from "@vercel/sdk/models/createprojecthasprojectsvalue.js";
+import { CreateProjectDomains } from "@vercel/sdk/models/createprojectgitcomments.js";
 
 let value: CreateProjectDomains = {
   apexName: "<value>",

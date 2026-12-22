@@ -430,6 +430,7 @@ export const Framework = {
   H3: "h3",
   Koa: "koa",
   Nestjs: "nestjs",
+  Adonisjs: "adonisjs",
   Elysia: "elysia",
   Fastify: "fastify",
   Xmcp: "xmcp",
@@ -1128,13 +1129,15 @@ export type ResponseBodyFlags =
   | CreateDeploymentFlags1
   | Array<CreateDeploymentFlags2>;
 
-export const ResponseBodyMode = {
+export const CreateDeploymentResponseBodyMode = {
   Strict: "strict",
 } as const;
-export type ResponseBodyMode = ClosedEnum<typeof ResponseBodyMode>;
+export type CreateDeploymentResponseBodyMode = ClosedEnum<
+  typeof CreateDeploymentResponseBodyMode
+>;
 
 export type ResponseBodyAffinity = {
-  mode: ResponseBodyMode;
+  mode: CreateDeploymentResponseBodyMode;
 };
 
 export const CreateDeploymentResponseBodyArchitecture = {
@@ -3457,9 +3460,11 @@ export function responseBodyFlagsFromJSON(
 }
 
 /** @internal */
-export const ResponseBodyMode$inboundSchema: z.ZodNativeEnum<
-  typeof ResponseBodyMode
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ResponseBodyMode));
+export const CreateDeploymentResponseBodyMode$inboundSchema: z.ZodNativeEnum<
+  typeof CreateDeploymentResponseBodyMode
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(CreateDeploymentResponseBodyMode)
+);
 
 /** @internal */
 export const ResponseBodyAffinity$inboundSchema: z.ZodType<
@@ -3468,7 +3473,7 @@ export const ResponseBodyAffinity$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    mode: ResponseBodyMode$inboundSchema,
+    mode: CreateDeploymentResponseBodyMode$inboundSchema,
   })
 );
 

@@ -15,12 +15,8 @@ let value: UserEvent = {
   entities: [],
   id: "uev_bfmMjiMnXfnPbT97dGdpJbCN",
   payload: {
-    store: {
-      id: "<id>",
-      type: "blob",
-    },
-    originTeamId: "<id>",
-    originTeamName: "<value>",
+    id: "<id>",
+    url: "https://pink-gastropod.org/",
   },
   principalId: "<id>",
   text: "You logged in via GitHub",

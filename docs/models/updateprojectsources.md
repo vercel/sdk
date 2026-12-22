@@ -5,7 +5,7 @@ Customer-configurable deployment sources. Every deploy classifies to exactly one
 ## Example Usage
 
 ```typescript
-import { UpdateProjectSources } from "@vercel/sdk/models/updateprojectsources.js";
+import { UpdateProjectSources } from "@vercel/sdk/models/updateprojectprincipal4.js";
 
 let value: UpdateProjectSources = "cli";
 ```

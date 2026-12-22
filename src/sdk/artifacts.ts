@@ -13,7 +13,7 @@ import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import { ArtifactExistsRequest } from "../models/artifactexistsop.js";
 import {
   ArtifactQueryRequest,
-  ArtifactQueryResponseBody,
+  ResponseBody,
 } from "../models/artifactqueryop.js";
 import {
   DeleteAllArtifactsRequest,
@@ -123,7 +123,7 @@ export class Artifacts extends ClientSDK {
   async artifactQuery(
     request: ArtifactQueryRequest,
     options?: RequestOptions,
-  ): Promise<{ [k: string]: ArtifactQueryResponseBody | null }> {
+  ): Promise<{ [k: string]: ResponseBody | null }> {
     return unwrapAsync(artifactsArtifactQuery(
       this,
       request,

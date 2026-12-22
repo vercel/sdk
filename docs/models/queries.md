@@ -5,7 +5,7 @@ Each statement's command tag and row count. Query text and results are never rec
 ## Example Usage
 
 ```typescript
-import { Queries } from "@vercel/sdk/models/payloadpreviousbudget.js";
+import { Queries } from "@vercel/sdk/models/usereventpayloadappliesto.js";
 
 let value: Queries = {
   command: "<value>",

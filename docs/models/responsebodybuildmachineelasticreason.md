@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ResponseBodyBuildMachineElasticReason } from "@vercel/sdk/models/responsebodyssoprotection.js";
+import { ResponseBodyBuildMachineElasticReason } from "@vercel/sdk/models/responsebodyratelimit.js";
 
 let value: ResponseBodyBuildMachineElasticReason = "basic-floor";
 ```

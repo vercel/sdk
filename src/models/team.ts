@@ -64,7 +64,9 @@ export type DefaultDeploymentProtection = {
 };
 
 /**
- * Default deployment expiration settings for this team
+ * Deprecated. Use /v1/settings/deployment-retention instead.
+ *
+ * @deprecated class: This will be removed in a future release, please migrate away from it as soon as possible.
  */
 export type DefaultExpirationSettings = {
   /**
@@ -259,7 +261,7 @@ export type TeamEnvironments = TeamEnvironments1 | Environments2;
 /**
  * Customer-configurable deployment sources. Every deploy classifies to exactly one. JSON schema in `packages/deployment-policy/schemas/body.ts` enumerates exactly these values. - `'git'` — git provider webhook. - `'cli'` — Vercel CLI (legacy classic-token CLI and SIWV CLI both). - `'rest-api'` — direct user/team-token REST upload. Does NOT cover deploy hooks, Marketplace integrations, or first-party app tokens. - `'deploy-hook'` — project deploy-hook URL. The URL is the credential. - `'integration'` — third-party Marketplace actor: Marketplace integration token, user-delegated OAuth from a Marketplace app, or an unrecognized third-party Vercel App. First-party Vercel Apps are never `'integration'`. - `'v0'` — the v0 product surface (entitlement-gated). v0 deploys through the CLI under the hood, but classifies as its own source so a team can allow or deny v0 independently of `'cli'`. First-party Vercel apps (Toolbar, etc.) classify as `'first-party'` — see `ClassifiedSource` in `./checks`. They're not in this union because they aren't customer-configurable; they bypass `checkDeploymentSources` entirely. v0 is intentionally NOT among them: like the CLI, it's a real product surface and is policy-controllable.
  */
-export const Sources = {
+export const TeamSources = {
   Cli: "cli",
   DeployHook: "deploy-hook",
   Git: "git",
@@ -270,7 +272,7 @@ export const Sources = {
 /**
  * Customer-configurable deployment sources. Every deploy classifies to exactly one. JSON schema in `packages/deployment-policy/schemas/body.ts` enumerates exactly these values. - `'git'` — git provider webhook. - `'cli'` — Vercel CLI (legacy classic-token CLI and SIWV CLI both). - `'rest-api'` — direct user/team-token REST upload. Does NOT cover deploy hooks, Marketplace integrations, or first-party app tokens. - `'deploy-hook'` — project deploy-hook URL. The URL is the credential. - `'integration'` — third-party Marketplace actor: Marketplace integration token, user-delegated OAuth from a Marketplace app, or an unrecognized third-party Vercel App. First-party Vercel Apps are never `'integration'`. - `'v0'` — the v0 product surface (entitlement-gated). v0 deploys through the CLI under the hood, but classifies as its own source so a team can allow or deny v0 independently of `'cli'`. First-party Vercel apps (Toolbar, etc.) classify as `'first-party'` — see `ClassifiedSource` in `./checks`. They're not in this union because they aren't customer-configurable; they bypass `checkDeploymentSources` entirely. v0 is intentionally NOT among them: like the CLI, it's a real product surface and is policy-controllable.
  */
-export type Sources = ClosedEnum<typeof Sources>;
+export type TeamSources = ClosedEnum<typeof TeamSources>;
 
 /**
  * `enabled: true` with empty `sources` is deny-all.
@@ -278,7 +280,7 @@ export type Sources = ClosedEnum<typeof Sources>;
 export type DeploymentSources = {
   enabled: boolean;
   environments: Array<TeamEnvironments1 | Environments2>;
-  sources: Array<Sources>;
+  sources: Array<TeamSources>;
 };
 
 export type TeamEnvironments2 = {
@@ -325,7 +327,7 @@ export type Sources1 = {
   repo?: string | undefined;
 };
 
-export type TeamSources =
+export type TeamDeploymentPolicySources =
   | (Sources1 & { provider: "bitbucket" })
   | (Sources1 & { provider: "github" })
   | Sources2;
@@ -970,7 +972,9 @@ export type Team = {
    */
   defaultDeploymentProtection: DefaultDeploymentProtection;
   /**
-   * Default deployment expiration settings for this team
+   * Deprecated. Use /v1/settings/deployment-retention instead.
+   *
+   * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
    */
   defaultExpirationSettings?: DefaultExpirationSettings | undefined;
   /**
@@ -1549,8 +1553,8 @@ export function teamEnvironmentsFromJSON(
 }
 
 /** @internal */
-export const Sources$inboundSchema: z.ZodNativeEnum<typeof Sources> =
-  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Sources));
+export const TeamSources$inboundSchema: z.ZodNativeEnum<typeof TeamSources> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(TeamSources));
 
 /** @internal */
 export const DeploymentSources$inboundSchema: z.ZodType<
@@ -1564,7 +1568,7 @@ export const DeploymentSources$inboundSchema: z.ZodType<
       z.lazy(() => TeamEnvironments1$inboundSchema),
       z.lazy(() => Environments2$inboundSchema),
     ])),
-    sources: z.array(Sources$inboundSchema),
+    sources: z.array(TeamSources$inboundSchema),
   })
 );
 
@@ -1701,8 +1705,8 @@ export function sources1FromJSON(
 }
 
 /** @internal */
-export const TeamSources$inboundSchema: z.ZodType<
-  TeamSources,
+export const TeamDeploymentPolicySources$inboundSchema: z.ZodType<
+  TeamDeploymentPolicySources,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -1717,13 +1721,13 @@ export const TeamSources$inboundSchema: z.ZodType<
   ])
 );
 
-export function teamSourcesFromJSON(
+export function teamDeploymentPolicySourcesFromJSON(
   jsonString: string,
-): SafeParseResult<TeamSources, SDKValidationError> {
+): SafeParseResult<TeamDeploymentPolicySources, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => TeamSources$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'TeamSources' from JSON`,
+    (x) => TeamDeploymentPolicySources$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'TeamDeploymentPolicySources' from JSON`,
   );
 }
 

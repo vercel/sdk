@@ -665,7 +665,7 @@ run();
 
 ## getContactInfoSchema
 
-Some TLDs require additional contact information. Use this endpoint to get the schema for the tld-specific contact information for a domain.
+Some TLDs require additional contact information. Use this endpoint to get the schema for the tld-specific contact information for a domain. When buying the domain, send the values in `contactInformation.additional`, keyed by the TLD without the leading dot.
 
 ### Example Usage
 
@@ -856,6 +856,21 @@ async function run() {
         state: "West Virginia",
         zip: "46432",
         country: "MM",
+        additional: {
+          "ca": {
+            "firstName": "Jane",
+            "lastName": "Doe",
+            "email": "jane.doe@example.com",
+            "phone": "+16135550123",
+            "address1": "123 Example Street",
+            "city": "Ottawa",
+            "state": "CA-ON",
+            "zip": "K1A 0B1",
+            "country": "CA",
+            "legal_type": "CCT",
+            "lang_pref": "EN",
+          },
+        },
       },
     },
   });
@@ -898,6 +913,21 @@ async function run() {
         state: "West Virginia",
         zip: "46432",
         country: "MM",
+        additional: {
+          "ca": {
+            "firstName": "Jane",
+            "lastName": "Doe",
+            "email": "jane.doe@example.com",
+            "phone": "+16135550123",
+            "address1": "123 Example Street",
+            "city": "Ottawa",
+            "state": "CA-ON",
+            "zip": "K1A 0B1",
+            "country": "CA",
+            "legal_type": "CCT",
+            "lang_pref": "EN",
+          },
+        },
       },
     },
   });
@@ -975,6 +1005,21 @@ async function run() {
         state: "New Jersey",
         zip: "70054",
         country: "GF",
+        additional: {
+          "ca": {
+            "firstName": "Jane",
+            "lastName": "Doe",
+            "email": "jane.doe@example.com",
+            "phone": "+16135550123",
+            "address1": "123 Example Street",
+            "city": "Ottawa",
+            "state": "CA-ON",
+            "zip": "K1A 0B1",
+            "country": "CA",
+            "legal_type": "CCT",
+            "lang_pref": "EN",
+          },
+        },
       },
     },
   });
@@ -1014,6 +1059,21 @@ async function run() {
         state: "New Jersey",
         zip: "70054",
         country: "GF",
+        additional: {
+          "ca": {
+            "firstName": "Jane",
+            "lastName": "Doe",
+            "email": "jane.doe@example.com",
+            "phone": "+16135550123",
+            "address1": "123 Example Street",
+            "city": "Ottawa",
+            "state": "CA-ON",
+            "zip": "K1A 0B1",
+            "country": "CA",
+            "legal_type": "CCT",
+            "lang_pref": "EN",
+          },
+        },
       },
     },
   });

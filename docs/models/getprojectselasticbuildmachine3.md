@@ -5,7 +5,7 @@ Server-owned Elastic assignment; responses may fall back to the legacy label. No
 ## Example Usage
 
 ```typescript
-import { GetProjectsElasticBuildMachine3 } from "@vercel/sdk/models/responsebodyssoprotection.js";
+import { GetProjectsElasticBuildMachine3 } from "@vercel/sdk/models/responsebodyratelimit.js";
 
 let value: GetProjectsElasticBuildMachine3 = {
   cores: 470.34,

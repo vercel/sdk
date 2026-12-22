@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { MostSpecificSubdivision } from "@vercel/sdk/models/threehundredandninetyone.js";
+import { MostSpecificSubdivision } from "@vercel/sdk/models/usereventpayload392scope.js";
 
 let value: MostSpecificSubdivision = {
   names: {

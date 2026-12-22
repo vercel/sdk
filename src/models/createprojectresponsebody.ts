@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { remap as remap$ } from "../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { ClosedEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
@@ -35,8 +36,6 @@ import {
   CreateProjectExpiration$inboundSchema,
   CreateProjectGitComments,
   CreateProjectGitComments$inboundSchema,
-  CreateProjectGitProviderOptions,
-  CreateProjectGitProviderOptions$inboundSchema,
   CreateProjectProjectsFramework,
   CreateProjectProjectsFramework$inboundSchema,
   DefaultResourceConfig,
@@ -45,10 +44,12 @@ import {
   DeploymentExpiration$inboundSchema,
   Features,
   Features$inboundSchema,
-} from "./createprojecthasprojectsvalue.js";
+} from "./createprojectgitcomments.js";
 import {
   CreateProjectAliasAssigned,
   CreateProjectAliasAssigned$inboundSchema,
+  CreateProjectGitProviderOptions,
+  CreateProjectGitProviderOptions$inboundSchema,
   CreateProjectIpBuckets,
   CreateProjectIpBuckets$inboundSchema,
   CreateProjectMicrofrontends,
@@ -67,20 +68,10 @@ import {
   CreateProjectPermissions$inboundSchema,
   CreateProjectProjectsAliasError,
   CreateProjectProjectsAliasError$inboundSchema,
-  CreateProjectProjectsBuilds,
-  CreateProjectProjectsBuilds$inboundSchema,
-  CreateProjectProjectsChecksConclusion,
-  CreateProjectProjectsChecksConclusion$inboundSchema,
-  CreateProjectProjectsChecksState,
-  CreateProjectProjectsChecksState$inboundSchema,
-  CreateProjectProjectsOidcTokenClaims,
-  CreateProjectProjectsOidcTokenClaims$inboundSchema,
   CreateProjectProjectsResourceConfig,
   CreateProjectProjectsResourceConfig$inboundSchema,
-  CreateProjectProjectsResponseBranchMatcher,
-  CreateProjectProjectsResponseBranchMatcher$inboundSchema,
-  CreateProjectProjectsResponseCreator,
-  CreateProjectProjectsResponseCreator$inboundSchema,
+  CreateProjectProjectsResponse200ApplicationJSONResponseBodyTargetsBranchMatcherType,
+  CreateProjectProjectsResponse200ApplicationJSONResponseBodyTargetsBranchMatcherType$inboundSchema,
   CreateProjectProjectsSsoProtection,
   CreateProjectProjectsSsoProtection$inboundSchema,
   CreateProjectRollbackDescription,
@@ -113,8 +104,70 @@ import {
   RollingRelease$inboundSchema,
   SpeedInsights,
   SpeedInsights$inboundSchema,
-} from "./createprojectprojectsoidctokenclaims.js";
+} from "./createprojectprojectsresponse200applicationjsonresponsebodytargetsbranchmatchertype.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
+
+export type CreateProjectProjectsResponseBranchMatcher = {
+  /**
+   * The pattern to match against branch names
+   */
+  pattern: string;
+  /**
+   * The type of matching to perform
+   */
+  type:
+    CreateProjectProjectsResponse200ApplicationJSONResponseBodyTargetsBranchMatcherType;
+};
+
+export type CreateProjectProjectsBuilds = {
+  dest?: string | undefined;
+  src?: string | undefined;
+  use: string;
+};
+
+export const CreateProjectProjectsChecksConclusion = {
+  Canceled: "canceled",
+  Failed: "failed",
+  Skipped: "skipped",
+  Succeeded: "succeeded",
+} as const;
+export type CreateProjectProjectsChecksConclusion = ClosedEnum<
+  typeof CreateProjectProjectsChecksConclusion
+>;
+
+export const CreateProjectProjectsChecksState = {
+  Completed: "completed",
+  Registered: "registered",
+  Running: "running",
+} as const;
+export type CreateProjectProjectsChecksState = ClosedEnum<
+  typeof CreateProjectProjectsChecksState
+>;
+
+export type CreateProjectProjectsResponseCreator = {
+  email: string;
+  githubLogin?: string | undefined;
+  gitlabLogin?: string | undefined;
+  uid: string;
+  username: string;
+};
+
+export type CreateProjectProjectsOidcTokenClaims = {
+  aud: string;
+  customEnvironmentId?: string | undefined;
+  deploymentId?: string | undefined;
+  environment: string;
+  iss: string;
+  mfeGroupIds?: Array<string> | undefined;
+  owner: string;
+  ownerId: string;
+  plan?: string | undefined;
+  project: string;
+  projectId: string;
+  projectTier?: string | undefined;
+  scope: string;
+  sub: string;
+};
 
 export const CreateProjectProjectsPlan = {
   Enterprise: "enterprise",
@@ -520,7 +573,9 @@ export type CreateProjectResponseBody = {
    */
   defaultResourceConfig: DefaultResourceConfig;
   /**
-   * Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+   * Deprecated. Use /v1/settings/deployment-retention instead.
+   *
+   * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
    */
   deploymentExpiration: DeploymentExpiration;
   /**
@@ -627,6 +682,140 @@ export type CreateProjectResponseBody = {
 };
 
 /** @internal */
+export const CreateProjectProjectsResponseBranchMatcher$inboundSchema:
+  z.ZodType<CreateProjectProjectsResponseBranchMatcher, z.ZodTypeDef, unknown> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.object({
+        pattern: types.string(),
+        type:
+          CreateProjectProjectsResponse200ApplicationJSONResponseBodyTargetsBranchMatcherType$inboundSchema,
+      })
+    );
+
+export function createProjectProjectsResponseBranchMatcherFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  CreateProjectProjectsResponseBranchMatcher,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      CreateProjectProjectsResponseBranchMatcher$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'CreateProjectProjectsResponseBranchMatcher' from JSON`,
+  );
+}
+
+/** @internal */
+export const CreateProjectProjectsBuilds$inboundSchema: z.ZodType<
+  CreateProjectProjectsBuilds,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    dest: types.optional(types.string()),
+    src: types.optional(types.string()),
+    use: types.string(),
+  })
+);
+
+export function createProjectProjectsBuildsFromJSON(
+  jsonString: string,
+): SafeParseResult<CreateProjectProjectsBuilds, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CreateProjectProjectsBuilds$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CreateProjectProjectsBuilds' from JSON`,
+  );
+}
+
+/** @internal */
+export const CreateProjectProjectsChecksConclusion$inboundSchema:
+  z.ZodNativeEnum<typeof CreateProjectProjectsChecksConclusion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(CreateProjectProjectsChecksConclusion)
+    );
+
+/** @internal */
+export const CreateProjectProjectsChecksState$inboundSchema: z.ZodNativeEnum<
+  typeof CreateProjectProjectsChecksState
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(CreateProjectProjectsChecksState)
+);
+
+/** @internal */
+export const CreateProjectProjectsResponseCreator$inboundSchema: z.ZodType<
+  CreateProjectProjectsResponseCreator,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    email: types.string(),
+    githubLogin: types.optional(types.string()),
+    gitlabLogin: types.optional(types.string()),
+    uid: types.string(),
+    username: types.string(),
+  })
+);
+
+export function createProjectProjectsResponseCreatorFromJSON(
+  jsonString: string,
+): SafeParseResult<CreateProjectProjectsResponseCreator, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      CreateProjectProjectsResponseCreator$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CreateProjectProjectsResponseCreator' from JSON`,
+  );
+}
+
+/** @internal */
+export const CreateProjectProjectsOidcTokenClaims$inboundSchema: z.ZodType<
+  CreateProjectProjectsOidcTokenClaims,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    aud: types.string(),
+    custom_environment_id: types.optional(types.string()),
+    deployment_id: types.optional(types.string()),
+    environment: types.string(),
+    iss: types.string(),
+    mfe_group_ids: types.optional(z.array(types.string())),
+    owner: types.string(),
+    owner_id: types.string(),
+    plan: types.optional(types.string()),
+    project: types.string(),
+    project_id: types.string(),
+    project_tier: types.optional(types.string()),
+    scope: types.string(),
+    sub: types.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      "custom_environment_id": "customEnvironmentId",
+      "deployment_id": "deploymentId",
+      "mfe_group_ids": "mfeGroupIds",
+      "owner_id": "ownerId",
+      "project_id": "projectId",
+      "project_tier": "projectTier",
+    });
+  })
+);
+
+export function createProjectProjectsOidcTokenClaimsFromJSON(
+  jsonString: string,
+): SafeParseResult<CreateProjectProjectsOidcTokenClaims, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      CreateProjectProjectsOidcTokenClaims$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CreateProjectProjectsOidcTokenClaims' from JSON`,
+  );
+}
+
+/** @internal */
 export const CreateProjectProjectsPlan$inboundSchema: z.ZodNativeEnum<
   typeof CreateProjectProjectsPlan
 > = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(CreateProjectProjectsPlan));
@@ -670,10 +859,12 @@ export const CreateProjectTargets$inboundSchema: z.ZodType<
     aliasFinal: z.nullable(types.string()).optional(),
     automaticAliases: types.optional(z.array(types.string())),
     branchMatcher: types.optional(
-      CreateProjectProjectsResponseBranchMatcher$inboundSchema,
+      z.lazy(() => CreateProjectProjectsResponseBranchMatcher$inboundSchema),
     ),
     buildingAt: types.optional(types.number()),
-    builds: types.optional(z.array(CreateProjectProjectsBuilds$inboundSchema)),
+    builds: types.optional(
+      z.array(z.lazy(() => CreateProjectProjectsBuilds$inboundSchema)),
+    ),
     checksConclusion: types.optional(
       CreateProjectProjectsChecksConclusion$inboundSchema,
     ),
@@ -682,7 +873,9 @@ export const CreateProjectTargets$inboundSchema: z.ZodType<
     connectConfigurationId: types.optional(types.string()),
     createdAt: types.number(),
     createdIn: types.string(),
-    creator: types.nullable(CreateProjectProjectsResponseCreator$inboundSchema),
+    creator: types.nullable(
+      z.lazy(() => CreateProjectProjectsResponseCreator$inboundSchema),
+    ),
     deletedAt: types.optional(types.number()),
     deploymentHostname: types.string(),
     forced: types.optional(types.boolean()),
@@ -691,7 +884,7 @@ export const CreateProjectTargets$inboundSchema: z.ZodType<
     monorepoManager: z.nullable(types.string()).optional(),
     name: types.string(),
     oidcTokenClaims: types.optional(
-      CreateProjectProjectsOidcTokenClaims$inboundSchema,
+      z.lazy(() => CreateProjectProjectsOidcTokenClaims$inboundSchema),
     ),
     plan: CreateProjectProjectsPlan$inboundSchema,
     previewCommentsEnabled: types.optional(types.boolean()),

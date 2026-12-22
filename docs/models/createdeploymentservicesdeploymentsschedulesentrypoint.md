@@ -5,7 +5,7 @@ Set when this build serves JavaScript or TypeScript schedules: the `files` its e
 ## Example Usage
 
 ```typescript
-import { CreateDeploymentServicesDeploymentsSchedulesEntrypoint } from "@vercel/sdk/models/createdeploymentservicesaffinity.js";
+import { CreateDeploymentServicesDeploymentsSchedulesEntrypoint } from "@vercel/sdk/models/createdeploymentservicesdeploymentsbuilder.js";
 
 let value: CreateDeploymentServicesDeploymentsSchedulesEntrypoint = {
   files: [

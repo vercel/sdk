@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetProjectsResponseBodyMitigate } from "@vercel/sdk/models/responsebodyssoprotection.js";
+import { GetProjectsResponseBodyMitigate } from "@vercel/sdk/models/responsebodyratelimit.js";
 
 let value: GetProjectsResponseBodyMitigate = {
   action: "bypass",

@@ -5,7 +5,7 @@ The last promote or rollback request for the project and its job status. Only po
 ## Example Usage
 
 ```typescript
-import { ResponseBodyLastAliasRequest } from "@vercel/sdk/models/responsebodylastrollbacktarget.js";
+import { ResponseBodyLastAliasRequest } from "@vercel/sdk/models/responsebodytrustedips.js";
 
 let value: ResponseBodyLastAliasRequest = {
   fromDeploymentId: null,

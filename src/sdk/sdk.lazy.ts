@@ -8,10 +8,6 @@ import {
   CreateApiKeysResponseBody,
 } from "../models/createapikeysop.js";
 import {
-  CreateObservabilityQueryRequestBody,
-  CreateObservabilityQueryResponseBody,
-} from "../models/createobservabilityqueryop.js";
-import {
   CreateSpeedInsightsToggleRequest,
   CreateSpeedInsightsToggleResponseBody,
 } from "../models/createspeedinsightstoggleop.js";
@@ -23,11 +19,6 @@ import {
   GetDomainsRecordsByRecordIdRequest,
   GetDomainsRecordsByRecordIdResponseBody,
 } from "../models/getdomainsrecordsbyrecordidop.js";
-import {
-  GetObservabilitySchemaByMetricIdRequest,
-  ResponseBody,
-} from "../models/getobservabilityschemabymetricidop.js";
-import { GetObservabilitySchemaResponseBody } from "../models/getobservabilityschemaop.js";
 import {
   ReplaceDomainsByDomainRecordsRequest,
   ReplaceDomainsByDomainRecordsResponseBody,
@@ -139,62 +130,6 @@ const createApiKeys =
       )).then((module) => module.createApiKeys(...args).$inspect()),
     )) as typeof import("../funcs/createApiKeys.js").createApiKeys;
 
-let createObservabilityQuery$module:
-  | Promise<typeof import("../funcs/createObservabilityQuery.js")>
-  | undefined;
-const createObservabilityQuery =
-  ((
-    ...args: Parameters<
-      typeof import("../funcs/createObservabilityQuery.js").createObservabilityQuery
-    >
-  ) =>
-    new APIPromise(
-      (createObservabilityQuery$module ??= import(
-        "../funcs/createObservabilityQuery.js"
-      ).catch((error: unknown) => {
-        createObservabilityQuery$module = undefined;
-        throw error;
-      })).then((module) => module.createObservabilityQuery(...args).$inspect()),
-    )) as typeof import("../funcs/createObservabilityQuery.js").createObservabilityQuery;
-
-let getObservabilitySchema$module:
-  | Promise<typeof import("../funcs/getObservabilitySchema.js")>
-  | undefined;
-const getObservabilitySchema =
-  ((
-    ...args: Parameters<
-      typeof import("../funcs/getObservabilitySchema.js").getObservabilitySchema
-    >
-  ) =>
-    new APIPromise(
-      (getObservabilitySchema$module ??= import(
-        "../funcs/getObservabilitySchema.js"
-      ).catch((error: unknown) => {
-        getObservabilitySchema$module = undefined;
-        throw error;
-      })).then((module) => module.getObservabilitySchema(...args).$inspect()),
-    )) as typeof import("../funcs/getObservabilitySchema.js").getObservabilitySchema;
-
-let getObservabilitySchemaByMetricId$module:
-  | Promise<typeof import("../funcs/getObservabilitySchemaByMetricId.js")>
-  | undefined;
-const getObservabilitySchemaByMetricId =
-  ((
-    ...args: Parameters<
-      typeof import("../funcs/getObservabilitySchemaByMetricId.js").getObservabilitySchemaByMetricId
-    >
-  ) =>
-    new APIPromise(
-      (getObservabilitySchemaByMetricId$module ??= import(
-        "../funcs/getObservabilitySchemaByMetricId.js"
-      ).catch((error: unknown) => {
-        getObservabilitySchemaByMetricId$module = undefined;
-        throw error;
-      })).then((module) =>
-        module.getObservabilitySchemaByMetricId(...args).$inspect()
-      ),
-    )) as typeof import("../funcs/getObservabilitySchemaByMetricId.js").getObservabilitySchemaByMetricId;
-
 let createSpeedInsightsToggle$module:
   | Promise<typeof import("../funcs/createSpeedInsightsToggle.js")>
   | undefined;
@@ -237,6 +172,11 @@ export class Vercel extends ClientSDK {
   private _perimeters?: Perimeters;
   get perimeters(): Perimeters {
     return (this._perimeters ??= new Perimeters(this._options));
+  }
+
+  private _observability?: Observability;
+  get observability(): Observability {
+    return (this._observability ??= new Observability(this._options));
   }
 
   private _accessGroups?: AccessGroups;
@@ -379,11 +319,6 @@ export class Vercel extends ClientSDK {
     return (this._microfrontends ??= new Microfrontends(this._options));
   }
 
-  private _observability?: Observability;
-  get observability(): Observability {
-    return (this._observability ??= new Observability(this._options));
-  }
-
   private _organizations?: Organizations;
   get organizations(): Organizations {
     return (this._organizations ??= new Organizations(this._options));
@@ -491,37 +426,6 @@ export class Vercel extends ClientSDK {
     options?: RequestOptions,
   ): Promise<CreateApiKeysResponseBody> {
     return unwrapAsync(createApiKeys(
-      this,
-      request,
-      options,
-    ));
-  }
-
-  async createObservabilityQuery(
-    request?: CreateObservabilityQueryRequestBody | undefined,
-    options?: RequestOptions,
-  ): Promise<CreateObservabilityQueryResponseBody> {
-    return unwrapAsync(createObservabilityQuery(
-      this,
-      request,
-      options,
-    ));
-  }
-
-  async getObservabilitySchema(
-    options?: RequestOptions,
-  ): Promise<GetObservabilitySchemaResponseBody> {
-    return unwrapAsync(getObservabilitySchema(
-      this,
-      options,
-    ));
-  }
-
-  async getObservabilitySchemaByMetricId(
-    request: GetObservabilitySchemaByMetricIdRequest,
-    options?: RequestOptions,
-  ): Promise<Array<ResponseBody>> {
-    return unwrapAsync(getObservabilitySchemaByMetricId(
       this,
       request,
       options,

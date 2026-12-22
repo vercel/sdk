@@ -46,6 +46,9 @@ export type CreateStorageStoresBlobAccess = ClosedEnum<
 >;
 
 export type CreateStorageStoresBlobRequestBody = {
+  /**
+   * Name of the Blob store. It must be 5 to 70 characters long and unique within the team, ignoring case.
+   */
   name: string;
   region?: CreateStorageStoresBlobRegion | undefined;
   access?: CreateStorageStoresBlobAccess | undefined;
@@ -111,6 +114,7 @@ export type CreateStorageStoresBlobDeployments = {
 
 export const CreateStorageStoresBlobFramework = {
   ActixWeb: "actix-web",
+  Adonisjs: "adonisjs",
   Angular: "angular",
   Ash: "ash",
   Astro: "astro",
@@ -281,7 +285,7 @@ export type CreateStorageStoresBlobType = ClosedEnum<
 >;
 
 /**
- * OpenApiStoreFields for a Blob store. Not a type parameter on OpenApiStoreFields, since the generator can't read those (see above).
+ * The newly created Blob store.
  */
 export type CreateStorageStoresBlobStore = {
   projectFilter?: CreateStorageStoresBlobProjectFilter | undefined;
@@ -317,7 +321,7 @@ export type CreateStorageStoresBlobStore = {
 
 export type CreateStorageStoresBlobResponseBody = {
   /**
-   * OpenApiStoreFields for a Blob store. Not a type parameter on OpenApiStoreFields, since the generator can't read those (see above).
+   * The newly created Blob store.
    */
   store: CreateStorageStoresBlobStore | null;
 };

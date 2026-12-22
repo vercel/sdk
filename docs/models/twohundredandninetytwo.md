@@ -5,23 +5,19 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { TwoHundredAndNinetyTwo } from "@vercel/sdk/models/twohundredandfiftytwo.js";
+import { TwoHundredAndNinetyTwo } from "@vercel/sdk/models/usereventpayload253actortype.js";
 
 let value: TwoHundredAndNinetyTwo = {
-  commitSha: "<value>",
-  invocationId: "<id>",
-  organizationId: "<id>",
-  pullRequestNumber: 3709.71,
-  repository: "<value>",
+  enabled: true,
+  repositoryId: "<id>",
 };
 ```
 
 ## Fields
 
-| Field               | Type                | Required            | Description         |
-| ------------------- | ------------------- | ------------------- | ------------------- |
-| `commitSha`         | *string*            | :heavy_check_mark:  | N/A                 |
-| `invocationId`      | *string*            | :heavy_check_mark:  | N/A                 |
-| `organizationId`    | *string*            | :heavy_check_mark:  | N/A                 |
-| `pullRequestNumber` | *number*            | :heavy_check_mark:  | N/A                 |
-| `repository`        | *string*            | :heavy_check_mark:  | N/A                 |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `enabled`          | *boolean*          | :heavy_check_mark: | N/A                |
+| `organizationId`   | *string*           | :heavy_minus_sign: | N/A                |
+| `repository`       | *string*           | :heavy_minus_sign: | N/A                |
+| `repositoryId`     | *string*           | :heavy_check_mark: | N/A                |

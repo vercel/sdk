@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GrantType } from "@vercel/sdk/models/fivehundredandseventyfour.js";
+import { GrantType } from "@vercel/sdk/models/fivehundredandseventysix.js";
 
 let value: GrantType = "authorization_code";
 ```

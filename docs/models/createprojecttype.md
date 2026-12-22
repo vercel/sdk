@@ -5,7 +5,7 @@ Type of the ENV variable
 ## Example Usage
 
 ```typescript
-import { CreateProjectType } from "@vercel/sdk/models/createprojecthasprojectsvalue.js";
+import { CreateProjectType } from "@vercel/sdk/models/createprojectgitcomments.js";
 
 let value: CreateProjectType = "sensitive";
 ```

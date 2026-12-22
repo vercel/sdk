@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { UpdateProjectInternalRoutesMitigate } from "@vercel/sdk/models/updateprojectviaprojects2.js";
+import { UpdateProjectInternalRoutesMitigate } from "@vercel/sdk/models/updateprojectprincipal4.js";
 
 let value: UpdateProjectInternalRoutesMitigate = {
   action: "block_legal_cwc",

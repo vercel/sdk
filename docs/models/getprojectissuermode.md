@@ -5,7 +5,7 @@
 ## Example Usage
 
 ```typescript
-import { GetProjectIssuerMode } from "@vercel/sdk/models/getprojectfrom2.js";
+import { GetProjectIssuerMode } from "@vercel/sdk/models/getprojectto1.js";
 
 let value: GetProjectIssuerMode = "global";
 ```

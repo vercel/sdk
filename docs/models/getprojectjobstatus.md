@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetProjectJobStatus } from "@vercel/sdk/models/getprojectprojectsbranchmatcher.js";
+import { GetProjectJobStatus } from "@vercel/sdk/models/getprojectaliaserror.js";
 
 let value: GetProjectJobStatus = "in-progress";
 ```

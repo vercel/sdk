@@ -5,7 +5,7 @@ Project resource config returned by the API. `buildMachineType` is a fixed machi
 ## Example Usage
 
 ```typescript
-import { GetProjectDefaultResourceConfig } from "@vercel/sdk/models/getprojectprojectsbranchmatcher.js";
+import { GetProjectDefaultResourceConfig } from "@vercel/sdk/models/getprojectaliaserror.js";
 
 let value: GetProjectDefaultResourceConfig = {
   functionDefaultRegions: [
@@ -18,6 +18,7 @@ let value: GetProjectDefaultResourceConfig = {
 
 | Field                                                                                                  | Type                                                                                                   | Required                                                                                               | Description                                                                                            |
 | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `buildMachine`                                                                                         | [models.GetProjectBuildMachine](../models/getprojectbuildmachine.md)                                   | :heavy_minus_sign:                                                                                     | N/A                                                                                                    |
 | `buildMachineElasticLastUpdated`                                                                       | *number*                                                                                               | :heavy_minus_sign:                                                                                     | N/A                                                                                                    |
 | `buildMachineElasticReason`                                                                            | [models.GetProjectBuildMachineElasticReason](../models/getprojectbuildmachineelasticreason.md)         | :heavy_minus_sign:                                                                                     | N/A                                                                                                    |
 | `buildMachineElasticTransition`                                                                        | [models.GetProjectBuildMachineElasticTransition](../models/getprojectbuildmachineelastictransition.md) | :heavy_minus_sign:                                                                                     | N/A                                                                                                    |

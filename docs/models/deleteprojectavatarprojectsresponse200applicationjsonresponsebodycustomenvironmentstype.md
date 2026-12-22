@@ -7,7 +7,7 @@ The type of matching to perform
 ```typescript
 import {
   DeleteProjectAvatarProjectsResponse200ApplicationJSONResponseBodyCustomEnvironmentsType,
-} from "@vercel/sdk/models/deleteprojectavatarchecksconclusion.js";
+} from "@vercel/sdk/models/deleteprojectavatarprojectsbranchmatcher.js";
 
 let value:
   DeleteProjectAvatarProjectsResponse200ApplicationJSONResponseBodyCustomEnvironmentsType =

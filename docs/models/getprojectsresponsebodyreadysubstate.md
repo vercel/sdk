@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetProjectsResponseBodyReadySubstate } from "@vercel/sdk/models/responsebodyssoprotection.js";
+import { GetProjectsResponseBodyReadySubstate } from "@vercel/sdk/models/responsebodyratelimit.js";
 
 let value: GetProjectsResponseBodyReadySubstate = "PROMOTED";
 ```

@@ -5,7 +5,7 @@
 ```typescript
 import {
   GetProjectsResponseBodyProjectsResponse200ApplicationJson1SecurityFirewallRoutesAction,
-} from "@vercel/sdk/models/responsebodyssoprotection.js";
+} from "@vercel/sdk/models/responsebodyratelimit.js";
 
 let value:
   GetProjectsResponseBodyProjectsResponse200ApplicationJson1SecurityFirewallRoutesAction =

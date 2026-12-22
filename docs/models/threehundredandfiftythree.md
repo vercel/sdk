@@ -5,36 +5,24 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndFiftyThree } from "@vercel/sdk/models/payloadpreviousbudget.js";
+import { ThreeHundredAndFiftyThree } from "@vercel/sdk/models/usereventpayloadappliesto.js";
 
 let value: ThreeHundredAndFiftyThree = {
   databaseId: "<id>",
   environment: "<value>",
   projectId: "<id>",
   projectName: "<value>",
-  errorCode: "<value>",
-  failedQueryIndex: 1921.89,
-  queries: [],
-  queryCount: 4691.62,
-  queryType: "user",
-  readonly: true,
-  rolledBack: true,
+  expiresAt: 8333.06,
 };
 ```
 
 ## Fields
 
-| Field                                                                                  | Type                                                                                   | Required                                                                               | Description                                                                            |
-| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| `branch`                                                                               | *string*                                                                               | :heavy_minus_sign:                                                                     | N/A                                                                                    |
-| `databaseId`                                                                           | *string*                                                                               | :heavy_check_mark:                                                                     | N/A                                                                                    |
-| `environment`                                                                          | *string*                                                                               | :heavy_check_mark:                                                                     | N/A                                                                                    |
-| `projectId`                                                                            | *string*                                                                               | :heavy_check_mark:                                                                     | N/A                                                                                    |
-| `projectName`                                                                          | *string*                                                                               | :heavy_check_mark:                                                                     | N/A                                                                                    |
-| `errorCode`                                                                            | *string*                                                                               | :heavy_check_mark:                                                                     | N/A                                                                                    |
-| `failedQueryIndex`                                                                     | *number*                                                                               | :heavy_check_mark:                                                                     | N/A                                                                                    |
-| `queries`                                                                              | [models.Queries](../models/queries.md)[]                                               | :heavy_check_mark:                                                                     | Each statement's command tag and row count. Query text and results are never recorded. |
-| `queryCount`                                                                           | *number*                                                                               | :heavy_check_mark:                                                                     | N/A                                                                                    |
-| `queryType`                                                                            | [models.QueryType](../models/querytype.md)                                             | :heavy_check_mark:                                                                     | N/A                                                                                    |
-| `readonly`                                                                             | *boolean*                                                                              | :heavy_check_mark:                                                                     | N/A                                                                                    |
-| `rolledBack`                                                                           | *boolean*                                                                              | :heavy_check_mark:                                                                     | N/A                                                                                    |
+| Field                                                      | Type                                                       | Required                                                   | Description                                                |
+| ---------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- |
+| `branch`                                                   | *string*                                                   | :heavy_minus_sign:                                         | N/A                                                        |
+| `databaseId`                                               | *string*                                                   | :heavy_check_mark:                                         | N/A                                                        |
+| `environment`                                              | *string*                                                   | :heavy_check_mark:                                         | N/A                                                        |
+| `projectId`                                                | *string*                                                   | :heavy_check_mark:                                         | N/A                                                        |
+| `projectName`                                              | *string*                                                   | :heavy_check_mark:                                         | N/A                                                        |
+| `expiresAt`                                                | *number*                                                   | :heavy_check_mark:                                         | When the token stops opening connections, in milliseconds. |

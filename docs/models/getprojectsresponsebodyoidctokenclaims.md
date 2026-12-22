@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetProjectsResponseBodyOidcTokenClaims } from "@vercel/sdk/models/responsebodyssoprotection.js";
+import { GetProjectsResponseBodyOidcTokenClaims } from "@vercel/sdk/models/responsebodyratelimit.js";
 
 let value: GetProjectsResponseBodyOidcTokenClaims = {
   aud: "<value>",

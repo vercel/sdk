@@ -3,22 +3,15 @@
  */
 
 import { createApiKeys } from "../funcs/createApiKeys.js";
-import { createObservabilityQuery } from "../funcs/createObservabilityQuery.js";
 import { createSpeedInsightsToggle } from "../funcs/createSpeedInsightsToggle.js";
 import { createWebInsightsToggle } from "../funcs/createWebInsightsToggle.js";
 import { getDomainsRecordsByRecordId } from "../funcs/getDomainsRecordsByRecordId.js";
-import { getObservabilitySchema } from "../funcs/getObservabilitySchema.js";
-import { getObservabilitySchemaByMetricId } from "../funcs/getObservabilitySchemaByMetricId.js";
 import { replaceDomainsByDomainRecords } from "../funcs/replaceDomainsByDomainRecords.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import {
   CreateApiKeysRequestBody,
   CreateApiKeysResponseBody,
 } from "../models/createapikeysop.js";
-import {
-  CreateObservabilityQueryRequestBody,
-  CreateObservabilityQueryResponseBody,
-} from "../models/createobservabilityqueryop.js";
 import {
   CreateSpeedInsightsToggleRequest,
   CreateSpeedInsightsToggleResponseBody,
@@ -31,11 +24,6 @@ import {
   GetDomainsRecordsByRecordIdRequest,
   GetDomainsRecordsByRecordIdResponseBody,
 } from "../models/getdomainsrecordsbyrecordidop.js";
-import {
-  GetObservabilitySchemaByMetricIdRequest,
-  ResponseBody,
-} from "../models/getobservabilityschemabymetricidop.js";
-import { GetObservabilitySchemaResponseBody } from "../models/getobservabilityschemaop.js";
 import {
   ReplaceDomainsByDomainRecordsRequest,
   ReplaceDomainsByDomainRecordsResponseBody,
@@ -92,6 +80,11 @@ export class Vercel extends ClientSDK {
   private _perimeters?: Perimeters;
   get perimeters(): Perimeters {
     return (this._perimeters ??= new Perimeters(this._options));
+  }
+
+  private _observability?: Observability;
+  get observability(): Observability {
+    return (this._observability ??= new Observability(this._options));
   }
 
   private _accessGroups?: AccessGroups;
@@ -234,11 +227,6 @@ export class Vercel extends ClientSDK {
     return (this._microfrontends ??= new Microfrontends(this._options));
   }
 
-  private _observability?: Observability;
-  get observability(): Observability {
-    return (this._observability ??= new Observability(this._options));
-  }
-
   private _organizations?: Organizations;
   get organizations(): Organizations {
     return (this._organizations ??= new Organizations(this._options));
@@ -346,37 +334,6 @@ export class Vercel extends ClientSDK {
     options?: RequestOptions,
   ): Promise<CreateApiKeysResponseBody> {
     return unwrapAsync(createApiKeys(
-      this,
-      request,
-      options,
-    ));
-  }
-
-  async createObservabilityQuery(
-    request?: CreateObservabilityQueryRequestBody | undefined,
-    options?: RequestOptions,
-  ): Promise<CreateObservabilityQueryResponseBody> {
-    return unwrapAsync(createObservabilityQuery(
-      this,
-      request,
-      options,
-    ));
-  }
-
-  async getObservabilitySchema(
-    options?: RequestOptions,
-  ): Promise<GetObservabilitySchemaResponseBody> {
-    return unwrapAsync(getObservabilitySchema(
-      this,
-      options,
-    ));
-  }
-
-  async getObservabilitySchemaByMetricId(
-    request: GetObservabilitySchemaByMetricIdRequest,
-    options?: RequestOptions,
-  ): Promise<Array<ResponseBody>> {
-    return unwrapAsync(getObservabilitySchemaByMetricId(
       this,
       request,
       options,

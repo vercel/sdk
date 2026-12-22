@@ -1,0 +1,17 @@
+# UserEventPayload609Names
+
+## Example Usage
+
+```typescript
+import { UserEventPayload609Names } from "@vercel/sdk/models/fivehundredandseventysix.js";
+
+let value: UserEventPayload609Names = {
+  en: "<value>",
+};
+```
+
+## Fields
+
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `en`               | *string*           | :heavy_check_mark: | N/A                |

@@ -9,60 +9,6 @@ import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { smartUnion } from "../types/smartUnion.js";
 import {
-  GetProjectFrom2,
-  GetProjectFrom2$inboundSchema,
-  GetProjectLatestDeployments,
-  GetProjectLatestDeployments$inboundSchema,
-  GetProjectLink,
-  GetProjectLink$inboundSchema,
-  GetProjectMicrofrontends,
-  GetProjectMicrofrontends$inboundSchema,
-  GetProjectNodeVersion,
-  GetProjectNodeVersion$inboundSchema,
-  GetProjectOidcProviders,
-  GetProjectOidcProviders$inboundSchema,
-  GetProjectOidcTokenConfig,
-  GetProjectOidcTokenConfig$inboundSchema,
-  GetProjectOptionsAllowlist,
-  GetProjectOptionsAllowlist$inboundSchema,
-  GetProjectPassport,
-  GetProjectPassport$inboundSchema,
-  GetProjectPasswordProtection,
-  GetProjectPasswordProtection$inboundSchema,
-  GetProjectPermissions,
-  GetProjectPermissions$inboundSchema,
-  GetProjectProtectionBypass,
-  GetProjectProtectionBypass$inboundSchema,
-  GetProjectProtectionConfig,
-  GetProjectProtectionConfig$inboundSchema,
-  GetProjectResourceConfig,
-  GetProjectResourceConfig$inboundSchema,
-  GetProjectRollbackDescription,
-  GetProjectRollbackDescription$inboundSchema,
-  GetProjectRollingRelease,
-  GetProjectRollingRelease$inboundSchema,
-  GetProjectSandbox,
-  GetProjectSandbox$inboundSchema,
-  GetProjectSecurity,
-  GetProjectSecurity$inboundSchema,
-  GetProjectServices,
-  GetProjectServices$inboundSchema,
-  GetProjectSpeedInsights,
-  GetProjectSpeedInsights$inboundSchema,
-  GetProjectSsoProtection,
-  GetProjectSsoProtection$inboundSchema,
-  GetProjectStaticIps,
-  GetProjectStaticIps$inboundSchema,
-  GetProjectTargets,
-  GetProjectTargets$inboundSchema,
-  GetProjectTier,
-  GetProjectTier$inboundSchema,
-  GetProjectTracing,
-  GetProjectTracing$inboundSchema,
-  GetProjectTrustedIps,
-  GetProjectTrustedIps$inboundSchema,
-} from "./getprojectfrom2.js";
-import {
   GetProjectAlias,
   GetProjectAlias$inboundSchema,
   GetProjectAnalytics,
@@ -111,8 +57,88 @@ import {
   GetProjectLastAliasRequest$inboundSchema,
   GetProjectLastRollbackTarget,
   GetProjectLastRollbackTarget$inboundSchema,
-} from "./getprojectprojectsbranchmatcher.js";
+} from "./getprojectaliaserror.js";
+import {
+  GetProjectLatestDeployments,
+  GetProjectLatestDeployments$inboundSchema,
+  GetProjectLink,
+  GetProjectLink$inboundSchema,
+  GetProjectMicrofrontends,
+  GetProjectMicrofrontends$inboundSchema,
+  GetProjectNodeVersion,
+  GetProjectNodeVersion$inboundSchema,
+  GetProjectOidcTokenConfig,
+  GetProjectOidcTokenConfig$inboundSchema,
+  GetProjectOptionsAllowlist,
+  GetProjectOptionsAllowlist$inboundSchema,
+  GetProjectPassport,
+  GetProjectPassport$inboundSchema,
+  GetProjectPasswordProtection,
+  GetProjectPasswordProtection$inboundSchema,
+  GetProjectPermissions,
+  GetProjectPermissions$inboundSchema,
+  GetProjectProtectionBypass,
+  GetProjectProtectionBypass$inboundSchema,
+  GetProjectProtectionConfig,
+  GetProjectProtectionConfig$inboundSchema,
+  GetProjectResourceConfig,
+  GetProjectResourceConfig$inboundSchema,
+  GetProjectRollbackDescription,
+  GetProjectRollbackDescription$inboundSchema,
+  GetProjectRollingRelease,
+  GetProjectRollingRelease$inboundSchema,
+  GetProjectSandbox,
+  GetProjectSandbox$inboundSchema,
+  GetProjectSecurity,
+  GetProjectSecurity$inboundSchema,
+  GetProjectServices,
+  GetProjectServices$inboundSchema,
+  GetProjectSpeedInsights,
+  GetProjectSpeedInsights$inboundSchema,
+  GetProjectSsoProtection,
+  GetProjectSsoProtection$inboundSchema,
+  GetProjectStaticIps,
+  GetProjectStaticIps$inboundSchema,
+  GetProjectTargets,
+  GetProjectTargets$inboundSchema,
+  GetProjectTier,
+  GetProjectTier$inboundSchema,
+  GetProjectTo1,
+  GetProjectTo1$inboundSchema,
+  GetProjectTo2,
+  GetProjectTo2$inboundSchema,
+  GetProjectTracing,
+  GetProjectTracing$inboundSchema,
+  GetProjectTrustedIps,
+  GetProjectTrustedIps$inboundSchema,
+} from "./getprojectto1.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
+
+export type GetProjectTo = GetProjectTo1 | GetProjectTo2;
+
+export type GetProjectOidcProviders = {
+  to: GetProjectTo1 | GetProjectTo2;
+  claims: { [k: string]: Array<string> };
+  label?: string | undefined;
+};
+
+export const GetProjectFromProjectsPreset = {
+  AllCustom: "all-custom",
+} as const;
+export type GetProjectFromProjectsPreset = ClosedEnum<
+  typeof GetProjectFromProjectsPreset
+>;
+
+/**
+ * The source envs on the trusted project that are allowed to access `to`.
+ */
+export type GetProjectFrom2 = {
+  preset: GetProjectFromProjectsPreset;
+  /**
+   * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+   */
+  slugs?: Array<string> | undefined;
+};
 
 export const GetProjectFromPreset = {
   AllCustom: "all-custom",
@@ -280,7 +306,9 @@ export type GetProjectResponseBody = {
    */
   defaultResourceConfig: GetProjectDefaultResourceConfig;
   /**
-   * Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+   * Deprecated. Use /v1/settings/deployment-retention instead.
+   *
+   * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
    */
   deploymentExpiration: GetProjectDeploymentExpiration;
   /**
@@ -388,6 +416,77 @@ export type GetProjectResponseBody = {
 };
 
 /** @internal */
+export const GetProjectTo$inboundSchema: z.ZodType<
+  GetProjectTo,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([GetProjectTo1$inboundSchema, GetProjectTo2$inboundSchema])
+);
+
+export function getProjectToFromJSON(
+  jsonString: string,
+): SafeParseResult<GetProjectTo, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetProjectTo$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetProjectTo' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetProjectOidcProviders$inboundSchema: z.ZodType<
+  GetProjectOidcProviders,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    to: smartUnion([GetProjectTo1$inboundSchema, GetProjectTo2$inboundSchema]),
+    claims: z.record(z.array(types.string())),
+    label: types.optional(types.string()),
+  })
+);
+
+export function getProjectOidcProvidersFromJSON(
+  jsonString: string,
+): SafeParseResult<GetProjectOidcProviders, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetProjectOidcProviders$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetProjectOidcProviders' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetProjectFromProjectsPreset$inboundSchema: z.ZodNativeEnum<
+  typeof GetProjectFromProjectsPreset
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(GetProjectFromProjectsPreset)
+);
+
+/** @internal */
+export const GetProjectFrom2$inboundSchema: z.ZodType<
+  GetProjectFrom2,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    preset: GetProjectFromProjectsPreset$inboundSchema,
+    slugs: types.optional(z.array(types.string())),
+  })
+);
+
+export function getProjectFrom2FromJSON(
+  jsonString: string,
+): SafeParseResult<GetProjectFrom2, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetProjectFrom2$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetProjectFrom2' from JSON`,
+  );
+}
+
+/** @internal */
 export const GetProjectFromPreset$inboundSchema: z.ZodNativeEnum<
   typeof GetProjectFromPreset
 > = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(GetProjectFromPreset));
@@ -422,7 +521,7 @@ export const GetProjectFrom$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   smartUnion([
     z.lazy(() => GetProjectFrom1$inboundSchema),
-    GetProjectFrom2$inboundSchema,
+    z.lazy(() => GetProjectFrom2$inboundSchema),
   ])
 );
 
@@ -525,7 +624,7 @@ export const GetProjectCustomAllow$inboundSchema: z.ZodType<
   z.object({
     from: smartUnion([
       z.lazy(() => GetProjectFrom1$inboundSchema),
-      GetProjectFrom2$inboundSchema,
+      z.lazy(() => GetProjectFrom2$inboundSchema),
     ]),
     to: smartUnion([
       z.lazy(() => GetProjectToProjects1$inboundSchema),
@@ -577,7 +676,7 @@ export const GetProjectTrustedSources$inboundSchema: z.ZodType<
   z.object({
     enableVercelCiSameRepository: types.optional(types.boolean()),
     oidcProviders: types.optional(
-      z.record(z.array(GetProjectOidcProviders$inboundSchema)),
+      z.record(z.array(z.lazy(() => GetProjectOidcProviders$inboundSchema))),
     ),
     projects: types.optional(
       z.record(z.lazy(() => GetProjectProjects$inboundSchema)),

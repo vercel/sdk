@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ResponseBodyBuildMachineType } from "@vercel/sdk/models/responsebodyssoprotection.js";
+import { ResponseBodyBuildMachineType } from "@vercel/sdk/models/responsebodyratelimit.js";
 
 let value: ResponseBodyBuildMachineType = "turbo";
 ```

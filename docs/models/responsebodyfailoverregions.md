@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ResponseBodyFailoverRegions } from "@vercel/sdk/models/getprojectstoprojectsresponse2001.js";
+import { ResponseBodyFailoverRegions } from "@vercel/sdk/models/responsebodytrustedips.js";
 
 let value: ResponseBodyFailoverRegions = "yul1";
 ```

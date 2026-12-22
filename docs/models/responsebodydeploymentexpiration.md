@@ -1,11 +1,13 @@
-# ResponseBodyDeploymentExpiration
+# ~~ResponseBodyDeploymentExpiration~~
 
-Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+Deprecated. Use /v1/settings/deployment-retention instead.
+
+> :warning: **DEPRECATED**: This will be removed in a future release, please migrate away from it as soon as possible.
 
 ## Example Usage
 
 ```typescript
-import { ResponseBodyDeploymentExpiration } from "@vercel/sdk/models/getprojectscontenthint8.js";
+import { ResponseBodyDeploymentExpiration } from "@vercel/sdk/models/getprojectscontenthint14.js";
 
 let value: ResponseBodyDeploymentExpiration = {};
 ```

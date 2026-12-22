@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetProjectConfiguration } from "@vercel/sdk/models/getprojectprojectsbranchmatcher.js";
+import { GetProjectConfiguration } from "@vercel/sdk/models/getprojectaliaserror.js";
 
 let value: GetProjectConfiguration = "WAIT_FOR_NAMESPACE_QUEUE";
 ```

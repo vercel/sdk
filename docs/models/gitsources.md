@@ -20,4 +20,4 @@ let value: GitSources = {
 | ------------------------------------------- | ------------------------------------------- | ------------------------------------------- | ------------------------------------------- |
 | `enabled`                                   | *boolean*                                   | :heavy_check_mark:                          | N/A                                         |
 | `environments`                              | *models.TeamDeploymentPolicyEnvironments*[] | :heavy_check_mark:                          | N/A                                         |
-| `sources`                                   | *models.TeamSources*[]                      | :heavy_check_mark:                          | N/A                                         |
+| `sources`                                   | *models.TeamDeploymentPolicySources*[]      | :heavy_check_mark:                          | N/A                                         |

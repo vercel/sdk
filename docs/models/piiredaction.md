@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { PiiRedaction } from "@vercel/sdk/models/payloadpreviousbudget.js";
+import { PiiRedaction } from "@vercel/sdk/models/usereventpayloadappliesto.js";
 
 let value: PiiRedaction = {
   from: false,

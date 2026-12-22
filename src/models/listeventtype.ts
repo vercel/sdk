@@ -179,6 +179,7 @@ export const Name = {
   AlertGroupAcknowledged: "alert-group-acknowledged",
   AlertGroupDetected: "alert-group-detected",
   AlertGroupInvestigationCompleted: "alert-group-investigation-completed",
+  AlertGroupInvestigationRequested: "alert-group-investigation-requested",
   AlertGroupMuteUpdated: "alert-group-mute-updated",
   AlertGroupMuted: "alert-group-muted",
   AlertGroupPublished: "alert-group-published",
@@ -647,6 +648,8 @@ export const Name = {
   ProjectBuildCommandUpdated: "project-build-command-updated",
   ProjectBuildLogsAndSourceProtectionUpdated:
     "project-build-logs-and-source-protection-updated",
+  ProjectBuildMachineArchitectureUpdated:
+    "project-build-machine-architecture-updated",
   ProjectBuildMachineUpdated: "project-build-machine-updated",
   ProjectCardWidgetPreferenceUpdated: "project-card-widget-preference-updated",
   ProjectClientCertDelete: "project-client-cert-delete",
@@ -1193,6 +1196,7 @@ export const ReplacedBy = {
   AlertGroupAcknowledged: "alert-group-acknowledged",
   AlertGroupDetected: "alert-group-detected",
   AlertGroupInvestigationCompleted: "alert-group-investigation-completed",
+  AlertGroupInvestigationRequested: "alert-group-investigation-requested",
   AlertGroupMuteUpdated: "alert-group-mute-updated",
   AlertGroupMuted: "alert-group-muted",
   AlertGroupPublished: "alert-group-published",
@@ -1661,6 +1665,8 @@ export const ReplacedBy = {
   ProjectBuildCommandUpdated: "project-build-command-updated",
   ProjectBuildLogsAndSourceProtectionUpdated:
     "project-build-logs-and-source-protection-updated",
+  ProjectBuildMachineArchitectureUpdated:
+    "project-build-machine-architecture-updated",
   ProjectBuildMachineUpdated: "project-build-machine-updated",
   ProjectCardWidgetPreferenceUpdated: "project-card-widget-preference-updated",
   ProjectClientCertDelete: "project-client-cert-delete",

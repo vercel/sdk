@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { GetProjectsCreator3 } from "@vercel/sdk/models/getprojectscontenthint8.js";
+import { GetProjectsCreator3 } from "@vercel/sdk/models/getprojectscontenthint14.js";
 
 let value: GetProjectsCreator3 = {
   app: {

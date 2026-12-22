@@ -5,15 +5,17 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndSixtySeven } from "@vercel/sdk/models/payloadorganizationpermissions.js";
+import { FourHundredAndSixtySeven } from "@vercel/sdk/models/usereventpayload439next.js";
 
-let value: FourHundredAndSixtySeven = {};
+let value: FourHundredAndSixtySeven = {
+  certificateFingerprints: [],
+  connectionId: "<id>",
+};
 ```
 
 ## Fields
 
-| Field                        | Type                         | Required                     | Description                  |
-| ---------------------------- | ---------------------------- | ---------------------------- | ---------------------------- |
-| `connectionId`               | *string*                     | :heavy_minus_sign:           | N/A                          |
-| `to`                         | [models.To](../models/to.md) | :heavy_minus_sign:           | N/A                          |
-| `certificateFingerprints`    | *string*[]                   | :heavy_minus_sign:           | N/A                          |
+| Field                     | Type                      | Required                  | Description               |
+| ------------------------- | ------------------------- | ------------------------- | ------------------------- |
+| `certificateFingerprints` | *string*[]                | :heavy_check_mark:        | N/A                       |
+| `connectionId`            | *string*                  | :heavy_check_mark:        | N/A                       |

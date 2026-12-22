@@ -5,7 +5,7 @@ How far in the future the project will be automatically deleted
 ## Example Usage
 
 ```typescript
-import { Timeframe } from "@vercel/sdk/models/createprojecthasprojectsvalue.js";
+import { Timeframe } from "@vercel/sdk/models/createprojectgitcomments.js";
 
 let value: Timeframe = "1-day";
 ```

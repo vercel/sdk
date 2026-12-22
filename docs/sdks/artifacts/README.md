@@ -512,7 +512,7 @@ run();
 
 ### Response
 
-**Promise\<[{ [k: string]: models.ArtifactQueryResponseBody }](../../models/.md)\>**
+**Promise\<[{ [k: string]: models.ResponseBody }](../../models/.md)\>**
 
 ### Errors
 

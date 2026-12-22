@@ -40,6 +40,6 @@ let value: UpdateCheckOutput = {
 
 ## Fields
 
-| Field                                  | Type                                   | Required                               | Description                            |
-| -------------------------------------- | -------------------------------------- | -------------------------------------- | -------------------------------------- |
-| `metrics`                              | [models.Metrics](../models/metrics.md) | :heavy_minus_sign:                     | Metrics about the page                 |
+| Field                                                        | Type                                                         | Required                                                     | Description                                                  |
+| ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| `metrics`                                                    | [models.UpdateCheckMetrics](../models/updatecheckmetrics.md) | :heavy_minus_sign:                                           | Metrics about the page                                       |

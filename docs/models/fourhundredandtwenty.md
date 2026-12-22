@@ -5,9 +5,12 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndTwenty } from "@vercel/sdk/models/threehundredandninetyone.js";
+import { FourHundredAndTwenty } from "@vercel/sdk/models/usereventpayload392scope.js";
 
 let value: FourHundredAndTwenty = {
+  previousRule: {
+    email: "Caleigh17@hotmail.com",
+  },
   team: {
     id: "<id>",
   },
@@ -18,6 +21,5 @@ let value: FourHundredAndTwenty = {
 
 | Field                                                                  | Type                                                                   | Required                                                               | Description                                                            |
 | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `nextRule`                                                             | [models.NextRule](../models/nextrule.md)                               | :heavy_minus_sign:                                                     | N/A                                                                    |
-| `previousRule`                                                         | [models.PayloadPreviousRule](../models/payloadpreviousrule.md)         | :heavy_minus_sign:                                                     | N/A                                                                    |
+| `previousRule`                                                         | [models.PreviousRule](../models/previousrule.md)                       | :heavy_check_mark:                                                     | N/A                                                                    |
 | `team`                                                                 | [models.UserEventPayload420Team](../models/usereventpayload420team.md) | :heavy_check_mark:                                                     | N/A                                                                    |

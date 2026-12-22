@@ -83,7 +83,7 @@ import {
   ResponseBodyResourceConfig$inboundSchema,
   ResponseBodySeatBlock,
   ResponseBodySeatBlock$inboundSchema,
-} from "./createdeploymentservicesaffinity.js";
+} from "./createdeploymentservicesdeploymentsbuilder.js";
 import {
   CreateDeploymentServices2,
   CreateDeploymentServices2$inboundSchema,
@@ -95,12 +95,21 @@ import {
   CreateDeploymentServicesDeploymentsResponseArchitecture$inboundSchema,
   CreateDeploymentServicesDeploymentsResponseExperimentalTriggers,
   CreateDeploymentServicesDeploymentsResponseExperimentalTriggers$inboundSchema,
-  CreateDeploymentServicesDeploymentsResponseMaxDuration,
-  CreateDeploymentServicesDeploymentsResponseMaxDuration$inboundSchema,
   CreateDeploymentServicesExcludeFiles,
   CreateDeploymentServicesExcludeFiles$inboundSchema,
-} from "./createdeploymentservicesdeploymentsresponsemaxduration.js";
+} from "./createdeploymentservicesdeploymentsresponseexperimentaltriggers.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
+
+export const CreateDeploymentMaxDurationDeploymentsResponse2002 = {
+  Max: "max",
+} as const;
+export type CreateDeploymentMaxDurationDeploymentsResponse2002 = ClosedEnum<
+  typeof CreateDeploymentMaxDurationDeploymentsResponse2002
+>;
+
+export type CreateDeploymentServicesDeploymentsResponseMaxDuration =
+  | number
+  | CreateDeploymentMaxDurationDeploymentsResponse2002;
 
 export type CreateDeploymentTriggersDeploymentsResponse2004 = {
   /**
@@ -206,7 +215,8 @@ export type CreateDeploymentServicesDeploymentsResponseFunctions = {
   installCommand?: string | undefined;
   maxConcurrency?: number | undefined;
   maxDuration?:
-    | CreateDeploymentServicesDeploymentsResponseMaxDuration
+    | number
+    | CreateDeploymentMaxDurationDeploymentsResponse2002
     | undefined;
   memory?: number | undefined;
   perimeter?: string | undefined;
@@ -816,6 +826,41 @@ export type CreateDeploymentResponseBody =
   | CreateDeploymentResponseBody1;
 
 /** @internal */
+export const CreateDeploymentMaxDurationDeploymentsResponse2002$inboundSchema:
+  z.ZodNativeEnum<typeof CreateDeploymentMaxDurationDeploymentsResponse2002> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(CreateDeploymentMaxDurationDeploymentsResponse2002)
+    );
+
+/** @internal */
+export const CreateDeploymentServicesDeploymentsResponseMaxDuration$inboundSchema:
+  z.ZodType<
+    CreateDeploymentServicesDeploymentsResponseMaxDuration,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    smartUnion([
+      types.number(),
+      CreateDeploymentMaxDurationDeploymentsResponse2002$inboundSchema,
+    ])
+  );
+
+export function createDeploymentServicesDeploymentsResponseMaxDurationFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  CreateDeploymentServicesDeploymentsResponseMaxDuration,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      CreateDeploymentServicesDeploymentsResponseMaxDuration$inboundSchema
+        .parse(JSON.parse(x)),
+    `Failed to parse 'CreateDeploymentServicesDeploymentsResponseMaxDuration' from JSON`,
+  );
+}
+
+/** @internal */
 export const CreateDeploymentTriggersDeploymentsResponse2004$inboundSchema:
   z.ZodType<
     CreateDeploymentTriggersDeploymentsResponse2004,
@@ -1002,7 +1047,10 @@ export const CreateDeploymentServicesDeploymentsResponseFunctions$inboundSchema:
       installCommand: types.optional(types.string()),
       maxConcurrency: types.optional(types.number()),
       maxDuration: types.optional(
-        CreateDeploymentServicesDeploymentsResponseMaxDuration$inboundSchema,
+        smartUnion([
+          types.number(),
+          CreateDeploymentMaxDurationDeploymentsResponse2002$inboundSchema,
+        ]),
       ),
       memory: types.optional(types.number()),
       perimeter: types.optional(types.string()),

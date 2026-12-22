@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { ToPreset } from "@vercel/sdk/models/updateprojectsources.js";
+import { ToPreset } from "@vercel/sdk/models/updateprojectenvironmentsprojectsresponse2002.js";
 
 let value: ToPreset = "all-custom";
 ```

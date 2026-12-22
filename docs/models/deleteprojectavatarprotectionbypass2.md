@@ -5,7 +5,7 @@ A bypass a first-party Vercel App holds for itself, when it acts as itself rathe
 ## Example Usage
 
 ```typescript
-import { DeleteProjectAvatarProtectionBypass2 } from "@vercel/sdk/models/deleteprojectavatarfrom1.js";
+import { DeleteProjectAvatarProtectionBypass2 } from "@vercel/sdk/models/deleteprojectavataroidcproviders.js";
 
 let value: DeleteProjectAvatarProtectionBypass2 = {
   appId: "<id>",

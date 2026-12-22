@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { PlanSlug } from "@vercel/sdk/models/fivehundredandseven.js";
+import { PlanSlug } from "@vercel/sdk/models/fivehundredandnine.js";
 
 let value: PlanSlug = "v0_business";
 ```
@@ -11,5 +11,5 @@ let value: PlanSlug = "v0_business";
 ## Values
 
 ```typescript
-"pro" | "v0_business" | "v0_teams"
+"hobby" | "pro" | "v0_business" | "v0_teams"
 ```

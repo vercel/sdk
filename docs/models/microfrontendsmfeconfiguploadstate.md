@@ -5,7 +5,7 @@ The result of the microfrontends config upload during deployment creation / buil
 ## Example Usage
 
 ```typescript
-import { MicrofrontendsMfeConfigUploadState } from "@vercel/sdk/models/createdeploymentservicesaffinity.js";
+import { MicrofrontendsMfeConfigUploadState } from "@vercel/sdk/models/createdeploymentservicesdeploymentsbuilder.js";
 
 let value: MicrofrontendsMfeConfigUploadState = "no_config";
 ```

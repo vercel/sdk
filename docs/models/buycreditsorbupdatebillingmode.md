@@ -5,11 +5,11 @@
 ```typescript
 import { BuyCreditsOrbUpdateBillingMode } from "@vercel/sdk/models/buycreditsop.js";
 
-let value: BuyCreditsOrbUpdateBillingMode = "sync";
+let value: BuyCreditsOrbUpdateBillingMode = "async";
 ```
 
 ## Values
 
 ```typescript
-"sync"
+"async"
 ```

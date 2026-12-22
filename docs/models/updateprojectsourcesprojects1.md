@@ -5,7 +5,7 @@ Allowlist entry for GitHub and Bitbucket, whose repos are identified by a flat `
 ## Example Usage
 
 ```typescript
-import { UpdateProjectSourcesProjects1 } from "@vercel/sdk/models/updateprojectviaprojects2.js";
+import { UpdateProjectSourcesProjects1 } from "@vercel/sdk/models/updateprojectprincipal4.js";
 
 let value: UpdateProjectSourcesProjects1 = {
   org: "<value>",

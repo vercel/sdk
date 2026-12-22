@@ -5,7 +5,7 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { NinetyTwo } from "@vercel/sdk/models/usereventjobpayload629nsnbsideeffect.js";
+import { NinetyTwo } from "@vercel/sdk/models/usereventjobpayload629gitcomments.js";
 
 let value: NinetyTwo = {};
 ```
@@ -21,6 +21,7 @@ let value: NinetyTwo = {};
 | `id`                     | *string*                 | :heavy_minus_sign:       | N/A                      |
 | `ipAddress`              | *string*                 | :heavy_minus_sign:       | N/A                      |
 | `key`                    | *string*                 | :heavy_minus_sign:       | N/A                      |
+| `keys`                   | *string*[]               | :heavy_minus_sign:       | N/A                      |
 | `projectId`              | *string*                 | :heavy_minus_sign:       | N/A                      |
 | `projectName`            | *string*                 | :heavy_minus_sign:       | N/A                      |
 | `source`                 | *string*                 | :heavy_minus_sign:       | N/A                      |

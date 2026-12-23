@@ -5,16 +5,17 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndFortyEight } from "@vercel/sdk/models/usereventpayloadappliesto.js";
+import { ThreeHundredAndFortyEight } from "@vercel/sdk/models/usereventpayloadbudget.js";
 
 let value: ThreeHundredAndFortyEight = {
-  retention: "<value>",
+  virtualModelConfig: {
+    id: "<id>",
+  },
 };
 ```
 
 ## Fields
 
-| Field               | Type                | Required            | Description         |
-| ------------------- | ------------------- | ------------------- | ------------------- |
-| `previousRetention` | *string*            | :heavy_minus_sign:  | N/A                 |
-| `retention`         | *string*            | :heavy_check_mark:  | N/A                 |
+| Field                                                        | Type                                                         | Required                                                     | Description                                                  |
+| ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| `virtualModelConfig`                                         | [models.VirtualModelConfig](../models/virtualmodelconfig.md) | :heavy_check_mark:                                           | N/A                                                          |

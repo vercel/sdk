@@ -5,14 +5,19 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndFiftyFive } from "@vercel/sdk/models/usereventpayloadappliesto.js";
+import { ThreeHundredAndFiftyFive } from "@vercel/sdk/models/usereventpayloadbudget.js";
 
 let value: ThreeHundredAndFiftyFive = {
+  databaseId: "<id>",
+  environment: "<value>",
+  projectId: "<id>",
+  projectName: "<value>",
+  region: "<value>",
   next: {
-    poolTier: "<value>",
+    connections: 9568.35,
   },
   previous: {
-    poolTier: "<value>",
+    connections: 7619.95,
   },
 };
 ```
@@ -21,5 +26,11 @@ let value: ThreeHundredAndFiftyFive = {
 
 | Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
 | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `branch`                                                                       | *string*                                                                       | :heavy_minus_sign:                                                             | N/A                                                                            |
+| `databaseId`                                                                   | *string*                                                                       | :heavy_check_mark:                                                             | N/A                                                                            |
+| `environment`                                                                  | *string*                                                                       | :heavy_check_mark:                                                             | N/A                                                                            |
+| `projectId`                                                                    | *string*                                                                       | :heavy_check_mark:                                                             | N/A                                                                            |
+| `projectName`                                                                  | *string*                                                                       | :heavy_check_mark:                                                             | N/A                                                                            |
+| `region`                                                                       | *string*                                                                       | :heavy_check_mark:                                                             | N/A                                                                            |
 | `next`                                                                         | [models.UserEventPayload355Next](../models/usereventpayload355next.md)         | :heavy_check_mark:                                                             | N/A                                                                            |
 | `previous`                                                                     | [models.UserEventPayload355Previous](../models/usereventpayload355previous.md) | :heavy_check_mark:                                                             | N/A                                                                            |

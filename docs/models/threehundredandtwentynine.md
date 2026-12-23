@@ -5,18 +5,18 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndTwentyNine } from "@vercel/sdk/models/usereventpayloadappliesto.js";
+import { ThreeHundredAndTwentyNine } from "@vercel/sdk/models/usereventpayloadbudget.js";
 
 let value: ThreeHundredAndTwentyNine = {
-  enabled: true,
-  mode: "enforce",
+  kind: "custom",
+  previousKind: "vercel",
 };
 ```
 
 ## Fields
 
-| Field                                                                | Type                                                                 | Required                                                             | Description                                                          |
-| -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `enabled`                                                            | *boolean*                                                            | :heavy_check_mark:                                                   | N/A                                                                  |
-| `mode`                                                               | [models.PayloadMode](../models/payloadmode.md)                       | :heavy_check_mark:                                                   | N/A                                                                  |
-| `via`                                                                | [models.UserEventPayload329Via](../models/usereventpayload329via.md) | :heavy_minus_sign:                                                   | N/A                                                                  |
+| Field                                                                  | Type                                                                   | Required                                                               | Description                                                            |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `kind`                                                                 | [models.UserEventPayload329Kind](../models/usereventpayload329kind.md) | :heavy_check_mark:                                                     | N/A                                                                    |
+| `previousKind`                                                         | [models.PreviousKind](../models/previouskind.md)                       | :heavy_check_mark:                                                     | `null` when there was no config before: a set-up, not a switch.        |
+| `via`                                                                  | [models.PayloadVia](../models/payloadvia.md)                           | :heavy_minus_sign:                                                     | Only a set-up with the Vercel credential scan can come this way.       |

@@ -11,6 +11,7 @@ import { integrationsGetConfiguration } from "../funcs/integrationsGetConfigurat
 import { integrationsGetConfigurationProducts } from "../funcs/integrationsGetConfigurationProducts.js";
 import { integrationsGetConfigurations } from "../funcs/integrationsGetConfigurations.js";
 import { integrationsGitNamespaces } from "../funcs/integrationsGitNamespaces.js";
+import { integrationsMintIntegrationResourceToken } from "../funcs/integrationsMintIntegrationResourceToken.js";
 import { integrationsResolveConfiguration } from "../funcs/integrationsResolveConfiguration.js";
 import { integrationsSearchRepo } from "../funcs/integrationsSearchRepo.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
@@ -35,6 +36,10 @@ import {
   GitNamespacesRequest,
   GitNamespacesResponseBody,
 } from "../models/gitnamespacesop.js";
+import {
+  MintIntegrationResourceTokenRequest,
+  MintIntegrationResourceTokenResponseBody,
+} from "../models/mintintegrationresourcetokenop.js";
 import { GetConfigurationProductsRequest } from "../models/properties7.js";
 import {
   ResolveConfigurationRequestBody,
@@ -93,6 +98,23 @@ export class Integrations extends ClientSDK {
     options?: RequestOptions,
   ): Promise<SearchRepoResponseBody> {
     return unwrapAsync(integrationsSearchRepo(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Mint an integration resource token
+   *
+   * @remarks
+   * Mint a short-lived, resource-scoped OIDC token. With a deployment's or project's `VERCEL_OIDC_TOKEN`, the token is for that project's environment, and the resource must be connected to it. The resource is addressed by id or by the URL-encoded `{product-alias}[/{prefix}]`. With a user's Vercel token, the token is for that team member, and no project is involved. A member may mint when they may reveal the resource's secrets, and minting is a sensitive action that may require a step-up challenge. The token names no environment, and `act` identifies the member as Marketplace SSO does: `sub` is `account:{opaque account id}:user:{opaque member id}` and `user_role` is `ADMIN` or `USER`. The resource is addressed by id, or by the URL-encoded `{product-alias}/{name}` or `{product-alias}/{provider resource id}`, since names and provider resource ids can repeat across products. Tokens expire after 15 minutes.
+   */
+  async mintIntegrationResourceToken(
+    request: MintIntegrationResourceTokenRequest,
+    options?: RequestOptions,
+  ): Promise<MintIntegrationResourceTokenResponseBody> {
+    return unwrapAsync(integrationsMintIntegrationResourceToken(
       this,
       request,
       options,

@@ -5,7 +5,7 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { OneHundredAndNinetySeven } from "@vercel/sdk/models/onehundredandninetysix.js";
+import { OneHundredAndNinetySeven } from "@vercel/sdk/models/payloadenvid.js";
 
 let value: OneHundredAndNinetySeven = {
   consent: "granted",

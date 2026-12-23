@@ -5,17 +5,17 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndThirtyTwo } from "@vercel/sdk/models/usereventpayloadappliesto.js";
+import { ThreeHundredAndThirtyTwo } from "@vercel/sdk/models/usereventpayloadbudget.js";
 
-let value: ThreeHundredAndThirtyTwo = {
-  endpointOrigin: "<value>",
-  host: "courageous-gazebo.net",
-};
+let value: ThreeHundredAndThirtyTwo = {};
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `endpointOrigin`   | *string*           | :heavy_check_mark: | N/A                |
-| `host`             | *string*           | :heavy_check_mark: | N/A                |
+| Field                                                            | Type                                                             | Required                                                         | Description                                                      |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
+| `failureMode`                                                    | [models.FailureMode](../models/failuremode.md)                   | :heavy_minus_sign:                                               | N/A                                                              |
+| `mode`                                                           | [models.UserEventPayloadMode](../models/usereventpayloadmode.md) | :heavy_minus_sign:                                               | N/A                                                              |
+| `rolloutPercent`                                                 | *number*                                                         | :heavy_minus_sign:                                               | N/A                                                              |
+| `timeoutMs`                                                      | *number*                                                         | :heavy_minus_sign:                                               | N/A                                                              |
+| `via`                                                            | [models.UserEventPayloadVia](../models/usereventpayloadvia.md)   | :heavy_minus_sign:                                               | N/A                                                              |

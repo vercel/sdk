@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { NextArchitecture } from "@vercel/sdk/models/usereventpayload123type.js";
+import { NextArchitecture } from "@vercel/sdk/models/usereventpayload124type.js";
 
 let value: NextArchitecture = "x86_64";
 ```

@@ -5,7 +5,7 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { OneHundredAndFiftyFive } from "@vercel/sdk/models/usereventpayload123type.js";
+import { OneHundredAndFiftyFive } from "@vercel/sdk/models/usereventpayload124type.js";
 
 let value: OneHundredAndFiftyFive = {
   autoAssignCustomDomains: true,

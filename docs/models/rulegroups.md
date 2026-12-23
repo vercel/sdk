@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { RuleGroups } from "@vercel/sdk/models/usereventpayloadappliesto.js";
+import { RuleGroups } from "@vercel/sdk/models/usereventpayloadbudget.js";
 
 let value: RuleGroups = {
   active: false,

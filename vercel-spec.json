@@ -1333,7 +1333,7 @@
       "get": {
         "operationId": "listObservabilityMetrics",
         "summary": "List metrics",
-        "description": "Returns the system metrics available to a team and the custom metrics recently observed for its projects.\n\nEach metric includes its identifier, description, unit, supported aggregations and dimensions for use with `POST /v1/observability/metrics`. Query access is checked separately.\n\nResults are paginated and searchable by metric ID. Project and activity filters apply only to custom metrics. A custom metric can have historical data but no activity in the default 24-hour window. An earlier `activeSince` includes older activity.",
+        "description": "Returns the system metrics available to a team and the custom metrics recently observed for its projects.\n\nEach metric includes its identifier, description, unit, supported aggregations and dimensions for use with `POST /v1/observability/metrics`. Query access is checked separately.\n\nResults are paginated and searchable by metric ID or system metric description. Project and activity filters apply only to custom metrics. A custom metric can have historical data but no activity in the default 24-hour window. An earlier `activeSince` includes older activity.",
         "parameters": [
           {
             "name": "teamId",
@@ -1367,7 +1367,7 @@
             "name": "search",
             "in": "query",
             "required": false,
-            "description": "Case-insensitive substring of the metric ID, not its description.",
+            "description": "Case-insensitive substring matching metric IDs, plus descriptions for system metrics (custom metrics match by ID only).",
             "schema": {
               "type": "string",
               "minLength": 1,
@@ -8563,7 +8563,7 @@
                   },
                   "includeByokInQuota": {
                     "type": "boolean",
-                    "description": "Whether BYOK usage counts toward this budget."
+                    "description": "Whether BYOK usage counts toward this budget. When omitted, an existing budget keeps its setting, and a new budget, or one removed and added again, gets `false`."
                   },
                   "alertThresholds": {
                     "type": "array",
@@ -29793,7 +29793,7 @@
                                         "arm64",
                                         "x86_64"
                                       ],
-                                      "description": "Only `arm64` is recorded, from the project's `resourceConfig.buildMachine.architecture`. Absent means x86_64."
+                                      "description": "Recorded on every deployment created since December 2026, from the project's `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64."
                                     },
                                     "cores": {
                                       "type": "number",
@@ -29856,7 +29856,7 @@
                                         "arm64",
                                         "x86_64"
                                       ],
-                                      "description": "Only `arm64` is recorded, from the project's `resourceConfig.buildMachine.architecture`. Absent means x86_64."
+                                      "description": "Recorded on every deployment created since December 2026, from the project's `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64."
                                     },
                                     "cores": {
                                       "type": "number",
@@ -39732,7 +39732,7 @@
                                         "arm64",
                                         "x86_64"
                                       ],
-                                      "description": "Only `arm64` is recorded, from the project's `resourceConfig.buildMachine.architecture`. Absent means x86_64."
+                                      "description": "Recorded on every deployment created since December 2026, from the project's `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64."
                                     },
                                     "cores": {
                                       "type": "number",
@@ -39795,7 +39795,7 @@
                                         "arm64",
                                         "x86_64"
                                       ],
-                                      "description": "Only `arm64` is recorded, from the project's `resourceConfig.buildMachine.architecture`. Absent means x86_64."
+                                      "description": "Recorded on every deployment created since December 2026, from the project's `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64."
                                     },
                                     "cores": {
                                       "type": "number",
@@ -48595,7 +48595,7 @@
                                     "arm64",
                                     "x86_64"
                                   ],
-                                  "description": "Only `arm64` is recorded, from the project's `resourceConfig.buildMachine.architecture`. Absent means x86_64."
+                                  "description": "Recorded on every deployment created since December 2026, from the project's `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64."
                                 },
                                 "cores": {
                                   "type": "number",
@@ -48658,7 +48658,7 @@
                                     "arm64",
                                     "x86_64"
                                   ],
-                                  "description": "Only `arm64` is recorded, from the project's `resourceConfig.buildMachine.architecture`. Absent means x86_64."
+                                  "description": "Recorded on every deployment created since December 2026, from the project's `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64."
                                 },
                                 "cores": {
                                   "type": "number",
@@ -62414,7 +62414,7 @@
                             "window"
                           ],
                           "type": "object",
-                          "description": "Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window."
+                          "description": "Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window."
                         },
                         "enableAutoPause": {
                           "type": "boolean",
@@ -63175,7 +63175,7 @@
                             "window"
                           ],
                           "type": "object",
-                          "description": "Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window."
+                          "description": "Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window."
                         },
                         "enableAutoPause": {
                           "type": "boolean",
@@ -64628,7 +64628,7 @@
                                   "window"
                                 ],
                                 "type": "object",
-                                "description": "Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window."
+                                "description": "Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window."
                               },
                               "enableAutoPause": {
                                 "type": "boolean",
@@ -65392,7 +65392,7 @@
                                   "window"
                                 ],
                                 "type": "object",
-                                "description": "Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window."
+                                "description": "Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window."
                               },
                               "enableAutoPause": {
                                 "type": "boolean",
@@ -66385,7 +66385,7 @@
                         "window"
                       ],
                       "type": "object",
-                      "description": "Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window."
+                      "description": "Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window."
                     },
                     "enableAutoPause": {
                       "type": "boolean",
@@ -67247,7 +67247,7 @@
                             "window"
                           ],
                           "type": "object",
-                          "description": "Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window."
+                          "description": "Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window."
                         },
                         "enableAutoPause": {
                           "type": "boolean",
@@ -68008,7 +68008,7 @@
                             "window"
                           ],
                           "type": "object",
-                          "description": "Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window."
+                          "description": "Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window."
                         },
                         "enableAutoPause": {
                           "type": "boolean",
@@ -87263,6 +87263,125 @@
         ]
       }
     },
+    "/v1/integrations/resources/{resource}/token": {
+      "post": {
+        "description": "Mint a short-lived, resource-scoped OIDC token. With a deployment's or project's `VERCEL_OIDC_TOKEN`, the token is for that project's environment, and the resource must be connected to it. The resource is addressed by id or by the URL-encoded `{product-alias}[/{prefix}]`. With a user's Vercel token, the token is for that team member, and no project is involved. A member may mint when they may reveal the resource's secrets, and minting is a sensitive action that may require a step-up challenge. The token names no environment, and `act` identifies the member as Marketplace SSO does: `sub` is `account:{opaque account id}:user:{opaque member id}` and `user_role` is `ADMIN` or `USER`. The resource is addressed by id, or by the URL-encoded `{product-alias}/{name}` or `{product-alias}/{provider resource id}`, since names and provider resource ids can repeat across products. Tokens expire after 15 minutes.",
+        "operationId": "mintIntegrationResourceToken",
+        "security": [
+          {
+            "bearerToken": []
+          }
+        ],
+        "summary": "Mint an integration resource token",
+        "tags": [
+          "integrations"
+        ],
+        "responses": {
+          "200": {
+            "description": "The resource token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "expiresAt": {
+                      "type": "number",
+                      "description": "When the token expires, in milliseconds since the Unix epoch."
+                    },
+                    "expiresIn": {
+                      "type": "number",
+                      "description": "Seconds until the token expires."
+                    },
+                    "token": {
+                      "type": "string",
+                      "description": "The signed JWT to send to the resource's provider."
+                    },
+                    "tokenType": {
+                      "type": "string",
+                      "enum": [
+                        "bearer"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "expiresAt",
+                    "expiresIn",
+                    "token",
+                    "tokenType"
+                  ],
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "One of the provided values in the request query is invalid."
+          },
+          "401": {
+            "description": "The request is not authorized."
+          },
+          "403": {
+            "description": ""
+          },
+          "404": {
+            "description": ""
+          },
+          "409": {
+            "description": ""
+          },
+          "410": {
+            "description": ""
+          },
+          "429": {
+            "description": ""
+          },
+          "503": {
+            "description": ""
+          }
+        },
+        "parameters": [
+          {
+            "name": "resource",
+            "description": "A resource id, or the URL-encoded `{product-alias}[/{prefix}]` of the resource of that product connected to the project with that env var prefix (no prefix selects the connection without one). Minting with a user token takes a resource id, or the URL-encoded `{product-alias}/{name}` or `{product-alias}/{provider resource id}` of a resource of that product, instead.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 256,
+              "description": "A resource id, or the URL-encoded `{product-alias}[/{prefix}]` of the resource of that product connected to the project with that env var prefix (no prefix selects the connection without one). Minting with a user token takes a resource id, or the URL-encoded `{product-alias}/{name}` or `{product-alias}/{provider resource id}` of a resource of that product, instead."
+            }
+          },
+          {
+            "name": "role",
+            "description": "One of the roles the resource defines. Defaults to the resource’s default role.",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 32,
+              "description": "One of the roles the resource defines. Defaults to the resource’s default role."
+            }
+          },
+          {
+            "description": "The Team identifier to perform the request on behalf of.",
+            "in": "query",
+            "name": "teamId",
+            "schema": {
+              "type": "string",
+              "example": "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+            }
+          },
+          {
+            "description": "The Team slug to perform the request on behalf of.",
+            "in": "query",
+            "name": "slug",
+            "schema": {
+              "type": "string",
+              "example": "my-team-url-slug"
+            }
+          }
+        ]
+      }
+    },
     "/v1/integrations/integration/{integrationIdOrSlug}/products/{productIdOrSlug}/plans": {
       "get": {
         "description": "Get a list of billing plans for an integration and product.",
@@ -96466,7 +96585,7 @@
                   },
                   "metadata": {
                     "type": "object",
-                    "description": "Optional generic metadata for the API key. The accepted shape depends on the key's `purpose` and is validated on creation; for `ai-gateway` keys this accepts `environment`.",
+                    "description": "Optional generic metadata for the API key. The accepted shape depends on the key's `purpose` and is validated on creation; for `ai-gateway` keys this accepts `environment` and `budgetGroupId`. `budgetGroupId` is the ID of a budget group in the key's team (`grp_` followed by a 26-character ULID). Once group budgets are on for the team, the key's spend counts toward that group's budget, in addition to the key's other budgets. A change to a key's group can take a few minutes to apply. Setting it requires permission to manage AI Gateway budgets, the group must exist and not be archived, and it can't be set when `exchange` is true.",
                     "additionalProperties": true
                   }
                 }
@@ -259996,6 +260115,20 @@
                                 "name": {
                                   "type": "string"
                                 },
+                                "oidcResourceTokens": {
+                                  "properties": {
+                                    "beta": {
+                                      "type": "boolean",
+                                      "enum": [
+                                        true
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "beta"
+                                  ],
+                                  "type": "object"
+                                },
                                 "slug": {
                                   "type": "string"
                                 },
@@ -268714,6 +268847,9 @@
               }
             }
           },
+          "402": {
+            "description": ""
+          },
           "403": {
             "description": "",
             "content": {
@@ -272081,6 +272217,9 @@
               }
             }
           },
+          "402": {
+            "description": ""
+          },
           "403": {
             "description": "",
             "content": {
@@ -272224,6 +272363,636 @@
             "schema": {
               "type": "string",
               "example": "my-team-url-slug"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/cancel": {
+      "post": {
+        "description": "Cancel Invocation No new work starts. Work that is already running finishes and keeps its result.",
+        "operationId": "cancelVercelCiInvocation",
+        "security": [
+          {
+            "bearerToken": []
+          }
+        ],
+        "summary": "Cancel an in-progress Vercel CI invocation attempt",
+        "tags": [
+          "vercel-ci"
+        ],
+        "responses": {
+          "200": {
+            "description": "The cancel request is recorded. `cancellation.mode` is `stop` when the run was already stopping.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationId": {
+                      "type": "string"
+                    },
+                    "attempt": {
+                      "type": "number"
+                    },
+                    "cancellation": {
+                      "description": "Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped.",
+                      "type": "object",
+                      "properties": {
+                        "mode": {
+                          "description": "\"cancel\" starts no new work and lets work that is already running finish. \"stop\" also interrupts the work that is running.",
+                          "anyOf": [
+                            {
+                              "const": "cancel",
+                              "type": "string"
+                            },
+                            {
+                              "const": "stop",
+                              "type": "string"
+                            }
+                          ]
+                        },
+                        "requestedAt": {
+                          "type": "number"
+                        },
+                        "requestedBy": {
+                          "description": "The team user who asked, or `{ \"staff\": true }` when Vercel staff asked.",
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "userId": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "userId"
+                              ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "staff": {
+                                  "const": true,
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "staff"
+                              ]
+                            }
+                          ]
+                        },
+                        "raisedToStop": {
+                          "description": "Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.",
+                          "type": "object",
+                          "properties": {
+                            "raisedAt": {
+                              "type": "number"
+                            },
+                            "raisedBy": {
+                              "description": "The team user who asked, or `{ \"staff\": true }` when Vercel staff asked.",
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "userId": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "userId"
+                                  ]
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "staff": {
+                                      "const": true,
+                                      "type": "boolean"
+                                    }
+                                  },
+                                  "required": [
+                                    "staff"
+                                  ]
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "raisedAt",
+                            "raisedBy"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "mode",
+                        "requestedAt",
+                        "requestedBy"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "invocationId",
+                    "attempt",
+                    "cancellation"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "One of the provided values in the request query is invalid."
+          },
+          "401": {
+            "description": "The request is not authorized.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": ""
+          },
+          "409": {
+            "description": ""
+          },
+          "410": {
+            "description": ""
+          },
+          "429": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "limit": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "name",
+                        "message",
+                        "limit"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "invocationId",
+            "description": "Invocation ID, with or without the `invo1_` prefix (for example, the ID from a `vercel.com/<team>/~/ci/<id>` URL).",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Invocation ID, with or without the `invo1_` prefix (for example, the ID from a `vercel.com/<team>/~/ci/<id>` URL)."
+            }
+          },
+          {
+            "name": "attempt",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*$"
+            }
+          },
+          {
+            "name": "slug",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "my-team-url-slug"
+            }
+          },
+          {
+            "description": "The Team identifier to perform the request on behalf of.",
+            "in": "query",
+            "name": "teamId",
+            "schema": {
+              "type": "string",
+              "example": "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/stop": {
+      "post": {
+        "description": "Stop Invocation No new work starts, and commands that are running are interrupted.",
+        "operationId": "stopVercelCiInvocation",
+        "security": [
+          {
+            "bearerToken": []
+          }
+        ],
+        "summary": "Stop an in-progress Vercel CI invocation attempt",
+        "tags": [
+          "vercel-ci"
+        ],
+        "responses": {
+          "200": {
+            "description": "The stop request is recorded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationId": {
+                      "type": "string"
+                    },
+                    "attempt": {
+                      "type": "number"
+                    },
+                    "cancellation": {
+                      "description": "Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped.",
+                      "type": "object",
+                      "properties": {
+                        "mode": {
+                          "description": "\"cancel\" starts no new work and lets work that is already running finish. \"stop\" also interrupts the work that is running.",
+                          "anyOf": [
+                            {
+                              "const": "cancel",
+                              "type": "string"
+                            },
+                            {
+                              "const": "stop",
+                              "type": "string"
+                            }
+                          ]
+                        },
+                        "requestedAt": {
+                          "type": "number"
+                        },
+                        "requestedBy": {
+                          "description": "The team user who asked, or `{ \"staff\": true }` when Vercel staff asked.",
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "userId": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "userId"
+                              ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "staff": {
+                                  "const": true,
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "staff"
+                              ]
+                            }
+                          ]
+                        },
+                        "raisedToStop": {
+                          "description": "Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.",
+                          "type": "object",
+                          "properties": {
+                            "raisedAt": {
+                              "type": "number"
+                            },
+                            "raisedBy": {
+                              "description": "The team user who asked, or `{ \"staff\": true }` when Vercel staff asked.",
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "userId": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "userId"
+                                  ]
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "staff": {
+                                      "const": true,
+                                      "type": "boolean"
+                                    }
+                                  },
+                                  "required": [
+                                    "staff"
+                                  ]
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "raisedAt",
+                            "raisedBy"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "mode",
+                        "requestedAt",
+                        "requestedBy"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "invocationId",
+                    "attempt",
+                    "cancellation"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "One of the provided values in the request query is invalid."
+          },
+          "401": {
+            "description": "The request is not authorized.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": ""
+          },
+          "409": {
+            "description": ""
+          },
+          "410": {
+            "description": ""
+          },
+          "429": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "limit": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "name",
+                        "message",
+                        "limit"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "invocationId",
+            "description": "Invocation ID, with or without the `invo1_` prefix (for example, the ID from a `vercel.com/<team>/~/ci/<id>` URL).",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Invocation ID, with or without the `invo1_` prefix (for example, the ID from a `vercel.com/<team>/~/ci/<id>` URL)."
+            }
+          },
+          {
+            "name": "attempt",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*$"
+            }
+          },
+          {
+            "name": "slug",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "my-team-url-slug"
+            }
+          },
+          {
+            "description": "The Team identifier to perform the request on behalf of.",
+            "in": "query",
+            "name": "teamId",
+            "schema": {
+              "type": "string",
+              "example": "team_1a2b3c4d5e6f7g8h9i0j1k2l"
             }
           }
         ]
@@ -304886,19 +305655,6 @@
               },
               {
                 "properties": {
-                  "blockedUntil": {
-                    "type": "number",
-                    "description": "When the pause would have ended on its own, in epoch milliseconds."
-                  }
-                },
-                "required": [
-                  "blockedUntil"
-                ],
-                "type": "object",
-                "description": "The payload of the event, if requested."
-              },
-              {
-                "properties": {
                   "cadence": {
                     "type": "string",
                     "enum": [
@@ -307585,6 +308341,61 @@
                 "required": [
                   "next",
                   "previous"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "branch": {
+                    "type": "string"
+                  },
+                  "databaseId": {
+                    "type": "string"
+                  },
+                  "environment": {
+                    "type": "string"
+                  },
+                  "projectId": {
+                    "type": "string"
+                  },
+                  "projectName": {
+                    "type": "string"
+                  },
+                  "region": {
+                    "type": "string"
+                  },
+                  "next": {
+                    "properties": {
+                      "connections": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "connections"
+                    ],
+                    "type": "object"
+                  },
+                  "previous": {
+                    "properties": {
+                      "connections": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "connections"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "databaseId",
+                  "environment",
+                  "next",
+                  "previous",
+                  "projectId",
+                  "projectName",
+                  "region"
                 ],
                 "type": "object",
                 "description": "The payload of the event, if requested."
@@ -320782,10 +321593,10 @@
               "vercel-app-uninstalled",
               "vercel-ci-repository-github-runners-updated",
               "vercel-ci-repository-settings-updated",
-              "vercel-ci-resumed",
               "vercel-ci-run-approved",
               "vercel-ci-run-canceled",
               "vercel-ci-task-analysis-created",
+              "vercel-postgres-connection-limit-changed",
               "vercel-postgres-database-created",
               "vercel-postgres-database-deleted",
               "vercel-postgres-database-token-created",
@@ -321945,10 +322756,10 @@
               "vercel-app-uninstalled",
               "vercel-ci-repository-github-runners-updated",
               "vercel-ci-repository-settings-updated",
-              "vercel-ci-resumed",
               "vercel-ci-run-approved",
               "vercel-ci-run-canceled",
               "vercel-ci-task-analysis-created",
+              "vercel-postgres-connection-limit-changed",
               "vercel-postgres-database-created",
               "vercel-postgres-database-deleted",
               "vercel-postgres-database-token-created",
@@ -322866,10 +323677,10 @@
                 "vercel-app-uninstalled",
                 "vercel-ci-repository-github-runners-updated",
                 "vercel-ci-repository-settings-updated",
-                "vercel-ci-resumed",
                 "vercel-ci-run-approved",
                 "vercel-ci-run-canceled",
                 "vercel-ci-task-analysis-created",
+                "vercel-postgres-connection-limit-changed",
                 "vercel-postgres-database-created",
                 "vercel-postgres-database-deleted",
                 "vercel-postgres-database-token-created",
@@ -324318,7 +325129,7 @@
             "$ref": "#/components/schemas/APIKeyQuota"
           },
           "metadata": {
-            "description": "Generic metadata attached to the API key.\n\nThe accepted shape depends on the key's `purpose` and is validated when the key is created. For `ai-gateway` keys this carries `environment` and `spendAttribution`.",
+            "description": "Generic metadata attached to the API key.\n\nThe accepted shape depends on the key's `purpose` and is validated when the key is created. For `ai-gateway` keys this carries `environment` and `spendAttribution`, plus `budgetGroupId` when the key is bound to a budget group: the ID of a budget group in the key's team. Once group budgets are on for the team, the key's spend counts toward that group's budget, in addition to its other budgets.",
             "type": "object",
             "patternProperties": {
               "^(.*)$": {}

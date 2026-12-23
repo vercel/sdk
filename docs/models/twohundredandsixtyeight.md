@@ -5,7 +5,7 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { TwoHundredAndSixtyEight } from "@vercel/sdk/models/usereventpayload253actortype.js";
+import { TwoHundredAndSixtyEight } from "@vercel/sdk/models/payloadremotecaching.js";
 
 let value: TwoHundredAndSixtyEight = {
   reason: "limits-exceeded",

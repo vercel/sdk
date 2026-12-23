@@ -5,7 +5,7 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThirtyFour } from "@vercel/sdk/models/usereventpayload18provider.js";
+import { ThirtyFour } from "@vercel/sdk/models/actortype.js";
 
 let value: ThirtyFour = {
   autoExposeSystemEnvs: true,

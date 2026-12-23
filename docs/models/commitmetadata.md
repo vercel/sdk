@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { CommitMetadata } from "@vercel/sdk/models/usereventpayload18provider.js";
+import { CommitMetadata } from "@vercel/sdk/models/actortype.js";
 
 let value: CommitMetadata = {
   author: {

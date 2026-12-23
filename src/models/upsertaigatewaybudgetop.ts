@@ -60,7 +60,7 @@ export type UpsertAiGatewayBudgetRequestBody = {
    */
   refreshPeriod?: UpsertAiGatewayBudgetRefreshPeriod | undefined;
   /**
-   * Whether BYOK usage counts toward this budget.
+   * Whether BYOK usage counts toward this budget. When omitted, an existing budget keeps its setting, and a new budget, or one removed and added again, gets `false`.
    */
   includeByokInQuota?: boolean | undefined;
   alertThresholds?: Array<number> | undefined;

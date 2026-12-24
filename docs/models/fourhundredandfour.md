@@ -5,7 +5,7 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndFour } from "@vercel/sdk/models/usereventpayload392scope.js";
+import { FourHundredAndFour } from "@vercel/sdk/models/usereventpayload392action.js";
 
 let value: FourHundredAndFour = {
   apiKey: {

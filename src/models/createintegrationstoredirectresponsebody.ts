@@ -103,6 +103,10 @@ export type CreateIntegrationStoreDirectIntegrationsCapabilities = {
   v0Flavors?: boolean | undefined;
 };
 
+export type OidcResourceTokens = {
+  beta: true;
+};
+
 export type CreateIntegrationStoreDirectIntegration = {
   capabilities?:
     | CreateIntegrationStoreDirectIntegrationsCapabilities
@@ -111,6 +115,7 @@ export type CreateIntegrationStoreDirectIntegration = {
   icon: string;
   id: string;
   name: string;
+  oidcResourceTokens?: OidcResourceTokens | undefined;
   slug: string;
   supportsInstallationBillingPlans?: boolean | undefined;
 };
@@ -461,6 +466,27 @@ export function createIntegrationStoreDirectIntegrationsCapabilitiesFromJSON(
 }
 
 /** @internal */
+export const OidcResourceTokens$inboundSchema: z.ZodType<
+  OidcResourceTokens,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    beta: types.literal(true),
+  })
+);
+
+export function oidcResourceTokensFromJSON(
+  jsonString: string,
+): SafeParseResult<OidcResourceTokens, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => OidcResourceTokens$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'OidcResourceTokens' from JSON`,
+  );
+}
+
+/** @internal */
 export const CreateIntegrationStoreDirectIntegration$inboundSchema: z.ZodType<
   CreateIntegrationStoreDirectIntegration,
   z.ZodTypeDef,
@@ -474,6 +500,9 @@ export const CreateIntegrationStoreDirectIntegration$inboundSchema: z.ZodType<
     icon: types.string(),
     id: types.string(),
     name: types.string(),
+    oidcResourceTokens: types.optional(z.lazy(() =>
+      OidcResourceTokens$inboundSchema
+    )),
     slug: types.string(),
     supportsInstallationBillingPlans: types.optional(types.boolean()),
   })

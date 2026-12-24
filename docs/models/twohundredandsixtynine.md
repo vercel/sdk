@@ -5,7 +5,7 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { TwoHundredAndSixtyNine } from "@vercel/sdk/models/usereventpayload253actortype.js";
+import { TwoHundredAndSixtyNine } from "@vercel/sdk/models/twohundredandfiftysix.js";
 
 let value: TwoHundredAndSixtyNine = {
   recoveryCodes: 6406.53,

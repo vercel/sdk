@@ -5,25 +5,19 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndSix } from "@vercel/sdk/models/usereventpayload253actortype.js";
+import { ThreeHundredAndSix } from "@vercel/sdk/models/twohundredandfiftysix.js";
 
 let value: ThreeHundredAndSix = {
   boardId: "<id>",
-  channelId: "<id>",
   operationId: "<id>",
-  source: "<value>",
-  syncId: "<id>",
+  visibility: "private",
 };
 ```
 
 ## Fields
 
-| Field                                                              | Type                                                               | Required                                                           | Description                                                        |
-| ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ |
-| `boardId`                                                          | *string*                                                           | :heavy_check_mark:                                                 | N/A                                                                |
-| `channelId`                                                        | *string*                                                           | :heavy_check_mark:                                                 | N/A                                                                |
-| `environment`                                                      | *string*                                                           | :heavy_minus_sign:                                                 | N/A                                                                |
-| `operationId`                                                      | *string*                                                           | :heavy_check_mark:                                                 | N/A                                                                |
-| `projectId`                                                        | *string*                                                           | :heavy_minus_sign:                                                 | Set when a deployment asked, which a user event has no author for. |
-| `source`                                                           | *string*                                                           | :heavy_check_mark:                                                 | N/A                                                                |
-| `syncId`                                                           | *string*                                                           | :heavy_check_mark:                                                 | N/A                                                                |
+| Field                                                      | Type                                                       | Required                                                   | Description                                                |
+| ---------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- |
+| `boardId`                                                  | *string*                                                   | :heavy_check_mark:                                         | N/A                                                        |
+| `operationId`                                              | *string*                                                   | :heavy_check_mark:                                         | N/A                                                        |
+| `visibility`                                               | [models.PayloadVisibility](../models/payloadvisibility.md) | :heavy_check_mark:                                         | N/A                                                        |

@@ -2,8 +2,8 @@ speakeasyVersion: 1.814.2
 sources:
     vercel-OAS:
         sourceNamespace: vercel-oas
-        sourceRevisionDigest: sha256:8c4165b15774791ce35134abf78767b66adefada2343949c8936713c76d95abd
-        sourceBlobDigest: sha256:8a904fc4288c796d10340bdb9c252e6c940d742a37f05223ec6039092693ea0d
+        sourceRevisionDigest: sha256:c8ee396b6fe461dd69a90abc64d76c5d8f9eeadcb238ea38b8c8c122afa29aaf
+        sourceBlobDigest: sha256:660b6e211d055ec3a4021eb25f5ccc123dab2440411cdc4467fa04682365c292
         tags:
             - latest
             - 0.0.1
@@ -11,10 +11,10 @@ targets:
     vercel:
         source: vercel-OAS
         sourceNamespace: vercel-oas
-        sourceRevisionDigest: sha256:8c4165b15774791ce35134abf78767b66adefada2343949c8936713c76d95abd
-        sourceBlobDigest: sha256:8a904fc4288c796d10340bdb9c252e6c940d742a37f05223ec6039092693ea0d
+        sourceRevisionDigest: sha256:c8ee396b6fe461dd69a90abc64d76c5d8f9eeadcb238ea38b8c8c122afa29aaf
+        sourceBlobDigest: sha256:660b6e211d055ec3a4021eb25f5ccc123dab2440411cdc4467fa04682365c292
         codeSamplesNamespace: vercel-oas-typescript-code-samples
-        codeSamplesRevisionDigest: sha256:130a7e7bf85171ed245037ac4e4e5b5c0c2a7bf31ba5306be38f1c5afdde72e5
+        codeSamplesRevisionDigest: sha256:6d328d3d751fef523758ee15c47a78212c8be80022f8c3ed08b5cb55b59fe975
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest

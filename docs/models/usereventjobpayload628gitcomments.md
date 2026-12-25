@@ -5,7 +5,7 @@ Since June 2023 Determines if comments should be posted to the git host. Replace
 ## Example Usage
 
 ```typescript
-import { UserEventJobPayload628GitComments } from "@vercel/sdk/models/usereventpayload18provider.js";
+import { UserEventJobPayload628GitComments } from "@vercel/sdk/models/twenty.js";
 
 let value: UserEventJobPayload628GitComments = {
   onCommit: false,

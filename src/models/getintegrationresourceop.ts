@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { remap as remap$ } from "../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { ClosedEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
@@ -19,6 +20,30 @@ export type GetIntegrationResourceRequest = {
    * The ID provided by the 3rd party provider for the given resource
    */
   resourceId: string;
+};
+
+export const GetIntegrationResourceUserRole = {
+  Admin: "ADMIN",
+  User: "USER",
+} as const;
+export type GetIntegrationResourceUserRole = ClosedEnum<
+  typeof GetIntegrationResourceUserRole
+>;
+
+export type GetIntegrationResourceWhen = {
+  userRole?: Array<GetIntegrationResourceUserRole> | undefined;
+};
+
+export type GetIntegrationResourceClaimRules = {
+  allowedClaims: Array<string>;
+  when?: GetIntegrationResourceWhen | undefined;
+};
+
+/**
+ * The rules for the claims a team member may set when minting a resource token for this resource with a user token
+ */
+export type GetIntegrationResourceCallerClaims = {
+  claimRules?: Array<GetIntegrationResourceClaimRules> | undefined;
 };
 
 /**
@@ -54,21 +79,30 @@ export type GetIntegrationResourceClaims =
   | Array<string>
   | boolean;
 
-export type GetIntegrationResourceWhen = {
+export const GetIntegrationResourceMarketplaceUserRole = {
+  Admin: "ADMIN",
+  User: "USER",
+} as const;
+export type GetIntegrationResourceMarketplaceUserRole = ClosedEnum<
+  typeof GetIntegrationResourceMarketplaceUserRole
+>;
+
+export type GetIntegrationResourceMarketplaceWhen = {
   environment?: Array<string> | undefined;
   role?: Array<string> | undefined;
+  userRole?: Array<GetIntegrationResourceMarketplaceUserRole> | undefined;
 };
 
-export type GetIntegrationResourceClaimRules = {
+export type GetIntegrationResourceMarketplaceClaimRules = {
   claims: { [k: string]: string | number | Array<string> | boolean | null };
-  when?: GetIntegrationResourceWhen | undefined;
+  when?: GetIntegrationResourceMarketplaceWhen | undefined;
 };
 
 /**
  * The roles and claim rules Vercel resolves into the resource tokens it mints for this resource
  */
 export type GetIntegrationResourceCustomClaims = {
-  claimRules?: Array<GetIntegrationResourceClaimRules> | undefined;
+  claimRules?: Array<GetIntegrationResourceMarketplaceClaimRules> | undefined;
   defaultRole?: string | undefined;
   roles?: Array<string> | undefined;
 };
@@ -155,6 +189,10 @@ export type GetIntegrationResourceResponseBody = {
    */
   billingPlanId?: string | undefined;
   /**
+   * The rules for the claims a team member may set when minting a resource token for this resource with a user token
+   */
+  callerClaims?: GetIntegrationResourceCallerClaims | undefined;
+  /**
    * The credential types the resource accepts: `static` for long-lived secrets, `oidc` for Vercel resource OIDC tokens
    */
   credentialTypes: Array<GetIntegrationResourceCredentialTypes>;
@@ -231,6 +269,88 @@ export function getIntegrationResourceRequestToJSON(
 }
 
 /** @internal */
+export const GetIntegrationResourceUserRole$inboundSchema: z.ZodNativeEnum<
+  typeof GetIntegrationResourceUserRole
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(GetIntegrationResourceUserRole)
+);
+
+/** @internal */
+export const GetIntegrationResourceWhen$inboundSchema: z.ZodType<
+  GetIntegrationResourceWhen,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    user_role: types.optional(
+      z.array(GetIntegrationResourceUserRole$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "user_role": "userRole",
+    });
+  })
+);
+
+export function getIntegrationResourceWhenFromJSON(
+  jsonString: string,
+): SafeParseResult<GetIntegrationResourceWhen, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetIntegrationResourceWhen$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetIntegrationResourceWhen' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetIntegrationResourceClaimRules$inboundSchema: z.ZodType<
+  GetIntegrationResourceClaimRules,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    allowedClaims: z.array(types.string()),
+    when: types.optional(
+      z.lazy(() => GetIntegrationResourceWhen$inboundSchema),
+    ),
+  })
+);
+
+export function getIntegrationResourceClaimRulesFromJSON(
+  jsonString: string,
+): SafeParseResult<GetIntegrationResourceClaimRules, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetIntegrationResourceClaimRules$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetIntegrationResourceClaimRules' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetIntegrationResourceCallerClaims$inboundSchema: z.ZodType<
+  GetIntegrationResourceCallerClaims,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    claimRules: types.optional(
+      z.array(z.lazy(() => GetIntegrationResourceClaimRules$inboundSchema)),
+    ),
+  })
+);
+
+export function getIntegrationResourceCallerClaimsFromJSON(
+  jsonString: string,
+): SafeParseResult<GetIntegrationResourceCallerClaims, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetIntegrationResourceCallerClaims$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetIntegrationResourceCallerClaims' from JSON`,
+  );
+}
+
+/** @internal */
 export const GetIntegrationResourceCredentialTypes$inboundSchema:
   z.ZodNativeEnum<typeof GetIntegrationResourceCredentialTypes> =
     /* @__PURE__ */ lazySchema$(() =>
@@ -267,57 +387,79 @@ export function getIntegrationResourceClaimsFromJSON(
 }
 
 /** @internal */
-export const GetIntegrationResourceWhen$inboundSchema: z.ZodType<
-  GetIntegrationResourceWhen,
+export const GetIntegrationResourceMarketplaceUserRole$inboundSchema:
+  z.ZodNativeEnum<typeof GetIntegrationResourceMarketplaceUserRole> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetIntegrationResourceMarketplaceUserRole)
+    );
+
+/** @internal */
+export const GetIntegrationResourceMarketplaceWhen$inboundSchema: z.ZodType<
+  GetIntegrationResourceMarketplaceWhen,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     environment: types.optional(z.array(types.string())),
     role: types.optional(z.array(types.string())),
+    user_role: types.optional(
+      z.array(GetIntegrationResourceMarketplaceUserRole$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "user_role": "userRole",
+    });
   })
 );
 
-export function getIntegrationResourceWhenFromJSON(
+export function getIntegrationResourceMarketplaceWhenFromJSON(
   jsonString: string,
-): SafeParseResult<GetIntegrationResourceWhen, SDKValidationError> {
+): SafeParseResult<GetIntegrationResourceMarketplaceWhen, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => GetIntegrationResourceWhen$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'GetIntegrationResourceWhen' from JSON`,
+    (x) =>
+      GetIntegrationResourceMarketplaceWhen$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetIntegrationResourceMarketplaceWhen' from JSON`,
   );
 }
 
 /** @internal */
-export const GetIntegrationResourceClaimRules$inboundSchema: z.ZodType<
-  GetIntegrationResourceClaimRules,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    claims: z.record(
-      types.nullable(
-        smartUnion([
-          types.string(),
-          types.number(),
-          z.array(types.string()),
-          types.boolean(),
-        ]),
+export const GetIntegrationResourceMarketplaceClaimRules$inboundSchema:
+  z.ZodType<
+    GetIntegrationResourceMarketplaceClaimRules,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      claims: z.record(
+        types.nullable(
+          smartUnion([
+            types.string(),
+            types.number(),
+            z.array(types.string()),
+            types.boolean(),
+          ]),
+        ),
       ),
-    ),
-    when: types.optional(
-      z.lazy(() => GetIntegrationResourceWhen$inboundSchema),
-    ),
-  })
-);
+      when: types.optional(
+        z.lazy(() => GetIntegrationResourceMarketplaceWhen$inboundSchema),
+      ),
+    })
+  );
 
-export function getIntegrationResourceClaimRulesFromJSON(
+export function getIntegrationResourceMarketplaceClaimRulesFromJSON(
   jsonString: string,
-): SafeParseResult<GetIntegrationResourceClaimRules, SDKValidationError> {
+): SafeParseResult<
+  GetIntegrationResourceMarketplaceClaimRules,
+  SDKValidationError
+> {
   return safeParse(
     jsonString,
-    (x) => GetIntegrationResourceClaimRules$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'GetIntegrationResourceClaimRules' from JSON`,
+    (x) =>
+      GetIntegrationResourceMarketplaceClaimRules$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'GetIntegrationResourceMarketplaceClaimRules' from JSON`,
   );
 }
 
@@ -328,9 +470,9 @@ export const GetIntegrationResourceCustomClaims$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    claimRules: types.optional(
-      z.array(z.lazy(() => GetIntegrationResourceClaimRules$inboundSchema)),
-    ),
+    claimRules: types.optional(z.array(z.lazy(() =>
+      GetIntegrationResourceMarketplaceClaimRules$inboundSchema
+    ))),
     defaultRole: types.optional(types.string()),
     roles: types.optional(z.array(types.string())),
   })
@@ -512,6 +654,9 @@ export const GetIntegrationResourceResponseBody$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     billingPlanId: types.optional(types.string()),
+    callerClaims: types.optional(
+      z.lazy(() => GetIntegrationResourceCallerClaims$inboundSchema),
+    ),
     credentialTypes: z.array(
       GetIntegrationResourceCredentialTypes$inboundSchema,
     ),

@@ -84,7 +84,7 @@ export type Metrics2 = {
 };
 
 /**
- * Calculation applied to the matching observations. Supported aggregations depend on the metric. `count` counts rows rather than summing values.
+ * Calculation applied to the matching observations. Supported aggregations depend on the metric. For built-in `vercel.*.count` metrics, use `count`, not `sum` (`count` returns the total). For `*_count` and numeric measure metrics, `count` counts rows and `sum` sums values.
  */
 export const MetricsAggregation = {
   Count: "count",
@@ -100,7 +100,7 @@ export const MetricsAggregation = {
   Stddev: "stddev",
 } as const;
 /**
- * Calculation applied to the matching observations. Supported aggregations depend on the metric. `count` counts rows rather than summing values.
+ * Calculation applied to the matching observations. Supported aggregations depend on the metric. For built-in `vercel.*.count` metrics, use `count`, not `sum` (`count` returns the total). For `*_count` and numeric measure metrics, `count` counts rows and `sum` sums values.
  */
 export type MetricsAggregation = ClosedEnum<typeof MetricsAggregation>;
 
@@ -132,7 +132,7 @@ export type Metrics1 = {
    */
   metric: string;
   /**
-   * Calculation applied to the matching observations. Supported aggregations depend on the metric. `count` counts rows rather than summing values.
+   * Calculation applied to the matching observations. Supported aggregations depend on the metric. For built-in `vercel.*.count` metrics, use `count`, not `sum` (`count` returns the total). For `*_count` and numeric measure metrics, `count` counts rows and `sum` sums values.
    */
   aggregation: MetricsAggregation;
   /**
@@ -288,7 +288,7 @@ export type QueryObservabilityMetricsScope = {
 };
 
 /**
- * Time window for all metrics. Bucket alignment expands the window to whole buckets, including for the summary. Duration and lookback normally allow up to 92 days (90 for custom metrics only), subject to product and plan limits.
+ * Time window for all metrics. Bucket alignment expands the window to whole buckets, including for the summary. Duration and lookback normally allow up to 92 days (90 for custom metrics only), subject to product and plan limits. Without Observability Plus, function and middleware queries must start within the last 30 minutes.
  */
 export type TimeRange = {
   /**
@@ -369,7 +369,7 @@ export type QueryObservabilityMetricsRequestBody = {
    */
   scope: QueryObservabilityMetricsScope;
   /**
-   * Time window for all metrics. Bucket alignment expands the window to whole buckets, including for the summary. Duration and lookback normally allow up to 92 days (90 for custom metrics only), subject to product and plan limits.
+   * Time window for all metrics. Bucket alignment expands the window to whole buckets, including for the summary. Duration and lookback normally allow up to 92 days (90 for custom metrics only), subject to product and plan limits. Without Observability Plus, function and middleware queries must start within the last 30 minutes.
    */
   timeRange: TimeRange;
   /**

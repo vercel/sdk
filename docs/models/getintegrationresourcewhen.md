@@ -10,7 +10,6 @@ let value: GetIntegrationResourceWhen = {};
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `environment`      | *string*[]         | :heavy_minus_sign: | N/A                |
-| `role`             | *string*[]         | :heavy_minus_sign: | N/A                |
+| Field                                                                                  | Type                                                                                   | Required                                                                               | Description                                                                            |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `userRole`                                                                             | [models.GetIntegrationResourceUserRole](../models/getintegrationresourceuserrole.md)[] | :heavy_minus_sign:                                                                     | N/A                                                                                    |

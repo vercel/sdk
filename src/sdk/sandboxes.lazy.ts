@@ -806,7 +806,7 @@ export class Sandboxes extends ClientSDK {
    * Delete a sandbox
    *
    * @remarks
-   * Deletes a sandbox by name and stops its running session. With synchronous deletion enabled, the response waits for the session to stop and release any attached drives, which can increase response latency. When the config item is already missing, the returned sandbox uses stored metadata and defaults. Config fields may be stale.
+   * Deletes a sandbox by name and stops its running session. The response waits for the session to stop and release any attached drives, which can increase response latency. When the config item is already missing, the returned sandbox uses stored metadata and defaults. Config fields may be stale.
    */
   async deleteSandbox(
     request: DeleteSandboxRequest,

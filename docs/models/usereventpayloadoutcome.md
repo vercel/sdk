@@ -3,13 +3,13 @@
 ## Example Usage
 
 ```typescript
-import { UserEventPayloadOutcome } from "@vercel/sdk/models/fivehundredandseventysix.js";
+import { UserEventPayloadOutcome } from "@vercel/sdk/models/fivehundredandseventyeight.js";
 
-let value: UserEventPayloadOutcome = "completed";
+let value: UserEventPayloadOutcome = "partial";
 ```
 
 ## Values
 
 ```typescript
-"cancelled" | "completed" | "failed"
+"approved" | "partial" | "revoked"
 ```

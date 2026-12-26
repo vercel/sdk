@@ -5,7 +5,7 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndSeventyFive } from "@vercel/sdk/models/usereventpayloadappliesto.js";
+import { ThreeHundredAndSeventyFive } from "@vercel/sdk/models/usereventpayload320refreshperiod.js";
 
 let value: ThreeHundredAndSeventyFive = {
   edgeConfigId: "<id>",

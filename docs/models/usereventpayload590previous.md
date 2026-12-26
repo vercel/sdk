@@ -5,7 +5,7 @@ Automatic code review settings
 ## Example Usage
 
 ```typescript
-import { UserEventPayload590Previous } from "@vercel/sdk/models/fivehundredandseventysix.js";
+import { UserEventPayload590Previous } from "@vercel/sdk/models/fivehundredandseventyeight.js";
 
 let value: UserEventPayload590Previous = {
   enabled: true,

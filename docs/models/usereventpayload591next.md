@@ -5,7 +5,7 @@ Mirrors the `code-review` setting value in `@api/api-settings`.
 ## Example Usage
 
 ```typescript
-import { UserEventPayload591Next } from "@vercel/sdk/models/fivehundredandseventysix.js";
+import { UserEventPayload591Next } from "@vercel/sdk/models/fivehundredandseventyeight.js";
 
 let value: UserEventPayload591Next = {};
 ```

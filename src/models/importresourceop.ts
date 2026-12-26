@@ -100,6 +100,12 @@ export type ImportResourceSecrets = {
   environmentOverrides?: EnvironmentOverrides | undefined;
 };
 
+export const ImportResourceUserRole = {
+  Admin: "ADMIN",
+  User: "USER",
+} as const;
+export type ImportResourceUserRole = ClosedEnum<typeof ImportResourceUserRole>;
+
 export type ImportResourceWhen = {
   /**
    * Applies only when the token is minted for one of these roles.
@@ -109,6 +115,7 @@ export type ImportResourceWhen = {
    * Applies only when the token is minted for one of these environments: `production`, `preview`, `development`, or a custom environment slug. A custom environment also matches `preview`.
    */
   environment?: Array<string> | undefined;
+  userRole?: Array<ImportResourceUserRole> | undefined;
 };
 
 export type ImportResourceClaims1 = string | number | boolean;
@@ -141,6 +148,36 @@ export type CustomClaims = {
   claimRules?: Array<ImportResourceClaimRules> | undefined;
 };
 
+export const ImportResourceMarketplaceUserRole = {
+  Admin: "ADMIN",
+  User: "USER",
+} as const;
+export type ImportResourceMarketplaceUserRole = ClosedEnum<
+  typeof ImportResourceMarketplaceUserRole
+>;
+
+export type ImportResourceMarketplaceWhen = {
+  userRole?: Array<ImportResourceMarketplaceUserRole> | undefined;
+};
+
+export type ImportResourceMarketplaceClaimRules = {
+  when?: ImportResourceMarketplaceWhen | undefined;
+  /**
+   * Names of the claims a caller may set when the rule applies. [Standard claims](https://vercel.com/docs/integrations/create-integration/oidc-resource-tokens/claims#standard-claims) cannot be allowed.
+   */
+  allowedClaims: Array<string>;
+};
+
+/**
+ * Claims that can be set when minting a resource token with a user token. A claim set by the caller replaces the value given by custom claims. Never applies to tokens minted with a deployment or project OIDC token.
+ */
+export type CallerClaims = {
+  /**
+   * Rules that decide which claims a team member can set. A team member can set a claim when a rule names it and either has no `when` or has a `when.user_role` that includes the team member's role on the installation.
+   */
+  claimRules?: Array<ImportResourceMarketplaceClaimRules> | undefined;
+};
+
 export type ImportResourceRequestBody = {
   ownership?: Ownership | undefined;
   productId: string;
@@ -155,6 +192,10 @@ export type ImportResourceRequestBody = {
    * Custom claims embedded in the resource tokens Vercel mints for this resource.
    */
   customClaims?: CustomClaims | undefined;
+  /**
+   * Claims that can be set when minting a resource token with a user token. A claim set by the caller replaces the value given by custom claims. Never applies to tokens minted with a deployment or project OIDC token.
+   */
+  callerClaims?: CallerClaims | undefined;
 };
 
 export type ImportResourceRequest = {
@@ -384,9 +425,15 @@ export function importResourceSecretsToJSON(
 }
 
 /** @internal */
+export const ImportResourceUserRole$outboundSchema: z.ZodNativeEnum<
+  typeof ImportResourceUserRole
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ImportResourceUserRole));
+
+/** @internal */
 export type ImportResourceWhen$Outbound = {
   role?: Array<string> | undefined;
   environment?: Array<string> | undefined;
+  user_role?: Array<string> | undefined;
 };
 
 /** @internal */
@@ -398,6 +445,11 @@ export const ImportResourceWhen$outboundSchema: z.ZodType<
   z.object({
     role: z.array(z.string()).optional(),
     environment: z.array(z.string()).optional(),
+    userRole: z.array(ImportResourceUserRole$outboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      userRole: "user_role",
+    });
   })
 );
 
@@ -515,6 +567,94 @@ export function customClaimsToJSON(customClaims: CustomClaims): string {
 }
 
 /** @internal */
+export const ImportResourceMarketplaceUserRole$outboundSchema: z.ZodNativeEnum<
+  typeof ImportResourceMarketplaceUserRole
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(ImportResourceMarketplaceUserRole)
+);
+
+/** @internal */
+export type ImportResourceMarketplaceWhen$Outbound = {
+  user_role?: Array<string> | undefined;
+};
+
+/** @internal */
+export const ImportResourceMarketplaceWhen$outboundSchema: z.ZodType<
+  ImportResourceMarketplaceWhen$Outbound,
+  z.ZodTypeDef,
+  ImportResourceMarketplaceWhen
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    userRole: z.array(ImportResourceMarketplaceUserRole$outboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      userRole: "user_role",
+    });
+  })
+);
+
+export function importResourceMarketplaceWhenToJSON(
+  importResourceMarketplaceWhen: ImportResourceMarketplaceWhen,
+): string {
+  return JSON.stringify(
+    ImportResourceMarketplaceWhen$outboundSchema.parse(
+      importResourceMarketplaceWhen,
+    ),
+  );
+}
+
+/** @internal */
+export type ImportResourceMarketplaceClaimRules$Outbound = {
+  when?: ImportResourceMarketplaceWhen$Outbound | undefined;
+  allowedClaims: Array<string>;
+};
+
+/** @internal */
+export const ImportResourceMarketplaceClaimRules$outboundSchema: z.ZodType<
+  ImportResourceMarketplaceClaimRules$Outbound,
+  z.ZodTypeDef,
+  ImportResourceMarketplaceClaimRules
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    when: z.lazy(() => ImportResourceMarketplaceWhen$outboundSchema).optional(),
+    allowedClaims: z.array(z.string()),
+  })
+);
+
+export function importResourceMarketplaceClaimRulesToJSON(
+  importResourceMarketplaceClaimRules: ImportResourceMarketplaceClaimRules,
+): string {
+  return JSON.stringify(
+    ImportResourceMarketplaceClaimRules$outboundSchema.parse(
+      importResourceMarketplaceClaimRules,
+    ),
+  );
+}
+
+/** @internal */
+export type CallerClaims$Outbound = {
+  claimRules?: Array<ImportResourceMarketplaceClaimRules$Outbound> | undefined;
+};
+
+/** @internal */
+export const CallerClaims$outboundSchema: z.ZodType<
+  CallerClaims$Outbound,
+  z.ZodTypeDef,
+  CallerClaims
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    claimRules: z.array(
+      z.lazy(() => ImportResourceMarketplaceClaimRules$outboundSchema),
+    ).optional(),
+  })
+);
+
+export function callerClaimsToJSON(callerClaims: CallerClaims): string {
+  return JSON.stringify(CallerClaims$outboundSchema.parse(callerClaims));
+}
+
+/** @internal */
 export type ImportResourceRequestBody$Outbound = {
   ownership?: string | undefined;
   productId: string;
@@ -526,6 +666,7 @@ export type ImportResourceRequestBody$Outbound = {
   extras?: { [k: string]: any } | undefined;
   secrets?: Array<ImportResourceSecrets$Outbound> | undefined;
   customClaims?: CustomClaims$Outbound | undefined;
+  callerClaims?: CallerClaims$Outbound | undefined;
 };
 
 /** @internal */
@@ -548,6 +689,7 @@ export const ImportResourceRequestBody$outboundSchema: z.ZodType<
     secrets: z.array(z.lazy(() => ImportResourceSecrets$outboundSchema))
       .optional(),
     customClaims: z.lazy(() => CustomClaims$outboundSchema).optional(),
+    callerClaims: z.lazy(() => CallerClaims$outboundSchema).optional(),
   })
 );
 

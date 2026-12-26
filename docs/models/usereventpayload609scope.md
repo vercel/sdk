@@ -1,9 +1,11 @@
 # UserEventPayload609Scope
 
+Scope of the token: - `'user'`: full-account token (not tied to any team). - `'team'`: scoped to a single team. - `'project'`: scoped to a single project within a team.
+
 ## Example Usage
 
 ```typescript
-import { UserEventPayload609Scope } from "@vercel/sdk/models/fivehundredandseventysix.js";
+import { UserEventPayload609Scope } from "@vercel/sdk/models/fivehundredandseventyeight.js";
 
 let value: UserEventPayload609Scope = "team";
 ```

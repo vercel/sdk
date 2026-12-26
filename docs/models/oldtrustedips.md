@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { OldTrustedIps } from "@vercel/sdk/models/onehundredandninetysix.js";
+import { OldTrustedIps } from "@vercel/sdk/models/usereventpayload196next.js";
 
 let value: OldTrustedIps = "all";
 ```

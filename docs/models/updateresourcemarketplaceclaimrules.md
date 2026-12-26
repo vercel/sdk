@@ -1,0 +1,18 @@
+# UpdateResourceMarketplaceClaimRules
+
+## Example Usage
+
+```typescript
+import { UpdateResourceMarketplaceClaimRules } from "@vercel/sdk/models/updateresourceop.js";
+
+let value: UpdateResourceMarketplaceClaimRules = {
+  allowedClaims: [],
+};
+```
+
+## Fields
+
+| Field                                                                                                                                                                                                 | Type                                                                                                                                                                                                  | Required                                                                                                                                                                                              | Description                                                                                                                                                                                           |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `when`                                                                                                                                                                                                | [models.UpdateResourceMarketplaceWhen](../models/updateresourcemarketplacewhen.md)                                                                                                                    | :heavy_minus_sign:                                                                                                                                                                                    | N/A                                                                                                                                                                                                   |
+| `allowedClaims`                                                                                                                                                                                       | *string*[]                                                                                                                                                                                            | :heavy_check_mark:                                                                                                                                                                                    | Names of the claims a caller may set when the rule applies. [Standard claims](https://vercel.com/docs/integrations/create-integration/oidc-resource-tokens/claims#standard-claims) cannot be allowed. |

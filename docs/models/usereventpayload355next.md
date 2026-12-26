@@ -3,10 +3,10 @@
 ## Example Usage
 
 ```typescript
-import { UserEventPayload355Next } from "@vercel/sdk/models/usereventpayloadappliesto.js";
+import { UserEventPayload355Next } from "@vercel/sdk/models/usereventpayload320refreshperiod.js";
 
 let value: UserEventPayload355Next = {
-  poolTier: "<value>",
+  connections: 5944.08,
 };
 ```
 
@@ -14,4 +14,4 @@ let value: UserEventPayload355Next = {
 
 | Field              | Type               | Required           | Description        |
 | ------------------ | ------------------ | ------------------ | ------------------ |
-| `poolTier`         | *string*           | :heavy_check_mark: | N/A                |
+| `connections`      | *number*           | :heavy_check_mark: | N/A                |

@@ -298,7 +298,7 @@ export class Observability extends ClientSDK {
    *
    * Each metric includes its identifier, description, unit, supported aggregations and dimensions for use with `POST /v1/observability/metrics`. Query access is checked separately.
    *
-   * Results are paginated and searchable by metric ID. Project and activity filters apply only to custom metrics. A custom metric can have historical data but no activity in the default 24-hour window. An earlier `activeSince` includes older activity.
+   * Results are paginated and searchable by metric ID or system metric description. Project and activity filters apply only to custom metrics. A custom metric can have historical data but no activity in the default 24-hour window. An earlier `activeSince` includes older activity.
    */
   async listObservabilityMetrics(
     request: ListObservabilityMetricsRequest,
@@ -323,7 +323,7 @@ export class Observability extends ClientSDK {
    *
    * When all metrics are custom, `groupBy` and KQL filters accept `plan`, `attributes.plan` and `attributes/'plan'` for the same key. Built-in and reserved names take precedence: `deploymentId` is a built-in dimension, while `attributes/'deploymentId'` is a custom attribute.
    *
-   * See `GET /v1/observability/metrics/schema` for available metrics, aggregations and dimensions.
+   * See `GET /v1/observability/metrics/schema` for available metrics, aggregations and dimensions. Built-in dimension names are camelCase, such as `requestPath` and `httpStatus`.
    */
   async queryObservabilityMetrics(
     request: QueryObservabilityMetricsRequest,

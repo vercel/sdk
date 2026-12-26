@@ -17,6 +17,12 @@ export type UpdateIntegrationDeploymentActionStatus = ClosedEnum<
   typeof UpdateIntegrationDeploymentActionStatus
 >;
 
+export const UserRole = {
+  Admin: "ADMIN",
+  User: "USER",
+} as const;
+export type UserRole = ClosedEnum<typeof UserRole>;
+
 export type OutcomesWhen = {
   /**
    * Applies only when the token is minted for one of these roles.
@@ -26,6 +32,7 @@ export type OutcomesWhen = {
    * Applies only when the token is minted for one of these environments: `production`, `preview`, `development`, or a custom environment slug. A custom environment also matches `preview`.
    */
   environment?: Array<string> | undefined;
+  userRole?: Array<UserRole> | undefined;
 };
 
 export type Claims1 = string | number | boolean;
@@ -86,9 +93,14 @@ export const UpdateIntegrationDeploymentActionStatus$outboundSchema:
     );
 
 /** @internal */
+export const UserRole$outboundSchema: z.ZodNativeEnum<typeof UserRole> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UserRole));
+
+/** @internal */
 export type OutcomesWhen$Outbound = {
   role?: Array<string> | undefined;
   environment?: Array<string> | undefined;
+  user_role?: Array<string> | undefined;
 };
 
 /** @internal */
@@ -100,6 +112,11 @@ export const OutcomesWhen$outboundSchema: z.ZodType<
   z.object({
     role: z.array(z.string()).optional(),
     environment: z.array(z.string()).optional(),
+    userRole: z.array(UserRole$outboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      userRole: "user_role",
+    });
   })
 );
 

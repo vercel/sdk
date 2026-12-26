@@ -5,7 +5,7 @@ Mirrors the `security-review` setting value in `@api/api-settings`.
 ## Example Usage
 
 ```typescript
-import { UserEventPayload592Previous } from "@vercel/sdk/models/fivehundredandseventysix.js";
+import { UserEventPayload592Previous } from "@vercel/sdk/models/fivehundredandseventyeight.js";
 
 let value: UserEventPayload592Previous = {
   enabled: false,

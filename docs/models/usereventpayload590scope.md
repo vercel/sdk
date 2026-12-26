@@ -5,7 +5,7 @@ Which repository visibilities get automatic reviews
 ## Example Usage
 
 ```typescript
-import { UserEventPayload590Scope } from "@vercel/sdk/models/fivehundredandseventysix.js";
+import { UserEventPayload590Scope } from "@vercel/sdk/models/fivehundredandseventyeight.js";
 
 let value: UserEventPayload590Scope = "all";
 ```

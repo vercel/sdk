@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { UserEventPayload210Next } from "@vercel/sdk/models/onehundredandninetysix.js";
+import { UserEventPayload210Next } from "@vercel/sdk/models/usereventpayload196next.js";
 
 let value: UserEventPayload210Next = {
   skewProtectionBoundaryAt: 1426.76,

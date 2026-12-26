@@ -218,6 +218,7 @@ export const Name = {
   AuthorizationSessionRevoked: "authorization-session-revoked",
   AuthorizeGitDeployment: "authorize-git-deployment",
   AutoExposeSystemEnvs: "auto-expose-system-envs",
+  AutomationApprovalChanged: "automation-approval-changed",
   Avatar: "avatar",
   BillingSettingsUpdated: "billing-settings-updated",
   BulkRedirectsSettingsUpdated: "bulk-redirects-settings-updated",
@@ -1031,10 +1032,11 @@ export const Name = {
   VercelCiRepositoryGithubRunnersUpdated:
     "vercel-ci-repository-github-runners-updated",
   VercelCiRepositorySettingsUpdated: "vercel-ci-repository-settings-updated",
-  VercelCiResumed: "vercel-ci-resumed",
   VercelCiRunApproved: "vercel-ci-run-approved",
   VercelCiRunCanceled: "vercel-ci-run-canceled",
   VercelCiTaskAnalysisCreated: "vercel-ci-task-analysis-created",
+  VercelPostgresConnectionLimitChanged:
+    "vercel-postgres-connection-limit-changed",
   VercelPostgresDatabaseCreated: "vercel-postgres-database-created",
   VercelPostgresDatabaseDeleted: "vercel-postgres-database-deleted",
   VercelPostgresDatabaseTokenCreated: "vercel-postgres-database-token-created",
@@ -1235,6 +1237,7 @@ export const ReplacedBy = {
   AuthorizationSessionRevoked: "authorization-session-revoked",
   AuthorizeGitDeployment: "authorize-git-deployment",
   AutoExposeSystemEnvs: "auto-expose-system-envs",
+  AutomationApprovalChanged: "automation-approval-changed",
   Avatar: "avatar",
   BillingSettingsUpdated: "billing-settings-updated",
   BulkRedirectsSettingsUpdated: "bulk-redirects-settings-updated",
@@ -2048,10 +2051,11 @@ export const ReplacedBy = {
   VercelCiRepositoryGithubRunnersUpdated:
     "vercel-ci-repository-github-runners-updated",
   VercelCiRepositorySettingsUpdated: "vercel-ci-repository-settings-updated",
-  VercelCiResumed: "vercel-ci-resumed",
   VercelCiRunApproved: "vercel-ci-run-approved",
   VercelCiRunCanceled: "vercel-ci-run-canceled",
   VercelCiTaskAnalysisCreated: "vercel-ci-task-analysis-created",
+  VercelPostgresConnectionLimitChanged:
+    "vercel-postgres-connection-limit-changed",
   VercelPostgresDatabaseCreated: "vercel-postgres-database-created",
   VercelPostgresDatabaseDeleted: "vercel-postgres-database-deleted",
   VercelPostgresDatabaseTokenCreated: "vercel-postgres-database-token-created",

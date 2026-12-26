@@ -356,47 +356,51 @@ export type ListVercelCiInvocationsMode = ClosedEnum<
   typeof ListVercelCiInvocationsMode
 >;
 
-export type RequestedBy2 = {
+export type ListVercelCiInvocationsRequestedBy2 = {
   staff: true;
 };
 
-export type RequestedBy1 = {
+export type ListVercelCiInvocationsRequestedBy1 = {
   userId: string;
 };
 
 /**
  * The team user who asked, or `{ "staff": true }` when Vercel staff asked.
  */
-export type RequestedBy = RequestedBy1 | RequestedBy2;
+export type ListVercelCiInvocationsRequestedBy =
+  | ListVercelCiInvocationsRequestedBy1
+  | ListVercelCiInvocationsRequestedBy2;
 
-export type RaisedBy2 = {
+export type ListVercelCiInvocationsRaisedBy2 = {
   staff: true;
 };
 
-export type RaisedBy1 = {
+export type ListVercelCiInvocationsRaisedBy1 = {
   userId: string;
 };
 
 /**
  * The team user who asked, or `{ "staff": true }` when Vercel staff asked.
  */
-export type RaisedBy = RaisedBy1 | RaisedBy2;
+export type ListVercelCiInvocationsRaisedBy =
+  | ListVercelCiInvocationsRaisedBy1
+  | ListVercelCiInvocationsRaisedBy2;
 
 /**
  * Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.
  */
-export type RaisedToStop = {
+export type ListVercelCiInvocationsRaisedToStop = {
   raisedAt: number;
   /**
    * The team user who asked, or `{ "staff": true }` when Vercel staff asked.
    */
-  raisedBy: RaisedBy1 | RaisedBy2;
+  raisedBy: ListVercelCiInvocationsRaisedBy1 | ListVercelCiInvocationsRaisedBy2;
 };
 
 /**
  * Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped.
  */
-export type Cancellation = {
+export type ListVercelCiInvocationsCancellation = {
   /**
    * "cancel" starts no new work and lets work that is already running finish. "stop" also interrupts the work that is running.
    */
@@ -405,11 +409,13 @@ export type Cancellation = {
   /**
    * The team user who asked, or `{ "staff": true }` when Vercel staff asked.
    */
-  requestedBy: RequestedBy1 | RequestedBy2;
+  requestedBy:
+    | ListVercelCiInvocationsRequestedBy1
+    | ListVercelCiInvocationsRequestedBy2;
   /**
    * Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.
    */
-  raisedToStop?: RaisedToStop | undefined;
+  raisedToStop?: ListVercelCiInvocationsRaisedToStop | undefined;
 };
 
 export const ListVercelCiInvocationsStatus = {
@@ -459,7 +465,7 @@ export type Invocations = {
   /**
    * Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped.
    */
-  cancellation?: Cancellation | undefined;
+  cancellation?: ListVercelCiInvocationsCancellation | undefined;
   status: ListVercelCiInvocationsStatus;
 };
 
@@ -1060,8 +1066,8 @@ export const ListVercelCiInvocationsMode$inboundSchema: z.ZodNativeEnum<
 );
 
 /** @internal */
-export const RequestedBy2$inboundSchema: z.ZodType<
-  RequestedBy2,
+export const ListVercelCiInvocationsRequestedBy2$inboundSchema: z.ZodType<
+  ListVercelCiInvocationsRequestedBy2,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -1070,19 +1076,20 @@ export const RequestedBy2$inboundSchema: z.ZodType<
   })
 );
 
-export function requestedBy2FromJSON(
+export function listVercelCiInvocationsRequestedBy2FromJSON(
   jsonString: string,
-): SafeParseResult<RequestedBy2, SDKValidationError> {
+): SafeParseResult<ListVercelCiInvocationsRequestedBy2, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => RequestedBy2$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'RequestedBy2' from JSON`,
+    (x) =>
+      ListVercelCiInvocationsRequestedBy2$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ListVercelCiInvocationsRequestedBy2' from JSON`,
   );
 }
 
 /** @internal */
-export const RequestedBy1$inboundSchema: z.ZodType<
-  RequestedBy1,
+export const ListVercelCiInvocationsRequestedBy1$inboundSchema: z.ZodType<
+  ListVercelCiInvocationsRequestedBy1,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -1091,41 +1098,43 @@ export const RequestedBy1$inboundSchema: z.ZodType<
   })
 );
 
-export function requestedBy1FromJSON(
+export function listVercelCiInvocationsRequestedBy1FromJSON(
   jsonString: string,
-): SafeParseResult<RequestedBy1, SDKValidationError> {
+): SafeParseResult<ListVercelCiInvocationsRequestedBy1, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => RequestedBy1$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'RequestedBy1' from JSON`,
+    (x) =>
+      ListVercelCiInvocationsRequestedBy1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ListVercelCiInvocationsRequestedBy1' from JSON`,
   );
 }
 
 /** @internal */
-export const RequestedBy$inboundSchema: z.ZodType<
-  RequestedBy,
+export const ListVercelCiInvocationsRequestedBy$inboundSchema: z.ZodType<
+  ListVercelCiInvocationsRequestedBy,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   smartUnion([
-    z.lazy(() => RequestedBy1$inboundSchema),
-    z.lazy(() => RequestedBy2$inboundSchema),
+    z.lazy(() => ListVercelCiInvocationsRequestedBy1$inboundSchema),
+    z.lazy(() => ListVercelCiInvocationsRequestedBy2$inboundSchema),
   ])
 );
 
-export function requestedByFromJSON(
+export function listVercelCiInvocationsRequestedByFromJSON(
   jsonString: string,
-): SafeParseResult<RequestedBy, SDKValidationError> {
+): SafeParseResult<ListVercelCiInvocationsRequestedBy, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => RequestedBy$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'RequestedBy' from JSON`,
+    (x) =>
+      ListVercelCiInvocationsRequestedBy$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ListVercelCiInvocationsRequestedBy' from JSON`,
   );
 }
 
 /** @internal */
-export const RaisedBy2$inboundSchema: z.ZodType<
-  RaisedBy2,
+export const ListVercelCiInvocationsRaisedBy2$inboundSchema: z.ZodType<
+  ListVercelCiInvocationsRaisedBy2,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -1134,19 +1143,19 @@ export const RaisedBy2$inboundSchema: z.ZodType<
   })
 );
 
-export function raisedBy2FromJSON(
+export function listVercelCiInvocationsRaisedBy2FromJSON(
   jsonString: string,
-): SafeParseResult<RaisedBy2, SDKValidationError> {
+): SafeParseResult<ListVercelCiInvocationsRaisedBy2, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => RaisedBy2$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'RaisedBy2' from JSON`,
+    (x) => ListVercelCiInvocationsRaisedBy2$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ListVercelCiInvocationsRaisedBy2' from JSON`,
   );
 }
 
 /** @internal */
-export const RaisedBy1$inboundSchema: z.ZodType<
-  RaisedBy1,
+export const ListVercelCiInvocationsRaisedBy1$inboundSchema: z.ZodType<
+  ListVercelCiInvocationsRaisedBy1,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -1155,66 +1164,67 @@ export const RaisedBy1$inboundSchema: z.ZodType<
   })
 );
 
-export function raisedBy1FromJSON(
+export function listVercelCiInvocationsRaisedBy1FromJSON(
   jsonString: string,
-): SafeParseResult<RaisedBy1, SDKValidationError> {
+): SafeParseResult<ListVercelCiInvocationsRaisedBy1, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => RaisedBy1$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'RaisedBy1' from JSON`,
+    (x) => ListVercelCiInvocationsRaisedBy1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ListVercelCiInvocationsRaisedBy1' from JSON`,
   );
 }
 
 /** @internal */
-export const RaisedBy$inboundSchema: z.ZodType<
-  RaisedBy,
+export const ListVercelCiInvocationsRaisedBy$inboundSchema: z.ZodType<
+  ListVercelCiInvocationsRaisedBy,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   smartUnion([
-    z.lazy(() => RaisedBy1$inboundSchema),
-    z.lazy(() => RaisedBy2$inboundSchema),
+    z.lazy(() => ListVercelCiInvocationsRaisedBy1$inboundSchema),
+    z.lazy(() => ListVercelCiInvocationsRaisedBy2$inboundSchema),
   ])
 );
 
-export function raisedByFromJSON(
+export function listVercelCiInvocationsRaisedByFromJSON(
   jsonString: string,
-): SafeParseResult<RaisedBy, SDKValidationError> {
+): SafeParseResult<ListVercelCiInvocationsRaisedBy, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => RaisedBy$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'RaisedBy' from JSON`,
+    (x) => ListVercelCiInvocationsRaisedBy$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ListVercelCiInvocationsRaisedBy' from JSON`,
   );
 }
 
 /** @internal */
-export const RaisedToStop$inboundSchema: z.ZodType<
-  RaisedToStop,
+export const ListVercelCiInvocationsRaisedToStop$inboundSchema: z.ZodType<
+  ListVercelCiInvocationsRaisedToStop,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     raisedAt: types.number(),
     raisedBy: smartUnion([
-      z.lazy(() => RaisedBy1$inboundSchema),
-      z.lazy(() => RaisedBy2$inboundSchema),
+      z.lazy(() => ListVercelCiInvocationsRaisedBy1$inboundSchema),
+      z.lazy(() => ListVercelCiInvocationsRaisedBy2$inboundSchema),
     ]),
   })
 );
 
-export function raisedToStopFromJSON(
+export function listVercelCiInvocationsRaisedToStopFromJSON(
   jsonString: string,
-): SafeParseResult<RaisedToStop, SDKValidationError> {
+): SafeParseResult<ListVercelCiInvocationsRaisedToStop, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => RaisedToStop$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'RaisedToStop' from JSON`,
+    (x) =>
+      ListVercelCiInvocationsRaisedToStop$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ListVercelCiInvocationsRaisedToStop' from JSON`,
   );
 }
 
 /** @internal */
-export const Cancellation$inboundSchema: z.ZodType<
-  Cancellation,
+export const ListVercelCiInvocationsCancellation$inboundSchema: z.ZodType<
+  ListVercelCiInvocationsCancellation,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -1222,20 +1232,23 @@ export const Cancellation$inboundSchema: z.ZodType<
     mode: ListVercelCiInvocationsMode$inboundSchema,
     requestedAt: types.number(),
     requestedBy: smartUnion([
-      z.lazy(() => RequestedBy1$inboundSchema),
-      z.lazy(() => RequestedBy2$inboundSchema),
+      z.lazy(() => ListVercelCiInvocationsRequestedBy1$inboundSchema),
+      z.lazy(() => ListVercelCiInvocationsRequestedBy2$inboundSchema),
     ]),
-    raisedToStop: types.optional(z.lazy(() => RaisedToStop$inboundSchema)),
+    raisedToStop: types.optional(
+      z.lazy(() => ListVercelCiInvocationsRaisedToStop$inboundSchema),
+    ),
   })
 );
 
-export function cancellationFromJSON(
+export function listVercelCiInvocationsCancellationFromJSON(
   jsonString: string,
-): SafeParseResult<Cancellation, SDKValidationError> {
+): SafeParseResult<ListVercelCiInvocationsCancellation, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => Cancellation$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'Cancellation' from JSON`,
+    (x) =>
+      ListVercelCiInvocationsCancellation$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ListVercelCiInvocationsCancellation' from JSON`,
   );
 }
 
@@ -1283,7 +1296,9 @@ export const Invocations$inboundSchema: z.ZodType<
       z.lazy(() => SetupConclusion$inboundSchema),
     ),
     runConclusion: types.optional(z.lazy(() => RunConclusion$inboundSchema)),
-    cancellation: types.optional(z.lazy(() => Cancellation$inboundSchema)),
+    cancellation: types.optional(
+      z.lazy(() => ListVercelCiInvocationsCancellation$inboundSchema),
+    ),
     status: ListVercelCiInvocationsStatus$inboundSchema,
   })
 );

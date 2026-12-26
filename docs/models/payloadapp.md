@@ -5,7 +5,7 @@ optional since entries prior to 2025-10-13 do not contain app information
 ## Example Usage
 
 ```typescript
-import { PayloadApp } from "@vercel/sdk/models/fivehundredandseventysix.js";
+import { PayloadApp } from "@vercel/sdk/models/fivehundredandseventyeight.js";
 
 let value: PayloadApp = {
   clientAuthenticationUsed: {

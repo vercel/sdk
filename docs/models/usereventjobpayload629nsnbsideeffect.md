@@ -5,7 +5,7 @@ Since March 2026 Records a successful NSNB auto-add result so later GitHub PR co
 ## Example Usage
 
 ```typescript
-import { UserEventJobPayload629NsnbSideEffect } from "@vercel/sdk/models/usereventpayload18provider.js";
+import { UserEventJobPayload629NsnbSideEffect } from "@vercel/sdk/models/twenty.js";
 
 let value: UserEventJobPayload629NsnbSideEffect = {
   action: "auto-approved-member",

@@ -5,7 +5,7 @@ Labeled event details for progressive disclosure in the activity feed.
 ## Example Usage
 
 ```typescript
-import { Details } from "@vercel/sdk/models/fivehundredandseventysix.js";
+import { Details } from "@vercel/sdk/models/fivehundredandseventyeight.js";
 
 let value: Details = {
   label: "<value>",

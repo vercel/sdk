@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { DeliveryMode } from "@vercel/sdk/models/usereventpayload439next.js";
+import { DeliveryMode } from "@vercel/sdk/models/usereventpayload439nextteamroles.js";
 
 let value: DeliveryMode = "directed";
 ```

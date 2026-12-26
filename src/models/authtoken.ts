@@ -170,6 +170,10 @@ export type AuthToken = {
    */
   name: string;
   /**
+   * The identifier of the Organization that the token belongs to. Only present on Organization tokens.
+   */
+  organizationId?: string | undefined;
+  /**
    * The origin of how the token was created.
    */
   origin?: string | undefined;
@@ -315,6 +319,7 @@ export const AuthToken$inboundSchema: z.ZodType<
     leakedAt: types.optional(types.number()),
     leakedUrl: types.optional(types.string()),
     name: types.string(),
+    organizationId: types.optional(types.string()),
     origin: types.optional(types.string()),
     prefix: types.optional(types.string()),
     revokedAt: types.optional(types.number()),

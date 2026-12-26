@@ -5,7 +5,7 @@ optional; only present when a refresh token was issued (offline_access).
 ## Example Usage
 
 ```typescript
-import { RefreshTokenPrefix } from "@vercel/sdk/models/fivehundredandseventysix.js";
+import { RefreshTokenPrefix } from "@vercel/sdk/models/fivehundredandseventyeight.js";
 
 let value: RefreshTokenPrefix = "vcr_";
 ```

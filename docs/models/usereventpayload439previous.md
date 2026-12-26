@@ -5,7 +5,7 @@ The overwritten assignments; `null` when the upsert created the group.
 ## Example Usage
 
 ```typescript
-import { UserEventPayload439Previous } from "@vercel/sdk/models/usereventpayload392scope.js";
+import { UserEventPayload439Previous } from "@vercel/sdk/models/usereventpayload392action.js";
 
 let value: UserEventPayload439Previous = {
   organizationPermissions: [

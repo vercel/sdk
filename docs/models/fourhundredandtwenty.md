@@ -5,7 +5,7 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndTwenty } from "@vercel/sdk/models/usereventpayload392scope.js";
+import { FourHundredAndTwenty } from "@vercel/sdk/models/usereventpayload392action.js";
 
 let value: FourHundredAndTwenty = {
   previousRule: {

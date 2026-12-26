@@ -5,7 +5,7 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndThirteen } from "@vercel/sdk/models/usereventpayload392scope.js";
+import { FourHundredAndThirteen } from "@vercel/sdk/models/usereventpayload392action.js";
 
 let value: FourHundredAndThirteen = {
   expiresAt: 9402.7,

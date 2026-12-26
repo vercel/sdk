@@ -3,13 +3,13 @@
 ## Example Usage
 
 ```typescript
-import { TokenType } from "@vercel/sdk/models/rotateinstallationcredentialop.js";
+import { TokenType } from "@vercel/sdk/models/mintintegrationresourcetokenop.js";
 
-let value: TokenType = "oauth2-token";
+let value: TokenType = "bearer";
 ```
 
 ## Values
 
 ```typescript
-"oauth2-token"
+"bearer"
 ```

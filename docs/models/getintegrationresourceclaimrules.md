@@ -6,9 +6,10 @@
 import { GetIntegrationResourceClaimRules } from "@vercel/sdk/models/getintegrationresourceop.js";
 
 let value: GetIntegrationResourceClaimRules = {
-  claims: {
-    "key": "<value>",
-  },
+  allowedClaims: [
+    "<value 1>",
+    "<value 2>",
+  ],
 };
 ```
 
@@ -16,5 +17,5 @@ let value: GetIntegrationResourceClaimRules = {
 
 | Field                                                                        | Type                                                                         | Required                                                                     | Description                                                                  |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| `claims`                                                                     | Record<string, *models.GetIntegrationResourceClaims*>                        | :heavy_check_mark:                                                           | N/A                                                                          |
+| `allowedClaims`                                                              | *string*[]                                                                   | :heavy_check_mark:                                                           | N/A                                                                          |
 | `when`                                                                       | [models.GetIntegrationResourceWhen](../models/getintegrationresourcewhen.md) | :heavy_minus_sign:                                                           | N/A                                                                          |

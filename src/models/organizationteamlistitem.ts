@@ -118,6 +118,10 @@ export type OrganizationTeamListItem = {
    */
   createdAt: string;
   /**
+   * When the team started leaving the organization's Directory Sync. Present only while the memberships the directory grants are being written as stored rows; `dsyncMode` stays `organization` until that finishes.
+   */
+  dsyncExitStartedAt?: string | undefined;
+  /**
    * Whether the organization's Directory Sync manages the team's memberships.
    */
   dsyncMode: DsyncMode;
@@ -247,6 +251,7 @@ export const OrganizationTeamListItem$inboundSchema: z.ZodType<
     avatar: types.nullable(types.string()),
     billingPlan: types.optional(BillingPlan$inboundSchema),
     createdAt: types.string(),
+    dsyncExitStartedAt: types.optional(types.string()),
     dsyncMode: DsyncMode$inboundSchema,
     memberCount: types.optional(types.number()),
     name: types.nullable(types.string()),

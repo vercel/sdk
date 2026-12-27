@@ -5,31 +5,30 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndNinetyFour } from "@vercel/sdk/models/usereventpayload392scope.js";
+import { ThreeHundredAndNinetyFour } from "@vercel/sdk/models/usereventpayload322refreshperiod.js";
 
 let value: ThreeHundredAndNinetyFour = {
-  current: {
-    awsServiceName: "<value>",
+  action: "accept",
+  awsState: "<value>",
+  previousStatus: "<value>",
+  status: "<value>",
+  configurationId: "<id>",
+  endpoint: {
     id: "<id>",
     name: "<value>",
-    projectId: "<id>",
-    vercelRegion: "<value>",
   },
-  prev: {
-    awsServiceName: "<value>",
-    id: "<id>",
-    name: "<value>",
-    projectId: "<id>",
-    vercelRegion: "<value>",
-  },
+  scope: "network",
 };
 ```
 
 ## Fields
 
-| Field                                                                    | Type                                                                     | Required                                                                 | Description                                                              |
-| ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
-| `current`                                                                | [models.PayloadCurrent](../models/payloadcurrent.md)                     | :heavy_check_mark:                                                       | N/A                                                                      |
-| `prev`                                                                   | [models.UserEventPayloadPrev](../models/usereventpayloadprev.md)         | :heavy_check_mark:                                                       | N/A                                                                      |
-| `projectName`                                                            | *string*                                                                 | :heavy_minus_sign:                                                       | N/A                                                                      |
-| `scope`                                                                  | [models.UserEventPayload394Scope](../models/usereventpayload394scope.md) | :heavy_minus_sign:                                                       | N/A                                                                      |
+| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `action`                                                                       | [models.UserEventPayload394Action](../models/usereventpayload394action.md)     | :heavy_check_mark:                                                             | N/A                                                                            |
+| `awsState`                                                                     | *string*                                                                       | :heavy_check_mark:                                                             | N/A                                                                            |
+| `previousStatus`                                                               | *string*                                                                       | :heavy_check_mark:                                                             | N/A                                                                            |
+| `status`                                                                       | *string*                                                                       | :heavy_check_mark:                                                             | N/A                                                                            |
+| `configurationId`                                                              | *string*                                                                       | :heavy_check_mark:                                                             | N/A                                                                            |
+| `endpoint`                                                                     | [models.UserEventPayload394Endpoint](../models/usereventpayload394endpoint.md) | :heavy_check_mark:                                                             | N/A                                                                            |
+| `scope`                                                                        | [models.UserEventPayload394Scope](../models/usereventpayload394scope.md)       | :heavy_check_mark:                                                             | N/A                                                                            |

@@ -5,20 +5,15 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndThirtySix } from "@vercel/sdk/models/fivehundredandnine.js";
+import { FiveHundredAndThirtySix } from "@vercel/sdk/models/projectids2.js";
 
 let value: FiveHundredAndThirtySix = {
-  action: "cancel_plan",
-  data: {
-    planSlug: "v0_teams",
-  },
+  changedFields: [],
 };
 ```
 
 ## Fields
 
-| Field                                                                      | Type                                                                       | Required                                                                   | Description                                                                |
-| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| `subscriptionId`                                                           | *string*                                                                   | :heavy_minus_sign:                                                         | N/A                                                                        |
-| `action`                                                                   | [models.UserEventPayload536Action](../models/usereventpayload536action.md) | :heavy_check_mark:                                                         | N/A                                                                        |
-| `data`                                                                     | *models.UserEventPayloadData*                                              | :heavy_check_mark:                                                         | N/A                                                                        |
+| Field                                                                                      | Type                                                                                       | Required                                                                                   | Description                                                                                |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `changedFields`                                                                            | [models.UserEventPayload536ChangedFields](../models/usereventpayload536changedfields.md)[] | :heavy_check_mark:                                                                         | N/A                                                                                        |

@@ -3,13 +3,10 @@
 ## Example Usage
 
 ```typescript
-import { UserEventPayload166Previous } from "@vercel/sdk/models/usereventpayload123type.js";
+import { UserEventPayload166Previous } from "@vercel/sdk/models/usereventpayloadkind.js";
 
 let value: UserEventPayload166Previous = {
-  functionDefaultRegions: [
-    "<value 1>",
-    "<value 2>",
-  ],
+  functionDefaultTimeout: 6256.41,
 };
 ```
 
@@ -17,4 +14,4 @@ let value: UserEventPayload166Previous = {
 
 | Field                    | Type                     | Required                 | Description              |
 | ------------------------ | ------------------------ | ------------------------ | ------------------------ |
-| `functionDefaultRegions` | *string*[]               | :heavy_check_mark:       | N/A                      |
+| `functionDefaultTimeout` | *number*                 | :heavy_check_mark:       | N/A                      |

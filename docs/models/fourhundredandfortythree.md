@@ -5,10 +5,12 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndFortyThree } from "@vercel/sdk/models/usereventpayload439next.js";
+import { FourHundredAndFortyThree } from "@vercel/sdk/models/usereventpayload441nextteamroles.js";
 
 let value: FourHundredAndFortyThree = {
-  enabled: true,
+  copiedDomains: [],
+  enabledOrganizationEmu: true,
+  enabledTeamIds: [],
   organizationId: "<id>",
   teamId: "<id>",
   teamSlug: "<value>",
@@ -17,9 +19,11 @@ let value: FourHundredAndFortyThree = {
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `enabled`          | *boolean*          | :heavy_check_mark: | N/A                |
-| `organizationId`   | *string*           | :heavy_check_mark: | N/A                |
-| `teamId`           | *string*           | :heavy_check_mark: | N/A                |
-| `teamSlug`         | *string*           | :heavy_check_mark: | N/A                |
+| Field                    | Type                     | Required                 | Description              |
+| ------------------------ | ------------------------ | ------------------------ | ------------------------ |
+| `copiedDomains`          | *string*[]               | :heavy_check_mark:       | N/A                      |
+| `enabledOrganizationEmu` | *boolean*                | :heavy_check_mark:       | N/A                      |
+| `enabledTeamIds`         | *string*[]               | :heavy_check_mark:       | N/A                      |
+| `organizationId`         | *string*                 | :heavy_check_mark:       | N/A                      |
+| `teamId`                 | *string*                 | :heavy_check_mark:       | N/A                      |
+| `teamSlug`               | *string*                 | :heavy_check_mark:       | N/A                      |

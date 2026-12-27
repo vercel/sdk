@@ -5,18 +5,15 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndSeventy } from "@vercel/sdk/models/usereventpayload439next.js";
+import { FourHundredAndSeventy } from "@vercel/sdk/models/usereventpayload441nextteamroles.js";
 
-let value: FourHundredAndSeventy = {
-  keyId: "<id>",
-};
+let value: FourHundredAndSeventy = {};
 ```
 
 ## Fields
 
-| Field                                                                            | Type                                                                             | Required                                                                         | Description                                                                      |
-| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `connectionId`                                                                   | *string*                                                                         | :heavy_minus_sign:                                                               | N/A                                                                              |
-| `actorName`                                                                      | *string*                                                                         | :heavy_minus_sign:                                                               | N/A                                                                              |
-| `actorType`                                                                      | [models.UserEventPayload470ActorType](../models/usereventpayload470actortype.md) | :heavy_minus_sign:                                                               | N/A                                                                              |
-| `keyId`                                                                          | *string*                                                                         | :heavy_check_mark:                                                               | N/A                                                                              |
+| Field                        | Type                         | Required                     | Description                  |
+| ---------------------------- | ---------------------------- | ---------------------------- | ---------------------------- |
+| `connectionId`               | *string*                     | :heavy_minus_sign:           | N/A                          |
+| `to`                         | [models.To](../models/to.md) | :heavy_minus_sign:           | N/A                          |
+| `certificateFingerprints`    | *string*[]                   | :heavy_minus_sign:           | N/A                          |

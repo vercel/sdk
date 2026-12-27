@@ -204,7 +204,7 @@ async function $do(
       500,
       CreateVercelCiTaskAnalysisVercelCiResponse500ResponseBody$inboundSchema,
     ),
-    M.fail([400, 404, 409, 410, "4XX"]),
+    M.fail([400, 402, 404, 409, 410, "4XX"]),
     M.fail([503, "5XX"]),
   )(response, req, { extraFields: responseFields });
   if (!result.ok) {

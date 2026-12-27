@@ -5,15 +5,21 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndTwentyTwo } from "@vercel/sdk/models/usereventpayload392scope.js";
+import { FourHundredAndTwentyTwo } from "@vercel/sdk/models/usereventpayload394action.js";
 
-let value: FourHundredAndTwentyTwo = {};
+let value: FourHundredAndTwentyTwo = {
+  previousRule: {
+    email: "Ardith.Green46@yahoo.com",
+  },
+  team: {
+    id: "<id>",
+  },
+};
 ```
 
 ## Fields
 
-| Field                                                        | Type                                                         | Required                                                     | Description                                                  |
-| ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| `deletedUid`                                                 | *string*                                                     | :heavy_minus_sign:                                           | N/A                                                          |
-| `deletedUser`                                                | [models.PayloadDeletedUser](../models/payloaddeleteduser.md) | :heavy_minus_sign:                                           | N/A                                                          |
-| `emailDomain`                                                | *string*                                                     | :heavy_minus_sign:                                           | N/A                                                          |
+| Field                                                                  | Type                                                                   | Required                                                               | Description                                                            |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `previousRule`                                                         | [models.PreviousRule](../models/previousrule.md)                       | :heavy_check_mark:                                                     | N/A                                                                    |
+| `team`                                                                 | [models.UserEventPayload422Team](../models/usereventpayload422team.md) | :heavy_check_mark:                                                     | N/A                                                                    |

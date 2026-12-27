@@ -33,6 +33,10 @@ export type PutOrganizationTeamDsyncRequestBody = {
    * Change the root team's mode even if it would leave it without an owner or an Organization Admin.
    */
   overrideLockout?: boolean | undefined;
+  /**
+   * Remove the team's own Directory Sync connection when moving it to the Organization's Directory Sync. Its members stay as manually managed members.
+   */
+  replaceLocalDirectory?: boolean | undefined;
 };
 
 export type PutOrganizationTeamDsyncRequest = {
@@ -58,6 +62,7 @@ export type PutOrganizationTeamDsyncOrganizationsDsyncMode = ClosedEnum<
 >;
 
 export type PutOrganizationTeamDsyncResponseBody = {
+  dsyncExitStartedAt: string;
   dsyncMode: PutOrganizationTeamDsyncOrganizationsDsyncMode;
   organizationId: string;
   teamId: string;
@@ -74,6 +79,7 @@ export const PutOrganizationTeamDsyncDsyncMode$outboundSchema: z.ZodNativeEnum<
 export type PutOrganizationTeamDsyncRequestBody$Outbound = {
   dsyncMode: string;
   overrideLockout?: boolean | undefined;
+  replaceLocalDirectory?: boolean | undefined;
 };
 
 /** @internal */
@@ -85,6 +91,7 @@ export const PutOrganizationTeamDsyncRequestBody$outboundSchema: z.ZodType<
   z.object({
     dsyncMode: PutOrganizationTeamDsyncDsyncMode$outboundSchema,
     overrideLockout: z.boolean().optional(),
+    replaceLocalDirectory: z.boolean().optional(),
   })
 );
 
@@ -152,6 +159,7 @@ export const PutOrganizationTeamDsyncResponseBody$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    dsyncExitStartedAt: types.string(),
     dsyncMode: PutOrganizationTeamDsyncOrganizationsDsyncMode$inboundSchema,
     organizationId: types.string(),
     teamId: types.string(),

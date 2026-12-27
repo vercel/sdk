@@ -46,7 +46,7 @@ import { Result } from "../types/fp.js";
  *
  * When all metrics are custom, `groupBy` and KQL filters accept `plan`, `attributes.plan` and `attributes/'plan'` for the same key. Built-in and reserved names take precedence: `deploymentId` is a built-in dimension, while `attributes/'deploymentId'` is a custom attribute.
  *
- * See `GET /v1/observability/metrics/schema` for available metrics, aggregations and dimensions.
+ * See `GET /v1/observability/metrics/schema` for available metrics, aggregations and dimensions. Built-in dimension names are camelCase, such as `requestPath` and `httpStatus`.
  *
  * If set, this operation will use {@link Security.bearerToken} from the global security.
  */

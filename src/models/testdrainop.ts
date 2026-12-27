@@ -111,6 +111,10 @@ export type TestDrainDelivery2 = {
   headers: { [k: string]: string };
   secret?: string | undefined;
   auth?: TestDrainAuthDrains2 | TestDrainAuthDrains1 | undefined;
+  /**
+   * Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only supported for `http` and `otlphttp` deliveries. Defaults to `false`.
+   */
+  staticIp?: boolean | undefined;
 };
 
 export const TestDrainDeliveryCompression = {
@@ -156,6 +160,10 @@ export type TestDrainDelivery1 = {
   headers: { [k: string]: string };
   secret?: string | undefined;
   auth?: TestDrainAuth2 | TestDrainAuth1 | undefined;
+  /**
+   * Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only supported for `http` and `otlphttp` deliveries. Defaults to `false`.
+   */
+  staticIp?: boolean | undefined;
 };
 
 export type TestDrainDelivery =
@@ -447,6 +455,7 @@ export type TestDrainDelivery2$Outbound = {
     | TestDrainAuthDrains2$Outbound
     | TestDrainAuthDrains1$Outbound
     | undefined;
+  staticIp?: boolean | undefined;
 };
 
 /** @internal */
@@ -465,6 +474,7 @@ export const TestDrainDelivery2$outboundSchema: z.ZodType<
       z.lazy(() => TestDrainAuthDrains2$outboundSchema),
       z.lazy(() => TestDrainAuthDrains1$outboundSchema),
     ]).optional(),
+    staticIp: z.boolean().optional(),
   })
 );
 
@@ -580,6 +590,7 @@ export type TestDrainDelivery1$Outbound = {
   headers: { [k: string]: string };
   secret?: string | undefined;
   auth?: TestDrainAuth2$Outbound | TestDrainAuth1$Outbound | undefined;
+  staticIp?: boolean | undefined;
 };
 
 /** @internal */
@@ -599,6 +610,7 @@ export const TestDrainDelivery1$outboundSchema: z.ZodType<
       z.lazy(() => TestDrainAuth2$outboundSchema),
       z.lazy(() => TestDrainAuth1$outboundSchema),
     ]).optional(),
+    staticIp: z.boolean().optional(),
   })
 );
 

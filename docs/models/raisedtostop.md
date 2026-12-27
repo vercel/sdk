@@ -5,7 +5,7 @@ Present when the invocation was canceled first and stopped later. `requestedAt` 
 ## Example Usage
 
 ```typescript
-import { RaisedToStop } from "@vercel/sdk/models/listvercelciinvocationsop.js";
+import { RaisedToStop } from "@vercel/sdk/models/cancelvercelciinvocationop.js";
 
 let value: RaisedToStop = {
   raisedAt: 9221.33,

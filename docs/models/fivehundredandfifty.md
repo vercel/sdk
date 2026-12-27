@@ -5,34 +5,21 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndFifty } from "@vercel/sdk/models/fivehundredandnine.js";
+import { FiveHundredAndFifty } from "@vercel/sdk/models/projectids2.js";
 
 let value: FiveHundredAndFifty = {
-  budget: {
-    createdAt: 5162.7,
-    fixedBudget: 2710.5,
-    id: "<id>",
-    isActive: false,
-    notifiedAt: [
-      1212.71,
-    ],
-    previousSpend: [
-      1672.72,
-      4064.42,
-      2385.5,
-    ],
-    teamId: "<id>",
-    type: "fixed",
-  },
+  budgetId: "<id>",
+  feature: "<value>",
 };
 ```
 
 ## Fields
 
-| Field                                                                      | Type                                                                       | Required                                                                   | Description                                                                |
-| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| `budget`                                                                   | [models.UserEventPayload550Budget](../models/usereventpayload550budget.md) | :heavy_check_mark:                                                         | Represents a budget for tracking and notifying teams on their spending.    |
-| `projectId`                                                                | *string*                                                                   | :heavy_minus_sign:                                                         | Stored for project budgets. Same value as `budget.scopeId`.                |
-| `projectName`                                                              | *string*                                                                   | :heavy_minus_sign:                                                         | N/A                                                                        |
-| `scopeName`                                                                | *string*                                                                   | :heavy_minus_sign:                                                         | Stored when activity clients can't resolve the name, as for products.      |
-| `webhookUrl`                                                               | *string*                                                                   | :heavy_minus_sign:                                                         | N/A                                                                        |
+| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `blockedUntil`                                                                 | *number*                                                                       | :heavy_minus_sign:                                                             | When the pause would have ended on its own, in epoch milliseconds.             |
+| `budgetId`                                                                     | *string*                                                                       | :heavy_check_mark:                                                             | The budget whose pause was lifted.                                             |
+| `budgetScope`                                                                  | [models.UserEventPayloadBudgetScope](../models/usereventpayloadbudgetscope.md) | :heavy_minus_sign:                                                             | N/A                                                                            |
+| `budgetScopeId`                                                                | *string*                                                                       | :heavy_minus_sign:                                                             | The budget's product id, such as `prod_…` or `workflow`.                       |
+| `feature`                                                                      | *string*                                                                       | :heavy_check_mark:                                                             | The feature block that was paused, such as `sandbox`.                          |
+| `productName`                                                                  | *string*                                                                       | :heavy_minus_sign:                                                             | Stored because Activity clients can't resolve product names.                   |

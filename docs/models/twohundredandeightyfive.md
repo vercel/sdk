@@ -5,22 +5,19 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { TwoHundredAndEightyFive } from "@vercel/sdk/models/usereventpayload253actortype.js";
+import { TwoHundredAndEightyFive } from "@vercel/sdk/models/twohundredandfiftyeight.js";
 
 let value: TwoHundredAndEightyFive = {
-  cadence: "weekly",
-  projectIds: [],
-  team: {
-    id: "<id>",
-  },
+  ciEnabled: false,
+  organizationId: "<id>",
+  repository: "<value>",
 };
 ```
 
 ## Fields
 
-| Field                                                                    | Type                                                                     | Required                                                                 | Description                                                              |
-| ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
-| `cadence`                                                                | [models.Cadence](../models/cadence.md)                                   | :heavy_check_mark:                                                       | N/A                                                                      |
-| `projectIds`                                                             | *string*[]                                                               | :heavy_check_mark:                                                       | N/A                                                                      |
-| `scope`                                                                  | [models.UserEventPayload285Scope](../models/usereventpayload285scope.md) | :heavy_minus_sign:                                                       | N/A                                                                      |
-| `team`                                                                   | [models.UserEventPayload285Team](../models/usereventpayload285team.md)   | :heavy_check_mark:                                                       | N/A                                                                      |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `ciEnabled`        | *boolean*          | :heavy_check_mark: | N/A                |
+| `organizationId`   | *string*           | :heavy_check_mark: | N/A                |
+| `repository`       | *string*           | :heavy_check_mark: | N/A                |

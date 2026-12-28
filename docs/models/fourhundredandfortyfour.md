@@ -5,21 +5,29 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndFortyFour } from "@vercel/sdk/models/usereventpayload439next.js";
+import { FourHundredAndFortyFour } from "@vercel/sdk/models/usereventpayload441nextteamroles.js";
 
 let value: FourHundredAndFortyFour = {
-  next: {
-    mode: "optional",
-  },
-  previous: {
-    mode: "optional",
-  },
+  enabled: true,
+  enforcedTeamIds: [
+    "<value 1>",
+  ],
+  organizationId: "<id>",
+  previousEnabled: false,
+  trigger: "team_participation_updated",
+  unenforcedTeamIds: [
+    "<value 1>",
+  ],
 };
 ```
 
 ## Fields
 
-| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
-| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| `next`                                                                         | [models.UserEventPayload444Next](../models/usereventpayload444next.md)         | :heavy_check_mark:                                                             | N/A                                                                            |
-| `previous`                                                                     | [models.UserEventPayload444Previous](../models/usereventpayload444previous.md) | :heavy_check_mark:                                                             | N/A                                                                            |
+| Field                                  | Type                                   | Required                               | Description                            |
+| -------------------------------------- | -------------------------------------- | -------------------------------------- | -------------------------------------- |
+| `enabled`                              | *boolean*                              | :heavy_check_mark:                     | N/A                                    |
+| `enforcedTeamIds`                      | *string*[]                             | :heavy_check_mark:                     | N/A                                    |
+| `organizationId`                       | *string*                               | :heavy_check_mark:                     | N/A                                    |
+| `previousEnabled`                      | *boolean*                              | :heavy_check_mark:                     | N/A                                    |
+| `trigger`                              | [models.Trigger](../models/trigger.md) | :heavy_check_mark:                     | N/A                                    |
+| `unenforcedTeamIds`                    | *string*[]                             | :heavy_check_mark:                     | N/A                                    |

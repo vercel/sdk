@@ -5,11 +5,10 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { OneHundredAndFortyFive } from "@vercel/sdk/models/usereventpayload123type.js";
+import { OneHundredAndFortyFive } from "@vercel/sdk/models/usereventpayloadkind.js";
 
 let value: OneHundredAndFortyFive = {
-  nextArchitecture: "x86_64",
-  previousArchitecture: "x86_64",
+  productionDeploymentsFastLane: false,
   projectId: "<id>",
   projectName: "<value>",
 };
@@ -17,9 +16,8 @@ let value: OneHundredAndFortyFive = {
 
 ## Fields
 
-| Field                                                            | Type                                                             | Required                                                         | Description                                                      |
-| ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
-| `nextArchitecture`                                               | [models.NextArchitecture](../models/nextarchitecture.md)         | :heavy_check_mark:                                               | N/A                                                              |
-| `previousArchitecture`                                           | [models.PreviousArchitecture](../models/previousarchitecture.md) | :heavy_check_mark:                                               | N/A                                                              |
-| `projectId`                                                      | *string*                                                         | :heavy_check_mark:                                               | N/A                                                              |
-| `projectName`                                                    | *string*                                                         | :heavy_check_mark:                                               | N/A                                                              |
+| Field                           | Type                            | Required                        | Description                     |
+| ------------------------------- | ------------------------------- | ------------------------------- | ------------------------------- |
+| `productionDeploymentsFastLane` | *boolean*                       | :heavy_check_mark:              | N/A                             |
+| `projectId`                     | *string*                        | :heavy_check_mark:              | N/A                             |
+| `projectName`                   | *string*                        | :heavy_check_mark:              | N/A                             |

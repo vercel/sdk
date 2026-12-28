@@ -5,16 +5,9 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { OneHundredAndNinetySix } from "@vercel/sdk/models/onehundredandninetysix.js";
+import { OneHundredAndNinetySix } from "@vercel/sdk/models/usereventpayloadkind.js";
 
 let value: OneHundredAndNinetySix = {
-  next: [
-    {
-      envId: "<id>",
-      perimeterId: "<id>",
-    },
-  ],
-  previous: [],
   projectId: "<id>",
   projectName: "<value>",
 };
@@ -22,9 +15,9 @@ let value: OneHundredAndNinetySix = {
 
 ## Fields
 
-| Field                                                                            | Type                                                                             | Required                                                                         | Description                                                                      |
-| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `next`                                                                           | [models.UserEventPayload196Next](../models/usereventpayload196next.md)[]         | :heavy_check_mark:                                                               | N/A                                                                              |
-| `previous`                                                                       | [models.UserEventPayload196Previous](../models/usereventpayload196previous.md)[] | :heavy_check_mark:                                                               | N/A                                                                              |
-| `projectId`                                                                      | *string*                                                                         | :heavy_check_mark:                                                               | N/A                                                                              |
-| `projectName`                                                                    | *string*                                                                         | :heavy_check_mark:                                                               | N/A                                                                              |
+| Field                                                          | Type                                                           | Required                                                       | Description                                                    |
+| -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- |
+| `oldOptionsAllowlist`                                          | [models.OldOptionsAllowlist](../models/oldoptionsallowlist.md) | :heavy_minus_sign:                                             | N/A                                                            |
+| `optionsAllowlist`                                             | [models.OptionsAllowlist](../models/optionsallowlist.md)       | :heavy_minus_sign:                                             | N/A                                                            |
+| `projectId`                                                    | *string*                                                       | :heavy_check_mark:                                             | N/A                                                            |
+| `projectName`                                                  | *string*                                                       | :heavy_check_mark:                                             | N/A                                                            |

@@ -5,16 +5,15 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { TwoHundredAndSeventy } from "@vercel/sdk/models/usereventpayload253actortype.js";
+import { TwoHundredAndSeventy } from "@vercel/sdk/models/twohundredandfiftyeight.js";
 
 let value: TwoHundredAndSeventy = {
-  username: "Adele.Schultz",
+  reason: "limits-exceeded",
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `deletedAt`        | *number*           | :heavy_minus_sign: | N/A                |
-| `username`         | *string*           | :heavy_check_mark: | N/A                |
+| Field                                                                      | Type                                                                       | Required                                                                   | Description                                                                |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `reason`                                                                   | [models.UserEventPayload270Reason](../models/usereventpayload270reason.md) | :heavy_check_mark:                                                         | N/A                                                                        |

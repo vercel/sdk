@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { AllowedMethods } from "@vercel/sdk/models/usereventpayload439next.js";
+import { AllowedMethods } from "@vercel/sdk/models/usereventpayload441nextteamroles.js";
 
 let value: AllowedMethods = "webauthn";
 ```

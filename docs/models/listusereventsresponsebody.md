@@ -22,7 +22,10 @@ let value: ListUserEventsResponseBody = {
         },
       ],
       id: "uev_bfmMjiMnXfnPbT97dGdpJbCN",
-      payload: {},
+      payload: {
+        drainName: "<value>",
+        drainUrl: null,
+      },
       principalId: "<id>",
       text: "You logged in via GitHub",
       type: "login",

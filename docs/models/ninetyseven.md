@@ -5,25 +5,24 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { NinetySeven } from "@vercel/sdk/models/usereventjobpayload629gitcomments.js";
+import { NinetySeven } from "@vercel/sdk/models/usereventjobpayload6210gitcomments.js";
 
 let value: NinetySeven = {
-  envId: "<id>",
-  envKey: "<value>",
+  key: "<key>",
   organizationId: "<id>",
   provider: "<value>",
   repository: "<value>",
-  target: [],
+  visibility: "config",
 };
 ```
 
 ## Fields
 
-| Field                                                                      | Type                                                                       | Required                                                                   | Description                                                                |
-| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| `envId`                                                                    | *string*                                                                   | :heavy_check_mark:                                                         | N/A                                                                        |
-| `envKey`                                                                   | *string*                                                                   | :heavy_check_mark:                                                         | N/A                                                                        |
-| `organizationId`                                                           | *string*                                                                   | :heavy_check_mark:                                                         | N/A                                                                        |
-| `provider`                                                                 | *string*                                                                   | :heavy_check_mark:                                                         | N/A                                                                        |
-| `repository`                                                               | *string*                                                                   | :heavy_check_mark:                                                         | N/A                                                                        |
-| `target`                                                                   | [models.UserEventPayload97Target](../models/usereventpayload97target.md)[] | :heavy_check_mark:                                                         | N/A                                                                        |
+| Field                                        | Type                                         | Required                                     | Description                                  |
+| -------------------------------------------- | -------------------------------------------- | -------------------------------------------- | -------------------------------------------- |
+| `changedFields`                              | *string*[]                                   | :heavy_minus_sign:                           | N/A                                          |
+| `key`                                        | *string*                                     | :heavy_check_mark:                           | N/A                                          |
+| `organizationId`                             | *string*                                     | :heavy_check_mark:                           | N/A                                          |
+| `provider`                                   | *string*                                     | :heavy_check_mark:                           | N/A                                          |
+| `repository`                                 | *string*                                     | :heavy_check_mark:                           | N/A                                          |
+| `visibility`                                 | [models.Visibility](../models/visibility.md) | :heavy_check_mark:                           | N/A                                          |

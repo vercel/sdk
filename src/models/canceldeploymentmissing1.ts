@@ -294,14 +294,14 @@ export type CancelDeploymentBuildMachinePurchaseType = ClosedEnum<
 >;
 
 /**
- * Only `arm64` is recorded, from the project's `resourceConfig.buildMachine.architecture`. Absent means x86_64.
+ * Recorded on every deployment created since December 2026, from the project's `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64.
  */
 export const CancelDeploymentBuildMachineArchitecture = {
   Arm64: "arm64",
   X8664: "x86_64",
 } as const;
 /**
- * Only `arm64` is recorded, from the project's `resourceConfig.buildMachine.architecture`. Absent means x86_64.
+ * Recorded on every deployment created since December 2026, from the project's `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64.
  */
 export type CancelDeploymentBuildMachineArchitecture = ClosedEnum<
   typeof CancelDeploymentBuildMachineArchitecture
@@ -351,7 +351,7 @@ export type BuildMachine2 = {
    */
   purchaseType?: CancelDeploymentBuildMachinePurchaseType | undefined;
   /**
-   * Only `arm64` is recorded, from the project's `resourceConfig.buildMachine.architecture`. Absent means x86_64.
+   * Recorded on every deployment created since December 2026, from the project's `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64.
    */
   architecture?: CancelDeploymentBuildMachineArchitecture | undefined;
   /**
@@ -401,14 +401,14 @@ export type BuildMachinePurchaseType = ClosedEnum<
 >;
 
 /**
- * Only `arm64` is recorded, from the project's `resourceConfig.buildMachine.architecture`. Absent means x86_64.
+ * Recorded on every deployment created since December 2026, from the project's `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64.
  */
 export const BuildMachineArchitecture = {
   Arm64: "arm64",
   X8664: "x86_64",
 } as const;
 /**
- * Only `arm64` is recorded, from the project's `resourceConfig.buildMachine.architecture`. Absent means x86_64.
+ * Recorded on every deployment created since December 2026, from the project's `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64.
  */
 export type BuildMachineArchitecture = ClosedEnum<
   typeof BuildMachineArchitecture
@@ -454,7 +454,7 @@ export type BuildMachine1 = {
    */
   purchaseType?: BuildMachinePurchaseType | undefined;
   /**
-   * Only `arm64` is recorded, from the project's `resourceConfig.buildMachine.architecture`. Absent means x86_64.
+   * Recorded on every deployment created since December 2026, from the project's `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64.
    */
   architecture?: BuildMachineArchitecture | undefined;
   /**

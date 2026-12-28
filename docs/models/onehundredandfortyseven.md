@@ -5,19 +5,21 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { OneHundredAndFortySeven } from "@vercel/sdk/models/usereventpayload123type.js";
+import { OneHundredAndFortySeven } from "@vercel/sdk/models/usereventpayloadkind.js";
 
 let value: OneHundredAndFortySeven = {
+  nextArchitecture: "x86_64",
+  previousArchitecture: "x86_64",
   projectId: "<id>",
   projectName: "<value>",
-  widget: "speed-insights-res",
 };
 ```
 
 ## Fields
 
-| Field                                | Type                                 | Required                             | Description                          |
-| ------------------------------------ | ------------------------------------ | ------------------------------------ | ------------------------------------ |
-| `projectId`                          | *string*                             | :heavy_check_mark:                   | N/A                                  |
-| `projectName`                        | *string*                             | :heavy_check_mark:                   | N/A                                  |
-| `widget`                             | [models.Widget](../models/widget.md) | :heavy_check_mark:                   | N/A                                  |
+| Field                                                            | Type                                                             | Required                                                         | Description                                                      |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
+| `nextArchitecture`                                               | [models.NextArchitecture](../models/nextarchitecture.md)         | :heavy_check_mark:                                               | N/A                                                              |
+| `previousArchitecture`                                           | [models.PreviousArchitecture](../models/previousarchitecture.md) | :heavy_check_mark:                                               | N/A                                                              |
+| `projectId`                                                      | *string*                                                         | :heavy_check_mark:                                               | N/A                                                              |
+| `projectName`                                                    | *string*                                                         | :heavy_check_mark:                                               | N/A                                                              |

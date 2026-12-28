@@ -5,14 +5,13 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FiveHundredAndNinetyTwo } from "@vercel/sdk/models/fivehundredandseventysix.js";
+import { FiveHundredAndNinetyTwo } from "@vercel/sdk/models/fivehundredandeighty.js";
 
 let value: FiveHundredAndNinetyTwo = {
   next: {
     enabled: false,
-  },
-  previous: {
-    enabled: true,
+    includeDrafts: true,
+    scope: "private",
   },
 };
 ```
@@ -21,5 +20,9 @@ let value: FiveHundredAndNinetyTwo = {
 
 | Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
 | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| `next`                                                                         | [models.UserEventPayload592Next](../models/usereventpayload592next.md)         | :heavy_check_mark:                                                             | Mirrors the `security-review` setting value in `@api/api-settings`.            |
-| `previous`                                                                     | [models.UserEventPayload592Previous](../models/usereventpayload592previous.md) | :heavy_check_mark:                                                             | Mirrors the `security-review` setting value in `@api/api-settings`.            |
+| `action`                                                                       | [models.UserEventPayload592Action](../models/usereventpayload592action.md)     | :heavy_minus_sign:                                                             | N/A                                                                            |
+| `codeReviewSelection`                                                          | [models.PayloadCodeReviewSelection](../models/payloadcodereviewselection.md)   | :heavy_minus_sign:                                                             | N/A                                                                            |
+| `endpoint`                                                                     | [models.UserEventPayload592Endpoint](../models/usereventpayload592endpoint.md) | :heavy_minus_sign:                                                             | N/A                                                                            |
+| `next`                                                                         | [models.UserEventPayload592Next](../models/usereventpayload592next.md)         | :heavy_check_mark:                                                             | Automatic code review settings                                                 |
+| `previous`                                                                     | [models.UserEventPayload592Previous](../models/usereventpayload592previous.md) | :heavy_minus_sign:                                                             | Automatic code review settings                                                 |
+| `source`                                                                       | *string*                                                                       | :heavy_minus_sign:                                                             | Caller-reported surface, not proof of a browser interaction or consent.        |

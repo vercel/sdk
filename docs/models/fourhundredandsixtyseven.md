@@ -5,17 +5,24 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndSixtySeven } from "@vercel/sdk/models/usereventpayload439next.js";
+import { FourHundredAndSixtySeven } from "@vercel/sdk/models/usereventpayload441nextteamroles.js";
 
 let value: FourHundredAndSixtySeven = {
-  certificateFingerprints: [],
   connectionId: "<id>",
+  certificateFingerprints: [],
+  liveCertificateFingerprints: [
+    "<value 1>",
+    "<value 2>",
+  ],
 };
 ```
 
 ## Fields
 
-| Field                     | Type                      | Required                  | Description               |
-| ------------------------- | ------------------------- | ------------------------- | ------------------------- |
-| `certificateFingerprints` | *string*[]                | :heavy_check_mark:        | N/A                       |
-| `connectionId`            | *string*                  | :heavy_check_mark:        | N/A                       |
+| Field                         | Type                          | Required                      | Description                   |
+| ----------------------------- | ----------------------------- | ----------------------------- | ----------------------------- |
+| `connectionId`                | *string*                      | :heavy_check_mark:            | N/A                           |
+| `certificateFingerprints`     | *string*[]                    | :heavy_check_mark:            | N/A                           |
+| `attributeMappingChanged`     | *true*                        | :heavy_minus_sign:            | N/A                           |
+| `attributeMappingOnly`        | *true*                        | :heavy_minus_sign:            | N/A                           |
+| `liveCertificateFingerprints` | *string*[]                    | :heavy_check_mark:            | N/A                           |

@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { UserEventPayloadRepositoryScope } from "@vercel/sdk/models/fivehundredandseventysix.js";
+import { UserEventPayloadRepositoryScope } from "@vercel/sdk/models/fivehundredandeighty.js";
 
 let value: UserEventPayloadRepositoryScope = "all";
 ```

@@ -1,24 +1,17 @@
 # UserEventPayload593Previous
 
+Mirrors the `code-review` setting value in `@api/api-settings`.
+
 ## Example Usage
 
 ```typescript
-import { UserEventPayload593Previous } from "@vercel/sdk/models/fivehundredandseventysix.js";
+import { UserEventPayload593Previous } from "@vercel/sdk/models/fivehundredandeighty.js";
 
-let value: UserEventPayload593Previous = {
-  enabled: true,
-};
+let value: UserEventPayload593Previous = {};
 ```
 
 ## Fields
 
-| Field                                                                                                        | Type                                                                                                         | Required                                                                                                     | Description                                                                                                  |
-| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| `enabled`                                                                                                    | *boolean*                                                                                                    | :heavy_check_mark:                                                                                           | N/A                                                                                                          |
-| `repositoryScope`                                                                                            | [models.UserEventPayload593PreviousRepositoryScope](../models/usereventpayload593previousrepositoryscope.md) | :heavy_minus_sign:                                                                                           | N/A                                                                                                          |
-| `attachScreenshots`                                                                                          | *boolean*                                                                                                    | :heavy_minus_sign:                                                                                           | N/A                                                                                                          |
-| `autofix`                                                                                                    | *boolean*                                                                                                    | :heavy_minus_sign:                                                                                           | N/A                                                                                                          |
-| `repositoriesWithAttachScreenshots`                                                                          | *number*                                                                                                     | :heavy_minus_sign:                                                                                           | N/A                                                                                                          |
-| `repositoriesWithAutofix`                                                                                    | *number*                                                                                                     | :heavy_minus_sign:                                                                                           | N/A                                                                                                          |
-| `repositoriesWithoutAttachScreenshots`                                                                       | *number*                                                                                                     | :heavy_minus_sign:                                                                                           | N/A                                                                                                          |
-| `repositoriesWithoutAutofix`                                                                                 | *number*                                                                                                     | :heavy_minus_sign:                                                                                           | N/A                                                                                                          |
+| Field                                                                | Type                                                                 | Required                                                             | Description                                                          |
+| -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `repositoryScope`                                                    | [models.PayloadRepositoryScope](../models/payloadrepositoryscope.md) | :heavy_minus_sign:                                                   | N/A                                                                  |

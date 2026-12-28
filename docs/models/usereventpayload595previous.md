@@ -1,0 +1,24 @@
+# UserEventPayload595Previous
+
+## Example Usage
+
+```typescript
+import { UserEventPayload595Previous } from "@vercel/sdk/models/fivehundredandeighty.js";
+
+let value: UserEventPayload595Previous = {
+  enabled: true,
+};
+```
+
+## Fields
+
+| Field                                                                                                        | Type                                                                                                         | Required                                                                                                     | Description                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `enabled`                                                                                                    | *boolean*                                                                                                    | :heavy_check_mark:                                                                                           | N/A                                                                                                          |
+| `repositoryScope`                                                                                            | [models.UserEventPayload595PreviousRepositoryScope](../models/usereventpayload595previousrepositoryscope.md) | :heavy_minus_sign:                                                                                           | N/A                                                                                                          |
+| `attachScreenshots`                                                                                          | *boolean*                                                                                                    | :heavy_minus_sign:                                                                                           | N/A                                                                                                          |
+| `autofix`                                                                                                    | *boolean*                                                                                                    | :heavy_minus_sign:                                                                                           | N/A                                                                                                          |
+| `repositoriesWithAttachScreenshots`                                                                          | *number*                                                                                                     | :heavy_minus_sign:                                                                                           | N/A                                                                                                          |
+| `repositoriesWithAutofix`                                                                                    | *number*                                                                                                     | :heavy_minus_sign:                                                                                           | N/A                                                                                                          |
+| `repositoriesWithoutAttachScreenshots`                                                                       | *number*                                                                                                     | :heavy_minus_sign:                                                                                           | N/A                                                                                                          |
+| `repositoriesWithoutAutofix`                                                                                 | *number*                                                                                                     | :heavy_minus_sign:                                                                                           | N/A                                                                                                          |

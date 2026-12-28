@@ -5,18 +5,15 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndTwentyNine } from "@vercel/sdk/models/usereventpayloadappliesto.js";
+import { ThreeHundredAndTwentyNine } from "@vercel/sdk/models/usereventpayload322refreshperiod.js";
 
 let value: ThreeHundredAndTwentyNine = {
-  enabled: true,
-  mode: "enforce",
+  countries: [],
 };
 ```
 
 ## Fields
 
-| Field                                                                | Type                                                                 | Required                                                             | Description                                                          |
-| -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `enabled`                                                            | *boolean*                                                            | :heavy_check_mark:                                                   | N/A                                                                  |
-| `mode`                                                               | [models.PayloadMode](../models/payloadmode.md)                       | :heavy_check_mark:                                                   | N/A                                                                  |
-| `via`                                                                | [models.UserEventPayload329Via](../models/usereventpayload329via.md) | :heavy_minus_sign:                                                   | N/A                                                                  |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `countries`        | *string*[]         | :heavy_check_mark: | N/A                |

@@ -5,7 +5,7 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { ThreeHundredAndSixtyFive } from "@vercel/sdk/models/usereventpayloadappliesto.js";
+import { ThreeHundredAndSixtyFive } from "@vercel/sdk/models/usereventpayload322refreshperiod.js";
 
 let value: ThreeHundredAndSixtyFive = {
   configVersion: "<value>",
@@ -14,8 +14,6 @@ let value: ThreeHundredAndSixtyFive = {
 
 ## Fields
 
-| Field                                                              | Type                                                               | Required                                                           | Description                                                        |
-| ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ |
-| `configChangeCount`                                                | *number*                                                           | :heavy_minus_sign:                                                 | N/A                                                                |
-| `configChanges`                                                    | [models.PayloadConfigChanges](../models/payloadconfigchanges.md)[] | :heavy_minus_sign:                                                 | N/A                                                                |
-| `configVersion`                                                    | *models.UserEventPayload365ConfigVersion*                          | :heavy_check_mark:                                                 | N/A                                                                |
+| Field                         | Type                          | Required                      | Description                   |
+| ----------------------------- | ----------------------------- | ----------------------------- | ----------------------------- |
+| `configVersion`               | *models.PayloadConfigVersion* | :heavy_check_mark:            | N/A                           |

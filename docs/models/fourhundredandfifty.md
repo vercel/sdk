@@ -5,19 +5,28 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FourHundredAndFifty } from "@vercel/sdk/models/usereventpayload439next.js";
+import { FourHundredAndFifty } from "@vercel/sdk/models/usereventpayload441nextteamroles.js";
 
 let value: FourHundredAndFifty = {
-  connectionType: "<value>",
+  next: {
+    dsyncMode: "team",
+  },
   organizationId: "<id>",
-  organizationSlug: "<value>",
+  previous: {
+    dsyncMode: "team",
+  },
+  teamId: "<id>",
+  teamName: "<value>",
 };
 ```
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `connectionType`   | *string*           | :heavy_check_mark: | N/A                |
-| `organizationId`   | *string*           | :heavy_check_mark: | N/A                |
-| `organizationSlug` | *string*           | :heavy_check_mark: | N/A                |
+| Field                                                                                                                                                                               | Type                                                                                                                                                                                | Required                                                                                                                                                                            | Description                                                                                                                                                                         |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `next`                                                                                                                                                                              | [models.UserEventPayload450Next](../models/usereventpayload450next.md)                                                                                                              | :heavy_check_mark:                                                                                                                                                                  | N/A                                                                                                                                                                                 |
+| `organizationId`                                                                                                                                                                    | *string*                                                                                                                                                                            | :heavy_check_mark:                                                                                                                                                                  | N/A                                                                                                                                                                                 |
+| `previous`                                                                                                                                                                          | [models.UserEventPayload450Previous](../models/usereventpayload450previous.md)                                                                                                      | :heavy_check_mark:                                                                                                                                                                  | N/A                                                                                                                                                                                 |
+| `startedExit`                                                                                                                                                                       | *boolean*                                                                                                                                                                           | :heavy_minus_sign:                                                                                                                                                                  | True when this records the start of a move off organization Directory Sync. The team switches to `next.dsyncMode` after a job writes the directory's members as stored memberships. |
+| `teamId`                                                                                                                                                                            | *string*                                                                                                                                                                            | :heavy_check_mark:                                                                                                                                                                  | N/A                                                                                                                                                                                 |
+| `teamName`                                                                                                                                                                          | *string*                                                                                                                                                                            | :heavy_check_mark:                                                                                                                                                                  | N/A                                                                                                                                                                                 |

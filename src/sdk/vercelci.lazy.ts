@@ -4,6 +4,10 @@
 
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import {
+  CancelVercelCiInvocationRequest,
+  CancelVercelCiInvocationResponseBody,
+} from "../models/cancelvercelciinvocationop.js";
+import {
   CreateVercelCiTaskAnalysisRequest,
   CreateVercelCiTaskAnalysisResponseBody,
 } from "../models/createvercelcitaskanalysisop.js";
@@ -91,6 +95,10 @@ import {
   SearchVercelCiLogsRequest,
   SearchVercelCiLogsResponseBody,
 } from "../models/searchvercelcilogsop.js";
+import {
+  StopVercelCiInvocationRequest,
+  StopVercelCiInvocationResponseBody,
+} from "../models/stopvercelciinvocationop.js";
 import {
   UpdateVercelCiRepositorySettingsRequest,
   UpdateVercelCiRepositorySettingsResponseBody,
@@ -342,6 +350,46 @@ const vercelCiRetryVercelCiInvocation =
         module.vercelCiRetryVercelCiInvocation(...args).$inspect()
       ),
     )) as typeof import("../funcs/vercelCiRetryVercelCiInvocation.js").vercelCiRetryVercelCiInvocation;
+
+let vercelCiCancelVercelCiInvocation$module:
+  | Promise<typeof import("../funcs/vercelCiCancelVercelCiInvocation.js")>
+  | undefined;
+const vercelCiCancelVercelCiInvocation =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/vercelCiCancelVercelCiInvocation.js").vercelCiCancelVercelCiInvocation
+    >
+  ) =>
+    new APIPromise(
+      (vercelCiCancelVercelCiInvocation$module ??= import(
+        "../funcs/vercelCiCancelVercelCiInvocation.js"
+      ).catch((error: unknown) => {
+        vercelCiCancelVercelCiInvocation$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.vercelCiCancelVercelCiInvocation(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/vercelCiCancelVercelCiInvocation.js").vercelCiCancelVercelCiInvocation;
+
+let vercelCiStopVercelCiInvocation$module:
+  | Promise<typeof import("../funcs/vercelCiStopVercelCiInvocation.js")>
+  | undefined;
+const vercelCiStopVercelCiInvocation =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/vercelCiStopVercelCiInvocation.js").vercelCiStopVercelCiInvocation
+    >
+  ) =>
+    new APIPromise(
+      (vercelCiStopVercelCiInvocation$module ??= import(
+        "../funcs/vercelCiStopVercelCiInvocation.js"
+      ).catch((error: unknown) => {
+        vercelCiStopVercelCiInvocation$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.vercelCiStopVercelCiInvocation(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/vercelCiStopVercelCiInvocation.js").vercelCiStopVercelCiInvocation;
 
 let vercelCiListVercelCiJobDefinitions$module:
   | Promise<typeof import("../funcs/vercelCiListVercelCiJobDefinitions.js")>
@@ -762,6 +810,40 @@ export class VercelCi extends ClientSDK {
     options?: RequestOptions,
   ): Promise<RetryVercelCiInvocationResponseBody> {
     return unwrapAsync(vercelCiRetryVercelCiInvocation(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Cancel an in-progress Vercel CI invocation attempt
+   *
+   * @remarks
+   * Cancel Invocation No new work starts. Work that is already running finishes and keeps its result.
+   */
+  async cancelVercelCiInvocation(
+    request: CancelVercelCiInvocationRequest,
+    options?: RequestOptions,
+  ): Promise<CancelVercelCiInvocationResponseBody> {
+    return unwrapAsync(vercelCiCancelVercelCiInvocation(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Stop an in-progress Vercel CI invocation attempt
+   *
+   * @remarks
+   * Stop Invocation No new work starts, and commands that are running are interrupted.
+   */
+  async stopVercelCiInvocation(
+    request: StopVercelCiInvocationRequest,
+    options?: RequestOptions,
+  ): Promise<StopVercelCiInvocationResponseBody> {
+    return unwrapAsync(vercelCiStopVercelCiInvocation(
       this,
       request,
       options,

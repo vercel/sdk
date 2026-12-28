@@ -20,16 +20,18 @@ export type RotateInstallationCredentialRequest = {
   requestBody?: RotateInstallationCredentialRequestBody | undefined;
 };
 
-export const TokenType = {
+export const RotateInstallationCredentialTokenType = {
   Oauth2Token: "oauth2-token",
 } as const;
-export type TokenType = ClosedEnum<typeof TokenType>;
+export type RotateInstallationCredentialTokenType = ClosedEnum<
+  typeof RotateInstallationCredentialTokenType
+>;
 
 export type RotateInstallationCredentialResponseBody = {
   accessToken: string;
   expiresIn: number;
   scope: string;
-  tokenType: TokenType;
+  tokenType: RotateInstallationCredentialTokenType;
 };
 
 /** @internal */
@@ -101,8 +103,11 @@ export function rotateInstallationCredentialRequestToJSON(
 }
 
 /** @internal */
-export const TokenType$inboundSchema: z.ZodNativeEnum<typeof TokenType> =
-  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(TokenType));
+export const RotateInstallationCredentialTokenType$inboundSchema:
+  z.ZodNativeEnum<typeof RotateInstallationCredentialTokenType> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(RotateInstallationCredentialTokenType)
+    );
 
 /** @internal */
 export const RotateInstallationCredentialResponseBody$inboundSchema: z.ZodType<
@@ -114,7 +119,7 @@ export const RotateInstallationCredentialResponseBody$inboundSchema: z.ZodType<
     access_token: types.string(),
     expires_in: types.number(),
     scope: types.string(),
-    token_type: TokenType$inboundSchema,
+    token_type: RotateInstallationCredentialTokenType$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "access_token": "accessToken",

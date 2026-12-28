@@ -5,31 +5,25 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { TwoHundredAndEightySix } from "@vercel/sdk/models/usereventpayload253actortype.js";
+import { TwoHundredAndEightySix } from "@vercel/sdk/models/twohundredandfiftyeight.js";
 
 let value: TwoHundredAndEightySix = {
-  next: {
-    enabled: false,
-    issuerUrls: [
-      "<value 1>",
-      "<value 2>",
-    ],
+  cadence: "weekly",
+  projectIds: [
+    "<value 1>",
+    "<value 2>",
+  ],
+  team: {
+    id: "<id>",
   },
-  previous: {
-    enabled: false,
-    issuerUrls: [
-      "<value 1>",
-      "<value 2>",
-    ],
-  },
-  scope: "team",
 };
 ```
 
 ## Fields
 
-| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
-| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| `next`                                                                         | [models.UserEventPayload286Next](../models/usereventpayload286next.md)         | :heavy_check_mark:                                                             | N/A                                                                            |
-| `previous`                                                                     | [models.UserEventPayload286Previous](../models/usereventpayload286previous.md) | :heavy_check_mark:                                                             | N/A                                                                            |
-| `scope`                                                                        | [models.UserEventPayload286Scope](../models/usereventpayload286scope.md)       | :heavy_check_mark:                                                             | N/A                                                                            |
+| Field                                                                    | Type                                                                     | Required                                                                 | Description                                                              |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| `cadence`                                                                | [models.Cadence](../models/cadence.md)                                   | :heavy_check_mark:                                                       | N/A                                                                      |
+| `projectIds`                                                             | *string*[]                                                               | :heavy_check_mark:                                                       | N/A                                                                      |
+| `scope`                                                                  | [models.UserEventPayload286Scope](../models/usereventpayload286scope.md) | :heavy_minus_sign:                                                       | N/A                                                                      |
+| `team`                                                                   | [models.UserEventPayload286Team](../models/usereventpayload286team.md)   | :heavy_check_mark:                                                       | N/A                                                                      |

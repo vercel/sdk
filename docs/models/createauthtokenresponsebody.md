@@ -17,6 +17,7 @@ let value: CreateAuthTokenResponseBody = {
     kind: "access-token",
     leakedAt: 1632816536002,
     name: "<value>",
+    organizationId: "org_1a2b3c4d5e6f7g8h9i0j",
     origin: "github",
     prefix: "vcp_",
     revokedAt: 1632816536002,

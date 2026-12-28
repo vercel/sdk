@@ -175,6 +175,10 @@ export type UpdateDrainDelivery2 = {
   headers: { [k: string]: string };
   secret?: string | undefined;
   auth?: UpdateDrainAuthDrains2 | UpdateDrainAuthDrains1 | undefined;
+  /**
+   * Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only supported for `http` and `otlphttp` deliveries. Defaults to `false`.
+   */
+  staticIp?: boolean | undefined;
 };
 
 export const UpdateDrainDeliveryCompression = {
@@ -220,6 +224,10 @@ export type UpdateDrainDelivery1 = {
   headers: { [k: string]: string };
   secret?: string | undefined;
   auth?: UpdateDrainAuth2 | UpdateDrainAuth1 | undefined;
+  /**
+   * Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only supported for `http` and `otlphttp` deliveries. Defaults to `false`.
+   */
+  staticIp?: boolean | undefined;
 };
 
 export type UpdateDrainDelivery =
@@ -740,7 +748,7 @@ export type UpdateDrainResponseBodyDrainsWindow = ClosedEnum<
 >;
 
 /**
- * Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
+ * Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
  */
 export type UpdateDrainResponseBodyDrainsDeliveryStats = {
   /**
@@ -892,7 +900,7 @@ export type UpdateDrainResponseBody2 = {
   teamId?: string | null | undefined;
   updatedAt: number;
   /**
-   * Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
+   * Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
    */
   deliveryStats?: UpdateDrainResponseBodyDrainsDeliveryStats | undefined;
   /**
@@ -1285,7 +1293,7 @@ export type UpdateDrainResponseBodyWindow = ClosedEnum<
 >;
 
 /**
- * Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
+ * Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
  */
 export type UpdateDrainResponseBodyDeliveryStats = {
   /**
@@ -1406,7 +1414,7 @@ export type UpdateDrainResponseBody1 = {
   teamId?: string | null | undefined;
   updatedAt: number;
   /**
-   * Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
+   * Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
    */
   deliveryStats?: UpdateDrainResponseBodyDeliveryStats | undefined;
   /**
@@ -1918,6 +1926,7 @@ export type UpdateDrainDelivery2$Outbound = {
     | UpdateDrainAuthDrains2$Outbound
     | UpdateDrainAuthDrains1$Outbound
     | undefined;
+  staticIp?: boolean | undefined;
 };
 
 /** @internal */
@@ -1936,6 +1945,7 @@ export const UpdateDrainDelivery2$outboundSchema: z.ZodType<
       z.lazy(() => UpdateDrainAuthDrains2$outboundSchema),
       z.lazy(() => UpdateDrainAuthDrains1$outboundSchema),
     ]).optional(),
+    staticIp: z.boolean().optional(),
   })
 );
 
@@ -2061,6 +2071,7 @@ export type UpdateDrainDelivery1$Outbound = {
   headers: { [k: string]: string };
   secret?: string | undefined;
   auth?: UpdateDrainAuth2$Outbound | UpdateDrainAuth1$Outbound | undefined;
+  staticIp?: boolean | undefined;
 };
 
 /** @internal */
@@ -2080,6 +2091,7 @@ export const UpdateDrainDelivery1$outboundSchema: z.ZodType<
       z.lazy(() => UpdateDrainAuth2$outboundSchema),
       z.lazy(() => UpdateDrainAuth1$outboundSchema),
     ]).optional(),
+    staticIp: z.boolean().optional(),
   })
 );
 

@@ -1044,6 +1044,68 @@ export type Options2 = {
   transition: OptionsTransition;
 };
 
+export type AppliesTo2 = {
+  /**
+   * Product aliases identifying items on the selected Plan
+   */
+  productAliases: Array<string>;
+  type: "items";
+};
+
+export type AppliesTo1 = {
+  type: "subscription";
+};
+
+export type OptionsAppliesTo = AppliesTo1 | AppliesTo2;
+
+export const BuyCreditsOptionsBillingType = {
+  Percentage: "percentage",
+} as const;
+export type BuyCreditsOptionsBillingType = ClosedEnum<
+  typeof BuyCreditsOptionsBillingType
+>;
+
+export type Discount = {
+  /**
+   * The percentage reduction, from 0 to 100
+   */
+  percentage: string;
+  type: BuyCreditsOptionsBillingType;
+};
+
+/**
+ * Starts at subscription activation. Finite targets must share a supported billing cadence.
+ */
+export type Duration2 = {
+  type: "forever";
+};
+
+/**
+ * Starts at subscription activation. Finite targets must share a supported billing cadence.
+ */
+export type Duration1 = {
+  /**
+   * The number of billing cycles, including the initial cycle
+   */
+  count: number;
+  type: "cycles";
+};
+
+export type OptionsDuration = Duration1 | Duration2;
+
+/**
+ * Discounts for the initial purchase and recurring billing. Requires subscription_price_write.
+ */
+export type OptionsDiscounts = {
+  appliesTo: AppliesTo1 | AppliesTo2;
+  discount: Discount;
+  duration: Duration1 | Duration2;
+  /**
+   * Optional name for the discount recorded in Orb subscription discount metadata and payment-time credit grant attribution
+   */
+  name?: string | undefined;
+};
+
 /**
  * Additional source subscriptions replaced by this purchase
  */
@@ -1208,6 +1270,10 @@ export type Transition = {
  * Restart-cycle purchase options
  */
 export type Options1 = {
+  /**
+   * Discounts for the initial purchase and recurring billing. Requires subscription_price_write.
+   */
+  discounts?: Array<OptionsDiscounts> | undefined;
   /**
    * The current plan being replaced by this purchase
    */
@@ -3150,6 +3216,195 @@ export function options2FromJSON(
 }
 
 /** @internal */
+export const AppliesTo2$inboundSchema: z.ZodType<
+  AppliesTo2,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    productAliases: z.array(types.string()),
+    type: types.literal("items"),
+  })
+);
+
+export function appliesTo2FromJSON(
+  jsonString: string,
+): SafeParseResult<AppliesTo2, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AppliesTo2$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AppliesTo2' from JSON`,
+  );
+}
+
+/** @internal */
+export const AppliesTo1$inboundSchema: z.ZodType<
+  AppliesTo1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: types.literal("subscription"),
+  })
+);
+
+export function appliesTo1FromJSON(
+  jsonString: string,
+): SafeParseResult<AppliesTo1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AppliesTo1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AppliesTo1' from JSON`,
+  );
+}
+
+/** @internal */
+export const OptionsAppliesTo$inboundSchema: z.ZodType<
+  OptionsAppliesTo,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AppliesTo1$inboundSchema),
+    z.lazy(() => AppliesTo2$inboundSchema),
+  ])
+);
+
+export function optionsAppliesToFromJSON(
+  jsonString: string,
+): SafeParseResult<OptionsAppliesTo, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => OptionsAppliesTo$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'OptionsAppliesTo' from JSON`,
+  );
+}
+
+/** @internal */
+export const BuyCreditsOptionsBillingType$inboundSchema: z.ZodNativeEnum<
+  typeof BuyCreditsOptionsBillingType
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(BuyCreditsOptionsBillingType)
+);
+
+/** @internal */
+export const Discount$inboundSchema: z.ZodType<
+  Discount,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    percentage: types.string(),
+    type: BuyCreditsOptionsBillingType$inboundSchema,
+  })
+);
+
+export function discountFromJSON(
+  jsonString: string,
+): SafeParseResult<Discount, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => Discount$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'Discount' from JSON`,
+  );
+}
+
+/** @internal */
+export const Duration2$inboundSchema: z.ZodType<
+  Duration2,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: types.literal("forever"),
+  })
+);
+
+export function duration2FromJSON(
+  jsonString: string,
+): SafeParseResult<Duration2, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => Duration2$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'Duration2' from JSON`,
+  );
+}
+
+/** @internal */
+export const Duration1$inboundSchema: z.ZodType<
+  Duration1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    count: types.number(),
+    type: types.literal("cycles"),
+  })
+);
+
+export function duration1FromJSON(
+  jsonString: string,
+): SafeParseResult<Duration1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => Duration1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'Duration1' from JSON`,
+  );
+}
+
+/** @internal */
+export const OptionsDuration$inboundSchema: z.ZodType<
+  OptionsDuration,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => Duration1$inboundSchema),
+    z.lazy(() => Duration2$inboundSchema),
+  ])
+);
+
+export function optionsDurationFromJSON(
+  jsonString: string,
+): SafeParseResult<OptionsDuration, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => OptionsDuration$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'OptionsDuration' from JSON`,
+  );
+}
+
+/** @internal */
+export const OptionsDiscounts$inboundSchema: z.ZodType<
+  OptionsDiscounts,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    appliesTo: z.union([
+      z.lazy(() => AppliesTo1$inboundSchema),
+      z.lazy(() => AppliesTo2$inboundSchema),
+    ]),
+    discount: z.lazy(() => Discount$inboundSchema),
+    duration: z.union([
+      z.lazy(() => Duration1$inboundSchema),
+      z.lazy(() => Duration2$inboundSchema),
+    ]),
+    name: types.optional(types.string()),
+  })
+);
+
+export function optionsDiscountsFromJSON(
+  jsonString: string,
+): SafeParseResult<OptionsDiscounts, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => OptionsDiscounts$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'OptionsDiscounts' from JSON`,
+  );
+}
+
+/** @internal */
 export const AdditionalSubscriptions$inboundSchema: z.ZodType<
   AdditionalSubscriptions,
   z.ZodTypeDef,
@@ -3377,6 +3632,9 @@ export const Options1$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    discounts: types.optional(
+      z.array(z.lazy(() => OptionsDiscounts$inboundSchema)),
+    ),
     fromPlan: types.optional(
       z.lazy(() => BuyCreditsOptionsFromPlan$inboundSchema),
     ),

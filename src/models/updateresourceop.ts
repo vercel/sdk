@@ -144,6 +144,12 @@ export type Secrets1 = {
 
 export type UpdateResourceSecrets = Secrets2 | Array<Secrets1>;
 
+export const UpdateResourceUserRole = {
+  Admin: "ADMIN",
+  User: "USER",
+} as const;
+export type UpdateResourceUserRole = ClosedEnum<typeof UpdateResourceUserRole>;
+
 export type UpdateResourceWhen = {
   /**
    * Applies only when the token is minted for one of these roles.
@@ -153,6 +159,7 @@ export type UpdateResourceWhen = {
    * Applies only when the token is minted for one of these environments: `production`, `preview`, `development`, or a custom environment slug. A custom environment also matches `preview`.
    */
   environment?: Array<string> | undefined;
+  userRole?: Array<UpdateResourceUserRole> | undefined;
 };
 
 export type UpdateResourceClaims1 = string | number | boolean;
@@ -185,6 +192,36 @@ export type UpdateResourceCustomClaims = {
   claimRules?: Array<UpdateResourceClaimRules> | undefined;
 };
 
+export const UpdateResourceMarketplaceUserRole = {
+  Admin: "ADMIN",
+  User: "USER",
+} as const;
+export type UpdateResourceMarketplaceUserRole = ClosedEnum<
+  typeof UpdateResourceMarketplaceUserRole
+>;
+
+export type UpdateResourceMarketplaceWhen = {
+  userRole?: Array<UpdateResourceMarketplaceUserRole> | undefined;
+};
+
+export type UpdateResourceMarketplaceClaimRules = {
+  when?: UpdateResourceMarketplaceWhen | undefined;
+  /**
+   * Names of the claims a caller may set when the rule applies. [Standard claims](https://vercel.com/docs/integrations/create-integration/oidc-resource-tokens/claims#standard-claims) cannot be allowed.
+   */
+  allowedClaims: Array<string>;
+};
+
+/**
+ * Claims that can be set when minting a resource token with a user token. A claim set by the caller replaces the value given by custom claims. Never applies to tokens minted with a deployment or project OIDC token.
+ */
+export type UpdateResourceCallerClaims = {
+  /**
+   * Rules that decide which claims a team member can set. A team member can set a claim when a rule names it and either has no `when` or has a `when.user_role` that includes the team member's role on the installation.
+   */
+  claimRules?: Array<UpdateResourceMarketplaceClaimRules> | undefined;
+};
+
 export const CredentialTypes = {
   Static: "static",
   Oidc: "oidc",
@@ -204,6 +241,10 @@ export type UpdateResourceRequestBody = {
    * Custom claims embedded in the resource tokens Vercel mints for this resource.
    */
   customClaims?: UpdateResourceCustomClaims | undefined;
+  /**
+   * Claims that can be set when minting a resource token with a user token. A claim set by the caller replaces the value given by custom claims. Never applies to tokens minted with a deployment or project OIDC token.
+   */
+  callerClaims?: UpdateResourceCallerClaims | undefined;
   /**
    * The credential types the resource accepts: `static` for long-lived secrets, `oidc` for Vercel resource OIDC tokens. Can be set freely while the resource has none. After that, only to confirm a change Vercel requested with a secrets rotation, once it is complete. Without `static`, all long-lived secrets must be expired and removed, and no new ones minted or injected.
    */
@@ -573,9 +614,15 @@ export function updateResourceSecretsToJSON(
 }
 
 /** @internal */
+export const UpdateResourceUserRole$outboundSchema: z.ZodNativeEnum<
+  typeof UpdateResourceUserRole
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(UpdateResourceUserRole));
+
+/** @internal */
 export type UpdateResourceWhen$Outbound = {
   role?: Array<string> | undefined;
   environment?: Array<string> | undefined;
+  user_role?: Array<string> | undefined;
 };
 
 /** @internal */
@@ -587,6 +634,11 @@ export const UpdateResourceWhen$outboundSchema: z.ZodType<
   z.object({
     role: z.array(z.string()).optional(),
     environment: z.array(z.string()).optional(),
+    userRole: z.array(UpdateResourceUserRole$outboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      userRole: "user_role",
+    });
   })
 );
 
@@ -708,6 +760,98 @@ export function updateResourceCustomClaimsToJSON(
 }
 
 /** @internal */
+export const UpdateResourceMarketplaceUserRole$outboundSchema: z.ZodNativeEnum<
+  typeof UpdateResourceMarketplaceUserRole
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(UpdateResourceMarketplaceUserRole)
+);
+
+/** @internal */
+export type UpdateResourceMarketplaceWhen$Outbound = {
+  user_role?: Array<string> | undefined;
+};
+
+/** @internal */
+export const UpdateResourceMarketplaceWhen$outboundSchema: z.ZodType<
+  UpdateResourceMarketplaceWhen$Outbound,
+  z.ZodTypeDef,
+  UpdateResourceMarketplaceWhen
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    userRole: z.array(UpdateResourceMarketplaceUserRole$outboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      userRole: "user_role",
+    });
+  })
+);
+
+export function updateResourceMarketplaceWhenToJSON(
+  updateResourceMarketplaceWhen: UpdateResourceMarketplaceWhen,
+): string {
+  return JSON.stringify(
+    UpdateResourceMarketplaceWhen$outboundSchema.parse(
+      updateResourceMarketplaceWhen,
+    ),
+  );
+}
+
+/** @internal */
+export type UpdateResourceMarketplaceClaimRules$Outbound = {
+  when?: UpdateResourceMarketplaceWhen$Outbound | undefined;
+  allowedClaims: Array<string>;
+};
+
+/** @internal */
+export const UpdateResourceMarketplaceClaimRules$outboundSchema: z.ZodType<
+  UpdateResourceMarketplaceClaimRules$Outbound,
+  z.ZodTypeDef,
+  UpdateResourceMarketplaceClaimRules
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    when: z.lazy(() => UpdateResourceMarketplaceWhen$outboundSchema).optional(),
+    allowedClaims: z.array(z.string()),
+  })
+);
+
+export function updateResourceMarketplaceClaimRulesToJSON(
+  updateResourceMarketplaceClaimRules: UpdateResourceMarketplaceClaimRules,
+): string {
+  return JSON.stringify(
+    UpdateResourceMarketplaceClaimRules$outboundSchema.parse(
+      updateResourceMarketplaceClaimRules,
+    ),
+  );
+}
+
+/** @internal */
+export type UpdateResourceCallerClaims$Outbound = {
+  claimRules?: Array<UpdateResourceMarketplaceClaimRules$Outbound> | undefined;
+};
+
+/** @internal */
+export const UpdateResourceCallerClaims$outboundSchema: z.ZodType<
+  UpdateResourceCallerClaims$Outbound,
+  z.ZodTypeDef,
+  UpdateResourceCallerClaims
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    claimRules: z.array(
+      z.lazy(() => UpdateResourceMarketplaceClaimRules$outboundSchema),
+    ).optional(),
+  })
+);
+
+export function updateResourceCallerClaimsToJSON(
+  updateResourceCallerClaims: UpdateResourceCallerClaims,
+): string {
+  return JSON.stringify(
+    UpdateResourceCallerClaims$outboundSchema.parse(updateResourceCallerClaims),
+  );
+}
+
+/** @internal */
 export const CredentialTypes$outboundSchema: z.ZodNativeEnum<
   typeof CredentialTypes
 > = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(CredentialTypes));
@@ -723,6 +867,7 @@ export type UpdateResourceRequestBody$Outbound = {
   extras?: { [k: string]: any } | undefined;
   secrets?: Secrets2$Outbound | Array<Secrets1$Outbound> | undefined;
   customClaims?: UpdateResourceCustomClaims$Outbound | undefined;
+  callerClaims?: UpdateResourceCallerClaims$Outbound | undefined;
   credentialTypes?: Array<string> | undefined;
 };
 
@@ -749,6 +894,8 @@ export const UpdateResourceRequestBody$outboundSchema: z.ZodType<
       z.array(z.lazy(() => Secrets1$outboundSchema)),
     ]).optional(),
     customClaims: z.lazy(() => UpdateResourceCustomClaims$outboundSchema)
+      .optional(),
+    callerClaims: z.lazy(() => UpdateResourceCallerClaims$outboundSchema)
       .optional(),
     credentialTypes: z.array(CredentialTypes$outboundSchema).optional(),
   })

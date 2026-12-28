@@ -3,14 +3,13 @@
 ## Example Usage
 
 ```typescript
-import { UserEventPayload479Next } from "@vercel/sdk/models/usereventpayload439next.js";
+import { UserEventPayload479Next } from "@vercel/sdk/models/usereventpayload441nextteamroles.js";
 
-let value: UserEventPayload479Next = {};
+let value: UserEventPayload479Next = "block";
 ```
 
-## Fields
+## Values
 
-| Field               | Type                | Required            | Description         |
-| ------------------- | ------------------- | ------------------- | ------------------- |
-| `deploymentSources` | *any*[]             | :heavy_minus_sign:  | N/A                 |
-| `gitSources`        | *any*[]             | :heavy_minus_sign:  | N/A                 |
+```typescript
+"auto-approval" | "block" | "manual-approval"
+```

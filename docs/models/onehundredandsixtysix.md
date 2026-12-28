@@ -5,14 +5,14 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { OneHundredAndSixtySix } from "@vercel/sdk/models/usereventpayload123type.js";
+import { OneHundredAndSixtySix } from "@vercel/sdk/models/usereventpayloadkind.js";
 
 let value: OneHundredAndSixtySix = {
   next: {
-    functionDefaultRegions: [],
+    functionDefaultTimeout: 1698.68,
   },
   previous: {
-    functionDefaultRegions: [],
+    functionDefaultTimeout: 2482.94,
   },
   projectId: "<id>",
   projectName: "<value>",

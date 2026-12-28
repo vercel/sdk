@@ -1,6 +1,6 @@
 # MetricsAggregation
 
-Calculation applied to the matching observations. Supported aggregations depend on the metric. `count` counts rows rather than summing values.
+Calculation applied to the matching observations. Supported aggregations depend on the metric. For built-in `vercel.*.count` metrics, use `count`, not `sum` (`count` returns the total). For `*_count` and numeric measure metrics, `count` counts rows and `sum` sums values.
 
 ## Example Usage
 

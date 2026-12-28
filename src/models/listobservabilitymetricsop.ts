@@ -33,7 +33,7 @@ export type ListObservabilityMetricsRequest = {
    */
   projectId?: Array<string> | undefined;
   /**
-   * Case-insensitive substring of the metric ID, not its description.
+   * Case-insensitive substring matching metric IDs, plus descriptions for system metrics (custom metrics match by ID only).
    */
   search?: string | undefined;
   /**

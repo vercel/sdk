@@ -306357,6 +306357,12 @@
                   "externalId": {
                     "type": "string"
                   },
+                  "name": {
+                    "type": "string"
+                  },
+                  "namespace": {
+                    "type": "string"
+                  },
                   "namespaceId": {
                     "type": "string"
                   },
@@ -306367,8 +306373,7 @@
                 "required": [
                   "claimed",
                   "externalId",
-                  "namespaceId",
-                  "projectId"
+                  "namespaceId"
                 ],
                 "type": "object",
                 "description": "The payload of the event, if requested."

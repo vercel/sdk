@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 79567c4a-05f9-4d65-864d-dfe107aa4e9d
 management:
-  docChecksum: 48a324ff05a5931b78959da62749b103
+  docChecksum: e278abfa86b89409000cb72cbee7dca6
   docVersion: 0.0.1
   speakeasyVersion: 1.814.2
   generationVersion: 2.970.2
-  releaseVersion: 1.28.82
-  configChecksum: 4a93a389418fdc1beb96798bc2edf1df
+  releaseVersion: 1.28.83
+  configChecksum: cebcaa96567b13690f5bec2f60921e19
   repoURL: https://github.com/vercel/sdk.git
   installationURL: https://github.com/vercel/sdk
   published: true
 persistentEdits:
-  generation_id: e711e7bd-c8cf-4491-99fd-cbdd74bac6f6
-  pristine_commit_hash: 588136ffbc38e9c00a0fd8d95258efe54ad25f8f
-  pristine_tree_hash: 441247c6a2c064f531d3db538a7543aaaaf61ceb
+  generation_id: 9f0ec0f8-af7b-4b10-8e21-77cb20735fa8
+  pristine_commit_hash: 5c205ec522a94f8530359e88b8af3322146743c7
+  pristine_tree_hash: ca295c02e0ddf4a6d0746dddea65409c67fe0e92
 features:
   typescript:
     acceptHeaders: 2.81.2
@@ -40155,8 +40155,8 @@ trackedFiles:
     pristine_git_object: 4391bc6735fde00d520adf41dfa160c0a5d85b05
   docs/models/payload.md:
     id: cd93a0338683
-    last_write_checksum: sha1:2bccee1b04906a2b0580b8ea6c9d1b73e7e23525
-    pristine_git_object: dac290a4cbf470d016b03cc41dd6a36554a1ad1f
+    last_write_checksum: sha1:8694825a80a9107bf9946b7608974a5684f3171f
+    pristine_git_object: 77faabcb1eb45767f2103229c945485fff2ac7b7
   docs/models/payload1.md:
     id: 5657148cae7f
     last_write_checksum: sha1:7d5597224f1893548f041133767a3286969fa17b
@@ -48211,8 +48211,8 @@ trackedFiles:
     pristine_git_object: 8d6beedda7edb58560c779982bafa1bb1a65c19c
   docs/models/twohundredandninetytwo.md:
     id: f7d92f0de68c
-    last_write_checksum: sha1:7baec249e241b4ae4480f54b5ea31945d6907799
-    pristine_git_object: 30ae66c4a3592ef9c631143820ffac426821571e
+    last_write_checksum: sha1:83aa17382ee7ff7f37d880d742455c71a1c0be49
+    pristine_git_object: 0f44a07c4e637474366277ccb5833f4dbae502a5
   docs/models/twohundredandone.md:
     id: f2298e162f77
     last_write_checksum: sha1:1851d11e2c7e5a32c90e11a1262800b9b8330a56
@@ -59187,12 +59187,12 @@ trackedFiles:
     pristine_git_object: d7a3f7e83d792b68763aa5902762bd7dd7b95bda
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:ba7ba675032131098eb01e08b86a5a253f772db4
-    pristine_git_object: cf506580c4ad4b8d1319ee464167f9b1b830a764
+    last_write_checksum: sha1:43cebae8023dcae273dca6afe49154c12ce5f06d
+    pristine_git_object: 9fda39f36bd0178d2957b5921b44dd041d2fbe93
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:f580a191f7c63fcb8c1127245031a66546bd1a13
-    pristine_git_object: f141fffc18f6aa87bcfcfabb1d383d8dec9b346c
+    last_write_checksum: sha1:df23cbaffa17ed4eb1969a3b61f9632f84ab5e4e
+    pristine_git_object: 51d6e86de2c4fe22afeada2681f5a51c772a859d
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:dc8229fbd0c675b1f78e40b358b0f836f90ca221
@@ -61375,8 +61375,8 @@ trackedFiles:
     pristine_git_object: 0aebd8b0a4867e35cb3348fc52921c3c0b4725b7
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:387eb49bc17b49e0043e5ca438e0c86470bbcb15
-    pristine_git_object: 27e9f5a9c4a9605e3a1a851c21dd9d949e238a77
+    last_write_checksum: sha1:b8d683b5100bf49b911c85582efa0d1f761781b8
+    pristine_git_object: 78a0d2c5df22cb76ffa71b92052694fafba9b848
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:320ad978da272ff7ef2a1d1efd5d53a81190a936
@@ -63879,8 +63879,8 @@ trackedFiles:
     pristine_git_object: cc3591ed61051b69409e530ee3dcf8d973ec0e44
   src/models/twohundredandfiftyeight.ts:
     id: d11bace625cd
-    last_write_checksum: sha1:e3b06b832366e627ee331326afd9cc9474f6d2d4
-    pristine_git_object: 2bca31647764b6afd0e31ad304ee8ff2f3382790
+    last_write_checksum: sha1:a09ae7e902e64e2f02a4324c1eeb5e0ef2106048
+    pristine_git_object: 82a2849239f610d10d16764e3c6f5cc33899793a
   src/models/unauthorized.ts:
     id: 32b4dfe8b9c4
     last_write_checksum: sha1:87f56b7d0b42b4a8d639b65bc0f2fcc4d39cb945
@@ -64167,8 +64167,8 @@ trackedFiles:
     pristine_git_object: 5f8cbbbf512ebbde23ef981fd864621f6a2555e3
   src/models/userevent.ts:
     id: b4ca51647dbd
-    last_write_checksum: sha1:80d311afaaac14ef729df62af3370d258f54be97
-    pristine_git_object: ec8a6dd54c1d3d30fe182f4d8056e7e78b61a6bb
+    last_write_checksum: sha1:988e7927f0a57bd6583100f5616a9e22d7d77cf4
+    pristine_git_object: 69dcd9afe2772b1d571a5223cd37b6d41b688dd8
   src/models/usereventjobpayload6210gitcomments.ts:
     id: 7d048e8b4db6
     last_write_checksum: sha1:57c05956ff052670d07704570d3fa479c6912d32
@@ -73521,7 +73521,9 @@ generatedTests:
   listDrives: "2026-06-08T17:06:46-06:00"
   getOrCreateDrive: "2026-06-08T17:06:46-06:00"
   deleteDrive: "2026-06-08T17:06:46-06:00"
-releaseNotes: "## Typescript SDK Changes:\n* `vercel.user.listUserEvents()`:  `response.events[]` **Changed** (Breaking ⚠️)\n* `vercel.user.listEventTypes()`:  `response.types[]` **Changed** (Breaking ⚠️)\n* `vercel.integrations.updateIntegrationDeploymentAction()`: \n  *  `request.requestBody.outcomes[].union(2).claimRules[].when.userRole` **Added**\n* `vercel.vercelCi.cancelVercelCiInvocation()`: **Added**\n* `vercel.deployments.updateIntegrationDeploymentAction()`: \n  *  `request.requestBody.outcomes[].union(2).claimRules[].when.userRole` **Added**\n* `vercel.integrations.mintIntegrationResourceToken()`: **Added**\n* `vercel.integrations.createIntegrationStoreDirect()`:  `response.store.product.integration.oidcResourceTokens` **Added**\n* `vercel.drains.createDrain()`: \n  *  `request.requestBody.delivery` **Changed**\n* `vercel.drains.updateDrain()`: \n  *  `request.requestBody.delivery` **Changed**\n* `vercel.drains.testDrain()`: \n  *  `request.requestBody.delivery` **Changed**\n* `vercel.vercelCi.stopVercelCiInvocation()`: **Added**\n* `vercel.billing.buyCredits()`:  `response.union(2).purchaseIntent.configuration.union(subscription).options.union(1).discounts` **Added**\n* `vercel.marketplace.getIntegrationResource()`:  `response` **Changed**\n* `vercel.marketplace.importResource()`: \n  *  `request.requestBody` **Changed**\n* `vercel.marketplace.updateResource()`: \n  *  `request.requestBody` **Changed**\n* `vercel.authentication.listAuthTokens()`:  `response.union(1).tokens[].organizationId` **Added**\n* `vercel.authentication.createAuthToken()`:  `response.token.organizationId` **Added**\n* `vercel.authentication.getAuthToken()`:  `response.token.organizationId` **Added**\n* `vercel.organizations.listOrganizationTeams()`:  `response.teams[].dsyncExitStartedAt` **Added**\n* `vercel.organizations.putOrganizationTeamDsync()`: \n  *  `request.requestBody.replaceLocalDirectory` **Added**\n  *  `response.dsyncExitStartedAt` **Added**\n* `vercel.vercelCi.createVercelCiTaskAnalysis()`:  `error.status[402]` **Added**\n* `vercel.vercelCi.retryVercelCiInvocation()`:  `error.status[402]` **Added**\n"
+releaseNotes: |
+  ## Typescript SDK Changes:
+  * `vercel.user.listUserEvents()`:  `response.events[].payload.union(292)` **Changed**
 generatedFiles:
   - .devcontainer/README.md
   - .devcontainer/devcontainer.json

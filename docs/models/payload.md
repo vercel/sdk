@@ -3042,7 +3042,6 @@ const value: models.TwoHundredAndNinetyTwo = {
   claimed: true,
   externalId: "<id>",
   namespaceId: "<id>",
-  projectId: "<id>",
 };
 ```
 

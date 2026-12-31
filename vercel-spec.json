@@ -22002,6 +22002,9 @@
           "501": {
             "description": ""
           },
+          "503": {
+            "description": ""
+          },
           "504": {
             "description": ""
           }
@@ -23687,6 +23690,9 @@
           "500": {
             "description": ""
           },
+          "503": {
+            "description": ""
+          },
           "504": {
             "description": ""
           }
@@ -23999,6 +24005,9 @@
             "description": ""
           },
           "500": {
+            "description": ""
+          },
+          "503": {
             "description": ""
           }
         },
@@ -24908,6 +24917,9 @@
           },
           "500": {
             "description": "The instance controller did not accept the restart."
+          },
+          "503": {
+            "description": ""
           }
         },
         "parameters": [
@@ -69614,6 +69626,9 @@
           },
           "429": {
             "description": ""
+          },
+          "503": {
+            "description": ""
           }
         },
         "parameters": [
@@ -69711,6 +69726,9 @@
             "description": ""
           },
           "429": {
+            "description": ""
+          },
+          "503": {
             "description": ""
           }
         },
@@ -70107,6 +70125,9 @@
           },
           "500": {
             "description": ""
+          },
+          "503": {
+            "description": ""
           }
         },
         "parameters": [
@@ -70248,6 +70269,9 @@
             "description": ""
           },
           "429": {
+            "description": ""
+          },
+          "503": {
             "description": ""
           }
         },
@@ -70399,6 +70423,9 @@
             "description": ""
           },
           "429": {
+            "description": ""
+          },
+          "503": {
             "description": ""
           }
         },
@@ -70651,6 +70678,9 @@
           },
           "429": {
             "description": ""
+          },
+          "503": {
+            "description": ""
           }
         },
         "parameters": [
@@ -70761,6 +70791,9 @@
           },
           "429": {
             "description": ""
+          },
+          "503": {
+            "description": ""
           }
         },
         "parameters": [
@@ -70867,6 +70900,9 @@
             "description": ""
           },
           "429": {
+            "description": ""
+          },
+          "503": {
             "description": ""
           }
         },
@@ -71009,6 +71045,9 @@
             "description": ""
           },
           "429": {
+            "description": ""
+          },
+          "503": {
             "description": ""
           }
         },
@@ -71174,6 +71213,9 @@
           },
           "429": {
             "description": ""
+          },
+          "503": {
+            "description": ""
           }
         },
         "parameters": [
@@ -71298,6 +71340,9 @@
           },
           "429": {
             "description": ""
+          },
+          "503": {
+            "description": ""
           }
         },
         "parameters": [
@@ -71388,6 +71433,9 @@
             "description": ""
           },
           "429": {
+            "description": ""
+          },
+          "503": {
             "description": ""
           }
         },
@@ -71540,6 +71588,9 @@
           },
           "429": {
             "description": ""
+          },
+          "503": {
+            "description": ""
           }
         },
         "parameters": [
@@ -71666,6 +71717,9 @@
           },
           "429": {
             "description": ""
+          },
+          "503": {
+            "description": ""
           }
         },
         "parameters": [
@@ -71788,6 +71842,9 @@
             "description": ""
           },
           "429": {
+            "description": ""
+          },
+          "503": {
             "description": ""
           }
         },
@@ -71920,6 +71977,9 @@
             "description": ""
           },
           "429": {
+            "description": ""
+          },
+          "503": {
             "description": ""
           }
         },
@@ -72185,6 +72245,9 @@
             "description": ""
           },
           "500": {
+            "description": ""
+          },
+          "503": {
             "description": ""
           }
         },
@@ -76953,6 +77016,9 @@
             "description": ""
           },
           "413": {
+            "description": ""
+          },
+          "503": {
             "description": ""
           }
         },
@@ -206339,6 +206405,9 @@
           },
           "500": {
             "description": ""
+          },
+          "503": {
+            "description": ""
           }
         },
         "parameters": [
@@ -207383,6 +207452,9 @@
           },
           "429": {
             "description": ""
+          },
+          "503": {
+            "description": ""
           }
         },
         "parameters": [
@@ -207484,6 +207556,9 @@
             "description": ""
           },
           "429": {
+            "description": ""
+          },
+          "503": {
             "description": ""
           }
         },
@@ -208051,6 +208126,9 @@
           },
           "429": {
             "description": ""
+          },
+          "503": {
+            "description": ""
           }
         },
         "parameters": [
@@ -208137,6 +208215,9 @@
             "description": ""
           },
           "429": {
+            "description": ""
+          },
+          "503": {
             "description": ""
           }
         },
@@ -208408,6 +208489,9 @@
             "description": ""
           },
           "500": {
+            "description": ""
+          },
+          "503": {
             "description": ""
           }
         },
@@ -209461,6 +209545,9 @@
           "429": {
             "description": ""
           },
+          "503": {
+            "description": ""
+          },
           "504": {
             "description": ""
           }
@@ -209576,6 +209663,9 @@
             "description": ""
           },
           "429": {
+            "description": ""
+          },
+          "503": {
             "description": ""
           }
         },
@@ -209732,6 +209822,9 @@
             "description": ""
           },
           "429": {
+            "description": ""
+          },
+          "503": {
             "description": ""
           }
         },
@@ -209897,6 +209990,9 @@
           },
           "429": {
             "description": ""
+          },
+          "503": {
+            "description": ""
           }
         },
         "parameters": [
@@ -210009,6 +210105,9 @@
             "description": ""
           },
           "429": {
+            "description": ""
+          },
+          "503": {
             "description": ""
           }
         },
@@ -210136,6 +210235,9 @@
             "description": ""
           },
           "502": {
+            "description": ""
+          },
+          "503": {
             "description": ""
           },
           "504": {
@@ -210314,6 +210416,9 @@
           },
           "429": {
             "description": ""
+          },
+          "503": {
+            "description": ""
           }
         },
         "parameters": [
@@ -210438,6 +210543,9 @@
           },
           "500": {
             "description": ""
+          },
+          "503": {
+            "description": ""
           }
         },
         "parameters": [
@@ -210527,6 +210635,9 @@
             "description": ""
           },
           "500": {
+            "description": ""
+          },
+          "503": {
             "description": ""
           }
         },
@@ -210638,6 +210749,9 @@
             "description": ""
           },
           "500": {
+            "description": ""
+          },
+          "503": {
             "description": ""
           }
         },
@@ -211126,6 +211240,9 @@
           },
           "429": {
             "description": ""
+          },
+          "503": {
+            "description": ""
           }
         },
         "parameters": [
@@ -211229,6 +211346,9 @@
             "description": ""
           },
           "429": {
+            "description": ""
+          },
+          "503": {
             "description": ""
           }
         },
@@ -211339,6 +211459,9 @@
           },
           "429": {
             "description": ""
+          },
+          "503": {
+            "description": ""
           }
         },
         "parameters": [
@@ -211445,6 +211568,9 @@
             "description": ""
           },
           "500": {
+            "description": ""
+          },
+          "503": {
             "description": ""
           },
           "504": {
@@ -211573,6 +211699,9 @@
             "description": ""
           },
           "500": {
+            "description": ""
+          },
+          "503": {
             "description": ""
           }
         },
@@ -212356,6 +212485,9 @@
             "description": ""
           },
           "500": {
+            "description": ""
+          },
+          "503": {
             "description": ""
           }
         },
@@ -213223,6 +213355,9 @@
           "500": {
             "description": ""
           },
+          "503": {
+            "description": ""
+          },
           "504": {
             "description": ""
           }
@@ -213349,6 +213484,9 @@
             "description": ""
           },
           "500": {
+            "description": ""
+          },
+          "503": {
             "description": ""
           }
         },
@@ -214139,6 +214277,9 @@
             "description": ""
           },
           "500": {
+            "description": ""
+          },
+          "503": {
             "description": ""
           }
         },
@@ -264878,6 +265019,9 @@
           },
           "410": {
             "description": ""
+          },
+          "503": {
+            "description": ""
           }
         },
         "parameters": [
@@ -264964,6 +265108,9 @@
             "description": ""
           },
           "410": {
+            "description": ""
+          },
+          "503": {
             "description": ""
           }
         },
@@ -265066,6 +265213,9 @@
           },
           "410": {
             "description": ""
+          },
+          "503": {
+            "description": ""
           }
         },
         "parameters": [
@@ -265144,6 +265294,9 @@
             "description": ""
           },
           "410": {
+            "description": ""
+          },
+          "503": {
             "description": ""
           }
         },
@@ -265225,6 +265378,9 @@
             "description": ""
           },
           "410": {
+            "description": ""
+          },
+          "503": {
             "description": ""
           }
         },
@@ -265344,6 +265500,9 @@
           },
           "410": {
             "description": ""
+          },
+          "503": {
+            "description": ""
           }
         },
         "parameters": [
@@ -265448,6 +265607,9 @@
             "description": ""
           },
           "410": {
+            "description": ""
+          },
+          "503": {
             "description": ""
           }
         },
@@ -265554,6 +265716,9 @@
           },
           "410": {
             "description": ""
+          },
+          "503": {
+            "description": ""
           }
         },
         "parameters": [
@@ -265655,6 +265820,9 @@
             "description": ""
           },
           "410": {
+            "description": ""
+          },
+          "503": {
             "description": ""
           }
         },
@@ -265809,6 +265977,9 @@
           },
           "410": {
             "description": ""
+          },
+          "503": {
+            "description": ""
           }
         },
         "parameters": [
@@ -265949,6 +266120,9 @@
           },
           "410": {
             "description": ""
+          },
+          "503": {
+            "description": ""
           }
         },
         "parameters": [
@@ -266047,6 +266221,9 @@
           },
           "410": {
             "description": ""
+          },
+          "503": {
+            "description": ""
           }
         },
         "parameters": [
@@ -266139,6 +266316,9 @@
           },
           "410": {
             "description": ""
+          },
+          "503": {
+            "description": ""
           }
         },
         "parameters": [
@@ -266228,6 +266408,9 @@
           },
           "410": {
             "description": ""
+          },
+          "503": {
+            "description": ""
           }
         },
         "parameters": []
@@ -266269,6 +266452,9 @@
             "description": ""
           },
           "410": {
+            "description": ""
+          },
+          "503": {
             "description": ""
           }
         },
@@ -266356,6 +266542,9 @@
           },
           "416": {
             "description": ""
+          },
+          "503": {
+            "description": ""
           }
         },
         "parameters": [
@@ -266441,6 +266630,9 @@
             "description": ""
           },
           "410": {
+            "description": ""
+          },
+          "503": {
             "description": ""
           }
         },
@@ -266537,6 +266729,9 @@
           },
           "410": {
             "description": ""
+          },
+          "503": {
+            "description": ""
           }
         },
         "parameters": [
@@ -266629,6 +266824,9 @@
             "description": ""
           },
           "410": {
+            "description": ""
+          },
+          "503": {
             "description": ""
           }
         },
@@ -266729,6 +266927,9 @@
           },
           "413": {
             "description": ""
+          },
+          "503": {
+            "description": ""
           }
         },
         "parameters": [
@@ -266827,6 +267028,9 @@
             "description": ""
           },
           "413": {
+            "description": ""
+          },
+          "503": {
             "description": ""
           }
         },
@@ -266935,6 +267139,9 @@
             "description": ""
           },
           "410": {
+            "description": ""
+          },
+          "503": {
             "description": ""
           }
         },
@@ -267045,6 +267252,9 @@
           },
           "413": {
             "description": ""
+          },
+          "503": {
+            "description": ""
           }
         },
         "parameters": [
@@ -267138,6 +267348,9 @@
           },
           "410": {
             "description": ""
+          },
+          "503": {
+            "description": ""
           }
         },
         "parameters": [
@@ -267220,6 +267433,9 @@
             "description": ""
           },
           "410": {
+            "description": ""
+          },
+          "503": {
             "description": ""
           }
         },
@@ -267313,6 +267529,9 @@
             "description": ""
           },
           "410": {
+            "description": ""
+          },
+          "503": {
             "description": ""
           }
         },
@@ -267423,6 +267642,9 @@
             "description": ""
           },
           "410": {
+            "description": ""
+          },
+          "503": {
             "description": ""
           }
         },
@@ -281772,6 +281994,120 @@
             }
           }
         }
+      },
+      "get": {
+        "description": "Get the shareable links of the alias or deployment URL. The caller needs the same permissions as to create a shareable link.",
+        "operationId": "getUrlProtectionBypass",
+        "security": [
+          {
+            "bearerToken": []
+          }
+        ],
+        "summary": "Get the shareable links for a URL",
+        "tags": [
+          "aliases"
+        ],
+        "responses": {
+          "200": {
+            "description": "The shareable links of the URL, keyed by secret. Empty when there is none.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "customShareableLink": {
+                      "properties": {
+                        "authFailCallback": {
+                          "type": "string"
+                        },
+                        "shareParam": {
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "protectionBypass": {
+                      "additionalProperties": {
+                        "properties": {
+                          "createdAt": {
+                            "type": "number"
+                          },
+                          "createdBy": {
+                            "type": "string"
+                          },
+                          "expires": {
+                            "type": "number"
+                          },
+                          "scope": {
+                            "type": "string",
+                            "enum": [
+                              "shareable-link"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "createdAt",
+                          "createdBy",
+                          "scope"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "protectionBypass"
+                  ],
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "One of the provided values in the request query is invalid."
+          },
+          "401": {
+            "description": "The request is not authorized."
+          },
+          "403": {
+            "description": ""
+          },
+          "404": {
+            "description": ""
+          },
+          "410": {
+            "description": ""
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "description": "The alias or deployment ID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The alias or deployment ID"
+            }
+          },
+          {
+            "description": "The Team identifier to perform the request on behalf of.",
+            "in": "query",
+            "name": "teamId",
+            "schema": {
+              "type": "string",
+              "example": "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+            }
+          },
+          {
+            "description": "The Team slug to perform the request on behalf of.",
+            "in": "query",
+            "name": "slug",
+            "schema": {
+              "type": "string",
+              "example": "my-team-url-slug"
+            }
+          }
+        ]
       }
     },
     "/v8/certs/{id}": {
@@ -293455,6 +293791,30 @@
                   "alias": {
                     "type": "string"
                   },
+                  "aliasId": {
+                    "type": "string"
+                  },
+                  "projectId": {
+                    "type": "string"
+                  },
+                  "projectName": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "alias",
+                  "aliasId",
+                  "projectId",
+                  "projectName"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "alias": {
+                    "type": "string"
+                  },
                   "deploymentUrl": {
                     "type": "string"
                   }
@@ -297972,6 +298332,14 @@
                   "integrationName": {
                     "type": "string"
                   },
+                  "oidcAuthMode": {
+                    "type": "string",
+                    "enum": [
+                      "jwt_bearer",
+                      "token_exchange"
+                    ],
+                    "description": "Present when the drain's deliveries authenticate with OIDC."
+                  },
                   "staticIp": {
                     "type": "boolean",
                     "enum": [
@@ -297990,30 +298358,6 @@
               },
               {
                 "properties": {
-                  "drainName": {
-                    "nullable": true,
-                    "type": "string"
-                  },
-                  "drainUrl": {
-                    "nullable": true,
-                    "type": "string"
-                  },
-                  "id": {
-                    "type": "string"
-                  },
-                  "integrationName": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "drainName",
-                  "drainUrl"
-                ],
-                "type": "object",
-                "description": "The payload of the event, if requested."
-              },
-              {
-                "properties": {
                   "drainUrl": {
                     "nullable": true,
                     "type": "string"
@@ -298043,6 +298387,24 @@
                   },
                   "integrationName": {
                     "type": "string"
+                  },
+                  "oidcAuthMode": {
+                    "type": "string",
+                    "enum": [
+                      "jwt_bearer",
+                      "none",
+                      "token_exchange"
+                    ],
+                    "description": "The drain's OIDC authentication mode after the update, when the mode changed; 'none' when OIDC is off."
+                  },
+                  "previousOidcAuthMode": {
+                    "type": "string",
+                    "enum": [
+                      "jwt_bearer",
+                      "none",
+                      "token_exchange"
+                    ],
+                    "description": "The drain's OIDC authentication mode before the update, when the mode changed; 'none' when OIDC was off."
                   },
                   "previousStaticIp": {
                     "type": "boolean",
@@ -306357,6 +306719,12 @@
                   "externalId": {
                     "type": "string"
                   },
+                  "name": {
+                    "type": "string"
+                  },
+                  "namespace": {
+                    "type": "string"
+                  },
                   "namespaceId": {
                     "type": "string"
                   },
@@ -306367,8 +306735,7 @@
                 "required": [
                   "claimed",
                   "externalId",
-                  "namespaceId",
-                  "projectId"
+                  "namespaceId"
                 ],
                 "type": "object",
                 "description": "The payload of the event, if requested."
@@ -321300,6 +321667,7 @@
               "alias-invite-revoked",
               "alias-protection-bypass-created",
               "alias-protection-bypass-exception",
+              "alias-protection-bypass-read",
               "alias-protection-bypass-regenerated",
               "alias-protection-bypass-revoked",
               "alias-system",
@@ -322464,6 +322832,7 @@
               "alias-invite-revoked",
               "alias-protection-bypass-created",
               "alias-protection-bypass-exception",
+              "alias-protection-bypass-read",
               "alias-protection-bypass-regenerated",
               "alias-protection-bypass-revoked",
               "alias-system",
@@ -323386,6 +323755,7 @@
                 "alias-invite-revoked",
                 "alias-protection-bypass-created",
                 "alias-protection-bypass-exception",
+                "alias-protection-bypass-read",
                 "alias-protection-bypass-regenerated",
                 "alias-protection-bypass-revoked",
                 "alias-system",

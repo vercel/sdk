@@ -13,6 +13,10 @@ import {
 } from "../models/deletealiasop.js";
 import { GetAliasRequest, GetAliasResponseBody } from "../models/getaliasop.js";
 import {
+  GetUrlProtectionBypassRequest,
+  GetUrlProtectionBypassResponseBody,
+} from "../models/geturlprotectionbypassop.js";
+import {
   ListAliasesRequest,
   ListAliasesResponseBody,
 } from "../models/listaliasesop.js";
@@ -133,6 +137,26 @@ const aliasesPatchUrlProtectionBypass =
       ),
     )) as typeof import("../funcs/aliasesPatchUrlProtectionBypass.js").aliasesPatchUrlProtectionBypass;
 
+let aliasesGetUrlProtectionBypass$module:
+  | Promise<typeof import("../funcs/aliasesGetUrlProtectionBypass.js")>
+  | undefined;
+const aliasesGetUrlProtectionBypass =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/aliasesGetUrlProtectionBypass.js").aliasesGetUrlProtectionBypass
+    >
+  ) =>
+    new APIPromise(
+      (aliasesGetUrlProtectionBypass$module ??= import(
+        "../funcs/aliasesGetUrlProtectionBypass.js"
+      ).catch((error: unknown) => {
+        aliasesGetUrlProtectionBypass$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.aliasesGetUrlProtectionBypass(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/aliasesGetUrlProtectionBypass.js").aliasesGetUrlProtectionBypass;
+
 export class Aliases extends ClientSDK {
   /**
    * List Deployment Aliases
@@ -230,6 +254,23 @@ export class Aliases extends ClientSDK {
     options?: RequestOptions,
   ): Promise<{ [k: string]: any }> {
     return unwrapAsync(aliasesPatchUrlProtectionBypass(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Get the shareable links for a URL
+   *
+   * @remarks
+   * Get the shareable links of the alias or deployment URL. The caller needs the same permissions as to create a shareable link.
+   */
+  async getUrlProtectionBypass(
+    request: GetUrlProtectionBypassRequest,
+    options?: RequestOptions,
+  ): Promise<GetUrlProtectionBypassResponseBody> {
+    return unwrapAsync(aliasesGetUrlProtectionBypass(
       this,
       request,
       options,

@@ -5,11 +5,11 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { SeventyThree } from "@vercel/sdk/models/usereventjobpayload6210gitcomments.js";
+import { SeventyThree } from "@vercel/sdk/models/usereventjobpayload6311provider.js";
 
 let value: SeventyThree = {
-  cdnEnabled: false,
   name: "<value>",
+  price: 5049.43,
 };
 ```
 
@@ -17,5 +17,6 @@ let value: SeventyThree = {
 
 | Field              | Type               | Required           | Description        |
 | ------------------ | ------------------ | ------------------ | ------------------ |
-| `cdnEnabled`       | *boolean*          | :heavy_check_mark: | N/A                |
+| `currency`         | *string*           | :heavy_minus_sign: | N/A                |
 | `name`             | *string*           | :heavy_check_mark: | N/A                |
+| `price`            | *number*           | :heavy_check_mark: | N/A                |

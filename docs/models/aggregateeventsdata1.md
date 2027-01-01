@@ -6,7 +6,7 @@
 import { AggregateEventsData1 } from "@vercel/sdk/models/aggregateeventsop.js";
 
 let value: AggregateEventsData1 = {
-  timestamp: new Date("2024-05-15T19:22:32.075Z"),
+  timestamp: new Date("2025-05-16T16:24:06.096Z"),
 };
 ```
 

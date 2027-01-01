@@ -6,11 +6,11 @@
 import { SubmitBillingDataRequestBody } from "@vercel/sdk/models/submitbillingdataop.js";
 
 let value: SubmitBillingDataRequestBody = {
-  timestamp: new Date("2024-04-29T22:37:34.257Z"),
-  eod: new Date("2026-06-29T07:32:07.538Z"),
+  timestamp: new Date("2025-04-30T19:59:58.915Z"),
+  eod: new Date("2027-06-29T11:36:05.560Z"),
   period: {
-    start: new Date("2025-09-03T00:54:32.604Z"),
-    end: new Date("2025-05-12T10:42:22.084Z"),
+    start: new Date("2026-09-03T11:31:43.195Z"),
+    end: new Date("2026-05-12T23:48:47.356Z"),
   },
   billing: {
     items: [

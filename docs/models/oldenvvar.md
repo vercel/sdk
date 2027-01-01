@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { OldEnvVar } from "@vercel/sdk/models/usereventjobpayload6210gitcomments.js";
+import { OldEnvVar } from "@vercel/sdk/models/usereventjobpayload6311provider.js";
 
 let value: OldEnvVar = {
   created: new Date("2021-02-10T13:11:49.180Z"),

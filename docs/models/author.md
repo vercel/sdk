@@ -3,7 +3,7 @@
 ## Example Usage
 
 ```typescript
-import { Author } from "@vercel/sdk/models/fromplan.js";
+import { Author } from "@vercel/sdk/models/deployment.js";
 
 let value: Author = {
   date: "2024-08-24",

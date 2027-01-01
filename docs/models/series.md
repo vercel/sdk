@@ -6,7 +6,7 @@
 import { Series } from "@vercel/sdk/models/queryobservabilitymetricsop.js";
 
 let value: Series = {
-  timestamp: new Date("2025-03-03T12:41:13.654Z"),
+  timestamp: new Date("2026-03-04T03:19:30.667Z"),
   dimensions: {},
   values: {
     "key": 922.34,

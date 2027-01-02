@@ -5,11 +5,10 @@ The payload of the event, if requested.
 ## Example Usage
 
 ```typescript
-import { FortyNine } from "@vercel/sdk/models/fromplan.js";
+import { FortyNine } from "@vercel/sdk/models/deployment.js";
 
 let value: FortyNine = {
   githubLogin: "<value>",
-  host: "teeming-inspection.net",
 };
 ```
 
@@ -18,4 +17,3 @@ let value: FortyNine = {
 | Field              | Type               | Required           | Description        |
 | ------------------ | ------------------ | ------------------ | ------------------ |
 | `githubLogin`      | *string*           | :heavy_check_mark: | N/A                |
-| `host`             | *string*           | :heavy_check_mark: | N/A                |

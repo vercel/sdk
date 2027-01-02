@@ -32,8 +32,8 @@ let value: QueryObservabilityMetricsRequest = {
       ownerId: "<id>",
     },
     timeRange: {
-      start: new Date("2026-01-15T14:36:25.213Z"),
-      end: new Date("2025-05-28T22:27:27.167Z"),
+      start: new Date("2027-01-15T22:16:47.306Z"),
+      end: new Date("2026-05-29T11:12:12.526Z"),
     },
   },
 };

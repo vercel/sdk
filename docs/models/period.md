@@ -8,8 +8,8 @@ Period for the billing cycle. The period end date cannot be older than 30 days e
 import { Period } from "@vercel/sdk/models/submitbillingdataop.js";
 
 let value: Period = {
-  start: new Date("2025-04-17T01:12:19.083Z"),
-  end: new Date("2024-06-04T12:48:35.305Z"),
+  start: new Date("2026-04-17T14:52:06.365Z"),
+  end: new Date("2025-06-05T09:24:14.251Z"),
 };
 ```
 

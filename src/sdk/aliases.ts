@@ -5,6 +5,7 @@
 import { aliasesAssignAlias } from "../funcs/aliasesAssignAlias.js";
 import { aliasesDeleteAlias } from "../funcs/aliasesDeleteAlias.js";
 import { aliasesGetAlias } from "../funcs/aliasesGetAlias.js";
+import { aliasesGetUrlProtectionBypass } from "../funcs/aliasesGetUrlProtectionBypass.js";
 import { aliasesListAliases } from "../funcs/aliasesListAliases.js";
 import { aliasesListDeploymentAliases } from "../funcs/aliasesListDeploymentAliases.js";
 import { aliasesPatchUrlProtectionBypass } from "../funcs/aliasesPatchUrlProtectionBypass.js";
@@ -18,6 +19,10 @@ import {
   DeleteAliasResponseBody,
 } from "../models/deletealiasop.js";
 import { GetAliasRequest, GetAliasResponseBody } from "../models/getaliasop.js";
+import {
+  GetUrlProtectionBypassRequest,
+  GetUrlProtectionBypassResponseBody,
+} from "../models/geturlprotectionbypassop.js";
 import {
   ListAliasesRequest,
   ListAliasesResponseBody,
@@ -126,6 +131,23 @@ export class Aliases extends ClientSDK {
     options?: RequestOptions,
   ): Promise<{ [k: string]: any }> {
     return unwrapAsync(aliasesPatchUrlProtectionBypass(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Get the shareable links for a URL
+   *
+   * @remarks
+   * Get the shareable links of the alias or deployment URL. The caller needs the same permissions as to create a shareable link.
+   */
+  async getUrlProtectionBypass(
+    request: GetUrlProtectionBypassRequest,
+    options?: RequestOptions,
+  ): Promise<GetUrlProtectionBypassResponseBody> {
+    return unwrapAsync(aliasesGetUrlProtectionBypass(
       this,
       request,
       options,

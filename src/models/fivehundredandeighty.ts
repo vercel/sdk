@@ -1278,6 +1278,7 @@ export type FiveHundredAndNinetySix = {
 export const UserEventPayload595RepositoryScope = {
   All: "all",
   None: "none",
+  ProjectLinked: "project-linked",
   Selected: "selected",
 } as const;
 export type UserEventPayload595RepositoryScope = ClosedEnum<
@@ -1298,6 +1299,7 @@ export type UserEventPayload595Next = {
 export const UserEventPayload595PreviousRepositoryScope = {
   All: "all",
   None: "none",
+  ProjectLinked: "project-linked",
   Selected: "selected",
 } as const;
 export type UserEventPayload595PreviousRepositoryScope = ClosedEnum<
@@ -1335,6 +1337,7 @@ export type UserEventPayloadProjectScope = ClosedEnum<
 export const UserEventPayloadRepositoryScope = {
   All: "all",
   None: "none",
+  ProjectLinked: "project-linked",
   Selected: "selected",
 } as const;
 export type UserEventPayloadRepositoryScope = ClosedEnum<
@@ -1361,6 +1364,7 @@ export type PayloadProjectScope = ClosedEnum<typeof PayloadProjectScope>;
 export const UserEventPayload594RepositoryScope = {
   All: "all",
   None: "none",
+  ProjectLinked: "project-linked",
   Selected: "selected",
 } as const;
 export type UserEventPayload594RepositoryScope = ClosedEnum<
@@ -1394,6 +1398,7 @@ export type FiveHundredAndNinetyFour = {
 export const RepositoryScope = {
   All: "all",
   None: "none",
+  ProjectLinked: "project-linked",
   Selected: "selected",
 } as const;
 export type RepositoryScope = ClosedEnum<typeof RepositoryScope>;
@@ -1408,6 +1413,7 @@ export type UserEventPayload593Next = {
 export const PayloadRepositoryScope = {
   All: "all",
   None: "none",
+  ProjectLinked: "project-linked",
   Selected: "selected",
 } as const;
 export type PayloadRepositoryScope = ClosedEnum<typeof PayloadRepositoryScope>;

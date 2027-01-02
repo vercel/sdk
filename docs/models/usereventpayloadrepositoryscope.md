@@ -11,5 +11,5 @@ let value: UserEventPayloadRepositoryScope = "all";
 ## Values
 
 ```typescript
-"all" | "none" | "selected"
+"all" | "none" | "project-linked" | "selected"
 ```

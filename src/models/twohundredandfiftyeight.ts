@@ -685,8 +685,10 @@ export type TwoHundredAndNinetyThree = {
 export type TwoHundredAndNinetyTwo = {
   claimed: boolean;
   externalId: string;
+  name?: string | undefined;
+  namespace?: string | undefined;
   namespaceId: string;
-  projectId: string;
+  projectId?: string | undefined;
 };
 
 /**
@@ -2809,8 +2811,10 @@ export const TwoHundredAndNinetyTwo$inboundSchema: z.ZodType<
   z.object({
     claimed: types.boolean(),
     externalId: types.string(),
+    name: types.optional(types.string()),
+    namespace: types.optional(types.string()),
     namespaceId: types.string(),
-    projectId: types.string(),
+    projectId: types.optional(types.string()),
   })
 );
 

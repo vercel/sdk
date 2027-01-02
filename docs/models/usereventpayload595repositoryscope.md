@@ -5,11 +5,11 @@
 ```typescript
 import { UserEventPayload595RepositoryScope } from "@vercel/sdk/models/fivehundredandeighty.js";
 
-let value: UserEventPayload595RepositoryScope = "none";
+let value: UserEventPayload595RepositoryScope = "project-linked";
 ```
 
 ## Values
 
 ```typescript
-"all" | "none" | "selected"
+"all" | "none" | "project-linked" | "selected"
 ```

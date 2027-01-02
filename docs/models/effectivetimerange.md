@@ -8,8 +8,8 @@ Time range used to calculate the results after alignment to bucket boundaries.
 import { EffectiveTimeRange } from "@vercel/sdk/models/queryobservabilitymetricsop.js";
 
 let value: EffectiveTimeRange = {
-  start: new Date("2026-03-31T17:12:04.999Z"),
-  end: new Date("2025-05-03T12:32:44.423Z"),
+  start: new Date("2027-03-31T23:13:46.162Z"),
+  end: new Date("2026-05-04T01:50:53.142Z"),
 };
 ```
 

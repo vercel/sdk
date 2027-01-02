@@ -6,8 +6,8 @@
 import { AcceptedPolicies } from "@vercel/sdk/models/acceptprojecttransferrequestop.js";
 
 let value: AcceptedPolicies = {
-  eula: new Date("2025-03-17T08:03:51.448Z"),
-  privacy: new Date("2026-01-02T10:20:13.120Z"),
+  eula: new Date("2026-03-17T22:23:59.996Z"),
+  privacy: new Date("2027-01-02T18:17:54.057Z"),
 };
 ```
 

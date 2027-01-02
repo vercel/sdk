@@ -6,7 +6,7 @@
 import { AggregatePageviewsData1 } from "@vercel/sdk/models/aggregatepageviewsop.js";
 
 let value: AggregatePageviewsData1 = {
-  timestamp: new Date("2025-06-28T15:20:37.209Z"),
+  timestamp: new Date("2026-06-29T03:25:02.139Z"),
 };
 ```
 

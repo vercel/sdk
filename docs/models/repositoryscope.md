@@ -5,11 +5,11 @@
 ```typescript
 import { RepositoryScope } from "@vercel/sdk/models/fivehundredandeighty.js";
 
-let value: RepositoryScope = "none";
+let value: RepositoryScope = "project-linked";
 ```
 
 ## Values
 
 ```typescript
-"all" | "none" | "selected"
+"all" | "none" | "project-linked" | "selected"
 ```

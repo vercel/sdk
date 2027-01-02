@@ -8,8 +8,8 @@ Time window for all metrics. Bucket alignment expands the window to whole bucket
 import { TimeRange } from "@vercel/sdk/models/queryobservabilitymetricsop.js";
 
 let value: TimeRange = {
-  start: new Date("2024-07-04T07:07:24.821Z"),
-  end: new Date("2026-05-14T10:22:55.251Z"),
+  start: new Date("2025-07-05T03:03:57.481Z"),
+  end: new Date("2027-05-14T15:27:10.201Z"),
 };
 ```
 
